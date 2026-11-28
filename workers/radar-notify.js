@@ -128,6 +128,10 @@ if(!d||!d.id)return json({error:"id yok"},400);
 // TTL, istemci aralığının (300 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
 await env.RADAR_KV.put("pres:"+String(d.id).slice(0,40),"1",{expirationTtl:660});return json({ok:true,n:await presN(env)})}
 if(url.pathname==="/presence")return json({n:await presN(env)});
+// Yedek plan kontrolü: anahtar var mı ve GitHub kabul ediyor mu (yalnız okuma; botu başlatmaz, anahtarı göstermez).
+if(url.pathname==="/wd"){if(!env.GH_TOKEN)return json({token:false});
+const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify"}}).catch(()=>null);
+return json({token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last")})}
 if(url.pathname==="/scan"){await scan(env);return json({ok:true,scanned:true})}
 if(url.pathname==="/pair"&&req.method==="POST"){
 const d=await req.json().catch(()=>null);
