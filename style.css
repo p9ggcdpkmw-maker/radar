@@ -614,3 +614,10 @@ html[data-theme=light] .scdatein,html[data-theme=sepia] .scdatein{color-scheme:l
 .maphint[hidden]{display:none}.maphint .mh1{flex:1;text-align:left;border:none;background:none;color:var(--ink);font:600 13px var(--sans);cursor:pointer}.maphint .mh1 b{color:var(--pri)}
 .maphint .mh2{border:none;background:none;color:var(--ink3);font-size:14px;cursor:pointer}
 .srcr .hsb{margin:0;padding:0 2px;font-size:13px}
+/* Günlük şerit + depremler */
+.daystrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px}.daystrip[hidden]{display:none}
+.dchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:700 12.5px var(--sans);cursor:pointer;white-space:nowrap}
+.dchip i{font-style:normal;font-weight:600;color:var(--ink3)}.dchip.warn{border-color:#ef4444;color:#ef4444}
+.eqr{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--ln)}.eqr:first-child{border-top:none}
+.eqr b{font:900 15px var(--mono);text-align:center;border-radius:8px;padding:4px 0;background:var(--sf2)}.eqr.big b{background:#ef4444;color:#fff}
+.eqr span{font-size:12.5px;line-height:1.35}.eqr small{display:block;color:var(--ink3);font-size:11px}

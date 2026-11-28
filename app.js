@@ -293,6 +293,30 @@ if(!S.later.size){$('#laterGrid').innerHTML='<div class="empty"><b>🕑</b><p>Li
 paintGrid($('#laterGrid'),a,0)}
 function toggleLike(l,el){var on=!S.liked.has(l);on?S.liked.add(l):S.liked.delete(l);
 LS.s('radar_liked',Array.from(S.liked));if(el){el.classList.toggle('liked',on);el.textContent=on?'♥':'♡'}}
+/* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
+Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
+var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
+function prayLoad(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.city===CITY.n)return renderDay();
+jget('https://api.aladhan.com/v1/timings?latitude='+CITY.la+'&longitude='+CITY.lo+'&method=13',10000).then(function(d){PRAY={t:(d.data&&d.data.timings)||{},city:CITY.n,day:new Date().toDateString()};renderDay()},function(){})}
+function eqLoad(){jget(NOTIFY_URL+'/deprem',10000).then(function(d){EQS=Array.isArray(d.items)?d.items:[];renderDay();renderEqW();if($('#mEq').classList.contains('on'))renderEqList()},function(){})}
+function prayNext(){if(!PRAY)return null;var now=new Date(),nm=now.getHours()*60+now.getMinutes();
+for(var i=0;i<PMAP.length;i++){var v=String(PRAY.t[PMAP[i][1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(isFinite(mm)&&mm>nm)return{n:PMAP[i][0],h:String(PRAY.t[PMAP[i][1]]).slice(0,5),left:mm-nm}}
+return{n:'İmsak',h:String(PRAY.t.Fajr||'').slice(0,5),left:null}}
+function agoMin(t){var m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce'}
+function eqRow(q){return '<div class="eqr'+(q.mag>=4?' big':'')+'"><b>'+q.mag.toFixed(1)+'</b><span>'+esc(q.place)+'<small>'+agoMin(q.t)+' · '+Math.round(q.depth)+' km derinlik</small></span></div>'}
+function renderDay(){var b=$('#dayStrip');if(!b)return;var p=prayNext(),h='';
+if(p)h+='<button class="dchip" data-gopray>🕌 '+p.n+' '+esc(p.h)+(p.left!=null?' <i>'+(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk')+'</i>':' <i>yarın</i>')+'</button>';
+if(EQS&&EQS.length){var q=EQS[0],big=EQS.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*3600e3})[0];if(big)q=big;
+h+='<button class="dchip'+(big?' warn':'')+'" data-eq>🌍 '+(big?'Deprem ':'Son deprem ')+'M'+q.mag.toFixed(1)+' · '+esc(q.prov||q.place)+' <i>'+agoMin(q.t)+'</i></button>'}
+b.innerHTML=h;b.hidden=!h}
+function renderEqW(){var b=$('#wgEqB');if(!b||!EQS)return;b.className='wgb';b.innerHTML=EQS.length?EQS.slice(0,6).map(eqRow).join('')+'<button class="btn gh w" data-eq style="margin-top:8px">Tümü ›</button><p class="hint">Kaynak: AFAD · son 24 saat, 2.0+</p>':'<p class="hint">Son 24 saatte 2.0+ deprem yok.</p>'}
+function renderEqList(){var a=(EQS||[]).filter(function(q){return !EQ4||q.mag>=4});
+$('#eqList').innerHTML=a.length?a.map(eqRow).join(''):'<p class="hint">Bu filtreyle deprem yok.</p>';$('#eq4').classList.toggle('pri',EQ4)}
+function openEq(){openM('#mEq');if(!EQS)$('#eqList').innerHTML='<div class="skb"></div>';else renderEqList();eqLoad()}
+document.addEventListener('click',function(e){var t=e.target.closest('[data-eq],[data-gopray],#eq4');if(!t)return;
+if(t.id==='eq4'){EQ4=!EQ4;renderEqList();return}
+if(t.dataset.gopray!=null){setView('market');setTimeout(function(){var w=$('#wgPray');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},200);return}
+closeM();openEq()});
 /* ================= VARLIKLARIM =================
 Girilen miktarlar yalnız bu tarayıcıda (localStorage). Değer = bozdurma: altında kuyumcu alış (truncgil),
 dövizde piyasa kuru (kaynak alış vermiyor; fark binde birkaç). Fiyatı olmayan kalem toplama katılmaz, not düşülür. */
@@ -964,7 +988,7 @@ wgb('wgAir').className='wgb';wgb('wgAir').innerHTML='<div class="aqi"><div class
 '<div class="kv" style="margin-top:10px"><span>PM2.5</span><b>'+nf(c.pm2_5,1)+' µg/m³</b></div><div class="kv"><span>PM10</span><b>'+nf(c.pm10,1)+' µg/m³</b></div>'
 }).catch(function(){wgb('wgAir').className='wgb';wgb('wgAir').innerHTML='<p class="hint">Hava kalitesi verisi alınamadı.</p>'});
 jget('https://api.aladhan.com/v1/timings?latitude='+CITY.la+'&longitude='+CITY.lo+'&method=13',10000).then(function(d){
-var t=(d.data&&d.data.timings)||{},map=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
+var t=(d.data&&d.data.timings)||{},map=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];PRAY={t:t,city:CITY.n,day:new Date().toDateString()};renderDay();
 var nm=new Date().getHours()*60+new Date().getMinutes(),nx=-1;
 map.forEach(function(m,i){var v=String(t[m[1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(nx<0&&mm>nm)nx=i});
 wgb('wgPray').className='wgb';wgb('wgPray').innerHTML=map.map(function(m,i){
@@ -1159,7 +1183,7 @@ function citySet(){var q=$('#cityIn').value.trim();if(!q)return;
 jget('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=tr',8000).then(function(d){
 var r=(d.results||[])[0];if(!r){toast('Şehir bulunamadı','warn');return}
 CITY={n:r.name,la:r.latitude,lo:r.longitude};LS.s('radar_city',CITY);
-$('#cityNow').textContent=CITY.n;$('#cityIn').value='';widgets();toast('📍 '+esc(CITY.n))
+$('#cityNow').textContent=CITY.n;$('#cityIn').value='';widgets();prayLoad();toast('📍 '+esc(CITY.n))
 }).catch(function(){toast('Şehir araması başarısız','err')})}
 function measure(){var tb=$('#tabbar'),pl=$('#player');
 var tH=(tb&&getComputedStyle(tb).display!=='none')?tb.offsetHeight:0;
@@ -1196,7 +1220,7 @@ $('#hello').textContent=g+' '+i}
 function tickClock(){$('#clockM').textContent=hhmm(new Date())}
 function fromURL(){try{var p=new URLSearchParams(location.search),v=p.get('v'),c=p.get('cat'),t=p.get('tone'),q=p.get('q');
 if(c&&(c==='all'||CATS[c]))S.cat=c;if(t&&['pozitif','nötr','negatif'].indexOf(t)>=0)S.tone=t;if(q)S.q=q;
-if(v&&['feed','market','radio','scores','saved','menu'].indexOf(v)>=0)S.view=v;if(v==='harita')S.openMap=true;
+if(v&&['feed','market','radio','scores','saved','menu'].indexOf(v)>=0)S.view=v;if(v==='harita')S.openMap=true;if(p.get('deprem'))S.openEq=true;
 $$('#toneSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.tone===S.tone)})}catch(e){}}
 function filterURL(){var p=new URLSearchParams();if(S.view!=='feed')p.set('v',S.view);if(S.cat!=='all')p.set('cat',S.cat);
 if(S.tone!=='all')p.set('tone',S.tone);if(S.q)p.set('q',S.q);var q=p.toString();return location.origin+location.pathname+(q?'?'+q:'')}
@@ -1576,7 +1600,8 @@ applyTheme();hello();tickClock();renderPrefs();renderAbout();
 $('#trFrom').innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('');
 $('#trTo').innerHTML=LANGS.filter(function(l){return l[0]!=='auto'}).map(function(l){return '<option value="'+l[0]+'"'+(l[0]==='en'?' selected':'')+'>'+l[1]+'</option>'}).join('');
 $('#plVol').value=S.vol;$('#goldPrim').value=GPRIM;$('#gpVal').textContent='%'+GPRIM;fillVoices();
-$('#cityNow').textContent=CITY.n;fromURL();renderCats();renderFeed();setView(S.view);archInit();loadData();if(S.openMap)openMap();else if(!LS.g('radar_mapseen',0)){var mh=$('#mapHint');if(mh)mh.hidden=false}
+$('#cityNow').textContent=CITY.n;fromURL();renderCats();renderFeed();setView(S.view);archInit();loadData();prayLoad();eqLoad();setInterval(function(){if(!document.hidden)eqLoad()},180000);setInterval(renderDay,60000);
+if(S.openEq)openEq();if(S.openMap)openMap();else if(!LS.g('radar_mapseen',0)){var mh=$('#mapHint');if(mh)mh.hidden=false}
 if(!wgDone){wgDone=true;widgets()}
 if(S.view!=='market')Promise.all([binLoad(),cgLoad(),fngLoad()]).then(function(){renderRail();renderFav()});
 // Varlık girilmişse altın alış fiyatı için worker'ı açılışta da çek (girilmemişse Nabız'a girilene kadar ertelenir).
