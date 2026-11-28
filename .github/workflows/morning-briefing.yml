@@ -2,7 +2,7 @@ name: RADAR Sabah Brifingi
 
 on:
   schedule:
-    - cron: '0 5 * * *'   # 05:00 UTC = 08:00 TR (GitHub cron birkaç dk gecikebilir)
+    - cron: '7 5 * * *'   # 05:07 UTC = 08:07 TR. Saat başı (:00) yoğunlukta atlanabiliyor, bu yüzden :07
   workflow_dispatch:
     inputs:
       dry_run:
