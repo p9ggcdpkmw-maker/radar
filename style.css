@@ -592,7 +592,7 @@ html[data-theme=light] .scdatein,html[data-theme=sepia] .scdatein{color-scheme:l
 .own.o-Kamu{color:#f59e0b;border-color:#f59e0b55}.own.o-Uluslararası{color:#38bdf8;border-color:#38bdf855}.own.o-Özel{color:#a78bfa;border-color:#a78bfa55}
 .tlq{margin:2px 0 8px 54px;font-size:12.5px;line-height:1.45;color:var(--ink2)}
 .srct{display:grid;gap:4px}
-.srcr{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--sf2);font-size:12px}
+.srcr{display:grid;grid-template-columns:1fr auto auto auto auto;gap:8px;align-items:center;padding:6px 8px;border-radius:8px;background:var(--sf2);font-size:12px}
 .srcr span:nth-child(3){font:700 10.5px var(--mono);color:var(--ink3)}.srcr .g{color:#22c55e;font-weight:700}.srcr .w{color:#f59e0b;font-weight:700}.srcr.bad{outline:1px solid #ef444466}
 /* Varlıklarım */
 .vlc{margin-bottom:12px}.vlc .cph,.wgh{display:flex;align-items:center;gap:6px}.vlc .cph .mini{margin-left:auto}
@@ -613,3 +613,11 @@ html[data-theme=light] .scdatein,html[data-theme=sepia] .scdatein{color-scheme:l
 .maphint{display:flex;align-items:center;gap:6px;margin:0 0 10px;padding:8px 10px;border:1px solid var(--pri);border-radius:12px;background:var(--sf2)}
 .maphint[hidden]{display:none}.maphint .mh1{flex:1;text-align:left;border:none;background:none;color:var(--ink);font:600 13px var(--sans);cursor:pointer}.maphint .mh1 b{color:var(--pri)}
 .maphint .mh2{border:none;background:none;color:var(--ink3);font-size:14px;cursor:pointer}
+.srcr .hsb{margin:0;padding:0 2px;font-size:13px}
+/* Günlük şerit + depremler */
+.daystrip{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 0 10px}.daystrip[hidden]{display:none}
+.dchip{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;border:1px solid var(--ln);background:var(--sf2);color:var(--ink);font:700 12.5px var(--sans);cursor:pointer;white-space:nowrap}
+.dchip i{font-style:normal;font-weight:600;color:var(--ink3)}.dchip.warn{border-color:#ef4444;color:#ef4444}
+.eqr{display:grid;grid-template-columns:42px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px dashed var(--ln)}.eqr:first-child{border-top:none}
+.eqr b{font:900 15px var(--mono);text-align:center;border-radius:8px;padding:4px 0;background:var(--sf2)}.eqr.big b{background:#ef4444;color:#fff}
+.eqr span{font-size:12.5px;line-height:1.35}.eqr small{display:block;color:var(--ink3);font-size:11px}

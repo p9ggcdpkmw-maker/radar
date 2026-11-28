@@ -42,6 +42,14 @@ await KV.put("wd:last",String(Date.now()));
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
 console.log("watchdog: haber "+Math.round(age/36e5)+" sa eski, bot başlatıldı → HTTP "+r.status)}catch(e){console.log("watchdog hata: "+e.message)}}
+// Son depremler (AFAD, resmi). Saatler UTC gelir. Bellekte 60 sn önbellek; site /deprem ile okur.
+let EQ={t:0,d:[]};
+async function quakes(){if(Date.now()-EQ.t<60e3&&EQ.d.length)return EQ.d;
+const iso=d=>d.toISOString().slice(0,19),now=new Date();
+const u="https://deprem.afad.gov.tr/apiv2/event/filter?start="+iso(new Date(now-24*3600e3))+"&end="+iso(new Date(+now+3600e3))+"&minmag=2&orderby=timedesc&limit=40";
+try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);const r=await fetch(u,{signal:ac.signal,headers:{"user-agent":"Mozilla/5.0"}});clearTimeout(to);
+const a=await r.json();if(Array.isArray(a)){EQ={t:Date.now(),d:a.map(x=>({id:String(x.eventID),mag:+x.magnitude,place:x.location||"",prov:x.province||"",depth:+x.depth,t:Date.parse(x.date+"Z")})).filter(x=>isFinite(x.mag)&&isFinite(x.t))}}}catch(e){}
+return EQ.d}
 async function scan(env){
 const KV=env.RADAR_KV;
 const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
@@ -66,6 +74,9 @@ else if(m.state==="in"&&old.indexOf("in")===0)events.push({k:"goal",m,l,sport});
 else if(m.state==="post"&&old.indexOf("in")===0)events.push({k:"end",m,l,sport});}
 seenS[m.id]=sig;}))};
 proc(scF,"football");proc(scB,"basketball");proc(scV,"volleyball");
+const eqAll=(await quakes()).filter(q=>q.mag>=4&&Date.now()-q.t<30*60e3);let eqNew=[];
+if(eqAll.length){let seenE=[];const rawE=await KV.get("seen:eq");try{seenE=JSON.parse(rawE||"[]")}catch(e){}
+eqNew=eqAll.filter(q=>seenE.indexOf(q.id)<0);if(eqNew.length)await KV.put("seen:eq",JSON.stringify(seenE.concat(eqNew.map(q=>q.id)).slice(-50)));}
 const list=await KV.list({prefix:"chat:"});
 const chats=(list.keys||[]).map(k=>k.name.slice(5));
 const hour=new Date(Date.now()+3*3600*1000).getUTCHours();
@@ -84,6 +95,8 @@ await KV.put("alarm:"+chat,JSON.stringify(alarms));
 const t="🔔 Fiyat alarmı\n"+hits.map(a=>"• "+a.n+" "+fmtN(a.at)+" "+a.u+" → "+(a.op===">"?"▲ ":"▼ ")+fmtN(a.v)+" "+a.u+(a.op===">"?" üstüne çıktı":" altına indi")).join("\n")+"\n\nYeni alarm: /alarm gram 6000 · liste: /alarmlar";
 await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:t,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:"📈 Nabız'da aç",url:SITE+"?v=market"}]]}})});}}
 const matched=[];
+if(set.eq!==false)eqNew.forEach(q=>{const hm=new Date(q.t+3*3600e3).toISOString().slice(11,16);
+matched.push({urgent:true,text:"🌍 Deprem M"+q.mag.toFixed(1)+" · "+q.place+" · derinlik "+Math.round(q.depth)+" km · "+hm+" (AFAD)",url:SITE+"?deprem=1",all:SITE+"?deprem=1",btn:"🌍 Son depremler"})});
 newItems.forEach(it=>{const hay=trlow(it.title+" "+(it.summary||""));
 if(favs.some(f=>(f.t==="src"&&f.id===it.source)||(f.t==="kw"&&hay.indexOf(trlow(f.id))>=0)))
 matched.push({text:"📰 "+(it.source||"")+" · "+it.title+"\n"+cutSent(it.summary,320),url:SITE+"?v=feed&news="+encodeURIComponent(it.nid||it.link),btn:btnLabel("📰",it.title),all:SITE+"?v=feed",nid:it.nid||null});});
@@ -102,9 +115,12 @@ await KV.put("queue:"+chat,JSON.stringify(q));
 if(quiet)continue;
 let since=+(await KV.get("qsince:"+chat)||0);
 if(!since){since=Date.now();await KV.put("qsince:"+chat,String(since))}
-const due=set.digest?(Date.now()-since>=30*60*1000):true;
+const slot=new Date(Date.now()+3*3600e3).toISOString().slice(0,10)+"-"+hour;
+let due=set.digest==="2x"?((hour===8||hour===20)&&set.slot!==slot):set.digest?(Date.now()-since>=30*60*1000):true;
+if(matched.some(m=>m.urgent))due=true;
+if(due&&set.digest==="2x"){set.slot=slot;await KV.put("set:"+chat,JSON.stringify(set))}
 if(!due)continue;
-const batch=q.slice(0,5);
+const batch=q.slice(0,set.digest==="2x"?10:5);
 const text=batch.map(b=>b.text).join("\n\n").slice(0,3800);
 // ≤3 öğe: her birine ayrı buton. >3: tek "Tümünü aç" (hepsi aynı türdeyse o sekmeye).
 let allU=batch.every(b=>b.all&&b.all===batch[0].all)?batch[0].all:SITE;
@@ -128,6 +144,7 @@ if(!d||!d.id)return json({error:"id yok"},400);
 // TTL, istemci aralığının (300 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
 await env.RADAR_KV.put("pres:"+String(d.id).slice(0,40),"1",{expirationTtl:660});return json({ok:true,n:await presN(env)})}
 if(url.pathname==="/presence")return json({n:await presN(env)});
+if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()});
 // Yedek plan kontrolü: anahtar var mı ve GitHub kabul ediyor mu (yalnız okuma; botu başlatmaz, anahtarı göstermez).
 if(url.pathname==="/wd"){if(!env.GH_TOKEN)return json({token:false});
 const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify"}}).catch(()=>null);
@@ -180,13 +197,15 @@ await send(f.length?"⭐ Favorilerin:\n"+f.map(x=>"• "+(x.label||x.id)).join("
 // Sadece off alanı değişir; sessiz saat / özet ayarları korunur.
 if(text==="/durdur"||text==="/devam"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.off=text==="/durdur";await KV.put("set:"+chat,JSON.stringify(s));
 await send(s.off?"⏸ Bildirimler durduruldu. Açmak için: /devam":"▶ Bildirimler açık.");return new Response("ok")}
-if(text==="/ozet"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.digest=!s.digest;await KV.put("set:"+chat,JSON.stringify(s));
-await send(s.digest?"📬 Özet modu AÇIK: bildirimler 30 dk'da bir toplu gelir.":"⚡ Anında mod: olay olunca hemen gelir.");return new Response("ok")}
+if(text==="/ozet"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.digest=!s.digest?true:s.digest===true?"2x":false;await KV.put("set:"+chat,JSON.stringify(s));
+await send(s.digest==="2x"?"🗞 Günde 2 özet: bildirimler 08:00 ve 20:00'de tek mesajda gelir (deprem uyarısı hemen). Değiştirmek için /ozet":s.digest?"📬 Özet modu: bildirimler 30 dk'da bir toplu gelir. Günde 2 için tekrar /ozet":"⚡ Anında mod: olay olunca hemen gelir.");return new Response("ok")}
+if(text==="/deprem"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.eq=s.eq===false;await KV.put("set:"+chat,JSON.stringify(s));await KV.put("chat:"+chat,"1");
+await send(s.eq?"🌍 Deprem uyarısı AÇIK: Türkiye ve çevresinde 4.0+ deprem olunca hemen haber vereceğim (AFAD).":"🔕 Deprem uyarısı kapalı. Açmak için /deprem");return new Response("ok")}
 if(text==="/sessiz"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.quiet=!s.quiet;await KV.put("set:"+chat,JSON.stringify(s));
 await send(s.quiet?"🌙 Sessiz saat AÇIK: 23:00-08:00 arası bildirim yok.":"🔔 Sessiz saat kapalı.");return new Response("ok")}
 if(text==="/kopar"||text==="/sil"){if(text==="/sil")await KV.delete("alarm:"+chat);await KV.delete("favs:"+chat);await KV.delete("chat:"+chat);await KV.delete("set:"+chat);
 await send(text==="/sil"?"🗑 Tüm RADAR verilerin silindi.":"🔌 Bağlantı koparıldı; bildirim gelmeyecek.");return new Response("ok")}
-if(text==="/yardim"||text==="/help"){await send("🤖 RADAR komutları:\n⭐ /favoriler · takip listemi göster\n📬 /ozet · anında ↔ 30 dk toplu\n🌙 /sessiz · 23:00-08:00 sustur/aç\n⏸️ /durdur · bildirimleri durdur\n▶️ /devam · bildirimleri aç\n🔌 /kopar · bağlantıyı kes\n🗑️ /sil · tüm RADAR verimi sil\n🔔 /alarm gram 6000 · fiyat alarmı kur\n📋 /alarmlar · alarmları göster · /alarmsil 2\n📲 /start KOD · siteden yeni kodla bağlan");return new Response("ok")}
+if(text==="/yardim"||text==="/help"){await send("🤖 RADAR komutları:\n⭐ /favoriler · takip listemi göster\n📬 /ozet · anında → 30 dk → günde 2 kez\n🌍 /deprem · 4.0+ deprem uyarısı aç/kapat\n🌙 /sessiz · 23:00-08:00 sustur/aç\n⏸️ /durdur · bildirimleri durdur\n▶️ /devam · bildirimleri aç\n🔌 /kopar · bağlantıyı kes\n🗑️ /sil · tüm RADAR verimi sil\n🔔 /alarm gram 6000 · fiyat alarmı kur\n📋 /alarmlar · alarmları göster · /alarmsil 2\n📲 /start KOD · siteden yeni kodla bağlan");return new Response("ok")}
 if(text==="/test"){await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:"🧪 RADAR test bildirimi: bağlantı, KV ve butonlar çalışıyor.",reply_markup:{inline_keyboard:[[{text:"📡 RADAR'ı aç",url:SITE}]]}})});return new Response("ok")}
 await send("Bilmiyorum 🤖 /yardim yaz.");return new Response("ok");}
 return json({error:"endpoint yok"},404);

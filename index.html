@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" crossorigin="anonymous" defer></script>
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=40">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -56,6 +56,7 @@
 </div>
 </header>
 <section class="view on" id="v-feed">
+<div class="daystrip" id="dayStrip" hidden></div>
 <div class="maphint" id="mapHint" hidden><button class="mh1" data-openmap>🗺️ Yeni misin? <b>Site haritasına</b> göz at ›</button><button class="mh2" data-maphide aria-label="Gizle">✕</button></div>
 <div class="note" id="stale"></div>
 <div class="note arch" id="archBanner"></div>
@@ -107,6 +108,7 @@
 <div class="wg wide" id="wgWeather"><div class="wgh">☀️ Hava · <span id="wxName">Çorlu</span> <button class="btn gh" id="wxRetry" style="margin-left:auto;font-size:11px;padding:2px 8px" hidden>↻ Tekrar dene</button></div><div class="wgb skb"></div></div>
 <div class="wg" id="wgAir"><div class="wgh">🌫️ Hava Kalitesi</div><div class="wgb skb"></div></div>
 <div class="wg" id="wgSun"><div class="wgh">🌅 Gün Işığı</div><div class="wgb skb"></div></div>
+<div class="wg" id="wgEq"><div class="wgh">🌍 Son Depremler</div><div class="wgb skb" id="wgEqB"></div></div>
 <div class="wg" id="wgPray"><div class="wgh">🕌 Namaz Vakitleri</div><div class="wgb skb"></div></div>
 <div class="wg" id="wgConv"><div class="wgh">💱 Çevirici</div>
 <div class="cvr"><input id="cvA" type="number" value="100" min="0" step="any" aria-label="Tutar"><select class="sel sm" id="cvF" aria-label="Kaynak para"><option value="USD">USD</option></select></div>
@@ -177,6 +179,7 @@
 <div class="cp"><div class="cph">📰 Filtreler</div>
 <div class="row"><span>Sadece son 12 saat</span><button class="sw" id="sw12" aria-label="Son 12 saat filtresi"></button></div>
 <div class="row"><span>Sansasyoneli gizle</span><button class="sw" id="swBias" aria-label="Sansasyoneli gizle"></button></div>
+<div class="row"><span>😌 Sakin mod <small style="color:var(--ink3)">olumsuz haberleri gizle</small></span><button class="sw" id="swCalm" aria-label="Sakin mod"></button></div>
 <div class="cph mt" id="prefsToggle" role="button" tabindex="0" style="cursor:pointer">🎯 İlgi alanları <em id="prefsState" style="margin-left:auto">kapalı</em></div><div class="prefs" id="prefs" hidden></div>
 </div>
 <div class="cp"><div class="cph">🔔 Piyasa uyarısı <em>tarayıcı</em></div>
@@ -249,7 +252,7 @@
 <button class="mx" data-close aria-label="Kapat">✕</button>
 <div class="mk" id="nKicker"></div><h2 class="mt" id="nTitle"></h2>
 <div class="mm" id="nMeta"></div><div class="mb" id="nBias"></div><div class="mw" id="nWhy"></div>
-<div class="ma"><button class="btn pri" id="nSpeak">🔊 Dinle</button><button class="btn gh" id="nSave">📌 Kaydet</button><button class="btn gh" id="nShare">↗ Paylaş</button><button class="btn gh" id="nRead">📖 Okuma modu</button><button class="btn gh" id="nFollowSrc">★ Kaynağı takip et</button>
+<div class="ma"><button class="btn pri" id="nSpeak">🔊 Dinle</button><button class="btn gh" id="nSave">📌 Kaydet</button><button class="btn gh" id="nShare">↗ Paylaş</button><button class="btn gh" id="nRead">📖 Okuma modu</button><button class="btn gh" id="nHideSrc">🚫 Kaynağı gizle</button><button class="btn gh" id="nFollowSrc">★ Kaynağı takip et</button>
 <select class="sel sm" id="nRate" aria-label="Okuma hızı"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
 <select class="sel sm" id="nVoice" aria-label="Ses seçimi"></select></div>
 <p class="mbody" id="nBody"></p><div class="mbody" id="readBox" hidden style="border-top:1px dashed var(--ln2);padding-top:14px;margin-top:4px"></div><div class="tl" id="nTL"></div>
@@ -292,12 +295,20 @@
 <p><b>★ Favoriler</b> — Nabız'da kripto ve hisseleri, Saha'da takımları ★ ile işaretle. Favorilerin sağ sütunda ve "Takımlarım" filtresinde görünür.</p>
 <p><b>📲 Telegram bildirimi</b> — Kasa → "Telegram'a bağla" ile kod al, bota /start KOD yaz. Favori takımının golü, favori kaynağın haberi Telegram'a gelir. Komutlar için bota /yardim yaz.</p>
 <p><b>🔔 Piyasa uyarısı</b> — Konsol → Piyasa uyarısı: Nabız açıkken bir değer seçtiğin eşiği aşarsa tarayıcı bildirimi gelir.</p>
+<p><b>🌍 Deprem uyarısı · 🗞 Günde 2 özet</b> — Telegram botuna <b>/deprem</b> yaz: 4.0+ deprem olunca hemen haber gelir. <b>/ozet</b> ile bildirimleri anında → 30 dk → günde 2 kez (08:00, 20:00) arasında değiştir.</p>
 <p><b>🎯 Fiyat alarmı</b> — Telegram botuna <b>/alarm gram 6000</b> ya da <b>/alarm dolar 52</b> yaz. Fiyat o seviyeyi geçince bir kez mesaj gelir (5 dk'da bir kontrol). /alarmlar ile listele, /alarmsil 1 ile sil.</p>
 <p><b>☀️ Sabah brifingi</b> — Konsol → RADAR Bülteni'ne e-postanı yaz: her sabah 08:00'de manşetler, piyasa, maçlar ve hava.</p>
 <p><b>🔎 Hızlı arama</b> — Ctrl+K (Mac'te ⌘K) ile tüm haberlerde ara. 📅 menüsünden geçmiş günlerin arşivine bak.</p>
 <p><b>📻 Dalga</b> — Canlı radyo. Çalmayan kanal için "Kanal testi"ni çalıştır, ölüleri tek tuşla gizle.</p>
 </details>
 </div>
+</div></div>
+<div class="modal" id="mEq" role="dialog" aria-modal="true" aria-labelledby="eqTitle"><div class="moc sm">
+<button class="mx" data-close aria-label="Kapat">✕</button>
+<h2 class="mt" id="eqTitle">🌍 Son Depremler</h2>
+<div class="ma" style="margin:0 0 10px"><button class="btn gh" id="eq4">Sadece 4.0+</button></div>
+<div id="eqList"></div>
+<p class="hint">Kaynak: AFAD (resmi) · son 24 saat, 2.0 ve üstü. 4.0+ için Telegram botuna /deprem yaz.</p>
 </div></div>
 <div class="modal" id="mList" role="dialog" aria-modal="true" aria-labelledby="mListTitle"><div class="moc sm">
 <button class="mx" data-close aria-label="Kapat">✕</button>
@@ -316,6 +327,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

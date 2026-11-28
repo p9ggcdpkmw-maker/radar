@@ -45,7 +45,7 @@ def probe(url):
             return f"JSON HTTP {r.status_code} · {skel(r.json())[:4000]}"
         if r.content.lstrip()[:1] == b"[":  # JSON API (ör. GamerPower)
             d = r.json()
-            return f"{'OK' if r.status_code == 200 and d else 'ÖLÜ':4} HTTP {r.status_code} · {len(d):3} öğe · {str(d[0].get('title', ''))[:70] if d else ''}"
+            return f"{'OK' if r.status_code == 200 and d else 'ÖLÜ':4} HTTP {r.status_code} · {len(d):3} öğe · {skel(d[0])[:1500] if d else ''}"
         n = len(re.findall(rb"<(item|entry)[\s>]", r.content))
         t = re.search(rb"<(?:item|entry)[\s>].*?<title[^>]*>(?:<!\[CDATA\[)?(.*?)(?:\]\]>)?</title>", r.content, re.S)
         first = t.group(1).decode("utf-8", "replace").strip()[:70] if t else ""
