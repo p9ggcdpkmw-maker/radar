@@ -32,11 +32,22 @@ function trNum(t){t=String(t||"").trim();if(t.indexOf(",")>=0)t=t.replace(/\./g,
 function fmtN(v){return Number(v).toLocaleString("tr-TR",{maximumFractionDigits:v<100?2:0})}
 async function quotes(env){const d=await gj(MKT,env);const m={};((d&&d.quotes)||[]).forEach(q=>{if(q&&q.k&&isFinite(q.v)&&q.v>0)m[q.k]=q.v});return m}
 async function getAlarms(KV,chat){try{return JSON.parse(await KV.get("alarm:"+chat)||"[]")}catch(e){return[]}}
+// Yedek plan: GitHub zamanlanmış turları atlayabiliyor. news.json 4 saatten eskiyse haber botunu
+// workflow_dispatch ile başlat (en fazla 90 dk'da bir). GH_TOKEN yoksa sessizce atlanır.
+async function watchdog(env,news){
+if(!env.GH_TOKEN||!news||!news.updated)return;
+const age=Date.now()-Date.parse(news.updated);if(!(age>4*3600e3))return;
+const KV=env.RADAR_KV,last=+(await KV.get("wd:last")||0);if(Date.now()-last<90*60e3)return;
+await KV.put("wd:last",String(Date.now()));
+try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml/dispatches",{method:"POST",
+headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
+console.log("watchdog: haber "+Math.round(age/36e5)+" sa eski, bot başlatıldı → HTTP "+r.status)}catch(e){console.log("watchdog hata: "+e.message)}}
 async function scan(env){
 const KV=env.RADAR_KV;
 const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
 const firstN=!rawN,firstS=!rawS;
 const news=await gj(SITE+"news.json?t="+Date.now());
+await watchdog(env,news);
 const today=new Date().toISOString().slice(0,10).replace(/-/g,"");
 const scF=await gj(SCURL+"?sport=football&date="+today,env);
 const scB=await gj(SCURL+"?sport=basketball&date="+today,env);
