@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" crossorigin="anonymous" defer></script>
-<link rel="stylesheet" href="style.css?v=38">
+<link rel="stylesheet" href="style.css?v=39">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -177,6 +177,7 @@
 <div class="cp"><div class="cph">📰 Filtreler</div>
 <div class="row"><span>Sadece son 12 saat</span><button class="sw" id="sw12" aria-label="Son 12 saat filtresi"></button></div>
 <div class="row"><span>Sansasyoneli gizle</span><button class="sw" id="swBias" aria-label="Sansasyoneli gizle"></button></div>
+<div class="row"><span>😌 Sakin mod <small style="color:var(--ink3)">olumsuz haberleri gizle</small></span><button class="sw" id="swCalm" aria-label="Sakin mod"></button></div>
 <div class="cph mt" id="prefsToggle" role="button" tabindex="0" style="cursor:pointer">🎯 İlgi alanları <em id="prefsState" style="margin-left:auto">kapalı</em></div><div class="prefs" id="prefs" hidden></div>
 </div>
 <div class="cp"><div class="cph">🔔 Piyasa uyarısı <em>tarayıcı</em></div>
@@ -249,7 +250,7 @@
 <button class="mx" data-close aria-label="Kapat">✕</button>
 <div class="mk" id="nKicker"></div><h2 class="mt" id="nTitle"></h2>
 <div class="mm" id="nMeta"></div><div class="mb" id="nBias"></div><div class="mw" id="nWhy"></div>
-<div class="ma"><button class="btn pri" id="nSpeak">🔊 Dinle</button><button class="btn gh" id="nSave">📌 Kaydet</button><button class="btn gh" id="nShare">↗ Paylaş</button><button class="btn gh" id="nRead">📖 Okuma modu</button><button class="btn gh" id="nFollowSrc">★ Kaynağı takip et</button>
+<div class="ma"><button class="btn pri" id="nSpeak">🔊 Dinle</button><button class="btn gh" id="nSave">📌 Kaydet</button><button class="btn gh" id="nShare">↗ Paylaş</button><button class="btn gh" id="nRead">📖 Okuma modu</button><button class="btn gh" id="nHideSrc">🚫 Kaynağı gizle</button><button class="btn gh" id="nFollowSrc">★ Kaynağı takip et</button>
 <select class="sel sm" id="nRate" aria-label="Okuma hızı"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
 <select class="sel sm" id="nVoice" aria-label="Ses seçimi"></select></div>
 <p class="mbody" id="nBody"></p><div class="mbody" id="readBox" hidden style="border-top:1px dashed var(--ln2);padding-top:14px;margin-top:4px"></div><div class="tl" id="nTL"></div>
@@ -316,6 +317,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
