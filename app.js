@@ -825,7 +825,7 @@ var live=[],tot=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]).forE
 if(!live.length){if(!tot){box.hidden=true;box.innerHTML='';return}
 box.hidden=false;box.innerHTML='<div class="trend" data-gotoscores role="button" tabindex="0">🏟️ Bugün '+tot+' maç · sonuçlar ›</div>';return}
 var items=live.map(function(m){return '<div class="trend live" data-live="'+esc(m.id)+'" role="button" tabindex="0">'+esc(m.home)+' <b>'+m.hs+'–'+m.as+'</b> '+esc(m.away)+' <b>'+esc(scClock(m))+'</b></div>'}).join('');
-var tag='<span class="lvtag">🔴 CANLI</span>',still=S.nomotion||matchMedia('(prefers-reduced-motion: reduce)').matches;
+var tag='<span class="lvtag">🔴 CANLI</span>',still=S.nomotion;  // yalnız RADAR'ın kendi ayarı: iOS 'Hareketi Azalt' açık olanlarda da şerit kaysın (kullanıcı isteği)
 box.hidden=false;box.classList.toggle('mq',!still);
 if(still){box.innerHTML=tag+items;return}
 box.innerHTML=tag+'<div class="mqv"><div class="mqt">'+items+'</div></div>';
