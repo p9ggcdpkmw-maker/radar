@@ -635,3 +635,9 @@ html[data-theme=light] .scdatein,html[data-theme=sepia] .scdatein{color-scheme:l
 .mqv:hover .mqt,.mqv:active .mqt,.mqv:focus-within .mqt{animation-play-state:paused}
 @keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
 #liveWrap .pulse.mq ~ .arr,#liveWrap:has(.pulse.mq) .arr{display:none}
+/* Mobil üst hap: 🔍 · çevrimiçi · 📅 · ↻ · tema (saat ve ses düğmesi kaldırıldı) */
+.mpill{padding:4px 6px}
+.mpill .pres{height:30px;padding:0 6px;border:none;background:none;gap:4px}.mpill .pres small{display:none}
+.calw{position:relative;overflow:hidden}
+.calw select{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:pointer}
+.calw.on{background:var(--pri);color:#fff}

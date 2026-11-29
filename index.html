@@ -11,7 +11,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
 <script src="https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js" crossorigin="anonymous" defer></script>
-<link rel="stylesheet" href="style.css?v=43">
+<link rel="stylesheet" href="style.css?v=44">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -41,17 +41,15 @@
 <header class="top" id="topbar">
 <div class="trow t1">
 <div class="tbrand"><span class="mark sm"></span>RADAR</div>
-<div class="mpill"><span class="clock" id="clockM">--:--</span><button class="pib" id="btnRefreshM" title="Yenile" aria-label="Yenile">↻</button><button class="pib" id="btnMuteM" title="Sesi kapat/aç" aria-label="Sesi kapat/aç">🔊</button><button class="pib" id="btnThemeM" title="Tema" aria-label="Tema değiştir">🌙</button></div>
+<div class="mpill"><button class="pib" id="btnPaletteM" title="Ara" aria-label="Ara">🔍</button><span class="pres" hidden></span><span class="pib calw" id="calW" title="Geçmiş günler">📅<select id="archSelM" aria-label="Geçmiş günler"><option value="">Bugün</option></select></span><button class="pib" id="btnRefreshM" title="Yenile" aria-label="Yenile">↻</button><button class="pib" id="btnThemeM" title="Tema" aria-label="Tema değiştir">🌙</button></div>
 </div>
 <div class="trow t2">
 <div class="hello"><h1 id="hello">Günaydın</h1><p id="helloSub">Bugün dünyada neler oluyor?</p></div>
 <div class="tools">
-<select class="sel mob" id="archSelM" aria-label="Arşiv günü"><option value="">📅 Bugün</option></select>
-<button class="ib" id="btnPalette" title="Ara (Ctrl+K)">🔍<kbd>⌘K</kbd></button>
+<button class="ib dsk" id="btnPalette" title="Ara (Ctrl+K)">🔍<kbd>⌘K</kbd></button>
 <select class="sel dsk" id="archSel" aria-label="Arşiv günü"><option value="">📅 Bugün</option></select>
 <button class="ib dsk" id="btnRefresh" title="Yenile" aria-label="Yenile">↻</button>
-<button class="ib dsk" id="btnMute" title="Sesi kapat/aç" aria-label="Sesi kapat/aç">🔊</button>
-<span class="pres" hidden></span><button class="ib dsk" id="btnTheme" title="Tema" aria-label="Tema değiştir">🌙</button>
+<span class="pres dsk" hidden></span><button class="ib dsk" id="btnTheme" title="Tema" aria-label="Tema değiştir">🌙</button>
 </div>
 </div>
 </header>
@@ -328,6 +326,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js?v=43"></script>
+<script src="app.js?v=44"></script>
 </body>
 </html>
