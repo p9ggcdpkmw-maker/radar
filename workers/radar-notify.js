@@ -202,10 +202,13 @@ if(arg==="hepsi"){await KV.delete("alarm:"+chat);await send("🗑 Tüm alarmlar 
 const i=parseInt(arg,10)-1;if(!(i>=0&&i<L.length)){await send("Numara geçersiz. Liste: /alarmlar");return new Response("ok")}
 const g=L.splice(i,1)[0];if(L.length)await KV.put("alarm:"+chat,JSON.stringify(L));else await KV.delete("alarm:"+chat);
 await send("🗑 Silindi: "+g.n+" "+fmtN(g.v)+" "+g.u);return new Response("ok")}
-if(text.indexOf("/ezan")===0){const city=text.slice(5).trim().replace(/\s+/g," ").slice(0,40);const s=JSON.parse((await KV.get("set:"+chat))||"{}");
+if(text.indexOf("/ezan")===0){let city=text.slice(5).trim().replace(/\s+/g," ").slice(0,40);
+// "çorlu" bulunamıyor, "Çorlu" bulunuyor: Türkçe baş harf büyüt; yine yoksa ASCII ("Corlu") dene.
+city=city.split(" ").map(w=>w.charAt(0).toLocaleUpperCase("tr")+w.slice(1).toLocaleLowerCase("tr")).join(" ");const s=JSON.parse((await KV.get("set:"+chat))||"{}");
 if(!city){if(s.ezan){const old=s.ezan;delete s.ezan;await KV.put("set:"+chat,JSON.stringify(s));await send("🔕 Ezan bildirimi kapatıldı ("+old+"). Açmak için: /ezan Şehir");}
 else await send("🕌 Ezan vaktinde bildirim için şehrini yaz:\n/ezan İstanbul\nİmsak, öğle, ikindi, akşam ve yatsıda mesaj gelir (Diyanet vakitleri).");return new Response("ok")}
-const t=await ezTimes(env,city);if(!t||!t.Dhuhr){await send("❓ \""+city+"\" için vakit bulunamadı. Şehir adını kontrol et: /ezan Ankara");return new Response("ok")}
+let t=await ezTimes(env,city);if((!t||!t.Dhuhr)&&city){const a2=city.replace(/[çÇ]/g,m=>m==="ç"?"c":"C").replace(/[ğĞ]/g,m=>m==="ğ"?"g":"G").replace(/ı/g,"i").replace(/İ/g,"I").replace(/[öÖ]/g,m=>m==="ö"?"o":"O").replace(/[şŞ]/g,m=>m==="ş"?"s":"S").replace(/[üÜ]/g,m=>m==="ü"?"u":"U");if(a2!==city){const t2=await ezTimes(env,a2);if(t2&&t2.Dhuhr)t=t2}}
+if(!t||!t.Dhuhr){await send("❓ \""+city+"\" için vakit bulunamadı. Şehir adını kontrol et: /ezan Ankara");return new Response("ok")}
 s.ezan=city;await KV.put("set:"+chat,JSON.stringify(s));await KV.put("chat:"+chat,"1");
 await send("🕌 Ezan bildirimi AÇIK · "+city+"\nBugün: "+EZ_V.map(v=>v[0]+" "+t[v[1]]).join(" · ")+"\nVakit girince (en geç 5 dk içinde) mesaj gelir. Kapatmak: /ezan");return new Response("ok")}
 if(text.indexOf("/alarm")===0){const parts=text.trim().split(/\s+/),key=ascii(parts[1]||""),A=ASSETS[key],v=trNum(parts[2]);
