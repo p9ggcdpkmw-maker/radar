@@ -693,3 +693,12 @@ body.nomotion .mqt.run{animation-duration:var(--mqd,30s)!important}
 .hsq{border-radius:10px;padding:9px 10px;min-height:66px;display:flex;flex-direction:column;gap:2px;cursor:pointer;color:#fff}
 .hsq b{font:800 12px var(--sans);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hsq i{font:900 15px var(--mono);font-style:normal}.hsq span{font:700 10px var(--mono);opacity:.8}
 @media (min-width:900px){.hsg{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* Nabız başlığı: RADAR Nabız · durum noktası · piyasa çipi · ↻ */
+.mkhd{display:flex;align-items:center;gap:8px;margin-bottom:12px}.mkhd .vt{margin:0;font-size:22px;white-space:nowrap}
+#mkDot::after{background:var(--dc,var(--ink3));box-shadow:0 0 0 4px color-mix(in srgb,var(--dc,var(--ink3)) 22%,transparent)}
+.mkchip{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 10px;border-radius:999px;border:1px solid var(--ln2);background:var(--sf);font:800 11px var(--sans);color:var(--ink3)}
+.mkchip.open{color:var(--up);border-color:color-mix(in srgb,var(--up) 40%,transparent)}.mkchip[hidden]{display:none}
+.mkhd .scref{margin-left:auto}
+.mknote{margin:0 0 10px;padding:8px 11px;border:1px dashed var(--ln2);border-radius:12px;font:600 11.5px var(--sans);color:var(--ink2)}
+img.lic{object-fit:contain;background:#fff;padding:3px}
+#stLive{display:none!important}

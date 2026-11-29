@@ -404,7 +404,7 @@ if(US_SET.has(b))return'us';if(BIST_SET.has(b))return'bist';
 if(/[ÇĞİÖŞÜçğıöşü]/.test(String(q.n||'')))return'bist';
 return /^[A-Z]{5}$/.test(b)?'bist':'us'}
 function stPool(){var w=wkAll().filter(function(q){return (q.grp==='st'||q.grp==='bist'||q.grp==='us')&&isFinite(q.v)&&q.v>0});
-if(w.length)return w.map(function(q){return{k:q.k,disp:dispSym(q.k),n:q.n||dispSym(q.k),v:q.v,p:q.p,vol:q.vol||0,mcap:q.mcap||0,grp:stClassify(q),src:q.src||'tv',s:Array.isArray(q.s)?q.s:[]}});
+if(w.length)return w.map(function(q){return{k:q.k,disp:dispSym(q.k),n:q.n||dispSym(q.k),v:q.v,p:q.p,vol:q.vol||0,mcap:q.mcap||0,logo:/^[a-z0-9-]+$/i.test(q.logo||'')?q.logo:'',grp:stClassify(q),src:q.src||'tv',s:Array.isArray(q.s)?q.s:[]}});
 var bn=['BIST 100','THY','Aselsan','Garanti BBVA','BİM'];
 return ST.map(function(s){return{k:s.label,disp:s.label,n:s.label,v:s.price,p:s.change_pct,vol:0,mcap:0,grp:bn.indexOf(s.label)>=0?'bist':'us',src:'bot',s:hist(s.label)}})}
 function idxRows(){return wkAll().filter(function(q){return q.grp==='idx'&&isFinite(q.v)&&q.v>0})}
@@ -424,11 +424,11 @@ MT.binTS=Date.now();MT.binOK=true;MT.binFail=0;
 }).catch(function(){MT.binFail++;if(MT.binFail>=3)MT.binOK=false})}
 function pctS(v){return v==null||!isFinite(v)?'—':pct(v)}
 function cgMktLoad(){return jget('https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&order=volume_desc&per_page=250&page=1&price_change_percentage=1h%2C24h%2C7d%2C30d',12000).then(function(d){
-MT.cgm={};(Array.isArray(d)?d:[]).forEach(function(c){if(c&&c.symbol)MT.cgm[String(c.symbol).toUpperCase()]={h1:c.price_change_percentage_1h_in_currency,d7:c.price_change_percentage_7d_in_currency,d30:c.price_change_percentage_30d_in_currency}});
+MT.cgm={};(Array.isArray(d)?d:[]).forEach(function(c){if(c&&c.symbol)MT.cgm[String(c.symbol).toUpperCase()]={img:c.image||'',h1:c.price_change_percentage_1h_in_currency,d7:c.price_change_percentage_7d_in_currency,d30:c.price_change_percentage_30d_in_currency}});
 MT.cgmTS=Date.now();}).catch(function(){})}
 function cgLoad(){return jget('https://api.coingecko.com/api/v3/global',10000).then(function(d){MT.cg=d.data||null}).catch(function(){})}
 function fngLoad(){return jget('https://api.alternative.me/fng/?limit=1',8000).then(function(d){MT.fng=(d.data||[])[0]||null}).catch(function(){})}
-function setBinChip(live){var c=$('#mkBin');if(!c)return;
+function setBinChip(live){var c=$('#mkBin');if(!c)return;if(typeof mkHeader==='function')mkHeader();
 c.className='srcc'+(live?' live':'');
 c.innerHTML='<span class="pd"></span>kripto: '+(live?'CANLI · tik':MT.binOK?'60 sn':'bot')}
 function wsSet(extra){MT.wsExtra=extra||null;
@@ -507,11 +507,25 @@ return '<div class="heroes">'+h.join('')+'</div>'+(strip?'<div class="strip">'+s
 (MT.fng?'<div class="mkb" style="padding:14px 16px;margin-bottom:12px;border-top:1px solid var(--ln);border-radius:var(--r3)">'+gauge(MT.fng.value)+'</div>':'')+
 (idx?'<div class="strip">'+idx+'</div>':'')}
 /* ===== Nabız sekmeleri (Genel kaldırıldı; içeriği ilgili sekmelere dağıtıldı) ===== */
+// Başlık: sekmenin veri kaynağı noktası (canlı: döviz/altın sarı, hisse kırmızı, kripto yeşil; eski: gri) + piyasa durumu çipi
+function mkFresh(ms){return MT.wkOK&&MT.wkAsOf&&Date.now()-MT.wkAsOf<(ms||180000)}
+function mkHeader(){var d=$('#mkDot'),c=$('#mkChip');if(!d||!c)return;var ses=sessions(),t=MT.tab,col='',tip='',chip='',open=false;
+var binLive=!!(MT.ws&&MT.ws.readyState===1)||(MT.binOK&&Date.now()-(MT.binTS||0)<180000);
+if(t==='fx'){col=mkFresh()&&MT.ha&&MT.ha.src==='truncgil'?'#f5c518':'';tip='Döviz/altın verisi';chip='Döviz · '+(ses.fx.open?'açık':'kapalı');open=ses.fx.open}
+else if(t==='stocks'){col=mkFresh()?'#ef4444':'';tip='Hisse verisi';open=ses.bist.open||ses.us.open;chip=ses.bist.open===ses.us.open?('BIST · ABD '+(open?'açık':'kapalı')):('BIST '+(ses.bist.open?'açık':'kapalı')+' · ABD '+(ses.us.open?'açık':'kapalı'))}
+else if(t==='crypto'){col=binLive?'#22c55e':'';tip='Binance verisi';chip='Kripto · 7/24 açık';open=true}
+else{col=binLive?'#22c55e':'';tip='Binance + hisse verisi'}
+d.style.setProperty('--dc',col||'var(--ink3)');d.title=tip+(col?' canlı':' eski / bekleniyor');c.textContent=chip;c.hidden=!chip;c.classList.toggle('open',open)}
+function closedNote(t){var ses=sessions();
+if(t==='fx'&&!ses.fx.open)return '<div class="mknote">🌙 Döviz piyasası kapalı · son kapanış fiyatları gösteriliyor</div>';
+if(t==='stocks'&&!ses.bist.open&&!ses.us.open)return '<div class="mknote">🌙 Borsalar kapalı · son kapanış fiyatları (BIST 18:00, ABD 16:00 New York)</div>';
+if(t==='stocks'&&!ses.bist.open)return '<div class="mknote">🌙 BIST kapalı · BIST hisselerinde kapanış fiyatı gösteriliyor</div>';
+if(t==='stocks'&&!ses.us.open)return '<div class="mknote">🌙 ABD borsaları kapalı · ABD hisselerinde kapanış fiyatı gösteriliyor</div>';return ''}
 function hoursChip(keys){var ses=sessions(),N={bist:'BIST',us:'ABD',fx:'Döviz',crypto:'Kripto'};
 return '<div class="mkhrs">'+keys.map(function(k){var x=ses[k];return '<span class="hrc'+(x.open?' open':'')+'">● '+N[k]+' · '+(x.open?'AÇIK':'KAPALI')+' <i>'+esc(x.label)+'</i></span>'}).join('')+'</div>'}
 function chgPill(p){return p!=null&&isFinite(p)?'<span class="pill '+cls(p)+'">'+arw(p)+' '+pct(p)+'</span>':'<span class="pill fl">—</span>'}
 function lrow(attr,icon,name,sub,val,p,extra){return '<div class="lr"'+attr+'>'+icon+'<span class="ln"><b>'+esc(name)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="lv">'+val+'</span>'+chgPill(p)+(extra||'')+'</div>'}
-function coinIc(b){var h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))%360;return '<span class="lic" style="background:hsl('+h+',70%,62%)">'+esc(b.charAt(0))+'</span>'}
+function coinIc(b){var cg=MT.cgm&&MT.cgm[String(b).toUpperCase()];if(cg&&cg.img&&/^https:\/\//.test(cg.img))return '<img class="lic" src="'+esc(cg.img)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';var h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))%360;return '<span class="lic" style="background:hsl('+h+',70%,62%)">'+esc(b.charAt(0))+'</span>'}
 function fngCard(){if(!MT.fng)return '';var a=+MT.fng.value,col=a<25?'var(--dn)':a<45?'var(--warn)':a<55?'var(--ink3)':a<75?'#84CC16':'var(--up)';
 var tr={'Extreme Fear':'Aşırı korku','Fear':'Korku','Neutral':'Nötr','Greed':'Açgözlülük','Extreme Greed':'Aşırı açgözlülük'}[MT.fng.value_classification]||MT.fng.value_classification||'';
 return '<div class="hero fngc"><div class="hhh">😨 Korku &amp; Açgözlülük</div><div class="hv" style="color:'+col+'">'+esc(MT.fng.value)+'</div><div class="hd"><span style="color:var(--ink3);font:700 12px var(--sans)">'+esc(tr)+'</span></div><div class="fbar"><i style="left:'+Math.max(0,Math.min(100,a))+'%"></i></div></div>'}
@@ -600,7 +614,7 @@ var gold=GOLD.map(function(x){var hq=haByName[normK(x[0])],v,al=null,p;
 if(hq){v=hq.satis;al=hq.alis;p=hq.p}else if(x[3]==='calc'&&g!=null){v=g*x[1];p=gb.p}else if(x[3]==='ons'){v=gb.ons?gb.ons.v:null;p=gb.ons?gb.ons.p:null}else return '';
 if(v==null)return '';var usdq=x[3]==='ons'||x[3]==='silver';
 return '<div class="gr"'+histAttr(x[0])+'><b>'+esc(x[0])+'</b><span class="ga">'+(al!=null?price(al):'—')+'</span><span class="gs">'+price(v)+(usdq?' $':'')+'</span>'+chgPill(p)+'</div>'}).join('');
-return hoursChip(['fx'])+heroes+'<div class="sec2">Diğer dövizler</div><div class="lst">'+fx+'</div>'+
+return closedNote('fx')+heroes+'<div class="sec2">Diğer dövizler</div><div class="lst">'+fx+'</div>'+
 '<div class="sec2">Altın · alış / satış</div><div class="lst gt"><div class="gr gh"><b></b><span class="ga">ALIŞ</span><span class="gs">SATIŞ</span><span>GÜN</span></div>'+gold+'</div>'+
 '<p class="hint">Altın fiyatları truncgil\'den (Kapalıçarşı primi dahil değil). Satıra dokun → son günlerin grafiği.</p>'}
 // Hisseler (B): endeksler, en çok yükselen/düşen, tam liste
@@ -610,12 +624,12 @@ if(MT.stDir==='up')rows=rows.filter(function(r){return (r.p||0)>0});if(MT.stDir=
 rows.sort(function(a,b){var fa=MT.stfav.has(a.k)?0:1,fb=MT.stfav.has(b.k)?0:1;if(fa!==fb)return fa-fb;
 if(MT.stSort==='chg')return (b.p||0)-(a.p||0);if(MT.stSort==='price')return (b.v||0)-(a.v||0);if(MT.stSort==='name')return String(a.disp).localeCompare(String(b.disp),'tr');return (b.vol||0)-(a.vol||0)});
 var ix=idxRows().slice(0,4),idx=ix.length?'<div class="heroes h2 idx">'+ix.map(function(r){return '<div class="hero sm"><div class="hhh">'+esc(r.n||r.k)+'</div><div class="hv">'+price(r.v)+'</div><div class="hd">'+chgPill(r.p)+'</div></div>'}).join('')+'</div>':'';
-var row=function(r){var cs=r.grp==='bist'?' ₺':' $';return lrow(' data-stk="'+esc(r.k)+'" role="button" tabindex="0"','',r.n||r.disp,esc(r.disp)+' · '+(r.grp==='bist'?'BIST':'ABD'),price(r.v)+cs,r.p,
+var row=function(r){var cs=r.grp==='bist'?' ₺':' $';return lrow(' data-stk="'+esc(r.k)+'" role="button" tabindex="0"',r.logo?'<img class="lic" src="https://s3-symbol-logo.tradingview.com/'+r.logo+'.svg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':coinIc(r.disp),r.n||r.disp,esc(r.disp)+' · '+(r.grp==='bist'?'BIST':'ABD'),price(r.v)+cs,r.p,
 '<span class="stx'+(MT.stfav.has(r.k)?' on':'')+'" role="button" tabindex="0" data-stfav="'+esc(r.k)+'">'+(MT.stfav.has(r.k)?'★':'☆')+'</span>')};
 var wp=all.filter(function(x){return x.p!=null}),mv='';
 if(wp.length>=6){var upL=wp.filter(function(x){return x.p>0}).sort(function(a,b){return b.p-a.p}).slice(0,5),dnL=wp.filter(function(x){return x.p<0}).sort(function(a,b){return a.p-b.p}).slice(0,5);
 mv=(upL.length?'<div class="sec2">🚀 En çok yükselenler</div><div class="lst">'+upL.map(row).join('')+'</div>':'')+(dnL.length?'<div class="sec2">🔻 En çok düşenler</div><div class="lst">'+dnL.map(row).join('')+'</div>':'')}
-return hoursChip(['bist','us'])+idx+mv+'<div class="sec2">Tüm hisseler <em>'+rows.length+' / '+all.length+'</em></div>'+
+return closedNote('stocks')+idx+mv+'<div class="sec2">Tüm hisseler <em>'+rows.length+' / '+all.length+'</em></div>'+
 (rows.length?'<div class="lst">'+rows.map(row).join('')+'</div>':'<p class="hint" style="padding:14px">Filtreyle eşleşen hisse yok.</p>')+
 '<p class="hint">BIST verisi ~15 dk gecikmeli olabilir. Satıra dokun → detay. ★ favoriler üste çıkar.</p>'}
 // Kripto (A): Bitcoin kartı + Korku & Açgözlülük, piyasa büyüklüğü / BTC hakimiyeti, coin listesi
@@ -625,7 +639,7 @@ var heroes='<div class="heroes h2">'+hero('₿ Bitcoin',btc&&btc.v,btc&&btc.p,bt
 var chips=MT.cg?'<div class="mkhrs"><span class="hrc">Piyasa <b>$'+vol(MT.cg.total_market_cap&&MT.cg.total_market_cap.usd)+'</b> <i>24s '+pct(MT.cg.market_cap_change_percentage_24h_usd)+'</i></span><span class="hrc">BTC hakimiyeti <b>%'+nf(MT.cg.market_cap_percentage&&MT.cg.market_cap_percentage.btc,1)+'</b></span></div>':'';
 var list=show.map(function(x){var live=MT.live[x.sym],v=live?live.v:x.v,p=live?live.p:x.p,cs=x.quote==='TRY'?' ₺':' $';
 return lrow(' data-sym="'+x.sym+'" role="button" tabindex="0"',coinIc(x.base),x.base,x.base+'/'+x.quote+' · hacim '+vol(x.vol)+cs,fmtC(v)+cs,p)}).join('');
-return hoursChip(['crypto'])+heroes+chips+'<div class="lst">'+list+'</div><p class="hint">Fiyatlar Binance\'ten. Satıra dokun → detay.</p>'}
+return heroes+chips+'<div class="lst">'+list+'</div><p class="hint">Fiyatlar Binance\'ten. Satıra dokun → detay.</p>'}
 // Isı haritası (B): eşit kareler, renk koyuluğu = hareket; Kripto · BIST · ABD bölümleri
 function mHeat(){var sq=function(attr,name,p,v){var c=clamp(p,-6,6),a=Math.abs(c)/6;
 var col=c>=0?'color-mix(in srgb,var(--up) '+(18+a*72)+'%,var(--sf2))':'color-mix(in srgb,var(--dn) '+(18+a*72)+'%,var(--sf2))';
@@ -653,7 +667,8 @@ var col=p>=0?'rgba(22,199,132,'+(0.25+mag*0.6)+')':'rgba(255,77,77,'+(0.25+mag*0
 var show=c.w>64&&c.h>44,show2=c.w>84&&c.h>64;
 return '<div class="tc" role="button" tabindex="0" data-sym="'+c.it.sym+'" style="left:'+c.x.toFixed(1)+'px;top:'+c.y.toFixed(1)+'px;width:'+(c.w-2).toFixed(1)+'px;height:'+(c.h-2).toFixed(1)+'px;background:'+col+'">'+
 (show?'<b>'+esc(c.it.base)+'</b><i>'+pct(c.it.p)+'</i>'+(show2?'<span>'+fmtC(c.it.v)+'</span>':''):'')+'</div>'}).join('')}
-function heatCoins(){return MT.bin.filter(function(x){return x.quote==='USDT'}).sort(function(a,b){return b.vol-a.vol}).slice(0,40)}
+var STABLE=/^(USDT|USDC|USD1|FDUSD|TUSD|DAI|BUSD|USDE|PYUSD|USDP|EUR|EURI|AEUR|BFUSD|XUSD|USDS|RLUSD)$/;
+function heatCoins(){return MT.bin.filter(function(x){return x.quote==='USDT'&&!STABLE.test(x.base)}).sort(function(a,b){return b.vol-a.vol}).slice(0,40)}
 function pfLoad(){return LS.g('radar_pf',[])}
 function pfSave(a){LS.s('radar_pf',a)}
 function pfPrice(kind,sym){
@@ -692,7 +707,7 @@ sc.className='srcc'+(hs==='truncgil'&&MT.ha.open?' live':'');
 sc.innerHTML='<span class="pd"></span>'+(hs==='truncgil'?('altın: truncgil · '+(MT.ha.open?'canlı '+MT.ha.at:'kapanış '+MT.ha.at)):hs==='gold'?'altın: spot':hs==='hesap'?'altın: hesaplanmış':(MT.wkOK?'worker 30 sn':'bot'));
 sc.title=(MT.ha&&MT.ha.debug)||'';
 setBinChip(!!(MT.ws&&MT.ws.readyState===1));
-syncMarketBars();
+syncMarketBars();mkHeader();
 if(MT.tab==='crypto')pane.innerHTML=MT.bin.length?mCrypto():'<div class="empty"><b>🪙</b><p>Binance verisi bekleniyor…</p></div>';
 else if(MT.tab==='stocks')pane.innerHTML=mStocks();
 else if(MT.tab==='fx')pane.innerHTML=mFx();

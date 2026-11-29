@@ -29,9 +29,12 @@ async function yahooAll() {
   const map = {}; res.forEach(x => { if (x.status === 'fulfilled') { const a = x.value.a, r = x.value.r; map[a.g + ':' + a.n] = { k: a.n, n: a.n, v: r.v, p: r.p, s: r.s, grp: a.g, src: 'yahoo', vol: 0, mcap: 0 }; } });
   YC = { t: Date.now(), map: map }; return map;
 }
-async function tvScan(market) { const body = { columns: ['name','description','close','change','volume','market_cap_basic'], sort: { sortBy: 'volume', sortOrder: 'desc' }, range: [0, 50], filter: [{ left: 'type', operation: 'equal', right: 'stock' }] }; const d = await j('https://scanner.tradingview.com/' + market + '/scan', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, UA), body: JSON.stringify(body) }); return (d && d.data) || []; }
+// BIST: hacme göre ilk 200. ABD: hacme göre sıralayınca 1 dolarlık çöp hisseler (+%9900) geliyordu → yalnız 2 milyar $ üstü, piyasa değerine göre ilk 100.
+async function tvScan(market) { const us = market === 'america';
+  const filter = [{ left: 'type', operation: 'equal', right: 'stock' }].concat(us ? [{ left: 'market_cap_basic', operation: 'greater', right: 2e9 }] : []);
+  const body = { columns: ['name','description','close','change','volume','market_cap_basic','logoid'], sort: { sortBy: us ? 'market_cap_basic' : 'volume', sortOrder: 'desc' }, range: [0, us ? 100 : 200], filter }; const d = await j('https://scanner.tradingview.com/' + market + '/scan', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, UA), body: JSON.stringify(body) }); return (d && d.data) || []; }
 async function tvIndices() { const body = { symbols: { tickers: Object.keys(IDX_NAMES), query: { types: [] } }, columns: ['name','description','close','change','volume'] }; const d = await j('https://scanner.tradingview.com/global/scan', { method: 'POST', headers: Object.assign({ 'Content-Type': 'application/json' }, UA), body: JSON.stringify(body) }); return (d && d.data) || []; }
-function mapTv(rows, grp) { return rows.map(r => { const sym = String(r.s || '').split(':').pop(); const d = r.d || []; return { k: sym, n: String(d[1] || d[0] || sym), v: +d[2], p: +d[3], vol: +d[4] || 0, mcap: +d[5] || 0, grp: grp, src: 'tv', s: [] }; }).filter(x => isFinite(x.v) && x.v > 0); }
+function mapTv(rows, grp) { return rows.map(r => { const sym = String(r.s || '').split(':').pop(); const d = r.d || []; return { k: sym, n: String(d[1] || d[0] || sym), v: +d[2], p: +d[3], vol: +d[4] || 0, mcap: +d[5] || 0, logo: d[6] ? String(d[6]) : '', grp: grp, src: 'tv', s: [] }; }).filter(x => isFinite(x.v) && x.v > 0); }
 async function gSt() {
   const [tv, ym] = await Promise.allSettled([(async () => { const tr = await tvScan('turkey'); const us = await tvScan('america'); return mapTv(tr, 'bist').concat(mapTv(us, 'us')); })(), yahooAll()]);
   let rows = (tv.status === 'fulfilled' && tv.value.length >= 10) ? tv.value : [];
