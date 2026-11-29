@@ -992,7 +992,7 @@ var t=(d.data&&d.data.timings)||{},map=[['İmsak','Fajr'],['Güneş','Sunrise'],
 var nm=new Date().getHours()*60+new Date().getMinutes(),nx=-1;
 map.forEach(function(m,i){var v=String(t[m[1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(nx<0&&mm>nm)nx=i});
 wgb('wgPray').className='wgb';wgb('wgPray').innerHTML=map.map(function(m,i){
-return '<div class="kv'+(i===nx?' now':'')+'"><span>'+m[0]+(i===nx?' · sıradaki':'')+'</span><b>'+esc(String(t[m[1]]||'—').slice(0,5))+'</b></div>'}).join('')+'<p class="hint">Diyanet yöntemi · '+esc(CITY.n)+'</p>'
+return '<div class="kv'+(i===nx?' now':'')+'"><span>'+m[0]+(i===nx?' · sıradaki':'')+'</span><b>'+esc(String(t[m[1]]||'—').slice(0,5))+'</b></div>'}).join('')+'<p class="hint">Diyanet yöntemi · '+esc(CITY.n)+' · Vakitte bildirim: Telegram botuna <b>/ezan '+esc(CITY.n)+'</b></p>'
 }).catch(function(){wgb('wgPray').className='wgb';wgb('wgPray').innerHTML='<p class="hint">Vakit servisi yanıt vermedi.</p>'});
 converterFill()}
 function converterFill(){

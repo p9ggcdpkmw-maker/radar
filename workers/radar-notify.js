@@ -50,6 +50,22 @@ const u="https://deprem.afad.gov.tr/apiv2/event/filter?start="+iso(new Date(now-
 try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),8000);const r=await fetch(u,{signal:ac.signal,headers:{"user-agent":"Mozilla/5.0"}});clearTimeout(to);
 const a=await r.json();if(Array.isArray(a)){EQ={t:Date.now(),d:a.map(x=>({id:String(x.eventID),mag:+x.magnitude,place:x.location||"",prov:x.province||"",depth:+x.depth,t:Date.parse(x.date+"Z")})).filter(x=>isFinite(x.mag)&&isFinite(x.t))}}}catch(e){}
 return EQ.d}
+// Ezan bildirimi: /ezan <şehir>. Vakitler aladhan (Diyanet yöntemi, method=13); şehir+gün başına bir kez çekilir
+// (bellek + KV). Cron 5 dk'da bir döner: vakit girdikten sonraki ilk turda (0-5 dk) tek mesaj.
+const EZ_V=[["İmsak","Fajr"],["Öğle","Dhuhr"],["İkindi","Asr"],["Akşam","Maghrib"],["Yatsı","Isha"]];const EZM={};
+function trDay(){return new Date(Date.now()+3*3600e3).toISOString().slice(0,10)}
+async function ezTimes(env,city){const k="ezt:"+trDay()+":"+city.toLocaleLowerCase("tr");if(EZM[k])return EZM[k];
+let t=null;try{t=JSON.parse(await env.RADAR_KV.get(k)||"null")}catch(e){}
+if(!t){try{const r=await fetch("https://api.aladhan.com/v1/timingsByCity?city="+encodeURIComponent(city)+"&country=Turkey&method=13");const d=await r.json();
+const x=d&&d.data&&d.data.timings;if(x){t={};EZ_V.forEach(v=>t[v[1]]=String(x[v[1]]||"").slice(0,5));await env.RADAR_KV.put(k,JSON.stringify(t),{expirationTtl:172800})}}catch(e){}}
+if(t)EZM[k]=t;return t}
+async function ezanCheck(env,chat,set){if(!set.ezan)return;const t=await ezTimes(env,set.ezan);if(!t)return;
+const now=new Date(Date.now()+3*3600e3),nm=now.getUTCHours()*60+now.getUTCMinutes();
+for(const v of EZ_V){const p=String(t[v[1]]||"").split(":"),mm=(+p[0])*60+(+p[1]);if(!isFinite(mm)||nm<mm||nm-mm>=6)continue;
+const key=trDay()+"-"+v[1],done=await env.RADAR_KV.get("ezs:"+chat);if(done===key)return;
+await env.RADAR_KV.put("ezs:"+chat,key,{expirationTtl:86400});
+await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},
+body:JSON.stringify({chat_id:chat,text:"🕌 "+v[0]+" vakti · "+set.ezan+" "+t[v[1]]+"\nKapatmak için: /ezan"})});return}}
 async function scan(env){
 const KV=env.RADAR_KV;
 const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
@@ -85,6 +101,7 @@ for(const chat of chats){
 let favs=[];try{favs=JSON.parse(await KV.get("favs:"+chat)||"[]")}catch(e){}
 let set={};try{set=JSON.parse(await KV.get("set:"+chat)||"{}")}catch(e){}
 if(set.off)continue;
+await ezanCheck(env,chat,set);
 const quiet=set.quiet&&(hour>=23||hour<8);
 const alarms=await getAlarms(KV,chat);
 if(alarms.some(a=>!a.fired)&&!quiet){if(!Q)Q=await quotes(env);
@@ -185,6 +202,12 @@ if(arg==="hepsi"){await KV.delete("alarm:"+chat);await send("🗑 Tüm alarmlar 
 const i=parseInt(arg,10)-1;if(!(i>=0&&i<L.length)){await send("Numara geçersiz. Liste: /alarmlar");return new Response("ok")}
 const g=L.splice(i,1)[0];if(L.length)await KV.put("alarm:"+chat,JSON.stringify(L));else await KV.delete("alarm:"+chat);
 await send("🗑 Silindi: "+g.n+" "+fmtN(g.v)+" "+g.u);return new Response("ok")}
+if(text.indexOf("/ezan")===0){const city=text.slice(5).trim().replace(/\s+/g," ").slice(0,40);const s=JSON.parse((await KV.get("set:"+chat))||"{}");
+if(!city){if(s.ezan){const old=s.ezan;delete s.ezan;await KV.put("set:"+chat,JSON.stringify(s));await send("🔕 Ezan bildirimi kapatıldı ("+old+"). Açmak için: /ezan Şehir");}
+else await send("🕌 Ezan vaktinde bildirim için şehrini yaz:\n/ezan İstanbul\nİmsak, öğle, ikindi, akşam ve yatsıda mesaj gelir (Diyanet vakitleri).");return new Response("ok")}
+const t=await ezTimes(env,city);if(!t||!t.Dhuhr){await send("❓ \""+city+"\" için vakit bulunamadı. Şehir adını kontrol et: /ezan Ankara");return new Response("ok")}
+s.ezan=city;await KV.put("set:"+chat,JSON.stringify(s));await KV.put("chat:"+chat,"1");
+await send("🕌 Ezan bildirimi AÇIK · "+city+"\nBugün: "+EZ_V.map(v=>v[0]+" "+t[v[1]]).join(" · ")+"\nVakit girince (en geç 5 dk içinde) mesaj gelir. Kapatmak: /ezan");return new Response("ok")}
 if(text.indexOf("/alarm")===0){const parts=text.trim().split(/\s+/),key=ascii(parts[1]||""),A=ASSETS[key],v=trNum(parts[2]);
 if(!A||!v){await send("Kullanım: /alarm <varlık> <fiyat>\nÖrnek: /alarm gram 6000 · /alarm dolar 52 · /alarm ceyrek 9500\nVarlıklar: gram, ceyrek, yarim, tam, cumhuriyet, ata, bilezik, has, gumus, ons, dolar, euro, sterlin, bist");return new Response("ok")}
 const L=await getAlarms(KV,chat);if(L.filter(a=>!a.fired).length>=10){await send("En fazla 10 bekleyen alarm. Liste: /alarmlar");return new Response("ok")}
@@ -205,7 +228,7 @@ if(text==="/sessiz"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.qui
 await send(s.quiet?"🌙 Sessiz saat AÇIK: 23:00-08:00 arası bildirim yok.":"🔔 Sessiz saat kapalı.");return new Response("ok")}
 if(text==="/kopar"||text==="/sil"){if(text==="/sil")await KV.delete("alarm:"+chat);await KV.delete("favs:"+chat);await KV.delete("chat:"+chat);await KV.delete("set:"+chat);
 await send(text==="/sil"?"🗑 Tüm RADAR verilerin silindi.":"🔌 Bağlantı koparıldı; bildirim gelmeyecek.");return new Response("ok")}
-if(text==="/yardim"||text==="/help"){await send("🤖 RADAR komutları:\n⭐ /favoriler · takip listemi göster\n📬 /ozet · anında → 30 dk → günde 2 kez\n🌍 /deprem · 4.0+ deprem uyarısı aç/kapat\n🌙 /sessiz · 23:00-08:00 sustur/aç\n⏸️ /durdur · bildirimleri durdur\n▶️ /devam · bildirimleri aç\n🔌 /kopar · bağlantıyı kes\n🗑️ /sil · tüm RADAR verimi sil\n🔔 /alarm gram 6000 · fiyat alarmı kur\n📋 /alarmlar · alarmları göster · /alarmsil 2\n📲 /start KOD · siteden yeni kodla bağlan");return new Response("ok")}
+if(text==="/yardim"||text==="/help"){await send("🤖 RADAR komutları:\n⭐ /favoriler · takip listemi göster\n📬 /ozet · anında → 30 dk → günde 2 kez\n🌍 /deprem · 4.0+ deprem uyarısı aç/kapat\n🕌 /ezan Şehir · ezan vaktinde bildirim (kapatmak: /ezan)\n🌙 /sessiz · 23:00-08:00 sustur/aç\n⏸️ /durdur · bildirimleri durdur\n▶️ /devam · bildirimleri aç\n🔌 /kopar · bağlantıyı kes\n🗑️ /sil · tüm RADAR verimi sil\n🔔 /alarm gram 6000 · fiyat alarmı kur\n📋 /alarmlar · alarmları göster · /alarmsil 2\n📲 /start KOD · siteden yeni kodla bağlan");return new Response("ok")}
 if(text==="/test"){await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:"🧪 RADAR test bildirimi: bağlantı, KV ve butonlar çalışıyor.",reply_markup:{inline_keyboard:[[{text:"📡 RADAR'ı aç",url:SITE}]]}})});return new Response("ok")}
 await send("Bilmiyorum 🤖 /yardim yaz.");return new Response("ok");}
 return json({error:"endpoint yok"},404);
