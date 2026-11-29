@@ -798,13 +798,23 @@ var live=0,pre=0,post=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]
 box.innerHTML='<div class="scard"><b>🔴 Canlı</b><span>'+live+'</span></div>'+
 '<div class="scard"><b>⏳ Başlamadı</b><span>'+pre+'</span></div>'+
 '<div class="scard"><b>✅ Bitti</b><span>'+post+'</span></div>'}
+// Gün şeridi: 📅 (başka tarih) + bugünün 2 gün öncesi/sonrası. Durum düğmelerinde maç sayıları.
+function renderScDays(){var box=$('#scDaysL');if(!box)return;var t=new Date(),tk=scKey(t),ks=[],h='';
+for(var d=-2;d<=2;d++){var x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+d),k=scKey(x);ks.push(k);
+h+='<button class="scday'+(SC.date===k?' on':'')+'" data-scday="'+k+'">'+(d===0?'Bugün':x.toLocaleDateString('tr-TR',{weekday:'short'}).replace('.',''))+'<b>'+x.getDate()+'</b></button>'}
+if(box.innerHTML!==h)box.innerHTML=h;var out=ks.indexOf(SC.date)<0,c=$('#scCal');c.classList.toggle('on',out);
+$('#scCalD').textContent=out&&SC.date?(+SC.date.slice(6,8))+'.'+SC.date.slice(4,6):''}
+function scCounts(){var n={all:0,in:0,pre:0,post:0};((SC.data&&SC.data.leagues)||[]).forEach(function(l){(l.matches||[]).forEach(function(m){n.all++;if(n[m.state]!=null)n[m.state]++})});
+var L={in:'● Canlı',all:'Tümü',pre:'Başlamadı',post:'Bitti'};$$('#scStatusSeg button').forEach(function(b){var t=L[b.dataset.t]+(SC.data?' '+n[b.dataset.t]:'');if(b.textContent!==t)b.textContent=t})}
 function renderScores(){var box=$('#scList');if(!box)return;
 var di=$('#scDate');if(di&&di.value!==scToInput(SC.date))di.value=scToInput(SC.date);
 $$('#scSport button').forEach(function(b){b.classList.toggle('on',b.dataset.s===SC.sport)});
 $$('#scStatusSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.t===SC.status)});
 var fo=$('#scFavOnly');if(fo)fo.classList.toggle('pri',SC.favOnly);
 var sel=$('#scLeague');if(sel){var opts='<option value="all">Lig: Tümü</option>'+((SC.data&&SC.data.leagues)||[]).map(function(l){return '<option value="'+esc(l.id)+'">'+esc(l.flag+' '+l.name)+'</option>'}).join('');if(sel.innerHTML!==opts)sel.innerHTML=opts;sel.value=SC.league}
-var src=$('#scSrc');if(src){var age=SC.ts?Math.round((Date.now()-SC.ts)/1000):null;src.className='srcc'+(SC.data&&!SC.err?' live':'');src.innerHTML='<span class="pd"></span>'+(SC.err?'hata':SC.data?(age<5?'az önce':age+' sn önce'):'—')}
+var src=$('#scSrc');if(src){var age=SC.ts?Math.round((Date.now()-SC.ts)/1000):null,fresh=SC.data&&!SC.err&&age!=null&&age<120;
+src.className='scdot'+(fresh?' ok':'');src.title=SC.err?'Veri alınamadı: '+SC.err:SC.data?('Son güncelleme '+(age<60?age+' sn':Math.round(age/60)+' dk')+' önce'):'Yükleniyor…'}
+renderScDays();scCounts();
 var rows=scMatches();renderScTeam();renderScHero();renderScSum();var vbN=$('#scVbNote');if(vbN)vbN.hidden=SC.sport!=='volleyball'; var sh=$('#scHint');if(sh)sh.textContent=SC.sport==='volleyball'?'Voleybol TheSportsDB\'den gelir; canlı dakika ve diziliş yok, skorlar maç sonunda düşer. ★ ile takım favorile. Geçmiş tarih = sonuç arşivi.':'Skorlar ESPN\'den gelir; canlı maçlar ~45 sn\'de bir yenilenir. ★ ile takım favorile, "Takımlarım" onların tüm tarihlerdeki maçlarını da gösterir; takım aramak da tarihten bağımsız çalışır. Geçmiş tarih = sonuç arşivi.';var st=$('#scStatus');if(st)st.textContent=(SC.data?((SC.data.leagues||[]).length+' lig · '+rows.length+' maç'):'—')+(SC.err?' · veri alınamadı':'');
 if(SC.loading&&!SC.data){box.innerHTML=new Array(7).join('x').split('x').map(function(){return '<div class="skb" style="margin-bottom:8px"></div>'}).join('');return}
 if(SC.err&&!SC.data){box.innerHTML='<div class="empty"><b>📡</b><p>Skor verisi alınamadı: '+esc(SC.err)+'</p><button class="btn gh" data-scretry style="margin-top:10px">↻ Tekrar dene</button></div>';return}
@@ -1421,6 +1431,8 @@ rec.onend=function(){rec=null;b.textContent='🎙️ Konuş';b.classList.remove(
 try{rec.start()}catch(e){rec.onend()}})})();
 $('#sentGo').addEventListener('click',sentiment);
 $('#scRefresh').addEventListener('click',function(){scLoad(true)});
+$('#scDaysL').addEventListener('click',function(e){var b=e.target.closest('[data-scday]');if(b){SC.date=b.dataset.scday;scLoad(true)}});
+$('#scSrc').addEventListener('click',function(){toast(this.title)});
 $('#scPrev').addEventListener('click',function(){scShift(-1)});
 $('#scNext').addEventListener('click',function(){scShift(1)});
 $('#scToday').addEventListener('click',function(){SC.date=scKey(new Date());scLoad(true)});

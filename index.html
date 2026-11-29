@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=49">
+<link rel="stylesheet" href="style.css?v=50">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -120,22 +120,17 @@
 </div>
 </section>
 <section class="view" id="v-scores">
-<div class="mh"><div><h2 class="vt">RADAR Saha</h2><p class="vs" id="scStatus">—</p></div>
-<div class="mhr"><span class="srcc" id="scSrc"><span class="pd"></span>—</span><button class="btn gh" id="scRefresh">↻ Yenile</button></div></div>
-<div class="scbar">
-<div class="scdate"><button class="pib" id="scPrev" aria-label="Önceki gün">‹</button><input type="date" id="scDate" class="scdatein" aria-label="Tarih"><button class="pib" id="scNext" aria-label="Sonraki gün">›</button><button class="btn gh" id="scToday" style="height:34px;padding:0 12px;font-size:11.5px">Bugün</button></div>
-<div class="seg sm" id="scSport"><button data-s="football" class="on">⚽ Futbol</button><button data-s="basketball">🏀 Basket</button><button data-s="volleyball">🏐 Voleybol</button></div>
-</div>
-<div class="scbar2">
-<div class="seg sm" id="scStatusSeg"><button data-t="all" class="on">Tümü</button><button data-t="in">🔴 Canlı</button><button data-t="post">Bitti</button><button data-t="pre">Başlamadı</button></div>
-<input class="inp" id="scQ" placeholder="Takım ara…" autocomplete="off" aria-label="Takım ara">
-<select class="sel sm" id="scLeague" aria-label="Lig"><option value="all">Lig: Tümü</option></select>
-<button class="btn gh" id="scFavOnly" style="height:34px;padding:0 12px;font-size:11.5px">★ Takımlarım</button>
-</div>
+<div class="schd"><h2 class="vt">RADAR <span>Saha</span></h2><input class="inp" id="scQ" placeholder="🔍 Takım ara…" autocomplete="off" aria-label="Takım ara"><button class="scdot" id="scSrc" aria-label="Veri durumu" title="Veri durumu"></button><button class="ib scref" id="scRefresh" aria-label="Yenile" title="Yenile">↻</button></div>
+<p class="vs" id="scStatus" hidden>—</p>
+<div class="scdays"><label class="scday cal" id="scCal" title="Başka bir tarih seç"><i>📅</i><small id="scCalD"></small><input type="date" id="scDate" class="scdatein" aria-label="Tarih seç"></label><span id="scDaysL" style="display:contents"></span></div>
+<span hidden><button id="scPrev"></button><button id="scNext"></button><button id="scToday"></button></span>
+<div class="seg wide scsport" id="scSport"><button data-s="football" class="on">⚽ Futbol</button><button data-s="basketball">🏀 Basket</button><button data-s="volleyball">🏐 Voleybol</button></div>
+<div class="scchips" id="scStatusSeg"><button data-t="in" class="sclive">● Canlı</button><button data-t="all" class="on">Tümü</button><button data-t="pre">Başlamadı</button><button data-t="post">Bitti</button></div>
+<div class="scchips"><button id="scFavOnly">★ Takımlarım</button><select class="sel" id="scLeague" aria-label="Lig"><option value="all">Lig: Tümü</option></select></div>
 <p class="hint" id="scVbNote" hidden style="margin:0 0 8px">🏐 Voleybol kapsamı dardır: TheSportsDB uluslararası fikstürü. Canlı dakika ve diziliş verisi yok; skorlar çoğunlukla maç sonunda güncellenir.</p>
 <div id="scTeam"></div>
 <div id="scHero"></div>
-<div class="strip" id="scSum" style="margin:0 0 10px;grid-template-columns:repeat(3,minmax(0,1fr))"></div>
+<div class="strip" id="scSum" hidden></div>
 <div id="scList"></div>
 <p class="hint" id="scHint">Skorlar ESPN'den gelir; canlı maçlar ~45 sn'de bir yenilenir. ★ ile takım favorile, "Takımlarım" onların tüm tarihlerdeki maçlarını da gösterir; takım aramak da tarihten bağımsız çalışır. Geçmiş tarih = sonuç arşivi.</p>
 </section>
@@ -330,6 +325,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js?v=49"></script>
+<script src="app.js?v=50"></script>
 </body>
 </html>
