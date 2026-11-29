@@ -825,15 +825,18 @@ var live=[],tot=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]).forE
 if(!live.length){if(!tot){box.hidden=true;box.innerHTML='';return}
 box.hidden=false;box.innerHTML='<div class="trend" data-gotoscores role="button" tabindex="0">🏟️ Bugün '+tot+' maç · sonuçlar ›</div>';return}
 var items=live.map(function(m){return '<div class="trend live" data-live="'+esc(m.id)+'" role="button" tabindex="0">'+esc(m.home)+' <b>'+m.hs+'–'+m.as+'</b> '+esc(m.away)+' <b>'+esc(scClock(m))+'</b></div>'}).join('');
-var tag='<span class="lvtag">🔴 CANLI</span>',still=S.nomotion;  // yalnız RADAR'ın kendi ayarı: iOS 'Hareketi Azalt' açık olanlarda da şerit kaysın (kullanıcı isteği)
-box.hidden=false;box.classList.toggle('mq',!still);
-if(still){box.innerHTML=tag+items;return}
+// Şerit her zaman kayar (kullanıcı isteği; telefonun ya da RADAR'ın 'hareketi azalt' ayarı durdurmaz).
+var tag='<span class="lvtag">🔴 CANLI</span>';
+box.hidden=false;box.classList.add('mq');
 box.innerHTML=tag+'<div class="mqv"><div class="mqt">'+items+'</div></div>';
-requestAnimationFrame(function(){var v=box.querySelector('.mqv'),t=box.querySelector('.mqt');if(!v||!t)return;
+mqStart(box,items,0)}
+// Genişlik sayfa çizilmeden ölçülürse 0 çıkıyordu (iPhone'da şerit hiç kaymıyordu): görünür olana kadar tekrar dene.
+function mqStart(box,items,tries){requestAnimationFrame(function(){var v=box.querySelector('.mqv'),t=box.querySelector('.mqt');if(!v||!t)return;
+if(!v.clientWidth){if(tries<20)setTimeout(function(){mqStart(box,items,tries+1)},300);return}
 if(t.scrollWidth<=v.clientWidth+4){t.classList.remove('run');return}   // sığıyorsa kaydırmaya gerek yok
 t.innerHTML=items+items;var w=t.scrollWidth/2,dur=Math.max(12,w/45);   // ~45 px/sn
 // Skorlar 45 sn'de bir yenileniyor: kaldığı yerden devam etsin diye negatif gecikme.
-window._mq0=window._mq0||Date.now();t.style.animationDuration=dur+'s';t.style.animationDelay=(-((Date.now()-window._mq0)/1000%dur))+'s';t.classList.add('run')})}
+window._mq0=window._mq0||Date.now();t.style.setProperty('--mqd',dur+'s');t.style.animationDuration=dur+'s';t.style.animationDelay=(-((Date.now()-window._mq0)/1000%dur))+'s';t.classList.add('run')})}
 function scOpen(id){var found=null;((SC.data&&SC.data.leagues)||[]).forEach(function(l){(l.matches||[]).forEach(function(m){if(m.id===id)found={l:l,m:m}})});if(!found)return;SC.detail=found;
 $('#mtKick').textContent=found.l.flag+' '+found.l.name;
 $('#mtName').textContent=found.m.home+' – '+found.m.away;
