@@ -83,7 +83,7 @@ body.nomotion *{animation-duration:.01ms!important;transition-duration:.01ms!imp
 .sel.sm{height:30px;font-size:11.5px;padding:0 26px 0 10px}
 .mob{display:none}
 .cw{position:relative;display:flex;align-items:center;padding:4px 0 10px}
-.cats{display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;padding:2px 28px;flex:1;scrollbar-width:none}
+.cats{display:flex;gap:8px;overflow-x:auto;scroll-behavior:smooth;padding:2px 28px 2px 0;flex:1;scrollbar-width:none}  /* sol ok yalnız kaydırınca çıkar, içeriğin üstüne biner: baştan boşluk bırakma */
 .cats::-webkit-scrollbar{height:0}
 .arr{position:absolute;z-index:2;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf);color:var(--ink);font-size:17px;line-height:1;cursor:pointer;box-shadow:var(--sh1);display:none;align-items:center;justify-content:center}
 .arr.l{left:0}.arr.r{right:0}.arr.show{display:flex}

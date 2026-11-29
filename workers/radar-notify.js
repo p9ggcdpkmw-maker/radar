@@ -88,7 +88,10 @@ if(!firstS&&old&&old!==sig){
 if(m.state==="in"&&old.indexOf("pre")===0)events.push({k:"start",m,l,sport});
 else if(m.state==="in"&&old.indexOf("in")===0)events.push({k:"goal",m,l,sport});
 else if(m.state==="post"&&old.indexOf("in")===0)events.push({k:"end",m,l,sport});}
-seenS[m.id]=sig;}))};
+seenS[m.id]=sig;
+// Maça 15 dk kala bir kez "başlıyor" bildirimi (yalnız favori takımı olanlara gider, aşağıda süzülür).
+const left=Date.parse(m.start)-Date.now();
+if(m.state==="pre"&&left>0&&left<=15*60e3&&!seenS["s:"+m.id]){seenS["s:"+m.id]=Date.now();if(!firstS)events.push({k:"soon",m,l,sport})}}))};
 proc(scF,"football");proc(scB,"basketball");proc(scV,"volleyball");
 const eqAll=(await quakes()).filter(q=>q.mag>=4&&Date.now()-q.t<30*60e3);let eqNew=[];
 if(eqAll.length){let seenE=[];const rawE=await KV.get("seen:eq");try{seenE=JSON.parse(rawE||"[]")}catch(e){}
@@ -122,7 +125,8 @@ if(!favs.some(f=>f.t==="team"&&(f.id===m.home||f.id===m.away)))return;
 const score=(m.hs==null?"-":m.hs)+"-"+(m.as==null?"-":m.as);
 const url=SITE+"?v=scores&match="+encodeURIComponent(m.id)+"&sport="+e.sport+"&date="+today;
 const all=SITE+"?v=scores";
-if(e.k==="start")matched.push({text:"🔴 Başladı: "+m.home+" – "+m.away,url,all,btn:btnLabel("🔴",m.home+" – "+m.away)});
+if(e.k==="soon")matched.push({text:"⏰ 15 dk sonra: "+m.home+" – "+m.away+" ("+((e.l&&e.l.name)||"")+")",url,all,btn:btnLabel("⏰",m.home+" – "+m.away)});
+else if(e.k==="start")matched.push({text:"🔴 Başladı: "+m.home+" – "+m.away,url,all,btn:btnLabel("🔴",m.home+" – "+m.away)});
 else if(e.k==="goal")matched.push({text:"⚽ GOL! "+m.home+" "+score+" "+m.away+(m.clock?" ("+m.clock+")":""),url,all,btn:btnLabel("⚽",m.home+" "+score+" "+m.away)});
 else matched.push({text:"🏁 Bitti: "+m.home+" "+score+" "+m.away,url,all,btn:btnLabel("🏁",m.home+" "+score+" "+m.away)});});
 if(!matched.length)continue;
@@ -151,6 +155,7 @@ await KV.delete("qsince:"+chat);}
 const addN=firstN?((news&&news.items)||[]).filter(it=>it&&it.link):newItems;
 if(addN.length)await KV.put("seen:news",JSON.stringify(seenN.concat(addN.map(i=>i.link)).slice(-400)));
 const ks=Object.keys(seenS);if(ks.length>400){const t={};ks.slice(-400).forEach(k=>t[k]=seenS[k]);seenS=t}
+Object.keys(seenS).forEach(k=>{if(k.indexOf("s:")===0&&Date.now()-seenS[k]>864e5)delete seenS[k]});
 const outS=JSON.stringify(seenS);if(outS!==rawS)await KV.put("seen:sc",outS);}
 export default{async scheduled(ev,env,ctx){ctx.waitUntil(scan(env))},async fetch(req,env){
 const url=new URL(req.url);
