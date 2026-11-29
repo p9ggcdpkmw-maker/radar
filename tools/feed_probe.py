@@ -60,7 +60,8 @@ def probe(url):
 def main():
     src = open(os.path.join(os.path.dirname(__file__), "..", "fetch_and_summarize.py"), encoding="utf-8").read()
     urls = list(dict.fromkeys(re.findall(r'"(https?://[^"]+)"', "".join(re.findall(r'"feeds":\s*\[([^\]]*)\]', src)))))
-    for u in urls + sys.argv[1:]:
+    # Adres verildiyse yalnız onları test et (log kısa kalsın); verilmediyse bütün kaynaklar.
+    for u in (sys.argv[1:] or urls):
         print(probe(u), "|", u)
 
 

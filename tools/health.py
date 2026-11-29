@@ -1,0 +1,56 @@
+"""Günlük sağlık kontrolü: canlı news.json'a bakar, sorun varsa Telegram'a tek mesaj atar.
+Sorun yoksa sessiz kalır. Kullanım: python tools/health.py   (TELEGRAM_TOKEN / TELEGRAM_CHAT ortamdan)
+"""
+import json, os, sys, time
+from datetime import datetime, timezone, timedelta
+import requests
+
+SITE = "https://p9ggcdpkmw-maker.github.io/radar/"
+
+
+def problems(d):
+    out = []
+    now = datetime.now(timezone.utc)
+    try:
+        age = (now - datetime.fromisoformat(d["updated"])).total_seconds() / 3600
+        if age > 4:
+            out.append(f"Haberler {age:.1f} saattir güncellenmedi (bot çalışmıyor olabilir).")
+    except Exception:
+        out.append("news.json 'updated' alanı okunamadı.")
+    n = len(d.get("items") or [])
+    if n < 40:
+        out.append(f"Haber sayısı düşük: {n} (normalde 90+).")
+    h = d.get("horoscope") or {}
+    today = (now + timedelta(hours=3)).date().isoformat()
+    if h.get("date") != today:
+        out.append(f"Burç yorumları bugünün değil ({h.get('date')}).")
+    elif h.get("source") != "Milliyet":
+        out.append(f"Burç kaynağı yedekte: {h.get('source')} (Milliyet okunamadı).")
+    if not (d.get("briefings") or {}).get("maddeler"):
+        out.append("60 saniyede gündem maddeleri yok (AI briefing başarısız olabilir).")
+    if not d.get("sources"):
+        out.append("Kaynak istatistiği (sources) boş.")
+    m = d.get("meta") or {}
+    if m.get("groq_calls", 1) == 0 and (m.get("gemini_calls", 0) or m.get("cf_calls", 0)):
+        out.append("Groq kullanılamadı, özetler yedek AI ile yazıldı (kota dolmuş olabilir).")
+    return out
+
+
+def main():
+    try:
+        d = requests.get(SITE + "news.json?t=" + str(int(time.time())), timeout=20).json()
+        p = problems(d)
+    except Exception as e:
+        p = [f"news.json alınamadı: {type(e).__name__}"]
+    if not p:
+        print("Sağlık: her şey yolunda.")
+        return
+    msg = "🩺 RADAR sağlık kontrolü\n" + "\n".join("• " + x for x in p)
+    print(msg)
+    tok, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT")
+    if tok and chat:
+        requests.post(f"https://api.telegram.org/bot{tok}/sendMessage", json={"chat_id": chat, "text": msg}, timeout=15)
+
+
+if __name__ == "__main__":
+    main()

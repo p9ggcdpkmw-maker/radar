@@ -22,6 +22,7 @@ jobs:
           python-version: '3.11'
       - run: pip install requests==2.32.3
       - run: python tools/radio_probe.py
+        if: inputs.urls == ''
       - name: RSS kaynak testi
         env:
           URLS: ${{ inputs.urls }}

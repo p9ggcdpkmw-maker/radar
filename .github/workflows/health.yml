@@ -1,0 +1,25 @@
+name: RADAR Sağlık Kontrolü
+
+# Günde 2 kez canlı news.json'u denetler; sorun varsa Telegram'a tek mesaj, yoksa sessiz.
+on:
+  schedule:
+    - cron: '41 6,15 * * *'   # 09:41 ve 18:41 TR (saat başı yoğunluğundan uzak)
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: pip install requests==2.32.3
+      - run: python tools/health.py
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT: ${{ secrets.TELEGRAM_CHAT }}

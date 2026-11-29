@@ -1,0 +1,53 @@
+name: Ship (claude dalı → main)
+
+# claude/* dalına push gelince: kontroller geçerse dalı main'e birleştirir (PR/merge adımlarını otomatikleştirir).
+# Kontrol başarısızsa main'e hiçbir şey girmez. workers/ değiştiyse Worker Deploy'u da tetikler
+# (GITHUB_TOKEN ile yapılan push başka workflow'ları tetiklemediği için elle dispatch gerekir).
+on:
+  push:
+    branches: ['claude/**']
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: ship-main
+  cancel-in-progress: false
+
+jobs:
+  ship:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+      - name: Kontroller
+        run: bash tools/check.sh
+      - name: main'e birleştir
+        env:
+          BR: ${{ github.ref_name }}
+        run: |
+          git config user.name "radar-ship"
+          git config user.email "radar-ship@users.noreply.github.com"
+          for i in 1 2 3; do
+            git fetch -q origin main "$BR"
+            git checkout -q -B main origin/main
+            if ! git merge --no-edit "origin/$BR"; then echo "Birleştirme çakıştı, elle çözülmeli."; exit 1; fi
+            bash tools/check.sh >/dev/null || { echo "Birleşmiş hali kontrolden geçmedi."; exit 1; }
+            git push -q origin main && break
+            sleep 5
+          done
+          echo "WORKERS=$(git diff --name-only ORIG_HEAD HEAD -- workers | head -1)" >> "$GITHUB_ENV"
+      - name: Worker deploy tetikle
+        if: env.WORKERS != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy-workers.yml --ref main
