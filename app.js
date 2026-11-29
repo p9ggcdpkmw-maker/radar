@@ -56,7 +56,7 @@ brief:'genel',limit:24};
 if(['feed','market','radio','scores','saved','menu'].indexOf(S.view)<0)S.view='feed';
 S.later=new Set(LS.g('radar_later',[]));
 var GPRIM=Number(LS.g('radar_gold_prim',3));
-var HORO=null,SRCS=[],NEWS=[],META=null,BRIEF={},MK=null,CR=[],ST=[],ARCH=null,archLoading=null,HIST={},booting=true;
+var HORO=null,HORP={},SRCS=[],NEWS=[],META=null,BRIEF={},MK=null,CR=[],ST=[],ARCH=null,archLoading=null,HIST={},booting=true;
 var cur=null,hls=null,sleepT=0,curSt=-1,mIdx=0,playTok=0,wd=0,attOk=null,attErr=null,radioBusy=false;
 var palIdx=0,palRows=[],cfFn=null,FXR=null,CVR=null,wgDone=false,speaking=null,lastErrT=0,tightOn=false;
 var STATIONS=[],OFF=new Set(LS.g('radar_radio_off',[])),EXTRA=[];
@@ -158,7 +158,7 @@ var DL_LIST=[];
 function errTR(e){var m=String((e&&e.message)||e||'');return /^HTTP \d+/.test(m)?'sunucu hatası ('+m+')':'bağlantı hatası'}
 function loadData(path){var p=path||S.arch||'news.json';
 return jget(p+'?t='+Date.now(),12000).then(function(d){
-NEWS=Array.isArray(d.items)?d.items:[];HORO=d.horoscope||null;SRCS=Array.isArray(d.sources)?d.sources:[];renderSources();META=d.meta||null;BRIEF=d.briefings||{};
+NEWS=Array.isArray(d.items)?d.items:[];HORO=d.horoscope||null;HORP=d.horoscope_periods||{};SRCS=Array.isArray(d.sources)?d.sources:[];renderSources();META=d.meta||null;BRIEF=d.briefings||{};
 MK=d.market||null;CR=Array.isArray(d.crypto)?d.crypto:[];ST=Array.isArray(d.stocks)?d.stocks:[];
 rebuildHist();booting=false;S.limit=24;
 renderCats();renderFeed();renderBrief();renderRail();renderMarket();renderSaved();renderLater();renderEvents();renderUsage();checkStale();renderAbout();
@@ -216,10 +216,17 @@ var r=$('#ioSentinel').getBoundingClientRect();
 if(r.top<innerHeight+600){S.limit+=24;renderFeed()}})}
 // Burçlar: haber kartı değil, 12 burçluk ayrı ızgara; seçilen "burcum" en üstte.
 var SIGNS=[['koc','Koç','♈','21 Mar – 19 Nis'],['boga','Boğa','♉','20 Nis – 20 May'],['ikizler','İkizler','♊','21 May – 20 Haz'],['yengec','Yengeç','♋','21 Haz – 22 Tem'],['aslan','Aslan','♌','23 Tem – 22 Ağu'],['basak','Başak','♍','23 Ağu – 22 Eyl'],['terazi','Terazi','♎','23 Eyl – 22 Eki'],['akrep','Akrep','♏','23 Eki – 21 Kas'],['yay','Yay','♐','22 Kas – 21 Ara'],['oglak','Oğlak','♑','22 Ara – 19 Oca'],['kova','Kova','♒','20 Oca – 18 Şub'],['balik','Balık','♓','19 Şub – 20 Mar']];
-function renderHoro(){var txt={};((HORO&&HORO.signs)||[]).forEach(function(x){txt[x.k]=x});var me=LS.g('radar_burc','');
+// Günlük / Haftalık / Aylık: haftalık-aylık metinler bot tarafında dönem başına bir kez çekilir (Milliyet).
+var HORO_URL={haftalik:'https://www.milliyet.com.tr/pembenar/astroloji/{k}-burcu-haftalik-yorum/',aylik:'https://www.milliyet.com.tr/pembenar/astroloji/{k}-burcu-aylik-yorum/'};
+function renderHoro(){var tab=LS.g('radar_horo_tab','gunluk'),txt={};
+if(tab!=='gunluk'&&!(HORP[tab]&&HORP[tab].signs&&Object.keys(HORP[tab].signs).length))tab='gunluk';
+if(tab==='gunluk')((HORO&&HORO.signs)||[]).forEach(function(x){txt[x.k]=x});
+else Object.keys(HORP[tab].signs).forEach(function(k){txt[k]={text:HORP[tab].signs[k],link:HORO_URL[tab].replace('{k}',k)}});
+var me=LS.g('radar_burc','');
+var seg='<div class="seg sm horoseg">'+[['gunluk','Günlük'],['haftalik','Haftalık'],['aylik','Aylık']].map(function(t){return '<button data-htab="'+t[0]+'"'+(t[0]===tab?' class="on"':'')+'>'+t[1]+'</button>'}).join('')+'</div>';
 var list=SIGNS.slice().sort(function(a,b){return (b[0]===me)-(a[0]===me)});
 if(!HORO||!HORO.signs||!HORO.signs.length)return '<div class="empty"><b>♈</b><p>Bugünün burç yorumları henüz hazır değil. Bot bir sonraki turda ekler.</p></div>';
-return '<div class="horo"><p class="hint horoh">'+esc(HORO.date_label||'')+(HORO.source?' · Kaynak: '+esc(HORO.source):'')+' · Kendi burcuna ☆ ile işaret koy, en üstte görünsün.</p>'+
+return '<div class="horo">'+seg+'<p class="hint horoh">'+(tab==='gunluk'?esc(HORO.date_label||''):tab==='haftalik'?'Bu haftanın burç yorumları':'Bu ayın burç yorumları')+(HORO.source?' · Kaynak: '+esc(HORO.source):'')+' · Kendi burcuna ☆ ile işaret koy, en üstte görünsün.</p>'+
 list.map(function(s){var x=txt[s[0]]||{},on=s[0]===me;return '<article class="hz'+(on?' me':'')+'"><div class="hzh"><span class="hzi">'+s[2]+'</span><div><b>'+s[1]+'</b><small>'+s[3]+'</small></div>'+
 '<button class="hzs" data-burc="'+s[0]+'" aria-label="Burcum olarak işaretle">'+(on?'★':'☆')+'</button></div><p class="hzt">'+esc(x.text||'Yorum yok.')+'</p>'+
 (x.link?'<a class="hzl" href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener">Kaynakta oku ↗</a>':'')+'</article>'}).join('')+'</div>'}
@@ -1521,6 +1528,7 @@ document.addEventListener('click',function(e){
 var t=e.target,el;
 if(!t.closest('#pop')&&!t.closest('[data-ai]')&&!t.closest('#briefAI'))hidePop();
 if(el=t.closest('[data-fc]')){clearFilters(el.dataset.fc);return}
+if(el=t.closest('[data-htab]')){LS.s('radar_horo_tab',el.dataset.htab);renderFeed();return}
 if(el=t.closest('[data-burc]')){var bk=el.dataset.burc;LS.s('radar_burc',LS.g('radar_burc','')===bk?'':bk);renderFeed();return}
 if(el=t.closest('[data-cat]')){S.cat=el.dataset.cat;S.saved=false;S.limit=24;setView('feed');renderCats();renderFeed();return}
 if(el=t.closest('.pref[data-k]')){togglePref(el.dataset.k);return}

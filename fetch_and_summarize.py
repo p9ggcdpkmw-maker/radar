@@ -322,16 +322,50 @@ def split_burc(text):
 MILLIYET_BURC = "https://www.milliyet.com.tr/pembenar/astroloji/{}-burcu-gunluk-yorum/"
 
 
-def milliyet_burc(k):
-    """Milliyet burç sayfasından günlük yorum: 'Aylık Yorum Genel Özellikleri' ile '<Burç> Burcu Erkeği' arası."""
-    r = requests.get(MILLIYET_BURC.format(k), headers=HEADERS, timeout=15)
+def milliyet_burc(k, url=None):
+    """Milliyet burç sayfasından yorum: 'Aylık Yorum Genel Özellikleri' ile '<Burç> Burcu Erkeği' arası.
+    Günlük, haftalık ve aylık sayfalar aynı yapıda; url verilmezse günlük."""
+    r = requests.get(url or MILLIYET_BURC.format(k), headers=HEADERS, timeout=15)
     r.raise_for_status()
     soup = BeautifulSoup(r.text, "html.parser")
     for tag in soup(["script", "style", "noscript"]):
         tag.decompose()
     t = html.unescape(re.sub(r"\s+", " ", soup.get_text(" ")))
     m = re.search(r"Aylık Yorum Genel Özellikleri (.+?) [^\s.]+(?: \([^)]*\))? Burcu Erkeği", t)
-    return m.group(1).strip() if m else ""
+    t = m.group(1).strip() if m else ""
+    # Haftalık metin "KOÇ Aşk & İlişkiler: ..." diye burç adıyla başlıyor: baştaki büyük harfli adı at.
+    return re.sub(r"^(?:SAKA \(KOVA\)|KOÇ|BOĞA|İKİZLER|YENGEÇ|ASLAN|BAŞAK|TERAZİ|AKREP|YAY|OĞLAK|KOVA|BALIK)\s+", "", t)
+
+
+MILLIYET_PERIOD = {"haftalik": "https://www.milliyet.com.tr/pembenar/astroloji/{}-burcu-haftalik-yorum/",
+                   "aylik": "https://www.milliyet.com.tr/pembenar/astroloji/{}-burcu-aylik-yorum/"}
+
+
+def fetch_horoscope_periods():
+    """Haftalık (ISO hafta) ve aylık yorumlar: dönem değişince bir kez 12 sayfa çekilir, yoksa eski veri kullanılır."""
+    today = datetime.now(timezone(timedelta(hours=3))).date()
+    keys = {"haftalik": "%d-W%02d" % today.isocalendar()[:2], "aylik": today.strftime("%Y-%m")}
+    try:
+        with open("news.json", encoding="utf-8") as f:
+            old = json.load(f).get("horoscope_periods") or {}
+    except Exception:
+        old = {}
+    out = {}
+    for kind, url in MILLIYET_PERIOD.items():
+        o = old.get(kind) or {}
+        if o.get("period") == keys[kind] and len(o.get("signs") or {}) == 12:
+            out[kind] = o
+            continue
+        signs = {}
+        for k in BURC_KEYS:
+            try:
+                t = milliyet_burc(k, url.format(k))
+                if len(t) >= 80:
+                    signs[k] = t if len(t) <= 4000 else t[:4000].rsplit(". ", 1)[0] + "."
+            except Exception as ex:
+                print(f"  ! Milliyet {kind} {k}: {ex}", file=sys.stderr)
+        out[kind] = {"period": keys[kind], "signs": signs} if len(signs) == 12 else o
+    return out
 
 
 def fetch_horoscope():
@@ -959,6 +993,7 @@ def main():
         "briefings": briefings,
         "briefings_generated_at": briefings_at,
         "horoscope": fetch_horoscope(),
+        "horoscope_periods": fetch_horoscope_periods(),
         "items": all_items,
         "sources": sources_rep, "source_stats": source_stats,
         "weather": w_data, "market": m_data, "crypto": c_data, "stocks": s_data,
