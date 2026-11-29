@@ -325,7 +325,7 @@ $('#eqList').innerHTML=a.length?a.map(eqRow).join(''):'<p class="hint">Bu filtre
 function openEq(){openM('#mEq');if(!EQS)$('#eqList').innerHTML='<div class="skb"></div>';else renderEqList();eqLoad()}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-eq],[data-gopray],#eq4');if(!t)return;
 if(t.id==='eq4'){EQ4=!EQ4;renderEqList();return}
-if(t.dataset.gopray!=null){setView('market');setTimeout(function(){var w=$('#wgPray');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},200);return}
+if(t.dataset.gopray!=null){setView('saved');setTimeout(function(){var w=$('#wgPray');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},200);return}
 closeM();openEq()});
 /* ================= VARLIKLARIM =================
 Girilen miktarlar yalnız bu tarayıcıda (localStorage). Değer = bozdurma: altında kuyumcu alış (truncgil),
