@@ -303,8 +303,11 @@ LS.s('radar_liked',Array.from(S.liked));if(el){el.classList.toggle('liked',on);e
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
+var PRAY_P=null;
+function prayGet(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.city===CITY.n)return Promise.resolve({data:{timings:PRAY.t}});
+if(PRAY_P&&PRAY_P.city===CITY.n)return PRAY_P;PRAY_P=jget('https://api.aladhan.com/v1/timings?latitude='+CITY.la+'&longitude='+CITY.lo+'&method=13',10000);PRAY_P.city=CITY.n;PRAY_P.catch(function(){PRAY_P=null});return PRAY_P}
 function prayLoad(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.city===CITY.n)return renderDay();
-jget('https://api.aladhan.com/v1/timings?latitude='+CITY.la+'&longitude='+CITY.lo+'&method=13',10000).then(function(d){PRAY={t:(d.data&&d.data.timings)||{},city:CITY.n,day:new Date().toDateString()};renderDay()},function(){})}
+prayGet().then(function(d){PRAY={t:(d.data&&d.data.timings)||{},city:CITY.n,day:new Date().toDateString()};renderDay()},function(){})}
 function eqLoad(){jget(NOTIFY_URL+'/deprem',10000).then(function(d){EQS=Array.isArray(d.items)?d.items:[];renderDay();renderEqW();if($('#mEq').classList.contains('on'))renderEqList()},function(){})}
 function prayNext(){if(!PRAY)return null;var now=new Date(),nm=now.getHours()*60+now.getMinutes();
 for(var i=0;i<PMAP.length;i++){var v=String(PRAY.t[PMAP[i][1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(isFinite(mm)&&mm>nm)return{n:PMAP[i][0],h:String(PRAY.t[PMAP[i][1]]).slice(0,5),left:mm-nm}}
@@ -1006,7 +1009,7 @@ var lv=a<=20?['İyi','var(--up)']:a<=40?['Orta','#84CC16']:a<=60?['Hassas','var(
 wgb('wgAir').className='wgb';wgb('wgAir').innerHTML='<div class="aqi"><div class="aqn" style="background:'+lv[1]+'">'+Math.round(a)+'</div><div class="aql"><b>'+lv[0]+'</b><span>Avrupa AQI</span></div></div>'+
 '<div class="kv" style="margin-top:10px"><span>PM2.5</span><b>'+nf(c.pm2_5,1)+' µg/m³</b></div><div class="kv"><span>PM10</span><b>'+nf(c.pm10,1)+' µg/m³</b></div>'
 }).catch(function(){wgb('wgAir').className='wgb';wgb('wgAir').innerHTML='<p class="hint">Hava kalitesi verisi alınamadı.</p>'});
-jget('https://api.aladhan.com/v1/timings?latitude='+CITY.la+'&longitude='+CITY.lo+'&method=13',10000).then(function(d){
+prayGet().then(function(d){
 var t=(d.data&&d.data.timings)||{},map=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];PRAY={t:t,city:CITY.n,day:new Date().toDateString()};renderDay();
 var nm=new Date().getHours()*60+new Date().getMinutes(),nx=-1;
 map.forEach(function(m,i){var v=String(t[m[1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(nx<0&&mm>nm)nx=i});
@@ -1114,6 +1117,8 @@ function cleanupAttempt(){var a=$('#audio');
 if(attOk){a.removeEventListener('playing',attOk);attOk=null}
 if(attErr){a.removeEventListener('error',attErr);attErr=null}}
 function destroyHls(){if(hls){try{hls.destroy()}catch(e){}hls=null}}
+var HLS_P=null;
+function loadHls(){return HLS_P||(HLS_P=new Promise(function(ok,no){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';x.crossOrigin='anonymous';x.onload=ok;x.onerror=function(){HLS_P=null;no()};document.head.appendChild(x)}))}
 function attempt(s,tok){cleanupAttempt();destroyHls();
 var a=$('#audio');a.volume=S.vol;a.muted=S.muted;
 var u=s.urls[mIdx]||s.urls[0],isH=u.indexOf('.m3u8')>=0,url=isH?PROXY+encodeURIComponent(u):u;
@@ -1124,6 +1129,7 @@ attOk=function(){if(tok===playTok)radioSuccess(s)};
 attErr=function(){if(tok===playTok)radioFail(s,tok)};
 a.addEventListener('playing',attOk);a.addEventListener('error',attErr);
 var go=function(){if(tok===playTok)radioFail(s,tok)};
+if(isH&&!window.Hls&&!a.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(function(){if(tok===playTok)attempt(s,tok)},go);return}
 if(isH&&window.Hls&&window.Hls.isSupported()){
 hls=new window.Hls({maxBufferLength:20});hls.loadSource(url);hls.attachMedia(a);
 hls.on(window.Hls.Events.MANIFEST_PARSED,function(){if(tok===playTok)a.play().catch(go)});
