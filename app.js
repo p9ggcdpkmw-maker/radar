@@ -64,7 +64,7 @@ var STATIONS=[],OFF=new Set(LS.g('radar_radio_off',[])),EXTRA=[];
 var CITY=LS.g('radar_city',{n:'Çorlu',la:LAT,lo:LON});
 try{localStorage.removeItem('radar_buttondown_token')}catch(e){}
 var BD_USER='radarhaber';
-var MT={tab:'genel',wk:{},wkOK:false,wkFail:0,wkAsOf:0,bin:[],binTS:0,binOK:false,binFail:0,ws:null,wsExtra:null,ticks:{},live:{},
+var MT={tab:(function(t){return ['fx','stocks','crypto','heat'].indexOf(t)>=0?t:'fx'})(LS.g('radar_mk_tab','fx')),wk:{},wkOK:false,wkFail:0,wkAsOf:0,bin:[],binTS:0,binOK:false,binFail:0,ws:null,wsExtra:null,ticks:{},live:{},
 cg:null,fng:null,cf:'TRY',cs:'vol',cq:'',clim:100,cfav:new Set(LS.g('radar_cfav',[])),
 stq:'',stSort:'vol',stMkt:'all',stDir:'all',stfav:new Set(LS.g('radar_stfav',[])),
 detail:null,detailKind:null,detailKey:null,alr:{},timer:0,rtest:{},playedOk:new Set(),toastOnce:{},radioAuto:false,testing:false};
@@ -448,6 +448,7 @@ var row=document.querySelector('tr[data-sym="'+sym+'"]');
 if(row){var pc=row.querySelector('.cv'),pp=row.querySelector('.cp');
 if(pc){pc.textContent=fmtC(v)+(sym.slice(-3)==='TRY'?' ₺':' $');if(prev!=null&&v!==prev){row.classList.remove('fu','fd');void row.offsetWidth;row.classList.add(v>prev?'fu':'fd')}}
 if(pp&&p!=null){pp.className='cp '+cls(p);pp.textContent=arw(p)+' '+pct(p)}}
+var lr=document.querySelector('.lr[data-sym="'+sym+'"]');if(lr){var lv=lr.querySelector('.lv'),lp=lr.querySelector('.pill');if(lv)lv.textContent=fmtC(v)+(sym.slice(-3)==='TRY'?' ₺':' $');if(lp&&p!=null){lp.className='pill '+cls(p);lp.textContent=arw(p)+' '+pct(p)}}
 var hero=document.querySelector('[data-hero="'+sym+'"] .hv');
 if(hero){hero.textContent=fmtC(v)+' ₺';if(prev!=null&&v!==prev){hero.parentNode.classList.remove('fu','fd');void hero.parentNode.offsetWidth;hero.parentNode.classList.add(v>prev?'fu':'fd')}}
 var hp=document.querySelector('[data-hero="'+sym+'"] .pill');
@@ -484,7 +485,7 @@ return '<div class="gauge"><svg width="120" height="70" viewBox="0 0 120 70">'+
 '<line x1="60" y1="62" x2="60" y2="24" stroke="'+col+'" stroke-width="3" stroke-linecap="round" transform="rotate('+ang.toFixed(1)+' 60 62)"/>'+
 '<circle cx="60" cy="62" r="5" fill="'+col+'"/></svg>'+
 '<div><b style="color:'+col+'">'+Math.round(a)+'/100</b><br><span>'+esc((MT.fng&&MT.fng.value_classification)||'—')+'</span></div></div>'}
-function hero(n,v,p,tag,series){return '<div class="hero" data-hero="'+(n==='Bitcoin'?'BTCTRY':'')+'"><div class="hhh">'+esc(n)+
+function hero(n,v,p,tag,series){return '<div class="hero" data-hero="'+(n.indexOf('Bitcoin')>=0?'BTCTRY':'')+'"><div class="hhh">'+esc(n)+
 '<span class="tg'+(tag&&tag.indexOf('CANLI')===0?' live':'')+'">'+esc(tag||'BOT')+'</span></div>'+
 '<div class="hv '+cls(p)+'">'+(v!=null?fmtC(v):'—')+'</div>'+
 '<div class="hd">'+(p!=null?'<span class="pill '+cls(p)+'">'+arw(p)+' '+pct(p)+'</span>':'<span class="pill fl">—</span>')+'</div>'+
@@ -505,7 +506,16 @@ var idx=ix.map(function(q){return '<div class="scard"><b>'+esc(q.n||q.k)+'</b><s
 return '<div class="heroes">'+h.join('')+'</div>'+(strip?'<div class="strip">'+strip+'</div>':'')+
 (MT.fng?'<div class="mkb" style="padding:14px 16px;margin-bottom:12px;border-top:1px solid var(--ln);border-radius:var(--r3)">'+gauge(MT.fng.value)+'</div>':'')+
 (idx?'<div class="strip">'+idx+'</div>':'')}
-function mCrypto(){var rows=binRows(),show=rows.slice(0,MT.clim);
+/* ===== Nabız sekmeleri (Genel kaldırıldı; içeriği ilgili sekmelere dağıtıldı) ===== */
+function hoursChip(keys){var ses=sessions(),N={bist:'BIST',us:'ABD',fx:'Döviz',crypto:'Kripto'};
+return '<div class="mkhrs">'+keys.map(function(k){var x=ses[k];return '<span class="hrc'+(x.open?' open':'')+'">● '+N[k]+' · '+(x.open?'AÇIK':'KAPALI')+' <i>'+esc(x.label)+'</i></span>'}).join('')+'</div>'}
+function chgPill(p){return p!=null&&isFinite(p)?'<span class="pill '+cls(p)+'">'+arw(p)+' '+pct(p)+'</span>':'<span class="pill fl">—</span>'}
+function lrow(attr,icon,name,sub,val,p,extra){return '<div class="lr"'+attr+'>'+icon+'<span class="ln"><b>'+esc(name)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="lv">'+val+'</span>'+chgPill(p)+(extra||'')+'</div>'}
+function coinIc(b){var h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))%360;return '<span class="lic" style="background:hsl('+h+',70%,62%)">'+esc(b.charAt(0))+'</span>'}
+function fngCard(){if(!MT.fng)return '';var a=+MT.fng.value,col=a<25?'var(--dn)':a<45?'var(--warn)':a<55?'var(--ink3)':a<75?'#84CC16':'var(--up)';
+var tr={'Extreme Fear':'Aşırı korku','Fear':'Korku','Neutral':'Nötr','Greed':'Açgözlülük','Extreme Greed':'Aşırı açgözlülük'}[MT.fng.value_classification]||MT.fng.value_classification||'';
+return '<div class="hero fngc"><div class="hhh">😨 Korku &amp; Açgözlülük</div><div class="hv" style="color:'+col+'">'+esc(MT.fng.value)+'</div><div class="hd"><span style="color:var(--ink3);font:700 12px var(--sans)">'+esc(tr)+'</span></div><div class="fbar"><i style="left:'+Math.max(0,Math.min(100,a))+'%"></i></div></div>'}
+function mCryptoOld(){var rows=binRows(),show=rows.slice(0,MT.clim);
 var head='<div class="strip">'+
 (MT.cg?'<div class="scard"><b>Küresel kapitalizasyon</b><span>$'+vol(MT.cg.total_market_cap&&MT.cg.total_market_cap.usd)+'</span><i>24s '+pct(MT.cg.market_cap_change_percentage_24h_usd)+'</i></div>':'')+
 (MT.cg?'<div class="scard"><b>BTC payı</b><span>%'+nf(MT.cg.market_cap_percentage&&MT.cg.market_cap_percentage.btc,1)+'</span><i>ETH %'+nf(MT.cg.market_cap_percentage&&MT.cg.market_cap_percentage.eth,1)+'</i></div>':'')+
@@ -517,7 +527,7 @@ show.map(coinRow).join('')+'</tbody></table></div>'+
 return head+tbl}
 function cap2(v,grp){if(!isFinite(v)||v<=0)return'—';var s=grp==='bist'?' ₺':' $',n=Number(v);
 if(n>=1e12)return nf(n/1e12,2)+' Tn'+s;if(n>=1e9)return nf(n/1e9,1)+' Mr'+s;if(n>=1e6)return nf(n/1e6,1)+' Mn'+s;return nf(n,0)+s}
-function mStocks(){var all=stPool(),rows=all.filter(function(r){return MT.stMkt==='all'||r.grp===MT.stMkt});
+function mStocksOld(){var all=stPool(),rows=all.filter(function(r){return MT.stMkt==='all'||r.grp===MT.stMkt});
 var q=(MT.stq||'').toLocaleUpperCase('tr');
 if(q)rows=rows.filter(function(r){return (r.disp+' '+(r.n||'')).toLocaleUpperCase('tr').indexOf(q)>=0});
 if(MT.stDir==='up')rows=rows.filter(function(r){return (r.p||0)>0});
@@ -547,7 +557,7 @@ var spB=(r.spreadPct!=null)?'<span class="pill fl" title="Alış-satış makası
 return '<div class="mr"'+histAttr(r.n)+'><div class="mrn"><b>'+esc(r.n)+'</b><span>'+esc(r.s||'')+bd+'</span></div>'+
 '<canvas class="mrs" data-spark=\''+JSON.stringify(h)+'\'></canvas>'+vr+
 '<div class="mrp">'+spB+(r.p!=null?'<span class="pill '+cls(r.p)+'">'+arw(r.p)+' '+pct(r.p)+'</span>':'<span class="pill fl">—</span>')+'</div></div>'}
-function mFx(){var rows=[];
+function mFxOld(){var rows=[];
 [['USDTRY','USD/TRY'],['EURTRY','EUR/TRY'],['GBPTRY','GBP/TRY'],['CHFTRY','CHF/TRY'],['JPYTRY','JPY/TRY']].forEach(function(p){
 var q=findFx(p[0]);
 if(q)rows.push({n:p[1],s:'worker · 30 sn',v:q.v,p:q.p,h:q.s&&q.s.length>1?q.s:hist(p[1]),liveNow:MT.wkOK});
@@ -570,7 +580,7 @@ return{n:x[0],s:sub.join(' · '),kuy:kuy,v:v,al:al,p:pp,h:x[0]==='Gram Altın'?h
 return '<div class="gh2">Döviz<span>'+rows.length+' parite</span></div><div class="mkb">'+mrHead(false,['Fiyat','Değişim'])+rows.map(rowHTML).join('')+'</div>'+
 '<div class="gh2" style="margin-top:14px">Altın &amp; Gümüş<span>'+goldRows.length+' çeşit</span></div><div class="mkb">'+mrHead(true,['Alış','Satış','Fark'])+goldRows.map(haRow).join('')+'</div>'+
 '<p class="hint">Altın alış / satış fiyatları <b>truncgil</b>\'den gelir. Has ve gram altın uluslararası spot fiyattan hesaplanır; <b>Kapalıçarşı primi dahil değildir</b> (zaman zaman %5\'i aşar), bu yüzden Haremaltın gibi sitelerden düşük görünebilir. Ons altın ve gümüş spot fiyattır. Kuyumcu tahmini %'+GPRIM+' işçilik ile hesaplanır; gerçek kuyumcu fiyatı değildir.</p>'}
-function mHeat(){var st=stPool().filter(function(r){return r.p!=null});
+function mHeatOld(){var st=stPool().filter(function(r){return r.p!=null});
 return '<div class="gh2">Kripto ısı haritası<span>hacim = boyut · %24s = renk</span></div>'+
 '<div class="tree" id="treeBox"></div>'+
 '<div class="gh2" style="margin-top:14px">Hisse ısı haritası<span>'+st.length+' enstrüman</span></div>'+
@@ -578,6 +588,55 @@ return '<div class="gh2">Kripto ısı haritası<span>hacim = boyut · %24s = ren
 var col=p>=0?'color-mix(in srgb,var(--up) '+(20+a*70)+'%,var(--sf2))':'color-mix(in srgb,var(--dn) '+(20+a*70)+'%,var(--sf2))';
 return '<div class="ht" role="button" tabindex="0" data-hk="'+esc(r.k)+'" style="background:'+col+'"><b>'+esc(r.disp)+'</b><i>'+pct(r.p)+'</i><span>'+price(r.v)+'</span></div>'}).join('')+'</div>'+
 '<p class="hint">Kutu boyutu = işlem hacmi. Yeşil yükseliş, kırmızı düşüş; renk koyuluğu büyüklüğü gösterir. Kutuya tıkla → detay.</p>'}
+
+// Döviz & Altın (A): Dolar + Gram Altın büyük kartlar, diğer dövizler listesi, altın alış/satış/gün tablosu
+function mFx(){var gb=gramBase(),FL={'EUR/TRY':['🇪🇺','Euro'],'GBP/TRY':['🇬🇧','Sterlin'],'CHF/TRY':['🇨🇭','İsviçre Frangı'],'JPY/TRY':['🇯🇵','Japon Yeni']};
+var usd=findFx('USDTRY'),uv=usd?usd.v:(MK&&MK.usdtry),up=usd?usd.p:null;
+var heroes='<div class="heroes h2"><div'+histAttr('USD/TRY')+'>'+hero('🇺🇸 Dolar',uv,up,MT.wkOK?'CANLI':'BOT',hist('USD/TRY'))+'</div><div'+histAttr('Gram Altın')+'>'+hero('🥇 Gram Altın',gb.v,gb.p,MT.wkOK?'CANLI':'BOT',hist('Gram Altın'))+'</div></div>';
+var fx=[['EURTRY','EUR/TRY'],['GBPTRY','GBP/TRY'],['CHFTRY','CHF/TRY'],['JPYTRY','JPY/TRY']].map(function(p){var q=findFx(p[0]),v=q?q.v:(p[0]==='EURTRY'&&MK?MK.eurtry:null);if(v==null)return '';
+return lrow(histAttr(p[1]),'<span class="lic fl">'+FL[p[1]][0]+'</span>',FL[p[1]][1],p[1],price(v),q?q.p:null)}).join('');
+var g=gb.v,haByName={};wkAll().forEach(function(q){if(q.grp==='metal'&&q.alis!=null)haByName[normK(q.k)]=q});
+var gold=GOLD.map(function(x){var hq=haByName[normK(x[0])],v,al=null,p;
+if(hq){v=hq.satis;al=hq.alis;p=hq.p}else if(x[3]==='calc'&&g!=null){v=g*x[1];p=gb.p}else if(x[3]==='ons'){v=gb.ons?gb.ons.v:null;p=gb.ons?gb.ons.p:null}else return '';
+if(v==null)return '';var usdq=x[3]==='ons'||x[3]==='silver';
+return '<div class="gr"'+histAttr(x[0])+'><b>'+esc(x[0])+'</b><span class="ga">'+(al!=null?price(al):'—')+'</span><span class="gs">'+price(v)+(usdq?' $':'')+'</span>'+chgPill(p)+'</div>'}).join('');
+return hoursChip(['fx'])+heroes+'<div class="sec2">Diğer dövizler</div><div class="lst">'+fx+'</div>'+
+'<div class="sec2">Altın · alış / satış</div><div class="lst gt"><div class="gr gh"><b></b><span class="ga">ALIŞ</span><span class="gs">SATIŞ</span><span>GÜN</span></div>'+gold+'</div>'+
+'<p class="hint">Altın fiyatları truncgil\'den (Kapalıçarşı primi dahil değil). Satıra dokun → son günlerin grafiği.</p>'}
+// Hisseler (B): endeksler, en çok yükselen/düşen, tam liste
+function mStocks(){var all=stPool(),rows=all.filter(function(r){return MT.stMkt==='all'||r.grp===MT.stMkt});
+var q=(MT.stq||'').toLocaleUpperCase('tr');if(q)rows=rows.filter(function(r){return (r.disp+' '+(r.n||'')).toLocaleUpperCase('tr').indexOf(q)>=0});
+if(MT.stDir==='up')rows=rows.filter(function(r){return (r.p||0)>0});if(MT.stDir==='dn')rows=rows.filter(function(r){return (r.p||0)<0});
+rows.sort(function(a,b){var fa=MT.stfav.has(a.k)?0:1,fb=MT.stfav.has(b.k)?0:1;if(fa!==fb)return fa-fb;
+if(MT.stSort==='chg')return (b.p||0)-(a.p||0);if(MT.stSort==='price')return (b.v||0)-(a.v||0);if(MT.stSort==='name')return String(a.disp).localeCompare(String(b.disp),'tr');return (b.vol||0)-(a.vol||0)});
+var ix=idxRows().slice(0,4),idx=ix.length?'<div class="heroes h2 idx">'+ix.map(function(r){return '<div class="hero sm"><div class="hhh">'+esc(r.n||r.k)+'</div><div class="hv">'+price(r.v)+'</div><div class="hd">'+chgPill(r.p)+'</div></div>'}).join('')+'</div>':'';
+var row=function(r){var cs=r.grp==='bist'?' ₺':' $';return lrow(' data-stk="'+esc(r.k)+'" role="button" tabindex="0"','',r.n||r.disp,esc(r.disp)+' · '+(r.grp==='bist'?'BIST':'ABD'),price(r.v)+cs,r.p,
+'<span class="stx'+(MT.stfav.has(r.k)?' on':'')+'" role="button" tabindex="0" data-stfav="'+esc(r.k)+'">'+(MT.stfav.has(r.k)?'★':'☆')+'</span>')};
+var wp=all.filter(function(x){return x.p!=null}),mv='';
+if(wp.length>=6){var upL=wp.filter(function(x){return x.p>0}).sort(function(a,b){return b.p-a.p}).slice(0,5),dnL=wp.filter(function(x){return x.p<0}).sort(function(a,b){return a.p-b.p}).slice(0,5);
+mv=(upL.length?'<div class="sec2">🚀 En çok yükselenler</div><div class="lst">'+upL.map(row).join('')+'</div>':'')+(dnL.length?'<div class="sec2">🔻 En çok düşenler</div><div class="lst">'+dnL.map(row).join('')+'</div>':'')}
+return hoursChip(['bist','us'])+idx+mv+'<div class="sec2">Tüm hisseler <em>'+rows.length+' / '+all.length+'</em></div>'+
+(rows.length?'<div class="lst">'+rows.map(row).join('')+'</div>':'<p class="hint" style="padding:14px">Filtreyle eşleşen hisse yok.</p>')+
+'<p class="hint">BIST verisi ~15 dk gecikmeli olabilir. Satıra dokun → detay. ★ favoriler üste çıkar.</p>'}
+// Kripto (A): Bitcoin kartı + Korku & Açgözlülük, piyasa büyüklüğü / BTC hakimiyeti, coin listesi
+function mCrypto(){var rows=binRows(),show=rows.slice(0,MT.clim);
+var btc=MT.live.BTCTRY?{v:MT.live.BTCTRY.v,p:MT.live.BTCTRY.p,live:1}:(MT.bin.filter(function(x){return x.sym==='BTCTRY'})[0]||null);
+var heroes='<div class="heroes h2">'+hero('₿ Bitcoin',btc&&btc.v,btc&&btc.p,btc&&btc.live?'CANLI':'60 sn',MT.ticks.BTCTRY&&MT.ticks.BTCTRY.length>2?MT.ticks.BTCTRY:hist('Bitcoin'))+fngCard()+'</div>';
+var chips=MT.cg?'<div class="mkhrs"><span class="hrc">Piyasa <b>$'+vol(MT.cg.total_market_cap&&MT.cg.total_market_cap.usd)+'</b> <i>24s '+pct(MT.cg.market_cap_change_percentage_24h_usd)+'</i></span><span class="hrc">BTC hakimiyeti <b>%'+nf(MT.cg.market_cap_percentage&&MT.cg.market_cap_percentage.btc,1)+'</b></span></div>':'';
+var list=show.map(function(x){var live=MT.live[x.sym],v=live?live.v:x.v,p=live?live.p:x.p,cs=x.quote==='TRY'?' ₺':' $';
+return lrow(' data-sym="'+x.sym+'" role="button" tabindex="0"',coinIc(x.base),x.base,x.base+'/'+x.quote+' · hacim '+vol(x.vol)+cs,fmtC(v)+cs,p)}).join('');
+return hoursChip(['crypto'])+heroes+chips+'<div class="lst">'+list+'</div><p class="hint">Fiyatlar Binance\'ten. Satıra dokun → detay.</p>'}
+// Isı haritası (B): eşit kareler, renk koyuluğu = hareket; Kripto · BIST · ABD bölümleri
+function mHeat(){var sq=function(attr,name,p,v){var c=clamp(p,-6,6),a=Math.abs(c)/6;
+var col=c>=0?'color-mix(in srgb,var(--up) '+(18+a*72)+'%,var(--sf2))':'color-mix(in srgb,var(--dn) '+(18+a*72)+'%,var(--sf2))';
+return '<div class="hsq" role="button" tabindex="0"'+attr+' style="background:'+col+'"><b>'+esc(name)+'</b><i>'+pct(p)+'</i><span>'+v+'</span></div>'};
+var st=stPool().filter(function(r){return r.p!=null}),bi=st.filter(function(r){return r.grp==='bist'}),us=st.filter(function(r){return r.grp!=='bist'});
+var co=heatCoins().slice(0,12);
+var sec=function(t,arr){return arr.length?'<div class="sec2">'+t+'</div><div class="hsg">'+arr.join('')+'</div>':''};
+return sec('🪙 Kripto',co.map(function(x){var l=MT.live[x.sym];return sq(' data-sym="'+x.sym+'"',x.base,l?l.p:x.p,fmtC(l?l.v:x.v)+' $')}))+
+sec('🇹🇷 BIST',bi.map(function(r){return sq(' data-hk="'+esc(r.k)+'"',r.disp,r.p,price(r.v)+' ₺')}))+
+sec('🇺🇸 ABD',us.map(function(r){return sq(' data-hk="'+esc(r.k)+'"',r.disp,r.p,price(r.v)+' $')}))+
+'<p class="hint">Yeşil yükseliş, kırmızı düşüş; renk koyuluğu hareketin büyüklüğü. Kareye dokun → detay.</p>'}
 function treemap(items){var box=$('#treeBox');if(!box)return;var W=box.clientWidth,H=box.clientHeight||340;
 if(!items.length){box.innerHTML='<p class="hint" style="padding:14px">Binance verisi bekleniyor…</p>';return}
 function layout(list,x,y,w,h,out){if(!list.length)return out;
@@ -634,13 +693,12 @@ sc.innerHTML='<span class="pd"></span>'+(hs==='truncgil'?('altın: truncgil · '
 sc.title=(MT.ha&&MT.ha.debug)||'';
 setBinChip(!!(MT.ws&&MT.ws.readyState===1));
 syncMarketBars();
-if(MT.tab==='genel')pane.innerHTML=mGen();
-else if(MT.tab==='crypto')pane.innerHTML=MT.bin.length?mCrypto():'<div class="empty"><b>🪙</b><p>Binance verisi bekleniyor…</p></div>';
+if(MT.tab==='crypto')pane.innerHTML=MT.bin.length?mCrypto():'<div class="empty"><b>🪙</b><p>Binance verisi bekleniyor…</p></div>';
 else if(MT.tab==='stocks')pane.innerHTML=mStocks();
 else if(MT.tab==='fx')pane.innerHTML=mFx();
 else pane.innerHTML=mHeat();
 var w2=$('.tblwrap',pane);if(w2&&sl)w2.scrollLeft=sl;
-$('#mkHours').innerHTML=[['BIST',ses.bist],['ABD',ses.us],['Döviz',ses.fx],['Kripto',ses.crypto]].map(function(x){
+$('#mkHours').innerHTML='';if(0)[].map(function(x){
 return '<div class="hc'+(x[1].open?' open':'')+'"><b>'+x[0]+' · '+(x[1].open?'AÇIK':'KAPALI')+'</b><span>'+x[1].hours+' · '+x[1].label+'</span></div>'}).join('');
 $$('#mkTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.m===MT.tab)});
 if(MT.tab==='heat')requestAnimationFrame(function(){treemap(heatCoins())});
@@ -1366,7 +1424,7 @@ $('#liveRowL').addEventListener('click',function(){$('#liveRow').scrollBy({left:
 $('#liveRowR').addEventListener('click',function(){$('#liveRow').scrollBy({left:260,behavior:'smooth'})});
 $('#liveRow').addEventListener('scroll',function(){rowArrows('liveRow')},{passive:true});
 $('#cats').addEventListener('scroll',catArrows,{passive:true});
-$$('#mkTabs button').forEach(function(b){b.addEventListener('click',function(){MT.tab=b.dataset.m;MT.clim=100;renderMarket()})});
+$$('#mkTabs button').forEach(function(b){b.addEventListener('click',function(){MT.tab=b.dataset.m;MT.clim=100;LS.s('radar_mk_tab',MT.tab);renderMarket()})});
 $('#mkRefresh').addEventListener('click',function(){toast('Piyasa yenileniyor…');Promise.all([binLoad(),wkLoad(),cgLoad(),fngLoad(),cgMktLoad()]).then(renderMarket)});
 $('#cq').addEventListener('input',function(e){MT.cq=e.target.value;MT.clim=100;renderMarket()})
 $$('#cfSeg button').forEach(function(b){b.addEventListener('click',function(){MT.cf=b.dataset.f;MT.clim=100;renderMarket()})});
@@ -1563,11 +1621,11 @@ if(el=t.closest('[data-f]')){var nm=el.dataset.f;S.fav.has(nm)?S.fav.delete(nm):
 if(el=t.closest('.rs')){play(+el.dataset.i);return}
 if(el=t.closest('[data-fav]')){var sy=el.dataset.fav;MT.cfav.has(sy)?MT.cfav.delete(sy):MT.cfav.add(sy);LS.s('radar_cfav',Array.from(MT.cfav));renderMarket();return}
 if(el=t.closest('[data-stfav]')){var sk=el.dataset.stfav;MT.stfav.has(sk)?MT.stfav.delete(sk):MT.stfav.add(sk);LS.s('radar_stfav',Array.from(MT.stfav));renderMarket();return}
-if(el=t.closest('tr[data-sym]')){openCoin(el.dataset.sym);return}
-if(el=t.closest('tr[data-stk]')){openStock(el.dataset.stk);return}
+if(el=t.closest('tr[data-sym],.lr[data-sym],.hsq[data-sym]')){openCoin(el.dataset.sym);return}
+if(el=t.closest('tr[data-stk],.lr[data-stk]')){openStock(el.dataset.stk);return}
 if(el=t.closest('th[data-s]')){MT.cs=el.dataset.s;renderMarket();return}
 if(el=t.closest('.tc[data-sym]')){openCoin(el.dataset.sym);return}
-if(el=t.closest('.ht[data-hk]')){openStock(el.dataset.hk);return}
+if(el=t.closest('.ht[data-hk],.hsq[data-hk]')){openStock(el.dataset.hk);return}
 if(el=t.closest('[data-pfd]')){var pa=pfLoad();pa.splice(+el.dataset.pfd,1);pfSave(pa);renderPf();return}
 if(el=t.closest('[data-rn]')){var nm=el.dataset.rn;for(var ri=0;ri<STATIONS.length;ri++){if(STATIONS[ri].n===nm){play(ri);break}}return}
 if(el=t.closest('[data-scf]')){scToggleFav(el.dataset.scf);return}
