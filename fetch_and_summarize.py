@@ -553,6 +553,50 @@ def build_rss(items, title, description, self_path, limit=RSS_LIMIT):
     return "\n".join(parts)
 
 
+def write_share_pages(all_items, keep_days=7):
+    """WhatsApp/Telegram önizlemesi için haber başına küçük statik sayfa: s/<nid>.html.
+    Önizleme botları JavaScript çalıştırmaz; bu sayfa başlık + özet + görseli meta etiketle verir,
+    insanı ise hemen RADAR'daki habere yönlendirir. 7 günden eski sayfalar silinir (paylaşılmış linkler bir hafta yaşar)."""
+    from html import escape
+    os.makedirs("s", exist_ok=True)
+    try:
+        with open("s/index.json", encoding="utf-8") as f:
+            seen = json.load(f)
+    except Exception:
+        seen = {}
+    now = time.time()
+    base = SITE_URL.rstrip("/") + "/"
+    for it in all_items:
+        nid = it.get("nid")
+        if not nid or not re.fullmatch(r"[0-9a-f]{6,40}", str(nid)):
+            continue
+        title = escape(it.get("title") or "RADAR", quote=True)
+        desc = escape(re.sub(r"\s+", " ", it.get("summary") or "")[:200], quote=True)
+        img = it.get("image") or ""
+        img = escape(img if img.startswith("https://") else base + "logo.png", quote=True)
+        target = f"{base}?v=feed&news={nid}"
+        page = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8">'
+                f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · RADAR</title>'
+                f'<meta property="og:site_name" content="RADAR"><meta property="og:type" content="article">'
+                f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
+                f'<meta property="og:image" content="{img}"><meta property="og:url" content="{base}s/{nid}.html">'
+                f'<meta name="twitter:card" content="summary_large_image"><meta name="description" content="{desc}">'
+                f'<meta http-equiv="refresh" content="0;url={escape(target, quote=True)}">'
+                f'<script>location.replace({json.dumps(target)})</script></head>'
+                f'<body style="font-family:system-ui;background:#0b1020;color:#eef1ff;padding:24px">'
+                f'<p><a style="color:#818cf8" href="{escape(target, quote=True)}">RADAR\'da aç: {title}</a></p></body></html>')
+        write_atomic(f"s/{nid}.html", page)
+        seen[nid] = now
+    for nid, t in list(seen.items()):
+        if now - t > keep_days * 86400:
+            seen.pop(nid, None)
+            try:
+                os.remove(f"s/{nid}.html")
+            except FileNotFoundError:
+                pass
+    write_atomic("s/index.json", json.dumps(seen))
+
+
 def write_feeds(all_items):
     usable = [i for i in all_items
               if i.get("summary")
@@ -923,6 +967,10 @@ def main():
     write_atomic("news.json", json.dumps(out, ensure_ascii=False, indent=2))
     print("news.json başarıyla yazıldı.")
     write_feeds(all_items)
+    try:
+        write_share_pages(all_items)
+    except Exception as e:
+        print(f"  ! Paylaşım sayfaları yazılamadı: {e}", file=sys.stderr)
 
 # ================= RADAR EK PAKET v2 (kota korumalı) =================
 # ask_ai, summarize_batch ve cluster_items güncellenir. Eski kod silinmez.

@@ -1491,8 +1491,10 @@ var u=new SpeechSynthesisUtterance(top10);u.lang='tr-TR';u.rate=1.1;
 u.onstart=function(){$('#podcastStatus').textContent='🔊 Çalıyor… ('+Math.ceil(top10.length/15)+' sn)'};
 u.onend=function(){$('#podcastStatus').textContent='✅ Bitti. Tekrar dinlemek için tıkla.'};
 speechSynthesis.speak(u)});
-$('#nShare').addEventListener('click',function(){if(!cur)return;var d={title:cur.title,text:(cur.summary||'').slice(0,180),url:cur.link};
-if(navigator.share){navigator.share(d).catch(function(e){if(e&&e.name!=='AbortError')copyTxt(cur.link)});return}copyTxt(cur.link)});
+// Paylaşım linki RADAR'ın önizleme sayfası (s/<nid>.html): WhatsApp'ta başlık + özet + görsel kartı çıkar, tıklayan RADAR'da habere gelir.
+$('#nShare').addEventListener('click',function(){if(!cur)return;var u=/^[0-9a-f]{6,40}$/.test(cur.nid||'')?location.origin+location.pathname.replace(/[^/]*$/,'')+'s/'+cur.nid+'.html':cur.link;
+var d={title:cur.title,text:cur.title+' · RADAR',url:u};
+if(navigator.share){navigator.share(d).catch(function(e){if(e&&e.name!=='AbortError')copyTxt(u)});return}copyTxt(u)});
 $('#cFav').addEventListener('click',function(){var kind=MT.detailKind,key=MT.detailKey;if(!key)return;
 var set=kind==='coin'?MT.cfav:MT.stfav;
 set.has(key)?set.delete(key):set.add(key);
