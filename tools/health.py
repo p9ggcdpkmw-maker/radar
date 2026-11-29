@@ -36,12 +36,34 @@ def problems(d):
     return out
 
 
+MENU = {"yardim", "favoriler", "ezan", "deprem", "alarm", "alarmlar", "alarmsil", "ozet", "sessiz",
+        "durdur", "devam", "test", "kopar", "sil"}
+
+
+def menu_problems(tok):
+    """BotFather menüsü (getMyCommands) beklenen komutlarla aynı mı?"""
+    if not tok:
+        return []
+    try:
+        got = {c["command"] for c in requests.get(f"https://api.telegram.org/bot{tok}/getMyCommands", timeout=15).json().get("result", [])}
+    except Exception as e:
+        return [f"Telegram menüsü okunamadı: {type(e).__name__}"]
+    print("Telegram menüsü:", " ".join(sorted(got)) or "(boş)")
+    out = []
+    if MENU - got:
+        out.append("Telegram menüsünde eksik komut: " + ", ".join(sorted(MENU - got)))
+    if got - MENU:
+        out.append("Telegram menüsünde artık olmayan komut: " + ", ".join(sorted(got - MENU)))
+    return out
+
+
 def main():
     try:
         d = requests.get(SITE + "news.json?t=" + str(int(time.time())), timeout=20).json()
         p = problems(d)
     except Exception as e:
         p = [f"news.json alınamadı: {type(e).__name__}"]
+    p += menu_problems(os.environ.get("TELEGRAM_TOKEN"))
     if not p:
         print("Sağlık: her şey yolunda.")
         return
