@@ -66,12 +66,19 @@ const key=trDay()+"-"+v[1],done=await env.RADAR_KV.get("ezs:"+chat);if(done===ke
 await env.RADAR_KV.put("ezs:"+chat,key,{expirationTtl:86400});
 await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},
 body:JSON.stringify({chat_id:chat,text:"🕌 "+v[0]+" vakti · "+set.ezan+" "+t[v[1]]+"\nKapatmak için: /ezan"})});return}}
+// Sabah bülteni: 08:00-08:30 TR arasında, gün başına bir kez morning-briefing.yml'ı başlat (KV ile çift gönderim yok).
+async function briefingKick(env){if(!env.GH_TOKEN)return;const tr=new Date(Date.now()+3*3600e3);if(tr.getUTCHours()!==8||tr.getUTCMinutes()>30)return;
+const k="mb:"+tr.toISOString().slice(0,10);if(await env.RADAR_KV.get(k))return;await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
+try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/morning-briefing.yml/dispatches",{method:"POST",
+headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
+console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.log("sabah bülteni hata: "+e.message)}}
 async function scan(env){
 const KV=env.RADAR_KV;
 const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
 const firstN=!rawN,firstS=!rawS;
 const news=await gj(SITE+"news.json?t="+Date.now());
 await watchdog(env,news);
+await briefingKick(env);
 const today=new Date().toISOString().slice(0,10).replace(/-/g,"");
 const scF=await gj(SCURL+"?sport=football&date="+today,env);
 const scB=await gj(SCURL+"?sport=basketball&date="+today,env);

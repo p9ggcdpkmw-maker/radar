@@ -1,8 +1,7 @@
 name: RADAR Sabah Brifingi
 
 on:
-  schedule:
-    - cron: '7 5 * * *'   # 05:07 UTC = 08:07 TR. Saat başı (:00) yoğunlukta atlanabiliyor, bu yüzden :07
+  # Zamanlamayı radar-notify (Cloudflare cron) yapar: GitHub cron'u 29 Kasım'da bülteni 9 saat geç (17:05) başlattı.
   workflow_dispatch:
     inputs:
       dry_run:

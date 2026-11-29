@@ -937,12 +937,19 @@ def main():
     # Artık: en önemli 3 yeni başlık + tek "RADAR'da aç" düğmesi; az haberli turlar ve gece (00-07 TR) sessiz.
     fresh = sorted((it for v in new_by_cat.values() for it in v if it.get("catId") != "oyun"),
                    key=lambda x: x.get("score", 0), reverse=True)
-    tr_hour = (datetime.now(timezone.utc) + timedelta(hours=3)).hour
-    if len(fresh) >= 8 and 7 <= tr_hour:
+    tr_now = datetime.now(timezone.utc) + timedelta(hours=3)
+    slot = tr_now.strftime("%Y-%m-%d") + ("-aksam" if tr_now.hour >= 18 else "-sabah" if tr_now.hour >= 8 else "")
+    try:
+        with open("news.json", encoding="utf-8") as f:
+            hl_sent = (json.load(f).get("meta") or {}).get("hl_slot", "")
+    except Exception:
+        hl_sent = ""
+    if len(fresh) >= 8 and not slot.endswith("-") and slot != hl_sent and tr_now.hour >= 8:
+        hl_sent = slot
         top = fresh[:3]
         lines = "\n".join(f"• {it['title']} ({it.get('source', '')})" for it in top)
         link = SITE_URL.rstrip("/") + "/?v=feed&news=" + ",".join(it.get("nid") or "" for it in top if it.get("nid"))
-        tg_send(f"📰 Öne çıkanlar · {len(fresh)} yeni haber\n{lines}", silent=TG_SESSIZ,
+        tg_send(f"📰 Günün öne çıkanları (tüm kaynaklar, günde 2 kez)\n{lines}", silent=TG_SESSIZ,
                 markup={"inline_keyboard": [[{"text": "📡 RADAR'da aç", "url": link}]]})
     for cat_id, items in new_by_cat.items():
         ntfy(f"radar-{cat_id}-x8f2", f"📰 {items[0]['cat']} Gündemi",
@@ -985,6 +992,7 @@ def main():
             "prompt_version": AI_PROMPT_VER,
             "item_count": len(all_items),
             "bd_sent_date": bd_date,
+            "hl_slot": hl_sent,
             "groq_warned": groq_warned,
             "groq_calls": AI_STATS["groq"],
             "gemini_calls": AI_STATS["gemini"],
