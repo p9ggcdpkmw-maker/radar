@@ -189,14 +189,14 @@ def bd_send(subject, body):
         print(f"  ! Buttondown hatası: {e}", file=sys.stderr)
 
 
-def tg_send(text, retry=2, silent=False):
+def tg_send(text, retry=2, silent=False, markup=None):
     if not TG_TOKEN or not TG_CHAT: return
     for attempt in range(retry):
         try:
             requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
                           json={"chat_id": TG_CHAT, "text": text[:4000],
                                 "disable_web_page_preview": True,
-                                "disable_notification": silent}, timeout=10)
+                                "disable_notification": silent, **({"reply_markup": markup} if markup else {})}, timeout=10)
             return
         except Exception as e:
             err_msg = str(e).replace(TG_TOKEN, "***TOKEN***") if TG_TOKEN else str(e)
@@ -855,10 +855,17 @@ def main():
     for it in need_summary:
         if it.get("summary") and "tam metnine ulaşılamadı" not in it["summary"]:
             new_by_cat.setdefault(it["catId"], []).append(it)
-    if new_by_cat:
-        total = sum(len(v) for v in new_by_cat.values())
-        parts = " · ".join(f"{v[0]['cat']}: {len(v)}" for v in new_by_cat.values())
-        tg_send(f"📰 RADAR Güncelleme — {total} yeni haber\n{parts}", silent=TG_SESSIZ)
+    # Eskiden her turda yalnız sayılar gidiyordu ("30 yeni haber · Gündem: 6…"): okunacak bir şey yoktu.
+    # Artık: en önemli 3 yeni başlık + tek "RADAR'da aç" düğmesi; az haberli turlar ve gece (00-07 TR) sessiz.
+    fresh = sorted((it for v in new_by_cat.values() for it in v if it.get("catId") != "oyun"),
+                   key=lambda x: x.get("score", 0), reverse=True)
+    tr_hour = (datetime.now(timezone.utc) + timedelta(hours=3)).hour
+    if len(fresh) >= 8 and 7 <= tr_hour:
+        top = fresh[:3]
+        lines = "\n".join(f"• {it['title']} ({it.get('source', '')})" for it in top)
+        link = SITE_URL.rstrip("/") + "/?v=feed&news=" + ",".join(it.get("nid") or "" for it in top if it.get("nid"))
+        tg_send(f"📰 Öne çıkanlar · {len(fresh)} yeni haber\n{lines}", silent=TG_SESSIZ,
+                markup={"inline_keyboard": [[{"text": "📡 RADAR'da aç", "url": link}]]})
     for cat_id, items in new_by_cat.items():
         ntfy(f"radar-{cat_id}-x8f2", f"📰 {items[0]['cat']} Gündemi",
              f"{len(items)} yeni haber eklendi.", "newspaper")
