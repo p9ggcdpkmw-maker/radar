@@ -36,7 +36,8 @@ SOURCE_NAMES = {
     "bbci": "BBC Türkçe", "bbc": "BBC", "ntv": "NTV", "sozcu": "Sözcü", "hurriyet": "Hürriyet",
     "milliyet": "Milliyet", "cnnturk": "CNN Türk", "mhahaber": "MHA Haber", "hamileyim": "Hamileyim", "elle": "Elle",
     "aa": "Anadolu Ajansı", "trthaber": "TRT Haber", "haberturk": "Habertürk", "dw": "DW Türkçe",
-    "t24": "T24", "diken": "Diken", "bloomberght": "Bloomberg HT", "ekonomim": "Ekonomim", "bigpara": "Bigpara"
+    "t24": "T24", "diken": "Diken", "bloomberght": "Bloomberg HT", "ekonomim": "Ekonomim", "bigpara": "Bigpara",
+    "merlininkazani": "Merlin'in Kazanı", "ign": "IGN", "gamespot": "GameSpot", "eurogamer": "Eurogamer"
 }
 
 
@@ -55,8 +56,8 @@ BAIT_LIMIT = 0.15  # 7 günlük tuzak oranı bunu aşan kaynak "Kaynaklarımız"
 
 
 CATEGORIES = [
-    # Ücretsiz Oyun: RSS + anahtar kelime teknoloji haberi topluyordu; GamerPower API yalnız gerçek kampanyaları verir.
-    {"id": "oyun", "label": "Ücretsiz Oyun", "api": "gamerpower"},
+    # Oyun: üstte GamerPower ücretsiz oyun kampanyaları (API), altında oyun haberi RSS'leri (1 Türkçe + 3 İngilizce; İngilizceyi AI Türkçe özetler).
+    {"id": "oyun", "label": "Oyun", "api": "gamerpower", "feeds": ["https://www.merlininkazani.com/feed/", "https://feeds.ign.com/ign/games-all", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"]},
     {"id": "teknoloji", "label": "Teknoloji", "feeds": ["https://www.donanimhaber.com/rss/tum/", "https://shiftdelete.net/feed", "https://www.webtekno.com/rss.xml", "https://webrazzi.com/feed/"]},
     {"id": "bilim", "label": "Bilim", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},
     {"id": "ekonomi", "label": "Ekonomi", "feeds": ["https://www.bloomberght.com/rss", "https://www.ekonomim.com/rss"]},

@@ -176,8 +176,11 @@ def fetch_horoscope():
 
 
 def fetch_category(cat, cache):
+    free = []
     if cat.get("api") == "gamerpower":
-        return fetch_gamerpower(cat)
+        free = fetch_gamerpower(cat)[:8]  # üstte ücretsiz oyun kartları; haberlere de yer kalsın
+        if not cat.get("feeds"):
+            return free
     items = []
     now_utc = datetime.now(timezone.utc)
     for feed_url in cat["feeds"]:
@@ -216,7 +219,7 @@ def fetch_category(cat, cache):
         if it["link"] in seen: continue
         seen.add(it["link"]); deduped.append(it)
     deduped.sort(key=lambda i: i["pubDate"], reverse=True)
-    return deduped[:20]
+    return free + deduped[:20]
 
 
 import time as _time
