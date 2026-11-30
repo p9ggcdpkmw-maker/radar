@@ -17,51 +17,11 @@ import feedparser
 from radar.config import AI_MODEL_CF, AI_MODEL_GEMINI, AI_MODEL_GROQ, AI_PACE, AI_PROMPT_VER, AI_TEMPERATURE, AI_TEXT_LIMIT, AY_ADI, BAIT_LIMIT, BAIT_STRONG, BAIT_WEAK, BRIEFING_TTL_H, BTDN_TOKEN, BURC_BASLIK, BURC_KEYS, CATEGORIES, CF_ACCT, CF_KEY, EVENT_CLUSTER, GEMINI_KEY, GROQ_KEY, HEADERS, HORO_V, MAX_AGE_DAYS, MAX_TEXT_LENGTH, MILLIYET_BURC, MILLIYET_PERIOD, NTFY_TOKEN, RSS_LIMIT, SITE_URL, SOURCE_NAMES, SOURCE_OWNER, STORE_EK, TG_CHAT, TG_SESSIZ, TG_TOKEN, TR_AY, WEATHER_DESC  # noqa: F401
 from radar.utils import _ascii_tr, clamp_int, is_bait, source_name, source_report, tr_lower, write_atomic, xe  # noqa: F401
 from radar.notify import bd_send, ntfy, tg_send  # noqa: F401
+from radar import ai
+from radar.ai import AI_STATS, _bekleme_suresi, _gunluk_limit_mi, _radar_ai_ozeti, ask_ai, clean_json_response, extractive_summary, summarize_batch  # noqa: F401
 
 
-LAST_AI_MODEL = None
-
-
-def clean_json_response(text):
-    """AI'nın JSON cevabını temizler; iç içe veya birden fazla JSON varsa sadece ilk geçerli nesneyi döndürür."""
-    text = text.strip()
-    if text.startswith("```json"): text = text[7:]
-    elif text.startswith("```"): text = text[3:]
-    if text.endswith("```"): text = text[:-3]
-    text = text.strip()
-    # İlk { ... } bloğunu bul
-    match = re.search(r'\{.*\}', text, re.DOTALL)
-    if not match:
-        return text
-    json_str = match.group(0)
-    # İç içe JSON varsa sadece ilkini al
-    try:
-        json.loads(json_str)
-        return json_str
-    except json.JSONDecodeError:
-        # Geçersizse, ilk geçerli JSON nesnesini bul
-        depth = 0
-        for i, char in enumerate(json_str):
-            if char == '{':
-                depth += 1
-            elif char == '}':
-                depth -= 1
-                if depth == 0:
-                    return json_str[:i+1]
-        return json_str
     
-def extractive_summary(text, max_chars=280):
-    """AI hiç yanıt vermezse: gövdenin ilk cümlelerini tarafsız özet olarak kullan."""
-    t = re.sub(r"\s+", " ", (text or "")).strip()
-    if len(t) < 40:
-        return ""
-    sentences = re.split(r"(?<=[.!?…])\s+", t)
-    out = sentences[0]
-    if len(sentences) > 1 and len(out) + len(sentences[1]) + 1 <= max_chars:
-        out += " " + sentences[1]
-    if len(out) > max_chars:
-        out = out[:max_chars].rsplit(" ", 1)[0] + "…"
-    return out
     
 
 
@@ -578,7 +538,6 @@ def load_cache():
     return cache, briefings, alerts, old_market, old_crypto, old_stocks, briefings_at
 
 def main():
-    global LAST_AI_MODEL
     cache, old_briefings, alerts_sent, old_market, old_crypto, old_stocks, old_briefings_at = load_cache()
     all_items = []
     print("Kategoriler çekiliyor...")
@@ -680,7 +639,7 @@ def main():
                 it["why_important"] = res.get("why_important", "")
                 it["bias_score"] = res.get("bias_score")  # yoksa None: arayüz rozet göstermez
                 it["ai"] = {
-                    "model": LAST_AI_MODEL or "unknown",
+                    "model": ai.LAST_AI_MODEL or "unknown",
                     "temperature": AI_TEMPERATURE,
                     "prompt_version": AI_PROMPT_VER,
                     "generated_at": batch_generated_at,
@@ -719,7 +678,7 @@ def main():
     for it in all_items:
         if not it.get("ai"):
             it["ai"] = {
-                "model": LAST_AI_MODEL or "unknown",
+                "model": ai.LAST_AI_MODEL or "unknown",
                 "temperature": AI_TEMPERATURE,
                 "prompt_version": AI_PROMPT_VER,
                 "generated_at": final_generated_at,
@@ -795,7 +754,7 @@ def main():
             groq_warned = (json.load(f).get("meta") or {}).get("groq_warned", "")
     except Exception:
         groq_warned = ""
-    if GROQ_KAPALI and groq_warned != today:
+    if ai.GROQ_KAPALI and groq_warned != today:
         tg_send("⚠️ RADAR: Groq günlük kotası doldu. Bu turda özetler yedek modelle yazıldı "
                 f"(Gemini: {AI_STATS['gemini']} · Cloudflare: {AI_STATS['cf']} · özetsiz: {AI_STATS['bos']}). "
                 "Kota gece sıfırlanır; sorun sürerse cron'u seyrekleştir.")
@@ -804,7 +763,7 @@ def main():
         "updated": datetime.now(timezone.utc).isoformat(),
         "meta": {
             "generated_at": final_generated_at,
-            "model": LAST_AI_MODEL or "unknown",
+            "model": ai.LAST_AI_MODEL or "unknown",
             "temperature": AI_TEMPERATURE,
             "prompt_version": AI_PROMPT_VER,
             "item_count": len(all_items),
@@ -833,167 +792,6 @@ def main():
         print(f"  ! Paylaşım sayfaları yazılamadı: {e}", file=sys.stderr)
 
 # ================= RADAR EK PAKET v2 (kota korumalı) =================
-# ask_ai, summarize_batch ve cluster_items güncellenir. Eski kod silinmez.
-import atexit
-
-AI_STATS = {"groq": 0, "gemini": 0, "cf": 0, "bos": 0, "groq429": 0, "bekleme": 0.0, "_uyari": 0}
-GROQ_KAPALI = False
-
-
-def _radar_ai_ozeti():
-        print("AI özeti → Groq: {} · Gemini: {} · Cloudflare: {} · boş cevap: {} · Groq 429: {} · beklenen: {:.0f} sn".format(
-        AI_STATS["groq"], AI_STATS["gemini"], AI_STATS["cf"], AI_STATS["bos"],
-        AI_STATS["groq429"], AI_STATS["bekleme"]))
-
-
-atexit.register(_radar_ai_ozeti)
-
-
-def _gunluk_limit_mi(resp):
-    try:
-        msg = json.dumps(resp.json(), ensure_ascii=False).lower()
-    except Exception:
-        msg = (getattr(resp, "text", "") or "").lower()
-    return ("per day" in msg) or ("tpd" in msg) or ("rpd" in msg)
-
-
-def _bekleme_suresi(resp, varsayilan):
-    ra = resp.headers.get("retry-after") or resp.headers.get("Retry-After")
-    try:
-        w = float(ra)
-    except (TypeError, ValueError):
-        w = float(varsayilan)
-    return max(1.0, min(w, 90.0))
-
-
-def ask_ai(prompt, is_json=True):
-    """Groq önce; 429'da bekleyip tekrar dener, günlük kotada o tur için kapanır."""
-    global LAST_AI_MODEL, GROQ_KAPALI
-
-    if not GROQ_KEY and not AI_STATS["_uyari"]:
-        print("  ! GROQ_API_KEY tanımsız — Gemini kullanılıyor.", file=sys.stderr)
-        AI_STATS["_uyari"] = 1
-
-    if GROQ_KEY and not GROQ_KAPALI:
-        for attempt in range(4):
-            try:
-                body = {"model": AI_MODEL_GROQ, "max_tokens": 1600, "temperature": AI_TEMPERATURE,
-                        "messages": [{"role": "user", "content": prompt}], "reasoning_effort": "low"}
-                if is_json: body["response_format"] = {"type": "json_object"}
-                resp = requests.post("https://api.groq.com/openai/v1/chat/completions",
-                                     headers={"Authorization": f"Bearer {GROQ_KEY}"}, json=body, timeout=45)
-                if resp.status_code == 429:
-                    AI_STATS["groq429"] += 1
-                    if _gunluk_limit_mi(resp):
-                        GROQ_KAPALI = True
-                        print("  ! Groq GÜNLÜK kota doldu — bu turda Groq kapatıldı, Gemini deneniyor.", file=sys.stderr)
-                        break
-                    w = _bekleme_suresi(resp, 12 + attempt * 10)
-                    AI_STATS["bekleme"] += w
-                    print(f"  ! Groq 429 (hız limiti) — {w:.0f} sn bekleniyor, tekrar denenecek ({attempt + 1}/4)", file=sys.stderr)
-                    time.sleep(w)
-                    continue
-                resp.raise_for_status()
-                LAST_AI_MODEL = AI_MODEL_GROQ
-                AI_STATS["groq"] += 1
-                time.sleep(AI_PACE)
-                return resp.json()["choices"][0]["message"]["content"]
-            except Exception as e:
-                print(f"  ! Groq hatası: {e}", file=sys.stderr)
-                time.sleep(2)
-
-    if GEMINI_KEY:
-        for attempt in range(2):
-            try:
-                body = {"model": AI_MODEL_GEMINI, "max_tokens": 1600, "temperature": AI_TEMPERATURE,
-                        "messages": [{"role": "user", "content": prompt}]}
-                if is_json: body["response_format"] = {"type": "json_object"}
-                resp = requests.post("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                                     headers={"Authorization": f"Bearer {GEMINI_KEY}"}, json=body, timeout=60)
-                if resp.status_code == 429:
-                    w = _bekleme_suresi(resp, 15)
-                    print(f"  ! Gemini 429 — {w:.0f} sn bekleniyor.", file=sys.stderr)
-                    time.sleep(w); continue
-                resp.raise_for_status()
-                LAST_AI_MODEL = AI_MODEL_GEMINI
-                AI_STATS["gemini"] += 1
-                return resp.json()["choices"][0]["message"]["content"]
-            except Exception as e:
-                print(f"  ! Gemini hatası: {e}", file=sys.stderr)
-                time.sleep(3)
-    if CF_KEY and CF_ACCT:
-        for attempt in range(2):
-            try:
-                body = {"model": AI_MODEL_CF, "max_tokens": 1600,
-                        "messages": [{"role": "user", "content": prompt}]}
-                resp = requests.post(
-                    f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCT}/ai/v1/chat/completions",
-                    headers={"Authorization": f"Bearer {CF_KEY}"}, json=body, timeout=90)
-                if resp.status_code == 429:
-                    time.sleep(10); continue
-                resp.raise_for_status()
-                LAST_AI_MODEL = AI_MODEL_CF
-                AI_STATS["cf"] += 1
-                return resp.json()["choices"][0]["message"]["content"]
-            except Exception as e:
-                print(f"  ! Cloudflare hatası: {e}", file=sys.stderr)
-                time.sleep(3)
-
-    AI_STATS["bos"] += 1
-    print("  ! AI yanıt vermedi — bu parti özetlenemedi (sonraki turda tekrar denenecek).", file=sys.stderr)
-    return ""
-
-
-def summarize_batch(items):
-    """Metni olmayan haberi AI'a göndermez; içeriği kısaltarak token tasarrufu yapar."""
-    if not items: return {}
-    lines, bos = [], []
-    for it in items:
-        content = it.get("text") or BeautifulSoup(it.get("rss_desc", ""), "html.parser").get_text()
-        content = (content or "").strip()
-        if len(content) < 40:
-            bos.append(it["id"])
-            continue
-        lines.append(f"ID: {it['id']} | Başlık: {it['title']} | İçerik: {content[:AI_TEXT_LIMIT]}")
-    if not lines:
-        return {}
-    if bos:
-        print(f"  · Metni olmayan {len(bos)} haber AI'a gönderilmedi (kota tasarrufu).")
-
-    prompt = (
-        "Aşağıdaki haberleri Türkçe, 2 cümlelik tarafsız bir dille özetle. "
-        "Her haber için 5 alan doldur:\n"
-        "1. 'summary': tarafsız özet\n"
-        "2. 'score': 1-10 önem puanı\n"
-        "3. 'tone': 'pozitif' / 'nötr' / 'negatif'\n"
-        "4. 'why_important': neden okumalıyız (1 kısa cümle)\n"
-        "5. 'bias_score': 0-10 dil abartısı (0 tarafsız, 10 tık tuzağı)\n"
-        "Sadece şu JSON'u ver, başka metin yazma:\n"
-        '{"summaries":[{"id":"haber_id","summary":"özet","score":8,"tone":"nötr","why_important":"cümle","bias_score":3}]}\n\n'
-        + "\n".join(lines)
-    )
-    raw = ask_ai(prompt)
-    if not raw:
-        return {}
-    try:
-        arr = json.loads(clean_json_response(raw)).get("summaries", [])
-        result = {}
-        for item in arr:
-            iid = item.get("id")
-            if not iid: continue
-            tone = item.get("tone")
-            if tone not in ("pozitif", "nötr", "negatif"): tone = "nötr"
-            result[iid] = {
-                "summary": item.get("summary") or "Özet oluşturulamadı.",
-                "score": clamp_int(item.get("score"), 1, 10, 5),
-                "tone": tone,
-                "why_important": item.get("why_important", ""),
-                "bias_score": clamp_int(item.get("bias_score"), 0, 10, None),
-            }
-        return result
-    except Exception as e:
-        print(f"JSON Ayrıştırma Hatası: {e}", file=sys.stderr)
-        return {}
 
 
 def _ai_olay_gruplari(clusters):

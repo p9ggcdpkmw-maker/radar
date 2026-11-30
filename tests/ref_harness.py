@@ -132,8 +132,9 @@ def run(workdir, monkeypatch):
         if "AI_STATS" in vars(m):
             for key in m.AI_STATS:
                 monkeypatch.setitem(m.AI_STATS, key, 0)
-            monkeypatch.setattr(m, "GROQ_KAPALI", False)
-            monkeypatch.setattr(m, "LAST_AI_MODEL", None)
+            for key, val in (("GROQ_KAPALI", False), ("LAST_AI_MODEL", None)):
+                if key in vars(m):
+                    monkeypatch.setattr(m, key, val)
     bot.main()
     out = {"news": json.load(open("news.json", encoding="utf-8")),
            "feeds": {f: open(f, encoding="utf-8").read() for f in sorted(glob.glob("feed*.xml"))},
