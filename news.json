@@ -1,33 +1,32 @@
 {
-  "updated": "2026-11-30T05:58:29.328994+00:00",
+  "updated": "2026-11-30T07:17:22.971691+00:00",
   "meta": {
-    "generated_at": "2026-11-30T05:58:25+00:00",
+    "generated_at": "2026-11-30T07:17:20+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
-    "item_count": 90,
+    "item_count": 85,
     "bd_sent_date": "2026-11-25",
     "hl_slot": "2026-11-30-sabah",
     "groq_warned": "",
-    "groq_calls": 9,
+    "groq_calls": 11,
     "gemini_calls": 0,
     "cf_calls": 0
   },
   "briefings": {
-    "genel": "Analiz yok.",
-    "teknoloji": "Analiz yok.",
-    "ekonomi": "Analiz yok.",
-    "gundem": "Analiz yok.",
+    "genel": "Dünya genelinde insan hakları ihlalleri, teknolojik rekabet ve güvenlik endişeleri öne çıkıyor.",
+    "teknoloji": "Intel'in yeni Gaudi 2 çipi, AI performansında Nvidia H100'ü geride bırakarak rekabeti kızıştırdı; aynı zamanda Telegram, iOS kullanıcılarına kritik bir güvenlik güncellemesi çağrısı yaptı.",
+    "ekonomi": "İsviçre'nin silah ihracatı kurallarını gevşetmesi, savunma sanayi ticaretini canlandırırken ülkenin tarafsızlık politikası tartışılıyor.",
+    "gundem": "NBA'de Victor Wembanyama 40 sayı attı; İran'da genç kadınların idam cezası ve Ukrayna'dan Rusya'ya çocuk kaçırma raporu uluslararası gündemi meşgul ediyor.",
     "maddeler": [
-      "İran'da iki genç kadın idam cezasına çarptırıldı\",\"Intel Gaudi 2 çipi Nvidia H100'ü %60 geride bıraktı\",\"Küresel piyasalarda AI ve teknoloji hisseleri yükseldi\",\"New Balance'ta 3,74 milyon müşteri verisi sızdı\",\"El Niño Aralık'ta zirve yapıp La Niña'ya geçebilir\"]",
-      "genel",
-      ":",
-      "İran",
-      "da genç kadınların idam cezası ve El Niño",
-      "nun iklim etkileri uluslararası dikkat çekiyor."
+      "İran'da 21 yaşındaki iki genç kadın idam cezasına çarptırıldı.",
+      "Yale raporu, Ukrayna'dan Rusya'ya 38 bin çocuğun zorla götürüldüğünü belirtti.",
+      "Intel'in Gaudi 2 çipi, Nvidia H100'ün yanıt hızını %60 geride bıraktı.",
+      "Elon Musk, bir yapay zekanın 2048‑bit RSA şifrelemesini kırdığını duyduğunu onayladı.",
+      "İsviçre, katı silah ihracatı kurallarını gevşeterek 36 Batılı ülkeye satış izni verdi."
     ]
   },
-  "briefings_generated_at": "2026-11-30T05:58:25+00:00",
+  "briefings_generated_at": "2026-11-30T07:17:20+00:00",
   "horoscope": {
     "v": 3,
     "date": "2026-11-30",
@@ -161,58 +160,85 @@
       "bias_score": 2
     },
     {
-      "id": "ekonomi_0",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Küresel piyasalarda toparlanma çabası",
-      "source": "Bloomberg HT",
-      "link": "https://www.bloomberght.com/kuresel-piyasalarda-toparlanma-cabasi-3796020",
-      "nid": "baf9a7af98",
-      "pubDate": "2026-11-30T05:47:17+00:00",
-      "image": "https://geoim.bloomberght.com/l/2026/11/30/ver1796017678/3796020/jpg/1280x720",
-      "owner": "Özel",
-      "summary": "Küresel piyasalarda yapay zeka ve teknoloji hisselerindeki toparlanma, risk iştahını artırarak MSCI endekslerinde haftalık yükseliş sağladı.",
+      "id": "dunya_7",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Bir dilim pizza yüzünden hayatını kaybetti",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/dunya/bir-dilim-pizza-yuzunden-hayatini-kaybetti-964853.html",
+      "nid": "72d2be6a34",
+      "pubDate": "2026-11-30T06:51:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2292000/pizza-reu-2293915.jpg",
+      "owner": "Kamu",
+      "summary": "14 yaşındaki Michele Valentino, laktoz alerjisi olduğu halde mozzarella içeren pizza yedikten sonra anafilaktik şok geçirdi ve hayatını kaybetti.",
+      "score": 9,
+      "tone": "negatif",
+      "why_important": "Alerji riskleri ve acil müdahale gerekliliği konusunda farkındalık yaratıyor.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:44+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/dunya/bir-dilim-pizza-yuzunden-hayatini-kaybetti-964853.html"
+        ]
+      }
+    },
+    {
+      "id": "dunya_9",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Rapora göre savaş sırasında Ukrayna'dan Rusya'ya 38 bine yakın çocuk götürüldü",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/dunya/rapora-gore-savas-sirasinda-ukraynadan-rusyaya-38-bine-yakin-cocuk-goturuldu-964851.html",
+      "nid": "090e9a4f5c",
+      "pubDate": "2026-11-30T06:38:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1788000/ukrayna-cocuk-reu-1789390.jpg",
+      "owner": "Kamu",
+      "summary": "Yale İnsani Araştırmalar Laboratuvarı raporuna göre, Ukrayna'dan Rusya'ya yaklaşık 38 bin çocuk zorla götürülmüş ve bu durum savaş suçu olarak nitelendiriliyor.",
+      "score": 9,
+      "tone": "negatif",
+      "why_important": "Çocukların zorla sınır dışı edilmesi uluslararası hukuk açısından kritik bir ihlaldir.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:56+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/dunya/rapora-gore-savas-sirasinda-ukraynadan-rusyaya-38-bine-yakin-cocuk-goturuldu-964851.html"
+        ]
+      }
+    },
+    {
+      "id": "gundem_52",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "NBA'de Spurs, Wembanyama'nın 40 sayı attığı maçta Celtics'i mağlup etti",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/spor/nbade-spurs-wembanyamanin-40-sayi-attigi-macta-celticsi-maglup-etti/4142503",
+      "nid": "66c4a98ce8",
+      "pubDate": "2026-11-30T07:05:12+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_4e61d75a55bce8d3faa450ad4346de2b.jpg",
+      "owner": "Kamu",
+      "summary": "Spurs, Victor Wembanyama'nın 40 sayılık performansıyla Celtics'i yenerek sezonun 17. galibiyetini aldı; aynı gün Lakers da Grizzlies'i 103-95 mağlup etti.",
       "score": 8,
-      "tone": "pozitif",
-      "why_important": "Yatırımcıların piyasa yönelimlerini ve risk alımını etkileyen önemli bir trend gösteriyor.",
+      "tone": "nötr",
+      "why_important": "NBA'deki iki büyük galibiyet, lig sıralamaları ve oyuncu performansları açısından kritik.",
       "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:02+00:00",
+        "generated_at": "2026-11-30T07:15:31+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.bloomberght.com/kuresel-piyasalarda-toparlanma-cabasi-3796020"
+          "https://www.aa.com.tr/tr/spor/nbade-spurs-wembanyamanin-40-sayi-attigi-macta-celticsi-maglup-etti/4142503"
         ]
       }
-    },
-    {
-      "id": "bilim_7",
-      "cat": "Bilim",
-      "catId": "bilim",
-      "title": "Beynimiz aynı anda birden çok işi yapmaya 'uygun değil'",
-      "source": "BBC Türkçe",
-      "link": "https://www.bbc.com/turkce/articles/cklye8l1nypno?at_medium=RSS&at_campaign=rss",
-      "nid": "2f2e9be185",
-      "pubDate": "2026-11-29T19:31:37+00:00",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/3f1d/live/46da7f50-ce0c-11f1-9f55-cdc56e9c248c.jpg",
-      "owner": "Uluslararası",
-      "summary": "MIT nörobilim profesörü Earl K. Miller, beynin aynı anda birden fazla işi yapmadığını, görevler arasında hızlı geçişler yaptığını belirtiyor. Çoklu görev yapma algısı, verimlilik ve dikkat üzerindeki etkileri nedeniyle bilimsel olarak sorgulanıyor.",
-      "score": 8,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T20:33:56+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.bbc.com/turkce/articles/cklye8l1nypno?at_medium=RSS&at_campaign=rss"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Çoklu görev yapmanın bilişsel etkileri, günlük verimlilik ve sağlık açısından önem taşır.",
-      "bias_score": 1
     },
     {
       "id": "bilim_6",
@@ -242,7 +268,7 @@
       "bias_score": 1
     },
     {
-      "id": "teknoloji_28",
+      "id": "teknoloji_35",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Intel'in eski yapay zeka çipi H100'ü geçti",
@@ -269,7 +295,61 @@
       "bias_score": 2
     },
     {
-      "id": "dunya_4",
+      "id": "dunya_5",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Elon Musk'tan yapay zekanın RSA şifrelemesini kırdığı iddiasına yanıt: Bunu birkaç kişiden duydum",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/dunya/elon-musktan-yapay-zekanin-rsa-sifrelemesini-kirdigi-iddiasina-yanit-bunu-birkac-kisiden-duydum-964855.html",
+      "nid": "5efc83a497",
+      "pubDate": "2026-11-30T06:58:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2330000/elon-musk-reuter-2330872.jpg",
+      "owner": "Kamu",
+      "summary": "Elon Musk, bir yapay zeka laboratuvarının 2048‑bit RSA şifrelemesini kırdığı iddiasını duyduğunu onaylayarak konuyla ilgili tartışmalara katıldı.",
+      "score": 8,
+      "tone": "nötr",
+      "why_important": "RSA gibi temel şifreleme algoritmalarının güvenliği, dijital güvenliğin temelini oluşturur.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:19+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/dunya/elon-musktan-yapay-zekanin-rsa-sifrelemesini-kirdigi-iddiasina-yanit-bunu-birkac-kisiden-duydum-964855.html"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_54",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Telegram CEO'sundan iPhone Kullanıcılarına Kritik Uyarı: \"Derhal Güncellemeniz Gerekiyor!\"",
+      "source": "Webtekno",
+      "link": "https://www.webtekno.com/telegram-ceo-iphone-kullanicilarina-kritik-uyari-h229576.html",
+      "nid": "7b9720cb33",
+      "pubDate": "2026-11-30T06:54:24+00:00",
+      "image": "https://imgrosetta.webtekno.com/file/699001/699001-640xauto.jpg",
+      "owner": "Özel",
+      "summary": "Telegram CEO'su Pavel Durov, eski iOS sürümlerini kullanan iPhone kullanıcılarına acil bir güvenlik güncellemesi yapmalarını ve verilerinin tehlikede olabileceğini bildirdi.",
+      "score": 8,
+      "tone": "negatif",
+      "why_important": "Kullanıcıların veri güvenliğini koruması gerekir.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.webtekno.com/telegram-ceo-iphone-kullanicilarina-kritik-uyari-h229576.html"
+        ]
+      }
+    },
+    {
+      "id": "dunya_17",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Uzmanlardan süper El Nino uyarısı: Yerini La Nina'ya bırakabilir",
@@ -281,9 +361,6 @@
       "owner": "Kamu",
       "summary": "Uzmanlar, mevcut El Niño'nun Aralık ayında zirve yapıp ardından La Niña evresine geçebileceğini ve bunun İngiltere'de soğuk, yağışlı ve fırtınalı hava koşullarına yol açabileceğini belirtiyor.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Küresel iklim değişikliklerinin bölgesel hava durumunu etkisini öngörür.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -293,10 +370,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/uzmanlardan-super-el-nino-uyarisi-yerini-la-ninaya-birakabilir-964843.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Küresel iklim değişikliklerinin bölgesel hava durumunu etkisini öngörür.",
+      "bias_score": 3
     },
     {
-      "id": "dunya_6",
+      "id": "dunya_19",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "İsviçre katı silah ihracatı kurallarını gevşetme kararı aldı",
@@ -308,9 +388,6 @@
       "owner": "Kamu",
       "summary": "İsviçre, katı silah ihracatı kurallarını gevşeterek 36 Batılı ülkeye satışa izin veren bir reformu referandumla kabul ettirdi; ancak bu karar ülkenin tarafsızlık ilkesine zarar verebilir.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Silah ihracatı uluslararası güvenlik ve diplomasi açısından kritik bir konudur.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -320,37 +397,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/isvicre-kati-silah-ihracati-kurallarini-gevsetme-karari-aldi-964841.html"
         ]
-      }
-    },
-    {
-      "id": "bilim_8",
-      "cat": "Bilim",
-      "catId": "bilim",
-      "title": "İspanya neden erken seçime gitti?",
-      "source": "BBC Türkçe",
-      "link": "https://www.bbc.com/turkce/articles/c6lywr2w8lrzo?at_medium=RSS&at_campaign=rss",
-      "nid": "09427c9148",
-      "pubDate": "2026-11-29T21:20:20+00:00",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/de07/live/36207e40-e9a9-11f1-a094-5fdc692f3e33.jpg",
-      "owner": "Uluslararası",
-      "summary": "İspanya'da erken genel seçim yapılacak; Sosyalist hükümetin devamı ya da aşırı sağcı Vox'un kilit parti olma ihtimali tartışılıyor.",
-      "score": 8,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-28T09:45:10+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.bbc.com/turkce/articles/c6lywr2w8lrzo?at_medium=RSS&at_campaign=rss"
-        ]
       },
       "tone": "nötr",
-      "why_important": "Seçim sonuçları ülkenin politik yönünü belirleyecek.",
+      "why_important": "Silah ihracatı uluslararası güvenlik ve diplomasi açısından kritik bir konudur.",
       "bias_score": 3
     },
     {
-      "id": "teknoloji_29",
+      "id": "teknoloji_36",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "New Balance'ta 3,7 milyon müşteri verisi sızdı",
@@ -374,33 +427,6 @@
       },
       "tone": "negatif",
       "why_important": "Müşteri verilerinin güvenliği risk altında.",
-      "bias_score": 3
-    },
-    {
-      "id": "teknoloji_6",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "Yapay zeka destekli dudak okuma teknolojisinde yeni bir rekor",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/yapay-zeka-destekli-dudak-okuma-teknolojisinde-yeni-bir-rekor--213540",
-      "nid": "0c8c2e8d54",
-      "pubDate": "2026-11-29T17:00:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/213540/1200x675yapay-zeka-destekli-dudak-okuma-teknolojisinde-yeni-bir-rekor.jpg",
-      "owner": "Özel",
-      "summary": "Koreli araştırmacılar, cümleyi bütün olarak analiz eden ve kelime hata oranını %19,4'e düşüren yeni bir yapay zeka dudak okuma sistemi geliştirdi.",
-      "score": 8,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:28:05+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.donanimhaber.com/yapay-zeka-destekli-dudak-okuma-teknolojisinde-yeni-bir-rekor--213540"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Teknoloji, işitme engelliler için iletişimde önemli bir ilerleme sunabilir.",
       "bias_score": 3
     },
     {
@@ -429,6 +455,33 @@
       "tone": "nötr",
       "why_important": "Yeni bir zehirli mantar türünün keşfi, halk sağlığı ve bilimsel araştırmalar için kritik öneme sahiptir.",
       "bias_score": 3
+    },
+    {
+      "id": "ekonomi_23",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Batı Şeria’daki saldırı davasında bir ilk: Askeri savcılıktan idam talebi",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/dunya/bati-seriadaki-saldiri-davasinda-bir-ilk-askeri-savciliktan-idam-talebi-haberi-934254",
+      "nid": "509b666db4",
+      "pubDate": "2026-11-30T07:02:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/bati-seriadaki-saldiri-davasinda-bir-ilk-askeri-savciliktan-idam-talebi-wyng_cover.gif",
+      "owner": "Özel",
+      "summary": "İsrail askeri savcılık, Batı Şeria'da gerçekleşen bir saldırı sonrası Filistinli Kadri Samara için zorunlu idam talep ediyor.",
+      "score": 8,
+      "tone": "negatif",
+      "why_important": "Bölgedeki hukuki ve insan hakları tartışmalarını etkiliyor.",
+      "bias_score": 4,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/dunya/bati-seriadaki-saldiri-davasinda-bir-ilk-askeri-savciliktan-idam-talebi-haberi-934254"
+        ]
+      }
     },
     {
       "id": "oyun_0",
@@ -535,36 +588,196 @@
       }
     },
     {
-      "id": "ekonomi_19",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Konkordatoda yeni dönem: AYM'den önemli karar!",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/ekonomi/konkordatoda-yeni-donem-aymden-onemli-karar-haberi-934218",
-      "nid": "3abb0a7ccc",
-      "pubDate": "2026-11-30T05:35:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/08/26/yeni-duzenleme-resmi-gazetede-konkordato-gider-avansi-tarifesi-degisti-ae8q_cover.jpg",
+      "id": "gundem_152",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "ESKİ MECLİS BAŞKANI DR. ERTUĞRUL HASİPOĞLU HAYATINI KAYBETTİ",
+      "source": "MHA Haber",
+      "link": "https://www.mhahaber.com/eski-meclis-baskani-dr-ertugrul-hasipoglu-hayatini-kaybetti",
+      "nid": "e15c5669f0",
+      "pubDate": "2026-11-30T07:07:48+00:00",
+      "image": "https://www.mhahaber.com/api/medya/file/mhayenisite-40-960x540.webp?v=1796022459218",
       "owner": "Özel",
-      "summary": "Anayasa Mahkemesi, konkordato sürecinde alınan tedbir kararlarına itirazı engelleyen düzenlemeyi iptal ederek, mülkiyet ve etkili başvuru haklarını koruma kararı aldı; karar 30 Ağustos 2027'de yürürlüğe girecek.",
+      "summary": "Eski KKTC Meclis Başkanı Dr. Ertuğrul Hasipoğlu vefat etti; uzun yıllar milletvekilliği ve Meclis başkanlığı yaptı.",
       "score": 7,
       "tone": "nötr",
-      "why_important": "Borçlu ve alacaklıların hak güvenliğini etkileyen önemli bir yasal değişikliktir.",
+      "why_important": "Kıbrıs siyasetindeki önemli bir figürün ölümü haber verildi.",
       "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:26+00:00",
+        "generated_at": "2026-11-30T07:15:31+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.ekonomim.com/ekonomi/konkordatoda-yeni-donem-aymden-onemli-karar-haberi-934218"
+          "https://www.mhahaber.com/eski-meclis-baskani-dr-ertugrul-hasipoglu-hayatini-kaybetti"
         ]
       }
     },
     {
-      "id": "gundem_4",
-      "cat": "Gündem",
-      "catId": "gundem",
+      "id": "ekonomi_24",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Borsa İstanbul haftayı artıda açtı",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/finans/haberler/borsa/borsa-istanbul-haftayi-artida-acti-haberi-934250",
+      "nid": "c9a88f3daf",
+      "pubDate": "2026-11-30T07:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/12/yabanci-yatirimci-borsa-istanbulda-yeniden-alima-dondu-1yuq_cover.jpg",
+      "other_sources": [
+        {
+          "source": "Anadolu Ajansı",
+          "link": "https://www.aa.com.tr/tr/ekonomi/borsa-gune-yukselisle-basladi/4142500",
+          "pubDate": "2026-11-30T06:59:37+00:00",
+          "title": "Borsa güne yükselişle başladı",
+          "owner": "Kamu"
+        },
+        {
+          "source": "Diken",
+          "link": "https://www.diken.com.tr/borsa-gune-nasil-basladi-30-kasim-2026/?utm_source=rss&utm_medium=rss&utm_campaign=borsa-gune-nasil-basladi-30-kasim-2026",
+          "pubDate": "2026-11-30T07:02:51+00:00",
+          "title": "Borsa güne nasıl başladı? – 30 Kasım 2026",
+          "owner": "Özel"
+        },
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/ekonomi/borsa-yeni-haftaya-1005483-puandan-basladi-964856.html",
+          "pubDate": "2026-11-30T07:03:00+00:00",
+          "title": "Borsa yeni haftaya 10.054,83 puandan başladı",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 4,
+      "event_title": "Borsa İstanbul açılışları",
+      "owner": "Özel",
+      "summary": "Borsa İstanbul BIST 100 endeksi haftanın ilk işlem gününde %0,71 yükseldi; yatırımcıların odağında ABD istihdam verileri ve yapay zeka sektörü gelişmeleri bulunuyor.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Piyasa hareketleri ekonomik görünüm hakkında ipuçları verir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:07+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/finans/haberler/borsa/borsa-istanbul-haftayi-artida-acti-haberi-934250"
+        ]
+      }
+    },
+    {
+      "id": "yasam_6",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "10 yaşında kemik kanserini yendi. Gökyüzüne balon bırakıldı, sevincine ortak oldular",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/saglik/galeri-10-yasinda-kemik-kanserini-yendi-gokyuzune-balon-birakildi-sevincine-ortak-oldular-1753242",
+      "nid": "66d0ccd7b8",
+      "pubDate": "2026-11-30T06:55:13+00:00",
+      "image": "https://images.ntv.com.tr/images/2-170224.jpg",
+      "owner": "Özel",
+      "summary": "Mersin'de 10 yaşındaki Aydın Yumlu, bir yıl süren tedavinin ardından osteosarkom kanserini yendi ve kutlama amacıyla gökyüzüne balon bırakıldı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Kanser tedavisi başarısı ve moral kaynağıdır.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/saglik/galeri-10-yasinda-kemik-kanserini-yendi-gokyuzune-balon-birakildi-sevincine-ortak-oldular-1753242"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_27",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Yüksek Yenileme Hızlı Oyun Laptopu Hangisi? Casper Excalibur G920",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/yuksek-yenileme-hizli-oyun-laptopu-hangisi-casper-excalibur-g920",
+      "nid": "f7693128dc",
+      "pubDate": "2026-11-30T06:52:21+00:00",
+      "image": "https://ares.shiftdelete.net/static/sdnweb-rehber/2026/11/casper-yuksek-yenileme-hizli-oyun-laptopu-hangisi-casper-excalibur-kapak-2411.webp",
+      "owner": "Özel",
+      "summary": "Casper Excalibur G920, 16 inç QHD ekranı ve 300 Hz yenileme hızıyla, Core i9‑14900HX ve RTX 5090 seçenekli bir oyun laptopu olarak tanıtıldı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Yüksek performanslı oyun laptopları piyasasındaki yeni seçenekleri gösteriyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:44+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/yuksek-yenileme-hizli-oyun-laptopu-hangisi-casper-excalibur-g920"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_28",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "İzmitli Hyundai IONIQ 3'e büyük ödül",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/hyundai-ioniq-3-topgear-yilin-kucuk-otomobili-izmit",
+      "nid": "8f83692e90",
+      "pubDate": "2026-11-30T06:48:00+00:00",
+      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/hyundai-ioniq-3-topgear-yilin-kucuk-otomobili-kapak-3011.webp",
+      "owner": "Özel",
+      "summary": "Hyundai IONIQ 3, TopGear dergisi tarafından 2027 Yılın Küçük Otomobili ödülüne layık görüldü ve Türkiye'de üretilen tamamen elektrikli bir model olarak tanıtıldı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Elektrikli araçların yerli üretim başarısı sektörel gelişmeyi gösterir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:56+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/hyundai-ioniq-3-topgear-yilin-kucuk-otomobili-izmit"
+        ]
+      }
+    },
+    {
+      "id": "dunya_11",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Altın haftaya yükselişle başladı",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/ekonomi/altin-haftaya-yukselisle-basladi-964849.html",
+      "nid": "ab1aa5d7a3",
+      "pubDate": "2026-11-30T06:25:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2266000/altin-kuyumcu-a-2266789.jpg",
+      "owner": "Kamu",
+      "summary": "Gram altın, haftanın ilk işlem gününde yüzde 2,67 artışla 5.964 TL'den 5.990 TL'ye yükseldi; çeyrek altın ve cumhuriyet altını da benzer artışlar gösterdi. Altının ons fiyatı da yüzde 0,5 artışla 3.671 dolar seviyesine ulaştı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Altın fiyatlarındaki hareketler yatırımcıların risk iştahını ve enflasyon beklentilerini yansıtıyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:17:08+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/ekonomi/altin-haftaya-yukselisle-basladi-964849.html"
+        ]
+      }
+    },
+    {
+      "id": "dunya_15",
+      "cat": "Dünya",
+      "catId": "dunya",
       "title": "Avrupa ilk insanlı uzay programı için tarihi kararın eşiğinde",
       "source": "TRT Haber",
       "link": "https://www.trthaber.com/haber/dunya/avrupa-ilk-insanli-uzay-programi-icin-tarihi-kararin-esiginde-964845.html",
@@ -574,9 +787,6 @@
       "owner": "Kamu",
       "summary": "Avrupa, 10 milyar euro maliyetli ilk insanlı uzay programına onay vermek üzere karar toplantısı yapacak ve ABD bağımlılığını azaltmayı hedefliyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Avrupa'nın uzay bağımsızlığı ve teknolojik rekabet gücünü artırma potansiyeli taşıyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -586,64 +796,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/avrupa-ilk-insanli-uzay-programi-icin-tarihi-kararin-esiginde-964845.html"
         ]
-      }
-    },
-    {
-      "id": "ekonomi_18",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Asgari ücret maratonu başlıyor",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/ekonomi/asgari-ucret-maratonu-basliyor-haberi-934220",
-      "nid": "a52e636635",
-      "pubDate": "2026-11-30T05:42:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/28/asgari-ucret-icin-geri-sayim-basladi-euxj_cover.jpg",
-      "owner": "Özel",
-      "summary": "Hükümet, işçi ve işveren temsilcileriyle aralık ayında asgari ücret artışı için müzakerelere başlayacak, 2027'de geçerli olacak yeni ücret belirlenecek.",
-      "score": 7,
+      },
       "tone": "nötr",
-      "why_important": "Asgari ücret değişikliği milyonlarca çalışanı doğrudan etkiler.",
-      "bias_score": 2,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:14+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.ekonomim.com/ekonomi/asgari-ucret-maratonu-basliyor-haberi-934220"
-        ]
-      }
+      "why_important": "Avrupa'nın uzay bağımsızlığı ve teknolojik rekabet gücünü artırma potansiyeli taşıyor.",
+      "bias_score": 2
     },
     {
-      "id": "ekonomi_2",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Petrolde arz fazlası fiyatları baskılıyor",
-      "source": "Bloomberg HT",
-      "link": "https://www.bloomberght.com/petrolde-arz-fazlasi-fiyatlari-baskiliyor-3796018",
-      "nid": "ad477d4256",
-      "pubDate": "2026-11-30T05:28:50+00:00",
-      "image": "https://geoim.bloomberght.com/l/2026/11/30/ver1796016552/3796018/jpg/1280x720",
-      "owner": "Özel",
-      "summary": "Orta Doğu ihracatındaki artış ve Rusya'dan yüksek hacimli akışlar, küresel petrol piyasasında arz fazlası beklentisini güçlendiriyor; bu durum Brent'in Ocak vadeli fiyatını %20 düşürerek varil başına 96 dolar, WTI'yi ise 84 dolara çekti.",
-      "score": 7,
-      "tone": "nötr",
-      "why_important": "Petrol fiyatlarındaki düşüş enerji maliyetlerini ve enflasyonu etkileyebilir.",
-      "bias_score": 2,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:50+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.bloomberght.com/petrolde-arz-fazlasi-fiyatlari-baskiliyor-3796018"
-        ]
-      }
-    },
-    {
-      "id": "teknoloji_26",
+      "id": "teknoloji_33",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Antigravity kullananlara Google hesap yasağı",
@@ -651,13 +810,10 @@
       "link": "https://shiftdelete.net/google-antigravity-hesap-kapatma-gmail-drive",
       "nid": "c5c4dafb8f",
       "pubDate": "2026-11-30T04:23:41+00:00",
-      "image": "https://ares.shiftdelete.net/static/sdnweb-rehber/2026/11/google-gemini-kapak-1711.webp",
+      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/google-antigravity-logo-kapak-3011.webp",
       "owner": "Özel",
       "summary": "Google, üçüncü taraf kodlama araçlarıyla Antigravity özelliğini kullanan geliştiricilerin hesaplarını kapatıyor. Bu durum, ilgili araçları kullanan yazılımcıların hizmetlerine erişimini engelliyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Geliştiricilerin çalışma ortamını ve erişilebilirliği etkiliyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -667,60 +823,9 @@
         "source_urls": [
           "https://shiftdelete.net/google-antigravity-hesap-kapatma-gmail-drive"
         ]
-      }
-    },
-    {
-      "id": "ekonomi_32",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Hamas'tan Gazze'de ateşkes açıklaması: Anlaşmadan çekilebiliriz",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/hamastan-gazzede-ateskes-aciklamasi-anlasmadan-cekilebiliriz-haberi-934206",
-      "nid": "533ade1d51",
-      "pubDate": "2026-11-29T22:11:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2025/01/17/hamastan-aciklama-israilin-engelleri-arabulucularin-cabalariyla-ortadan-kalkti-1ljw_cover.jpg",
-      "owner": "Özel",
-      "summary": "Hamas Siyasi Büro Üyesi Musa Ebu Merzuk, İsrail'in Gazze'deki ateşkes anlaşmasını ihlal ettiğini söyleyerek, anlaşmadan çekilme seçeneğinin değerlendirildiğini belirtti.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:47:22+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.ekonomim.com/dunya/hamastan-gazzede-ateskes-aciklamasi-anlasmadan-cekilebiliriz-haberi-934206"
-        ]
       },
       "tone": "nötr",
-      "why_important": "Bölgedeki barış sürecinin geleceği etkilenebilir.",
-      "bias_score": 2
-    },
-    {
-      "id": "bilim_5",
-      "cat": "Bilim",
-      "catId": "bilim",
-      "title": "İspanya seçimleri: Aşırı sağdaki VOX neyi savunuyor?",
-      "source": "BBC Türkçe",
-      "link": "https://www.bbc.com/turkce/articles/c6gm3xv9vlxno?at_medium=RSS&at_campaign=rss",
-      "nid": "7ccd687ee8",
-      "pubDate": "2026-11-29T20:55:28+00:00",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/ffdc/live/60380830-ec36-11f1-a094-5fdc692f3e33.png",
-      "owner": "Uluslararası",
-      "summary": "İspanya seçimlerinde Halk Partisi lideri Alberto Nunez Feijoo ve VOX lideri Santiago Abascal ilk sonuçlarda öne çıktı; Feijoo başbakan adaylığına en yakın konumda.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:48:10+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.bbc.com/turkce/articles/c6gm3xv9vlxno?at_medium=RSS&at_campaign=rss"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Seçim sonuçları ülkenin gelecekteki politik yönünü belirleyecek.",
+      "why_important": "Geliştiricilerin çalışma ortamını ve erişilebilirliği etkiliyor.",
       "bias_score": 2
     },
     {
@@ -778,61 +883,7 @@
       "bias_score": 2
     },
     {
-      "id": "teknoloji_5",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "RTX 5050, 5060 ve 5070 laptop karşılaştırması: Hangisi size uygun?",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/rtx-5050-5060-ve-5070-laptop-karsilastirmasi-ve-onerileri--213421",
-      "nid": "9995852bac",
-      "pubDate": "2026-11-29T17:30:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/213421/1200x675rtx-5050-5060-ve-5070-laptop-karsilastirmasi-ve-onerileri.jpg",
-      "owner": "Özel",
-      "summary": "Nvidia RTX 5050, 5060 ve 5070 laptop GPU'ları farklı fiyat ve performans seviyelerinde 1080p'den QHD'ye kadar oyun deneyimi sunuyor; seçim yaparken kartın TGP ve soğutma kapasitesi de göz önünde bulundurulmalı.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:27:53+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.donanimhaber.com/rtx-5050-5060-ve-5070-laptop-karsilastirmasi-ve-onerileri--213421"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Kullanıcıların bütçelerine uygun laptop GPU'su seçmesine yardımcı olur.",
-      "bias_score": 2
-    },
-    {
-      "id": "teknoloji_7",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "All-in-One bilgisayarda MIL-STD-810H testi neyi kanıtlıyor?",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/all-in-one-bilgisayarda-mil-std-810h-testi-neyi-kanitliyor--213541",
-      "nid": "2bfbda9b81",
-      "pubDate": "2026-11-29T16:45:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/213541/1200x675all-in-one-bilgisayarda-mil-std-810h-testi-neyi-kanitliyor.jpg",
-      "owner": "Özel",
-      "summary": "Casper Nirvana All-in-One bilgisayarlar, -20 ile +60°C arasındaki sıcaklık ve yoğun toz testlerinden geçerek kasa bütünlüğü, port ve kamera gibi bileşenlerin sorunsuz çalıştığını gösterdi.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:28:17+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.donanimhaber.com/all-in-one-bilgisayarda-mil-std-810h-testi-neyi-kanitliyor--213541"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Cihazların zorlu ortamlarda dayanıklılığı iş yerlerinde güvenilirlik sağlar.",
-      "bias_score": 2
-    },
-    {
-      "id": "yasam_6",
+      "id": "yasam_7",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Aşıda dünya çapında ses getirmişlerdi: Yeni hedefleri kanser",
@@ -859,15 +910,67 @@
       "bias_score": 2
     },
     {
+      "id": "ekonomi_22",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Starlink'in İran operasyonlarında kullanıldığı iddiasına yalanlama",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/dunya/starlinkin-iran-operasyonlarinda-kullanildigi-iddiasina-yalanlama-haberi-934255",
+      "nid": "622b04b08f",
+      "pubDate": "2026-11-30T07:04:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/starlinkin-iran-operasyonlarinda-kullanildigi-iddiasina-yalanlama-mmoe_cover.jpg",
+      "owner": "Özel",
+      "summary": "SpaceX, İran’ın askeri operasyonlarında Starlink kullandığı iddialarını reddederek, böyle bir kanıt bulunmadığını açıkladı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "İddialar uluslararası teknoloji ve güvenlik algısını etkileyebilir.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:43+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/dunya/starlinkin-iran-operasyonlarinda-kullanildigi-iddiasina-yalanlama-haberi-934255"
+        ]
+      }
+    },
+    {
       "id": "bilim_3",
       "cat": "Bilim",
       "catId": "bilim",
-      "title": "İspanya'da Halk Partisi lideri Alberto Nunez Feijoo seçim zaferini ilan etti",
+      "title": "İspanya seçimlerini sağ partiler kazandı, Başbakan Sanchez yenilgiyi kabul etti",
       "source": "BBC Türkçe",
       "link": "https://www.bbc.com/turkce/articles/cmy5x0zx0ezvo?at_medium=RSS&at_campaign=rss",
       "nid": "5d3c4f3c16",
-      "pubDate": "2026-11-29T23:03:35+00:00",
+      "pubDate": "2026-11-30T06:19:38+00:00",
       "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/23db/live/6b57bb80-ebd1-11f1-b921-a7cc20e8a9fa.jpg",
+      "other_sources": [
+        {
+          "source": "BBC Türkçe",
+          "link": "https://www.bbc.com/turkce/articles/cklye8l1nypno?at_medium=RSS&at_campaign=rss",
+          "pubDate": "2026-11-29T19:31:37+00:00",
+          "title": "Beynimiz aynı anda birden çok işi yapmaya 'uygun değil'",
+          "owner": "Uluslararası"
+        },
+        {
+          "source": "BBC Türkçe",
+          "link": "https://www.bbc.com/turkce/articles/c6gm3xv9vlxno?at_medium=RSS&at_campaign=rss",
+          "pubDate": "2026-11-29T20:55:28+00:00",
+          "title": "İspanya seçimleri: Aşırı sağdaki VOX neyi savunuyor?",
+          "owner": "Uluslararası"
+        },
+        {
+          "source": "BBC Türkçe",
+          "link": "https://www.bbc.com/turkce/articles/c6lywr2w8lrzo?at_medium=RSS&at_campaign=rss",
+          "pubDate": "2026-11-29T21:20:20+00:00",
+          "title": "İspanya neden erken seçime gitti?",
+          "owner": "Uluslararası"
+        }
+      ],
+      "event_count": 4,
+      "event_title": "İspanya seçimleri",
       "owner": "Uluslararası",
       "summary": "İspanya'da erken genel seçimde sandıklar açıldı; Başbakan Pedro Sanchez, konut yasası tartışması sonrası seçim tarihini öne çekti ve PSOE ile PP arasında yoğun bir rekabet bekleniyor.",
       "score": 7,
@@ -883,60 +986,6 @@
       },
       "tone": "nötr",
       "why_important": "Ülkenin siyasi yönelimini ve olası koalisyon dinamiklerini etkiler.",
-      "bias_score": 3
-    },
-    {
-      "id": "ekonomi_31",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Borsada 19 şirkete dahilde işleme izni: Ülker, Astor ve Aselsan ilk üçte",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/ekonomi/borsada-19-sirkete-dahilde-isleme-izni-ulker-astor-ve-aselsan-ilk-ucte-haberi-934207",
-      "nid": "6c793e936d",
-      "pubDate": "2026-11-29T22:42:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/borsada-19-sirkete-dahilde-isleme-izni-ulker-astor-ve-aselsan-ilk-ucte-ggol_cover.jpg",
-      "owner": "Özel",
-      "summary": "Ticaret Bakanlığı'nın ekim ayında düzenlediği dahilde işleme izin belgeleri Resmi Gazete'de yayımlandı; Borsa İstanbul'da işlem gören 19 şirket için 23 belge kapsamında yaklaşık 421 milyon dolar ihracat öngörülüyor.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:47:10+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.ekonomim.com/ekonomi/borsada-19-sirkete-dahilde-isleme-izni-ulker-astor-ve-aselsan-ilk-ucte-haberi-934207"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "İhracat izinleri dış ticaret hacmini artırabilir.",
-      "bias_score": 3
-    },
-    {
-      "id": "dunya_20",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Yunanistan, FIBA 2027 Dünya Kupası'na katılamayacak",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/dunya/yunanistan-fiba-2027-dunya-kupasina-katilamayacak-964826.html",
-      "nid": "11303ac8d4",
-      "pubDate": "2026-11-29T22:06:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1482000/basketbol-1483820.jpg",
-      "owner": "Kamu",
-      "summary": "Yunanistan, eleme maçlarını kaybettiği ve kalan iki karşılaşmayı kazanmasına rağmen 2027 FIBA Dünya Kupası'na katılamıyor.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:47:34+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.trthaber.com/haber/dunya/yunanistan-fiba-2027-dunya-kupasina-katilamayacak-964826.html"
-        ]
-      },
-      "tone": "negatif",
-      "why_important": "Ülkenin basketbol tarihindeki ilk dışlanma olayı.",
       "bias_score": 3
     },
     {
@@ -967,29 +1016,67 @@
       "bias_score": 3
     },
     {
-      "id": "gundem_145",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "İstanbul’da yağış! Araç kuyrukları oluştu, işte trafikte son durum",
-      "source": "Hürriyet",
-      "link": "https://www.hurriyet.com.tr/gundem/istanbulda-yagis-arac-kuyruklari-olustu-iste-trafikte-son-durum-43395634",
-      "nid": "cddfa8a1b7",
-      "pubDate": "2026-11-30T05:12:54+00:00",
-      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b0d059e91770ee9b57de69e.jpg",
+      "id": "ekonomi_0",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "İran'dan veri merkezlerine saldırı uyarısı",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/iran-dan-veri-merkezlerine-saldiri-uyarisi-3796033",
+      "nid": "9af6285205",
+      "pubDate": "2026-11-30T07:01:04+00:00",
+      "image": "https://geoim.bloomberght.com/l/2026/11/30/ver1796022134/3796033/jpg/1280x720",
       "owner": "Özel",
-      "summary": "Meteoroloji Genel Müdürlüğü, İstanbul'da saat 70‑90 km/s rüzgar ve yağış uyarısı yaptı; kötü hava koşulları nedeniyle bazı vapur seferleri iptal edildi ve trafik yoğunluğu yaşandı.",
+      "summary": "İran yetkilisi Rızai, ABD'nin olası bir saldırısı durumunda ABD'ye ait veri merkezlerine ve ekonomik hedeflere karşılık vereceklerini duyurdu.",
+      "score": 7,
+      "tone": "negatif",
+      "why_important": "ABD-İran geriliminin küresel ekonomik etkileri olabilir.",
+      "bias_score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bloomberght.com/iran-dan-veri-merkezlerine-saldiri-uyarisi-3796033"
+        ]
+      }
+    },
+    {
+      "id": "dunya_12",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Kırklareli'nde fabrikada patlama",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/turkiye/kirklarelinde-fabrikada-patlama-964848.html",
+      "nid": "2bb12d524d",
+      "pubDate": "2026-11-30T06:29:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/fabrika-patlama-aa-2507206.jpg",
+      "other_sources": [
+        {
+          "source": "Diken",
+          "link": "https://www.diken.com.tr/kirklarelindeki-mama-fabrikasinda-patlama-yedi-yarali/?utm_source=rss&utm_medium=rss&utm_campaign=kirklarelindeki-mama-fabrikasinda-patlama-yedi-yarali",
+          "pubDate": "2026-11-30T06:58:06+00:00",
+          "title": "Kırklareli'ndeki mama fabrikasında patlama: Yedi yaralı",
+          "owner": "Özel"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "Kırklareli fabrikada patlama",
+      "owner": "Kamu",
+      "summary": "Kırklareli Organize Sanayi Bölgesi'nde hayvan maması üreten bir fabrikada nedeni belirlenemeyen patlama meydana geldi, yangın söndürüldü ve 7 işçi yaralandı.",
       "score": 6,
       "tone": "nötr",
-      "why_important": "Şehir içi ulaşım ve güvenlik açısından önemli bir hava olayı.",
+      "why_important": "Endüstriyel kazalar çalışan güvenliği ve çevre riskleri hakkında uyarı niteliğindedir.",
       "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:50+00:00",
+        "generated_at": "2026-11-30T07:16:56+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.hurriyet.com.tr/gundem/istanbulda-yagis-arac-kuyruklari-olustu-iste-trafikte-son-durum-43395634"
+          "https://www.trthaber.com/haber/turkiye/kirklarelinde-fabrikada-patlama-964848.html"
         ]
       }
     },
@@ -1048,36 +1135,171 @@
       "bias_score": 1
     },
     {
-      "id": "gundem_52",
+      "id": "gundem_81",
       "cat": "Gündem",
       "catId": "gundem",
-      "title": "Al-Nassr'ın Fransız futbolcusu Kingsley Coman Müslüman oldu",
-      "source": "Anadolu Ajansı",
-      "link": "https://www.aa.com.tr/tr/spor/al-nassrin-fransiz-futbolcusu-kingsley-coman-musluman-oldu/4142450",
-      "nid": "7f4b7fba1e",
-      "pubDate": "2026-11-30T05:51:16+00:00",
-      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_bfd7840e68d5dce34c5099014062e5cd.jpg",
-      "owner": "Kamu",
-      "summary": "Al-Nassr futbolcusu Kingsley Coman, Riyad'da bir camide kelime-i şehadet getirerek İslam dinine girdi.",
+      "title": "Emlak vergisi: Zamsız ödeme için son gün",
+      "source": "Diken",
+      "link": "https://www.diken.com.tr/emlak-vergisi-zamsiz-odeme-icin-son-gun/?utm_source=rss&utm_medium=rss&utm_campaign=emlak-vergisi-zamsiz-odeme-icin-son-gun",
+      "nid": "74a20ccf32",
+      "pubDate": "2026-11-30T07:04:19+00:00",
+      "image": "https://www.diken.com.tr/wp-content/uploads/2025/11/12-11-2025-emlak-vergisi-aa-jpg.jpg",
+      "owner": "Özel",
+      "summary": "Emlak vergisinin ikinci taksit ödemesi 30 Kasım’da son gün; zamanında ödeyenler zamdan muaf, gecikenlere aylık %3,2 gecikme zammı uygulanıyor.",
       "score": 6,
       "tone": "nötr",
-      "why_important": "Ünlü bir sporcunun din değişikliği kamuoyunda ilgi çekiyor.",
+      "why_important": "Vergi gecikme zammı bireylerin mali yükünü artırabilir.",
       "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:02+00:00",
+        "generated_at": "2026-11-30T07:15:43+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.aa.com.tr/tr/spor/al-nassrin-fransiz-futbolcusu-kingsley-coman-musluman-oldu/4142450"
+          "https://www.diken.com.tr/emlak-vergisi-zamsiz-odeme-icin-son-gun/?utm_source=rss&utm_medium=rss&utm_campaign=emlak-vergisi-zamsiz-odeme-icin-son-gun"
         ]
       }
     },
     {
-      "id": "gundem_3",
-      "cat": "Gündem",
-      "catId": "gundem",
+      "id": "teknoloji_25",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "WhatsApp bu iPhone'larda artık çalışmayacak",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/whatsapp-ios-15-5-destek-sona-erdi",
+      "nid": "c701cf7049",
+      "pubDate": "2026-11-30T07:02:00+00:00",
+      "image": "https://ares.shiftdelete.net/2026/08/whatsappta-mesaj-aramak-kolaylasiyor-yeni-ios-ozelligi-yolda.webp",
+      "owner": "Özel",
+      "summary": "WhatsApp, iOS 15.5 ve altındaki iPhone modellerinde hizmet vermeyi kalıcı olarak durdurdu.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Kullanıcıların uygulamayı güncelleme zorunluluğu ortaya çıktı.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/whatsapp-ios-15-5-destek-sona-erdi"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_8",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Güncel altın fiyatları: 30 Kasım 2026 Pazartesi gram ve çeyrek altın ne kadar oldu?",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/guncel-altin-fiyatlari-30-kasim-2026-pazartesi-gram-ve-ceyrek-altin-ne-kadar-oldu-pkh1-3796030",
+      "nid": "8256996491",
+      "pubDate": "2026-11-30T07:00:01+00:00",
+      "image": null,
+      "owner": "Özel",
+      "summary": "30 Kasım 2026'da gram altın 5.975,98 TL, çeyrek altın 9.770,73 TL olarak işlem gördü; ons fiyatı 3.657 dolar ve bir önceki güne göre hafif artış kaydetti.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Altın fiyatlarındaki değişim yatırım kararlarını etkileyebilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:07+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bloomberght.com/guncel-altin-fiyatlari-30-kasim-2026-pazartesi-gram-ve-ceyrek-altin-ne-kadar-oldu-pkh1-3796030"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_56",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Lovable ve Replit'in rakibi yapay zeka girişimi Rocket kapanıyor",
+      "source": "Webrazzi",
+      "link": "https://webrazzi.com/2026/11/30/lovable-ve-replit-in-rakibi-yapay-zeka-girisimi-rocket-kapaniyor/",
+      "nid": "f705164312",
+      "pubDate": "2026-11-30T07:00:00+00:00",
+      "image": "https://cdn.webrazzi.com/uploads/2026/11/rocket-kapak-yeni-712.png",
+      "owner": "Özel",
+      "summary": "Hindistan merkezli yapay zeka geliştirme platformu Rocket, kurucu ortak ve CEO'nun sağlık sorunları ve iptal edilen yatırım turu nedeniyle 31 Aralık 2026'da hizmetlerini sonlandıracağını duyurdu.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Yatırım ve sağlık faktörlerinin bir teknoloji girişiminin kapanmasına yol açması sektörel riskleri gösterir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:19+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://webrazzi.com/2026/11/30/lovable-ve-replit-in-rakibi-yapay-zeka-girisimi-rocket-kapaniyor/"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_26",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "RuneScape veri ihlalini doğruladı: Şifrenizi değiştirin",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/runescape-veri-ihlali-jagex-sifre-degistirin",
+      "nid": "e3eeaf67f2",
+      "pubDate": "2026-11-30T06:52:38+00:00",
+      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/runescape-veri-ihlali-jagex-kapak-3011.webp",
+      "owner": "Özel",
+      "summary": "Jagex, RuneScape oyununda bir veri ihlali olduğunu doğruladı ve oyunculara şifrelerini değiştirmeleri talimatını verdi.",
+      "score": 6,
+      "tone": "negatif",
+      "why_important": "Hesap güvenliği için acil önlem alınmalı.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/runescape-veri-ihlali-jagex-sifre-degistirin"
+        ]
+      }
+    },
+    {
+      "id": "dunya_8",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Küresel piyasalar haftaya pozitif başladı",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/ekonomi/kuresel-piyasalar-haftaya-pozitif-basladi-964852.html",
+      "nid": "12f6ed9ad7",
+      "pubDate": "2026-11-30T06:49:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1984000/ekonomi-1984115.jpg",
+      "owner": "Kamu",
+      "summary": "Küresel piyasalarda, Nvidia'daki yönetim sorunları ve Fed'in olası faiz artışları sonrası teknoloji hisseleri öncülüğünde bir toparlanma gözlemleniyor.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Finansal risk iştahının yeniden artması yatırım kararlarını etkileyebilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:44+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/ekonomi/kuresel-piyasalar-haftaya-pozitif-basladi-964852.html"
+        ]
+      }
+    },
+    {
+      "id": "dunya_14",
+      "cat": "Dünya",
+      "catId": "dunya",
       "title": "Sinemaya adanmış bir ömür: Ahmet Uluçay",
       "source": "TRT Haber",
       "link": "https://www.trthaber.com/haber/kultur-sanat/sinemaya-adanmis-bir-omur-ahmet-ulucay-964846.html",
@@ -1087,9 +1309,6 @@
       "owner": "Kamu",
       "summary": "Ahmet Uluçay, Kütahya'nın Tepecik köyünde çocuklukta sinemayla tanışıp, 12 yaşında kendi sinema makinesini yaparak köy sinema grubu kurmuş ve profesyonel eğitim almadan film üretmeye devam etmiştir.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Yerel girişimcilerin kültür üretimine katkısını gösterir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1099,10 +1318,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/kultur-sanat/sinemaya-adanmis-bir-omur-ahmet-ulucay-964846.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yerel girişimcilerin kültür üretimine katkısını gösterir.",
+      "bias_score": 2
     },
     {
-      "id": "dunya_5",
+      "id": "dunya_18",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Adana'da kaçak tütün üretimi yapılan 2 fabrikaya operasyon",
@@ -1114,9 +1336,6 @@
       "owner": "Kamu",
       "summary": "Adana'da kaçak tütün ve tütün mamulleri üretimi yapan iki fabrikaya Gümrükler Muhafaza Genel Müdürlüğü ekipleri operasyon düzenledi ve çok sayıda makine, filtre ve bandrolsüz makaron ele geçirildi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Kaçak tütün üretimi vergileri ve kamu sağlığını etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1126,10 +1345,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/ekonomi/adanada-kacak-tutun-uretimi-yapilan-2-fabrikaya-operasyon-964842.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kaçak tütün üretimi vergileri ve kamu sağlığını etkiler.",
+      "bias_score": 2
     },
     {
-      "id": "dunya_7",
+      "id": "dunya_20",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Deniz ulaşımına fırtına engeli",
@@ -1141,9 +1363,6 @@
       "owner": "Kamu",
       "summary": "Şiddetli yağış ve rüzgar nedeniyle İstanbul ve Bursa'daki deniz otobüsü ve vapur seferlerinin bir kısmı iptal edildi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Ulaşım kesintileri günlük seyahat planlarını etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1153,37 +1372,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/deniz-ulasimina-firtina-engeli-964840.html"
         ]
-      }
-    },
-    {
-      "id": "ekonomi_30",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "10 üniversite personel alımı yapacak: Başvuru tarihleri ve şartlar belli oldu",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/egitim/10-universite-personel-alimi-yapacak-basvuru-tarihleri-ve-sartlar-belli-oldu-haberi-934208",
-      "nid": "5b01da2fad",
-      "pubDate": "2026-11-29T22:48:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/10-universite-personel-alimi-yapacak-basvuru-tarihleri-ve-sartlar-belli-oldu-hglj_cover.jpg",
-      "owner": "Özel",
-      "summary": "Resmî Gazete'de yayımlanan ilanlarla 10 üniversite, profesör, doçent, doktor öğretim üyesi, öğretim görevlisi ve araştırma görevlisi kadrolarına personel alacak.",
-      "score": 6,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:47:10+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.ekonomim.com/egitim/10-universite-personel-alimi-yapacak-basvuru-tarihleri-ve-sartlar-belli-oldu-haberi-934208"
-        ]
       },
       "tone": "nötr",
-      "why_important": "Üniversite istihdamı akademik kadroların yenilenmesini etkiler.",
+      "why_important": "Ulaşım kesintileri günlük seyahat planlarını etkileyebilir.",
       "bias_score": 2
     },
     {
-      "id": "teknoloji_27",
+      "id": "teknoloji_34",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Xbox Elite Series 3 yine sızdırıldı",
@@ -1191,7 +1386,7 @@
       "link": "https://shiftdelete.net/xbox-elite-series-3-kumanda-sizinti-prototip",
       "nid": "7a96b07ea3",
       "pubDate": "2026-11-29T19:16:09+00:00",
-      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/xbox-elite-series-3-sizinti-kapak-2911.webp",
+      "image": "https://ares.shiftdelete.net/2026/05/Xbox-Elite-Series-3-Ender.webp",
       "owner": "Özel",
       "summary": "Reddit kullanıcısının sızdırdığı prototip, Xbox Elite Series 3 kontrol cihazının LED ekran, değiştirilebilir pil ve çıkarılabilir ön panel gibi yeni özellikler içerdiğini gösterdi.",
       "score": 6,
@@ -1210,7 +1405,7 @@
       "bias_score": 2
     },
     {
-      "id": "yasam_8",
+      "id": "yasam_9",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Eşarp Sadece Boyunda Değil",
@@ -1291,7 +1486,7 @@
       "bias_score": 2
     },
     {
-      "id": "yasam_9",
+      "id": "yasam_10",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Hoşgörünün Gücü Kendi Sınırlarımızı Koruyabilmekte",
@@ -1372,7 +1567,7 @@
       "bias_score": 2
     },
     {
-      "id": "dunya_3",
+      "id": "dunya_16",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Bakır fiyatlarının yükselmesiyle Japonya'da hırsızlar tapınakları soymaya başladı",
@@ -1384,9 +1579,6 @@
       "owner": "Kamu",
       "summary": "Bakır fiyatlarındaki artış, Japonya'da tapınak çatıları da dahil olmak üzere birçok yerde hırsızlık olaylarını tetikledi; bu ay bir Budist salonundan yaklaşık bin bakır panel çalındı.",
       "score": 6,
-      "tone": "negatif",
-      "why_important": "Kültürel mirasların korunması ve artan hırsızlık riski toplumu ilgilendiriyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1396,7 +1588,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/bakir-fiyatlarinin-yukselmesiyle-japonyada-hirsizlar-tapinaklari-soymaya-basladi-964844.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Kültürel mirasların korunması ve artan hırsızlık riski toplumu ilgilendiriyor.",
+      "bias_score": 3
     },
     {
       "id": "teknoloji_3",
@@ -1426,44 +1621,44 @@
       "bias_score": 3
     },
     {
-      "id": "ekonomi_33",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "İranlı Ali Yazdani, İsrailli tenisçiyle eşleşince maçtan çekildi",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/iranli-ali-yazdani-israilli-tenisciyle-eslesince-mactan-cekildi-haberi-934205",
-      "nid": "94a06da649",
-      "pubDate": "2026-11-29T22:06:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/iranli-ali-yazdani-israilli-tenisciyle-eslesince-mactan-cekildi-srx6_cover.jpg",
-      "owner": "Özel",
-      "summary": "İranlı tenisçi Ali Yazdani, Antalya'da düzenlenen ITF turnuvasında İsrailli rakibiyle karşılaşmak yerine maçtan çekildi.",
-      "score": 6,
+      "id": "gundem_53",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Ziraat Türkiye Kupası'nda 4. eleme turu yarın başlayacak",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/spor/ziraat-turkiye-kupasinda-4-eleme-turu-yarin-baslayacak/4142504",
+      "nid": "347666285e",
+      "pubDate": "2026-11-30T07:05:33+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_bf788379c79bb58153c06cca29a3c759.jpg",
+      "owner": "Kamu",
+      "summary": "Ziraat Türkiye Kupası'nın 4. eleme turu 54 takımın tek maç eleme usulüyle yarın başlayacak.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Turnuvanın ilerleyen aşamaları ve maç takvimi futbolseverler için önemli.",
+      "bias_score": 0,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:47:34+00:00",
+        "generated_at": "2026-11-30T07:15:31+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.ekonomim.com/dunya/iranli-ali-yazdani-israilli-tenisciyle-eslesince-mactan-cekildi-haberi-934205"
+          "https://www.aa.com.tr/tr/spor/ziraat-turkiye-kupasinda-4-eleme-turu-yarin-baslayacak/4142504"
         ]
-      },
-      "tone": "nötr",
-      "why_important": "Sporun politik etkileri gözler önüne serildi.",
-      "bias_score": 4
+      }
     },
     {
-      "id": "ekonomi_1",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Nvidia CEO'su Huang'ın zorlu Kongre sınavı",
-      "source": "Bloomberg HT",
-      "link": "https://www.bloomberght.com/nvidia-ceo-su-huang-in-zorlu-kongre-sinavi-3796019",
-      "nid": "633b6a5253",
-      "pubDate": "2026-11-30T05:41:22+00:00",
-      "image": "https://geoim.bloomberght.com/l/2026/11/30/ver1796017345/3796019/jpg/1280x720",
+      "id": "gundem_84",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Fon vurgunu: 14 gözaltı daha",
+      "source": "Diken",
+      "link": "https://www.diken.com.tr/fon-vurgunu-14-gozalti-daha/?utm_source=rss&utm_medium=rss&utm_campaign=fon-vurgunu-14-gozalti-daha",
+      "nid": "c897cc0769",
+      "pubDate": "2026-11-30T06:57:59+00:00",
+      "image": "https://www.diken.com.tr/wp-content/uploads/2026/11/2026-11-01-kredi-borc-para-kapak-aa.jpg",
       "owner": "Özel",
-      "summary": "Geçen hafta Nvidia çalışanlarının sıcak karşılamasıyla CEO’luk görevine geri dönen Jensen Huang’ı şimdi daha zorlu bir süreç bekliyor. Huang, Çin’e yönelik çip kaçakçılığı ve casusluk endişelerini araştıran ABD Kongresi üyelerinin karşısına çıkacak.",
+      "summary": "Fon vurgunu soruşturmasında 14 kişi daha gözaltına alındı. İstanbul başsavcılığının eylül ortasında patlak veren fon vurgunuyla ilgili soruşturması sürüyor.",
       "score": 5,
       "tone": "nötr",
       "why_important": "",
@@ -1472,93 +1667,84 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:14+00:00",
+        "generated_at": "2026-11-30T07:16:19+00:00",
         "method": "extractive-fallback (AI yanıt vermedi)",
         "source_urls": [
-          "https://www.bloomberght.com/nvidia-ceo-su-huang-in-zorlu-kongre-sinavi-3796019"
+          "https://www.diken.com.tr/fon-vurgunu-14-gozalti-daha/?utm_source=rss&utm_medium=rss&utm_campaign=fon-vurgunu-14-gozalti-daha"
         ]
       }
     },
     {
-      "id": "dunya_8",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Kamerun'da fil saldırısı: 1 turist hayatını kaybetti, 2 turist yaralandı",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/dunya/kamerunda-fil-saldirisi-1-turist-hayatini-kaybetti-2-turist-yaralandi-964838.html",
-      "nid": "4c47b5f642",
-      "pubDate": "2026-11-30T04:46:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1546000/fil-reu-1547047.jpg",
+      "id": "gundem_54",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Erzurum, Ardahan, Kars ve Ağrı'da kar yağışı etkili oldu",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/gundem/erzurum-ardahan-kars-ve-agrida-kar-yagisi-etkili-oldu/4142502",
+      "nid": "fe49a4bd90",
+      "pubDate": "2026-11-30T07:02:37+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_b7a9fc28c2752bcae99237a46daa1072.jpg",
       "owner": "Kamu",
-      "summary": "Kamerun'da turistlerin yürüyüşü fil saldırısıyla faciaya dönüştü. Mount Cameroon Milli Parkı'nın güneyinde, Bakingili köyü yakınlarında yürüyüş yapan 6 kişilik turist grubu, yaklaşık 15 filden oluşan bir sürüyle karşılaştı.",
+      "summary": "Erzurum, Ardahan, Kars ve Ağrı’da yoğun kar yağışı şehir merkezlerini beyaza bürüdü ve belediyeler temizlik çalışmaları başlattı.",
       "score": 5,
       "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:58:02+00:00",
-        "method": "extractive-fallback (AI yanıt vermedi)",
-        "source_urls": [
-          "https://www.trthaber.com/haber/dunya/kamerunda-fil-saldirisi-1-turist-hayatini-kaybetti-2-turist-yaralandi-964838.html"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_20",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "\"Dünyanın En İyi 100 Kadın Bilim İnsanı\": Dört Türk akademisyen listede",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/gundem/dunyanin-en-iyi-100-kadin-bilim-insani-dort-turk-akademisyen-listede-haberi-934219",
-      "nid": "73ab294f31",
-      "pubDate": "2026-11-30T05:30:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/dunyanin-en-iyi-100-kadin-bilim-insani-dort-turk-akademisyen-listede-fy6n_cover.jpg",
-      "owner": "Özel",
-      "summary": "AD Scientific Index'in 2027 listesinde dünyanın en iyi 100 kadın bilim insanı arasında dört Türk akademisyen yer aldı; Ankara Üniversitesi'nden Hatice Duran Yılmaz 10. sırada bulunuyor.",
-      "score": 5,
-      "tone": "pozitif",
-      "why_important": "Türk bilim insanlarının uluslararası alanda tanınması araştırma kapasitesini gösterir.",
+      "why_important": "Ağır kar, ulaşım ve günlük yaşamı kesintiye uğratabilir.",
       "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:38+00:00",
+        "generated_at": "2026-11-30T07:15:43+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.ekonomim.com/gundem/dunyanin-en-iyi-100-kadin-bilim-insani-dort-turk-akademisyen-listede-haberi-934219"
+          "https://www.aa.com.tr/tr/gundem/erzurum-ardahan-kars-ve-agrida-kar-yagisi-etkili-oldu/4142502"
         ]
       }
     },
     {
-      "id": "dunya_19",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Kırklarelinde eğitime bir günlük kar engeli",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/turkiye/kirklarelinde-egitime-bir-gunluk-kar-engeli-964827.html",
-      "nid": "41b3124379",
-      "pubDate": "2026-11-29T22:08:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1518000/egitime-kar-engeli-aa-1519565.jpg",
-      "owner": "Kamu",
-      "summary": "Kırklareli Valiliği, kar ve buzlanma nedeniyle 30 Kasım 2026'da eğitim-öğretime bir gün ara verileceğini ve engelli ile hamile personelin aynı gün izinli sayılacağını duyurdu.",
+      "id": "ekonomi_26",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "İşsizlik oranı ekim ayında geriledi",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/issizlik-orani-ekim-ayinda-geriledi-haberi-934253",
+      "nid": "e06fd7273c",
+      "pubDate": "2026-11-30T07:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/07/09/dunyanin-en-kalabalik-ulkeleri-aciklandi-turkiyenin-sirasi-belli-oldu-c8fl_cover.jpg",
+      "other_sources": [
+        {
+          "source": "Bloomberg HT",
+          "link": "https://www.bloomberght.com/issizlik-ekim-3796028",
+          "pubDate": "2026-11-30T06:53:42+00:00",
+          "title": "İşsizlikte ılımlı düşüş",
+          "owner": "Özel"
+        },
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/ekonomi/issizlik-rakamlari-aciklandi-964854.html",
+          "pubDate": "2026-11-30T07:00:00+00:00",
+          "title": "İşsizlik rakamları açıklandı",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 3,
+      "event_title": "İşsizlik verileri",
+      "owner": "Özel",
+      "summary": "Ekim ayında işsizlik oranı %0,1 düşerek %8,3 seviyesine geriledi.",
       "score": 5,
+      "tone": "nötr",
+      "why_important": "İstihdam verileri ekonomik sağlığın temel göstergelerindendir.",
+      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T23:47:22+00:00",
+        "generated_at": "2026-11-30T07:16:07+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.trthaber.com/haber/turkiye/kirklarelinde-egitime-bir-gunluk-kar-engeli-964827.html"
+          "https://www.ekonomim.com/ekonomi/issizlik-orani-ekim-ayinda-geriledi-haberi-934253"
         ]
-      },
-      "tone": "nötr",
-      "why_important": "Hava koşulları günlük yaşamı ve eğitim faaliyetlerini etkiliyor.",
-      "bias_score": 1
+      }
     },
     {
       "id": "teknoloji_2",
@@ -1588,7 +1774,7 @@
       "bias_score": 1
     },
     {
-      "id": "teknoloji_30",
+      "id": "teknoloji_37",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Samsung, Apple'ın indirim talebini reddetti",
@@ -1642,7 +1828,7 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_7",
+      "id": "yasam_8",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Bel ve boyun fıtığında kesisiz çözüm: Hastalar aynı gün evine dönebiliyor",
@@ -1723,397 +1909,17 @@
       "bias_score": 3
     },
     {
-      "id": "gundem_84",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Abdulkadir Selvi: Özgür Özel iktidara o kadar büyük bir hediye verdi ki…",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/abdulkadir-selvi-ozgur-ozel-iktidara-o-kadar-buyuk-bir-hediye-verdi-ki/?utm_source=rss&utm_medium=rss&utm_campaign=abdulkadir-selvi-ozgur-ozel-iktidara-o-kadar-buyuk-bir-hediye-verdi-ki",
-      "nid": "63fe326c44",
-      "pubDate": "2026-11-30T05:02:12+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "Özgür Özel'in cumhurbaşkanlığı adaylığıyla ilgili açıklamaları ve olası adaylık kararları siyasi tartışmalara konu oluyor.",
-      "score": 5,
-      "tone": "nötr",
-      "why_important": "Seçim sürecindeki belirsizlikler siyasi dinamikleri şekillendirir.",
-      "bias_score": 4,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:58:02+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.diken.com.tr/abdulkadir-selvi-ozgur-ozel-iktidara-o-kadar-buyuk-bir-hediye-verdi-ki/?utm_source=rss&utm_medium=rss&utm_campaign=abdulkadir-selvi-ozgur-ozel-iktidara-o-kadar-buyuk-bir-hediye-verdi-ki"
-        ]
-      }
-    },
-    {
-      "id": "gundem_83",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Trump'ın Sanchez sevinci: Kaybetmeyi hak etti",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/trumpin-sanchez-sevinci-kaybetmeyi-hak-etti/?utm_source=rss&utm_medium=rss&utm_campaign=trumpin-sanchez-sevinci-kaybetmeyi-hak-etti",
-      "nid": "c050e0528f",
-      "pubDate": "2026-11-30T05:18:29+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2026/10/2026-10-19-trump-aa-1.jpg",
-      "owner": "Özel",
-      "summary": "ABD Başkanı Trump, İspanya Başbakanı Sánchez'in erken seçimlerde kaybetmesinden memnuniyet duyduğunu ve bunu hak ettiğini belirtti.",
-      "score": 5,
-      "tone": "negatif",
-      "why_important": "Bu açıklama ABD-İspanya ilişkileri ve uluslararası politik gerilimleri yansıtıyor.",
-      "bias_score": 8,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:57:50+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.diken.com.tr/trumpin-sanchez-sevinci-kaybetmeyi-hak-etti/?utm_source=rss&utm_medium=rss&utm_campaign=trumpin-sanchez-sevinci-kaybetmeyi-hak-etti"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_21",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Petrol fiyatlarında beş ay sonra bir ilk: Aylık kayıp kapıda",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/sektorler/enerji/petrol-fiyatlarinda-bes-ay-sonra-bir-ilk-aylik-kayip-kapida-haberi-934217",
-      "nid": "63a4ea7179",
-      "pubDate": "2026-11-30T05:27:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/26/petrol-fiyatlarinda-4-haftalik-dusus-sona-erdi-brent-95-dolari-asti-vhwt_cover.jpg",
-      "owner": "Özel",
-      "summary": "Petrol fiyatları, Orta Doğu’da artan jeopolitik risklere karşın kasım ayını yaklaşık yüzde 20 oranında düşüşle kapatmaya hazırlanıyor. Bölgedeki petrol üreticilerinin ihracat faaliyetlerine kesintisiz devam etmesi, fiyatlar üzerindeki aşağı yönlü baskıyı artırıyor.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/sektorler/enerji/petrol-fiyatlarinda-bes-ay-sonra-bir-ilk-aylik-kayip-kapida-haberi-934217"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_22",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Altında üç aylık düşüş serisi sonrası kritik hafta: Yön ne olacak?",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/ekonomi/altinda-uc-aylik-dusus-serisi-sonrasi-kritik-hafta-yon-ne-olacak-haberi-934216",
-      "nid": "3a74b4e243",
-      "pubDate": "2026-11-30T05:10:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/11/altin-yatirimcisina-iki-farkli-senaryo-2027de-bu-seviyeler-gorulebilir-stus_cover.jpg",
-      "owner": "Özel",
-      "summary": "Altın fiyatları, üst üste üç ay süren değer kaybının ardından yeni haftaya yükselişle giriş yaptı. Fed’in faiz artırımı yapacağı yönündeki beklentiler güç kazanırken, piyasaların yakından takip ettiği iki önemli istihdam verisinin bu görünümü değiştirme ihtimali bulunuyor.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/ekonomi/altinda-uc-aylik-dusus-serisi-sonrasi-kritik-hafta-yon-ne-olacak-haberi-934216"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_3",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Çin'de resmi imalat göstergesinden negatif sinyaller",
-      "source": "Bloomberg HT",
-      "link": "https://www.bloomberght.com/cin-de-resmi-imalat-gostergesinden-negatif-sinyaller-3796017",
-      "nid": "12e9bcdbdb",
-      "pubDate": "2026-11-30T05:03:02+00:00",
-      "image": "https://geoim.bloomberght.com/l/2026/11/30/ver1796015039/3796017/jpg/1280x720",
-      "owner": "Özel",
-      "summary": "Çin'in fabrika faaliyetleri, fiyatların yeniden aşağı yönlü baskı altına girmesiyle birlikte art arda ikinci ayda da daralarak ekonomideki daha geniş kapsamlı yavaşlamanın kalıcı hale geldiğine yönelik verilere bir yenisini daha ekledi.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.bloomberght.com/cin-de-resmi-imalat-gostergesinden-negatif-sinyaller-3796017"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_23",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "İspanya'da Sánchez seçimi kaybetti: Sağ blok iktidara geliyor",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/ispanyada-sanchez-secimi-kaybetti-sag-blok-iktidara-geliyor-haberi-934215",
-      "nid": "d58daaff12",
-      "pubDate": "2026-11-30T05:01:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/ispanyada-sanchez-secimi-kaybetti-sag-blok-iktidara-geliyor-5v0c_cover.jpg",
-      "other_sources": [
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/dunya/ispanyollar-genel-secimlerde-tercihlerini-8-yil-sonra-sag-bloktan-yana-kullandi-964828.html",
-          "pubDate": "2026-11-29T22:17:00+00:00",
-          "title": "İspanyollar genel seçimlerde tercihlerini 8 yıl sonra sağ bloktan yana kullandı",
-          "owner": "Kamu"
-        }
-      ],
-      "event_count": 2,
-      "event_title": "Spain election outcomes",
-      "owner": "Özel",
-      "summary": "İspanya&#039;da Halk Partisi, 8 yıl aradan sonra yeniden iktidara dönmeye hazırlanıyor. Oyların yüzde 80&#039;i sayıldığında PP 133 milletvekili çıkarırken, aşırı sağcı Vox&#039;un sandalye sayısını 51&#039;e yükseltmesi iki partinin parlamentoda çoğunluğu elde etmesini sağladı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/dunya/ispanyada-sanchez-secimi-kaybetti-sag-blok-iktidara-geliyor-haberi-934215"
-        ]
-      }
-    },
-    {
-      "id": "gundem_85",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Murat Muratoğlu: Sorsan, kâğıt üstünde rezerv hâlâ dağ gibi…",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/murat-muratoglu-sorsan-kagit-ustunde-rezerv-hala-dag-gibi/?utm_source=rss&utm_medium=rss&utm_campaign=murat-muratoglu-sorsan-kagit-ustunde-rezerv-hala-dag-gibi",
-      "nid": "bd181546ef",
-      "pubDate": "2026-11-30T04:59:18+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "26 Kasım akşamı kısa bir duyuru geldi: Merkez Bankası haftalık repo işlemlerini kaldırıp günlük borç vermeye geçti. “Geçici” diyorlar.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.diken.com.tr/murat-muratoglu-sorsan-kagit-ustunde-rezerv-hala-dag-gibi/?utm_source=rss&utm_medium=rss&utm_campaign=murat-muratoglu-sorsan-kagit-ustunde-rezerv-hala-dag-gibi"
-        ]
-      }
-    },
-    {
-      "id": "gundem_86",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "İlay Aksoy: Binlerce cevapsız soru ve milyonun üstünde mağdur",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/ilay-aksoy-binlerce-cevapsiz-soru-ve-milyonun-ustunde-magdur/?utm_source=rss&utm_medium=rss&utm_campaign=ilay-aksoy-binlerce-cevapsiz-soru-ve-milyonun-ustunde-magdur",
-      "nid": "6714f4e57f",
-      "pubDate": "2026-11-30T04:55:18+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "Şimdi ortada iddia edildiği gibi bu kadar dev örgüt var ise ve çok açık bir şeklide kendisine yönelik “suç işlemek amacıyla kurulan örgüte üye olma” suçlamasıyla hapis cevazı alan Fatma Betül Sayan Kaya neden ev hapsine çıkartıldı?",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.diken.com.tr/ilay-aksoy-binlerce-cevapsiz-soru-ve-milyonun-ustunde-magdur/?utm_source=rss&utm_medium=rss&utm_campaign=ilay-aksoy-binlerce-cevapsiz-soru-ve-milyonun-ustunde-magdur"
-        ]
-      }
-    },
-    {
-      "id": "gundem_87",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Engin Solakoğlu: Bu garabetin sorumluluğu sadece UEFA'ya ait değil",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/engin-solakoglu-bu-garabetin-sorumlulugu-sadece-uefaya-ait-degil/?utm_source=rss&utm_medium=rss&utm_campaign=engin-solakoglu-bu-garabetin-sorumlulugu-sadece-uefaya-ait-degil",
-      "nid": "9f18c9ba36",
-      "pubDate": "2026-11-30T04:54:56+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "Aynı UEFA Rusya’yı, Ukrayna savaşı sebebiyle bir kalemde devre dışı bırakabildi.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.diken.com.tr/engin-solakoglu-bu-garabetin-sorumlulugu-sadece-uefaya-ait-degil/?utm_source=rss&utm_medium=rss&utm_campaign=engin-solakoglu-bu-garabetin-sorumlulugu-sadece-uefaya-ait-degil"
-        ]
-      }
-    },
-    {
-      "id": "gundem_88",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Fikret İlkiz: Suç işlemedikleri halde suçlu olanlar!",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/fikret-ilkiz-suc-islemedikleri-halde-suclu-olanlar/?utm_source=rss&utm_medium=rss&utm_campaign=fikret-ilkiz-suc-islemedikleri-halde-suclu-olanlar",
-      "nid": "26ea28d1f3",
-      "pubDate": "2026-11-30T04:54:09+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "Savaş sırasında savaş tutsaklarını siyasi toplama kampına kapatılması faşizmin yeniliğidir. Almanya toprakları üzerinde uçağı düşürülmüş İngiliz ve Amerikalı pilotlar, Gestaponun ilgisini çeken Kızıl Ordu komutanları ve komiserleri bu kamplardaydı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.diken.com.tr/fikret-ilkiz-suc-islemedikleri-halde-suclu-olanlar/?utm_source=rss&utm_medium=rss&utm_campaign=fikret-ilkiz-suc-islemedikleri-halde-suclu-olanlar"
-        ]
-      }
-    },
-    {
-      "id": "gundem_89",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Ruhi Sanyer: Küçük yatırımcının kasaya gerçekte ne kadar nakit girdiğine bakma zamanı geldi geçiyor",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/ruhi-sanyer-kucuk-yatirimcinin-kasaya-gercekte-ne-kadar-nakit-girdigine-bakma-zamani-geldi-geciyor/?utm_source=rss&utm_medium=rss&utm_campaign=ruhi-sanyer-kucuk-yatirimcinin-kasaya-gercekte-ne-kadar-nakit-girdigine-bakma-zamani-geldi-geciyor",
-      "nid": "2220dc8bf3",
-      "pubDate": "2026-11-30T04:53:53+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "Enerji sektöründe kâr açıklamak için illa elektrik üretip satmanıza gerek yok. Bir santrali satın alıp hemen ardından yaptırdığınız değerlemedeki farkı kâr hanesine yazmak çok daha zahmetsiz bir yol.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.diken.com.tr/ruhi-sanyer-kucuk-yatirimcinin-kasaya-gercekte-ne-kadar-nakit-girdigine-bakma-zamani-geldi-geciyor/?utm_source=rss&utm_medium=rss&utm_campaign=ruhi-sanyer-kucuk-yatirimcinin-kasaya-gercekte-ne-kadar-nakit-girdigine-bakma-zamani-geldi-geciyor"
-        ]
-      }
-    },
-    {
-      "id": "gundem_90",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Abdullah Aysu: Tarım Bakanlığı bütçesi zayıf",
-      "source": "Diken",
-      "link": "https://www.diken.com.tr/abdullah-aysu-tarim-bakanligi-butcesi-zayif/?utm_source=rss&utm_medium=rss&utm_campaign=abdullah-aysu-tarim-bakanligi-butcesi-zayif",
-      "nid": "de7e857787",
-      "pubDate": "2026-11-30T04:53:38+00:00",
-      "image": "https://www.diken.com.tr/wp-content/uploads/2021/10/gunun_11.jpg",
-      "owner": "Özel",
-      "summary": "Tarım ve Orman Bakanı İbrahim Yumaklı, TBMM Plan ve Bütçe Komisyonu’nda Bakanlığın 2027 yılı bütçe sunumunu yaptı. Sunumunda; Bakanlığın 2027 yılı bütçe teklifini 760 milyar 597 milyon lira olarak açıkladı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.diken.com.tr/abdullah-aysu-tarim-bakanligi-butcesi-zayif/?utm_source=rss&utm_medium=rss&utm_campaign=abdullah-aysu-tarim-bakanligi-butcesi-zayif"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_24",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Alaska'da art arda 7.5 ve 7.2 büyüklüğünde depremler: Tsunami uyarısı verildi",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/alaskada-art-arda-75-ve-72-buyuklugunde-depremler-tsunami-uyarisi-verildi-haberi-934214",
-      "nid": "9b5a4c1df6",
-      "pubDate": "2026-11-30T04:53:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/27/ege-denizinde-izmir-aciklarinda-deprem-sgjq_cover.jpg",
-      "other_sources": [
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/dunya/alaskada-art-arda-75-ve-72-buyuklugunde-depremler-964837.html",
-          "pubDate": "2026-11-30T04:37:00+00:00",
-          "title": "Alaska'da art arda 7.5 ve 7.2 büyüklüğünde depremler",
-          "owner": "Kamu"
-        },
-        {
-          "source": "Anadolu Ajansı",
-          "link": "https://www.aa.com.tr/tr/dunya/alaska-aciklarinda-7-4-ve-6-buyuklugunde-iki-deprem/4142443",
-          "pubDate": "2026-11-30T05:41:16+00:00",
-          "title": "Alaska açıklarında 7,4 ve 6 büyüklüğünde iki deprem",
-          "owner": "Kamu"
-        }
-      ],
-      "event_count": 3,
-      "event_title": "Alaska earthquake series",
-      "owner": "Özel",
-      "summary": "Alaska&#039;daki Attu Adası yakınlarında 11 dakika arayla 7.5 ve 7.2 büyüklüğünde depremler meydana geldi. Sarsıntıların ardından tsunami uyarısı yapıldı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/dunya/alaskada-art-arda-75-ve-72-buyuklugunde-depremler-tsunami-uyarisi-verildi-haberi-934214"
-        ]
-      }
-    },
-    {
       "id": "ekonomi_25",
       "cat": "Ekonomi",
       "catId": "ekonomi",
-      "title": "Trump’tan Pedro Sánchez’e seçim göndermesi: 'Berbat bir iş çıkardı, bu harika bir haber'",
+      "title": "Kuzey Kore lideri Kim’den, Çin’e ilk devlet ziyareti",
       "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/trumptan-pedro-sancheze-secim-gondermesi-berbat-bir-is-cikardi-bu-harika-bir-haber-haberi-934213",
-      "nid": "e64f5d3725",
-      "pubDate": "2026-11-30T04:50:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/trumptan-pedro-sancheze-secim-gondermesi-berbat-bir-is-cikardi-bu-harika-bir-haber-zmyl_cover.jpg",
+      "link": "https://www.ekonomim.com/dunya/kuzey-kore-lideri-kimden-cine-ilk-devlet-ziyareti-haberi-934251",
+      "nid": "7a03621778",
+      "pubDate": "2026-11-30T07:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/09/17/kim-jong-unun-yukselisinin-gizli-bedeli-nukleer-gucun-arkasindaki-insani-dram-m6sp_cover.jpg",
       "owner": "Özel",
-      "summary": "ABD Başkanı Donald Trump, İspanya’da sekiz yıldır başbakanlık görevini yürüten Pedro Sánchez&#039;in erken genel seçimde aldığı yenilgi hakkında, &quot;Bu iyi bir şey. Berbat bir iş çıkardı.",
+      "summary": "Kuzey Kore lideri Kim Jong-Un’un Çin Devlet Başkanı Xi Jinping’in davetiyle Çin’e ilk &quot;devlet ziyareti&quot;ni gerçekleştireceği bildirildi.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2122,37 +1928,10 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.ekonomim.com/dunya/trumptan-pedro-sancheze-secim-gondermesi-berbat-bir-is-cikardi-bu-harika-bir-haber-haberi-934213"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_26",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Benzine zam ya da indirim var mı? İşte 30 Kasım 2026 güncel benzin, motorin ve LPG fiyatları",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/foto-galeri/ekonomi/benzine-zam-ya-da-indirim-var-mi-iste-30-kasim-2026-guncel-benzin-motorin-ve-lpg-fiyatlari-galeri-934212",
-      "nid": "6a19b2c50f",
-      "pubDate": "2026-11-30T04:40:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/benzine-zam-ya-da-indirim-var-mi-iste-30-kasim-2026-guncel-benzin-motorin-ve-lpg-fiyatlari-wfxu_cover.jpg",
-      "owner": "Özel",
-      "summary": "Brent petrol fiyatlarındaki hareketlilik, döviz kurundaki dalgalanmalar ve vergi artışları, akaryakıt fiyatları üzerinde doğrudan etkili oluyor.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/foto-galeri/ekonomi/benzine-zam-ya-da-indirim-var-mi-iste-30-kasim-2026-guncel-benzin-motorin-ve-lpg-fiyatlari-galeri-934212"
+          "https://www.ekonomim.com/dunya/kuzey-kore-lideri-kimden-cine-ilk-devlet-ziyareti-haberi-934251"
         ]
       }
     },
@@ -2160,14 +1939,25 @@
       "id": "ekonomi_27",
       "cat": "Ekonomi",
       "catId": "ekonomi",
-      "title": "Meteoroloji'den 14 il için sarı kodlu rüzgar uyarısı: 3 bölgede sıcaklıklar düşecek! İşte tahminler",
+      "title": "İran'dan, ABD'ye 'veri merkezi' tehdidi: Yüzyılın en büyük ekonomik krizine yol açarız",
       "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/foto-galeri/gundem/meteorolojiden-14-il-icin-sari-kodlu-ruzgar-uyarisi-3-bolgede-sicakliklar-dusecek-iste-tahminler-galeri-934211",
-      "nid": "23972e8e49",
-      "pubDate": "2026-11-30T04:30:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/meteorolojiden-14-il-icin-sari-kodlu-ruzgar-uyarisi-3-bolgede-sicakliklar-dusecek-iste-tahminler-djay_cover.jpg",
+      "link": "https://www.ekonomim.com/dunya/irandan-abdye-veri-merkezi-tehdidi-yuzyilin-en-buyuk-ekonomik-krizine-yol-acariz-haberi-934252",
+      "nid": "73d1e04882",
+      "pubDate": "2026-11-30T06:57:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/irandan-abdye-veri-merkezi-tehdidi-yuzyilin-en-buyuk-ekonomik-krizine-yol-acariz-famk_cover.jpg",
+      "other_sources": [
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/dunya/irandan-abdye-yuzyilin-en-buyuk-ekonomik-krizini-yasatiriz-tehdidi-964850.html",
+          "pubDate": "2026-11-30T06:34:00+00:00",
+          "title": "İran'dan ABD'ye yüzyılın en büyük ekonomik krizini yaşatırız tehdidi",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "İran-ABD veri merkezi tehdidi",
       "owner": "Özel",
-      "summary": "Meteoroloji Genel Müdürlüğü tarafından yapılan son değerlendirmelere göre; yurt genelinin çok bulutlu, Marmara, Kıyı ve Doğu Akdeniz, Karadeniz kıyıları, Doğu Anadolu&#039;nun güney ve batısı, Güneydoğu Anadolu ile Bolu, Kastamonu, Eskişehir, Konya ve Karaman çevrelerinin…",
+      "summary": "İran Ulusal Güvenlik Yüksek Konseyi Genel Sekreteri Muhsin Rızai, ABD&#039;nin saldırıları yeniden başlatması halinde Amerikan şirketlerine ait yapay zekâ veri merkezlerini hedef alacaklarını söyledi.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2176,10 +1966,91 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.ekonomim.com/foto-galeri/gundem/meteorolojiden-14-il-icin-sari-kodlu-ruzgar-uyarisi-3-bolgede-sicakliklar-dusecek-iste-tahminler-galeri-934211"
+          "https://www.ekonomim.com/dunya/irandan-abdye-veri-merkezi-tehdidi-yuzyilin-en-buyuk-ekonomik-krizine-yol-acariz-haberi-934252"
+        ]
+      }
+    },
+    {
+      "id": "gundem_57",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Nvidia CEO'su Huang bu hafta Kongrede ifade verecek",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/bilim-teknoloji/nvidia-ceosu-huang-bu-hafta-kongrede-ifade-verecek/4142494",
+      "nid": "8b1b5357b7",
+      "pubDate": "2026-11-30T06:56:27+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_9ffd8aa6004c7604966a9c9cd3ada3bc.jpg",
+      "owner": "Kamu",
+      "summary": "Damla Delialioğlu Demirtaş 30 Kasım 2026•Güncelleme: 30 Kasım 2026 ABD basınındaki haberlere göre Çin istihbaratına çalıştığı öne sürülen Alice Huang ile ilişkisiyle gündeme gelen Jensen Huang, 1 Aralık'ta Temsilciler Meclisinde, 3 Aralık'ta da Senatoda ifade verecek.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/bilim-teknoloji/nvidia-ceosu-huang-bu-hafta-kongrede-ifade-verecek/4142494"
+        ]
+      }
+    },
+    {
+      "id": "gundem_56",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "İran: Trump saldırıları yeniden başlatırsa ABD şirketlerinin veri merkezlerini hedef alacağız",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/dunya/iran-trump-saldirilari-yeniden-baslatirsa-abd-sirketlerinin-veri-merkezlerini-hedef-alacagiz/4142493",
+      "nid": "769983b7b4",
+      "pubDate": "2026-11-30T06:55:24+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_d08ccaedd800cbb74fc9ed52fabcaa2a.jpg",
+      "owner": "Kamu",
+      "summary": "Tolga Akbaba 30 Kasım 2026•Güncelleme: 30 Kasım 2026 İran Ulusal Güvenlik Yüksek Konseyi Genel Sekreteri Muhsin Rızai, ABD'nin ülkesine yönelik saldırıları yeniden başlatması halinde Tahran'ın ABD şirketlerine ait veri merkezlerini hedef alacağı uyarısında bulunarak, Washington…",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/dunya/iran-trump-saldirilari-yeniden-baslatirsa-abd-sirketlerinin-veri-merkezlerini-hedef-alacagiz/4142493"
+        ]
+      }
+    },
+    {
+      "id": "gundem_85",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Sözcü Avrupa son kez basıldı",
+      "source": "Diken",
+      "link": "https://www.diken.com.tr/sozcu-avrupa-son-kez-basildi/?utm_source=rss&utm_medium=rss&utm_campaign=sozcu-avrupa-son-kez-basildi",
+      "nid": "137353f305",
+      "pubDate": "2026-11-30T06:55:02+00:00",
+      "image": "https://www.diken.com.tr/wp-content/uploads/2026/11/2026-11-30-sozcu-x.jpg",
+      "owner": "Özel",
+      "summary": "Sözcü Avrupa gazetesi yaklaşık 13 yıllık yayın hayatını bugün sonlandırdı. İstanbul başsavcılığı 17 Kasım’da ihbar üzerine medya patronu Burak Akbay hakkında ‘FETÖ’ suçlamasıyla mali yönden soruşturma başlatmıştı.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.diken.com.tr/sozcu-avrupa-son-kez-basildi/?utm_source=rss&utm_medium=rss&utm_campaign=sozcu-avrupa-son-kez-basildi"
         ]
       }
     },
@@ -2187,14 +2058,14 @@
       "id": "ekonomi_28",
       "cat": "Ekonomi",
       "catId": "ekonomi",
-      "title": "Dolar/TL bugün ne kadar? (30 Kasım 2026 dolar - Euro fiyatları)",
+      "title": "Asya borsaları pozitif seyrediyor",
       "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/finans/haberler/dolartl-bugun-ne-kadar-30-kasim-2026-dolar-euro-fiyatlari-haberi-934210",
-      "nid": "a3cdac6e4e",
-      "pubDate": "2026-11-30T04:13:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/11/13/dolartl-bugun-ne-kadar-13-kasim-2026-dolar-euro-fiyatlari-ynf3_cover.jpg",
+      "link": "https://www.ekonomim.com/finans/haberler/borsa/asya-borsalari-pozitif-seyrediyor-haberi-934249",
+      "nid": "370620ed4f",
+      "pubDate": "2026-11-30T06:54:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/04/20/asya-borsalari-pozitif-seyrediyor-mugr_cover.jpg",
       "owner": "Özel",
-      "summary": "Yatırımcılar ve vatandaşların iç ve dış piyasaya hakim olmak için yakından takip ettiği altın ve döviz kurundaki son ve güncel veriler merak ediliyor. Peki, dolar - Euro fiyatları bugün kaç lira?",
+      "summary": "Asya borsaları, teknoloji ve yarı iletken sektörlerinde yaşanan toparlanmanın etkisiyle pozitif seyrediyor.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2203,10 +2074,10 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.ekonomim.com/finans/haberler/dolartl-bugun-ne-kadar-30-kasim-2026-dolar-euro-fiyatlari-haberi-934210"
+          "https://www.ekonomim.com/finans/haberler/borsa/asya-borsalari-pozitif-seyrediyor-haberi-934249"
         ]
       }
     },
@@ -2214,14 +2085,14 @@
       "id": "ekonomi_29",
       "cat": "Ekonomi",
       "catId": "ekonomi",
-      "title": "Altında toparlanma sinyali: İşte 30 Kasım 2026 çeyrek, gram ve yarım altın satış fiyatları",
+      "title": "İş Yatırım'ın radarındaki 10 hisse belli oldu, CCOLA da öneri listesinde",
       "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/finans/haberler/altinda-toparlanma-sinyali-iste-30-kasim-2026-ceyrek-gram-ve-yarim-altin-satis-fiyatlari-haberi-934209",
-      "nid": "255f8bc493",
-      "pubDate": "2026-11-30T04:10:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2025/09/16/piyasada-sahte-ceyrek-altin-alarmi-gerceginden-ayirt-etmek-neredeyse-imkansiz-m0ky_cover.jpg",
+      "link": "https://www.ekonomim.com/finans/haberler/borsa/is-yatirimin-radarindaki-10-hisse-belli-oldu-ccola-da-oneri-listesinde-haberi-934248",
+      "nid": "fbb6257c19",
+      "pubDate": "2026-11-30T06:51:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/is-yatirimin-radarindaki-10-hisse-belli-oldu-ccola-da-oneri-listesinde-ladi_cover.jpg",
       "owner": "Özel",
-      "summary": "Altın alım satımı yapacaklar ve yatırımcılar merakla güncel altın fiyatlarını araştırıp takip ediyor. Peki, çeyrek altın fiyatları bugün ne kadar oldu?",
+      "summary": "İş Yatırım, Coca-Cola İçecek&#039;i (CCOLA) güncel öneri listesine dahil ederek şirket için 120 TL hedef fiyat belirledi.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2230,50 +2101,25 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.ekonomim.com/finans/haberler/altinda-toparlanma-sinyali-iste-30-kasim-2026-ceyrek-gram-ve-yarim-altin-satis-fiyatlari-haberi-934209"
+          "https://www.ekonomim.com/finans/haberler/borsa/is-yatirimin-radarindaki-10-hisse-belli-oldu-ccola-da-oneri-listesinde-haberi-934248"
         ]
       }
     },
     {
-      "id": "dunya_10",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Ankara'da hafta ortasından itibaren kar yağışı bekleniyor",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/turkiye/ankarada-hafta-ortasindan-itibaren-kar-yagisi-bekleniyor-964836.html",
-      "nid": "4ac047f126",
-      "pubDate": "2026-11-30T03:58:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1988000/ankara-kar-yagisi-aa-1989172.jpg",
-      "other_sources": [
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/turkiye/erzurumda-kar-yagisi-etkili-oldu-964830.html",
-          "pubDate": "2026-11-30T03:02:00+00:00",
-          "title": "Erzurum'da kar yağışı etkili oldu",
-          "owner": "Kamu"
-        },
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/gundem/kis-yuzunu-gosteriyor-karla-birlikte-sicakliklar-azalacak-964835.html",
-          "pubDate": "2026-11-30T03:44:00+00:00",
-          "title": "Kış yüzünü gösteriyor: Karla birlikte sıcaklıklar azalacak",
-          "owner": "Kamu"
-        },
-        {
-          "source": "Diken",
-          "link": "https://www.diken.com.tr/haftalik-hava-durumu-sicaklik-dusecek-kar-geliyor/?utm_source=rss&utm_medium=rss&utm_campaign=haftalik-hava-durumu-sicaklik-dusecek-kar-geliyor",
-          "pubDate": "2026-11-30T05:50:54+00:00",
-          "title": "Haftalık hava durumu: Sıcaklık düşecek, kar geliyor",
-          "owner": "Özel"
-        }
-      ],
-      "event_count": 4,
-      "event_title": "Winter weather alerts in Turkey",
-      "owner": "Kamu",
-      "summary": "Meteoroloji Genel Müdürlüğünün (MGM) tarafından paylaşılan hava tahminlerine göre, Ankara'da bugün çok bulutlu bir hava öngörülürken, günün en düşük sıcaklığının 2, en yüksek sıcaklığının 5 derece olması bekleniyor.",
+      "id": "ekonomi_30",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Halk TV soruşturması: Gözaltına alınan 9 şüpheli adliyeye sevk edildi",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/gundem/halk-tv-sorusturmasi-gozaltina-alinan-9-supheli-adliyeye-sevk-edildi-haberi-934247",
+      "nid": "d6c0ba65cf",
+      "pubDate": "2026-11-30T06:50:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/10/14/halk-tvye-polis-baskini-kayyum-atandi-yayin-durduruldu-e0ts_cover.jpg",
+      "owner": "Özel",
+      "summary": "Halk TV’yi Fonlama Operasyonunda aralarında Özge Ece Üner Bayramoğlu, Deniz Bayramoğlu&#039;nun da aralarında bulunduğu 9 şüpheli adliyeye sevk edildi.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2282,25 +2128,25 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.trthaber.com/haber/turkiye/ankarada-hafta-ortasindan-itibaren-kar-yagisi-bekleniyor-964836.html"
+          "https://www.ekonomim.com/gundem/halk-tv-sorusturmasi-gozaltina-alinan-9-supheli-adliyeye-sevk-edildi-haberi-934247"
         ]
       }
     },
     {
-      "id": "dunya_12",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Kuzey Kore lideri Kim, Çin'i ziyaret edecek",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/dunya/kuzey-kore-lideri-kim-cini-ziyaret-edecek-964834.html",
-      "nid": "219ffbbcb5",
-      "pubDate": "2026-11-30T03:40:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/kim-xi-reu-2507202.jpg",
-      "owner": "Kamu",
-      "summary": "Çin Komünist Partisi (ÇKP) Merkez Komitesi Uluslararası İlişkiler Dairesinden yapılan açıklamada, Kuzey Kore lideri ve Kore İşçi Partisi (WPK) Genel Sekreteri Kim Jong-un'un, Çin Devlet Başkanı ve ÇKP Genel Sekreteri Şi Cinping'in davetiyle, Pekin'e resmi ziyarette bulunacağı…",
+      "id": "ekonomi_2",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "SEDDK'dan Ray Sigorta'ya 2 milyar TL ceza",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/seddkdan-ray-sigortaya-2-milyar-tl-ceza-3796026",
+      "nid": "85c27d14c2",
+      "pubDate": "2026-11-30T06:49:10+00:00",
+      "image": "https://geoim.bloomberght.com/l/2026/11/30/ver1796021408/3796026/jpg/1280x720",
+      "owner": "Özel",
+      "summary": "SEDDK, Ray Sigorta'ya 2 milyar lirayı aşkın ceza verdi.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2309,25 +2155,25 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.trthaber.com/haber/dunya/kuzey-kore-lideri-kim-cini-ziyaret-edecek-964834.html"
+          "https://www.bloomberght.com/seddkdan-ray-sigortaya-2-milyar-tl-ceza-3796026"
         ]
       }
     },
     {
-      "id": "dunya_14",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Trump: İspanya'da sol iktidarın seçimleri kaybetmesi çok güzel bir şey",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/dunya/trump-ispanyada-sol-iktidarin-secimleri-kaybetmesi-cok-guzel-bir-sey-964832.html",
-      "nid": "d24632b417",
-      "pubDate": "2026-11-30T03:35:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2490000/trump-2491736.jpg",
-      "owner": "Kamu",
-      "summary": "Trump, hafta sonu tatilini geçirdiği Florida’dan Beyaz Saray’a dönüşte gazetecilerin sorularını cevapladı.",
+      "id": "teknoloji_29",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Realme 17 Ultra özellikleri ve tasarımı ortaya çıktı",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/realme-17-ultra-teknik-detaylari",
+      "nid": "329679e966",
+      "pubDate": "2026-11-30T06:47:45+00:00",
+      "image": "https://ares.shiftdelete.net/2026/10/realme-17-pro-teknik-ozellikleri-sizdi.webp",
+      "owner": "Özel",
+      "summary": "Realme'nin yeni amiral gemisi modeli için sızıntılar gelmeye devam ediyor. Şirketin ilk \"Ultra\" takılı telefonu olması beklenen cihazın tasarımı paylaşıldı.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2336,25 +2182,25 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.trthaber.com/haber/dunya/trump-ispanyada-sol-iktidarin-secimleri-kaybetmesi-cok-guzel-bir-sey-964832.html"
+          "https://shiftdelete.net/realme-17-ultra-teknik-detaylari"
         ]
       }
     },
     {
-      "id": "dunya_13",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "14 il için kar ve fırtına uyarısı",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/turkiye/14-il-icin-kar-ve-firtina-uyarisi-964833.html",
-      "nid": "d6abdf1b4b",
-      "pubDate": "2026-11-30T03:18:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2348000/firtina-2348097.jpg",
-      "owner": "Kamu",
-      "summary": "Meteoroloji Genel Müdürlüğü (MGM) tarafından paylaşılan hava tahmin haritasına göre, Edirne ve Bilecik dışında Marmara geneli, Batı Karadeniz kıyıları, Orta ve Doğu Karadeniz, Doğu Anadolu, Güneydoğu Anadolu'nun kuzey ve doğusu ile Hatay çevrelerinin yağışlı geçeceği tahmin…",
+      "id": "teknoloji_30",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "CRM Sistemlerinde Yeni Dönem: Satış Süreçleri Nasıl Otomatikleştiriliyor?",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/crm-sistemlerinde-yeni-donem-satis-surecleri-nasil-otomatiklestiriliyor",
+      "nid": "c362094b7e",
+      "pubDate": "2026-11-30T06:45:35+00:00",
+      "image": "https://shiftdelete.net/static/img/content/26-11/30/bitrix.webp",
+      "owner": "Özel",
+      "summary": "CRM sistemleri artık yalnızca müşteri bilgilerini saklamıyor; görev atamadan hatırlatmaya, satış hunisinden raporlamaya kadar satış süreçlerinin büyük bölümünü otomatik yönetiyor.",
       "score": 4,
       "tone": "nötr",
       "why_important": "",
@@ -2363,64 +2209,10 @@
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.trthaber.com/haber/turkiye/14-il-icin-kar-ve-firtina-uyarisi-964833.html"
-        ]
-      }
-    },
-    {
-      "id": "dunya_15",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Kasım ayı enflasyonu salı günü açıklanacak",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/ekonomi/kasim-ayi-enflasyonu-sali-gunu-aciklanacak-964831.html",
-      "nid": "4bc21d61e3",
-      "pubDate": "2026-11-30T03:15:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2492000/enflasyon-stok-2493448.jpg",
-      "owner": "Kamu",
-      "summary": "Türkiye İstatistik Kurumu (TÜİK) tarafından 3 Aralık Perşembe günü, yılın ikinci yarısının beşinci enflasyon verilerini oluşturacak olan kasım ayı enflasyon rakamları açıklanacak.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.trthaber.com/haber/ekonomi/kasim-ayi-enflasyonu-sali-gunu-aciklanacak-964831.html"
-        ]
-      }
-    },
-    {
-      "id": "dunya_17",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Küçükçekmece'de zincirleme trafik kazası",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/turkiye/kucukcekmecede-zincirleme-trafik-kazasi-964829.html",
-      "nid": "047188b4cd",
-      "pubDate": "2026-11-30T03:00:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/kaza-2507200.jpg",
-      "owner": "Kamu",
-      "summary": "D-100 kara yolu Küçükçekmece mevkisi Florya istikametinde henüz belirlenemeyen nedenle 9 otomobil ile 1 motosikletin karıştığı zincirleme trafik kazası meydana geldi. İhbar üzerine olay yerine sağlık ve polis ekipleri sevk edildi.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-30T05:56:51+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.trthaber.com/haber/turkiye/kucukcekmecede-zincirleme-trafik-kazasi-964829.html"
+          "https://shiftdelete.net/crm-sistemlerinde-yeni-donem-satis-surecleri-nasil-otomatiklestiriliyor"
         ]
       }
     },
@@ -2428,183 +2220,315 @@
       "id": "teknoloji_31",
       "cat": "Teknoloji",
       "catId": "teknoloji",
-      "title": "200 yıllık çizim gizemini yapay zeka çözdü",
+      "title": "Xing 4 modeli Ascend 910C çipleriyle tanıtıldı",
       "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/gpt-6-2-astra-1808-eskiz-defteri-chabot",
-      "nid": "62df72bf2b",
-      "pubDate": "2026-11-29T16:38:17+00:00",
-      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/astra-1808-cizim-fort-st-joseph-kapak-2911.webp",
+      "link": "https://shiftdelete.net/huawei-ascend-910c-xing4-yapay-zeka-modeli-china-telecom",
+      "nid": "b7d5dac505",
+      "pubDate": "2026-11-30T06:43:17+00:00",
+      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/huawei-ascend-910c-xing4-kapak-3011.webp",
       "owner": "Özel",
-      "summary": "GPT-6.2 Astra, Yale'deki 1808 tarihli anonim eskiz defterinin sahibini 22 dakikada buldu ve iddiasını doğrulayan kayıp bir günlüğün yerini gösterdi.",
+      "summary": "Tamamen Huawei çipleriyle eğitilen yeni yapay zeka serisi, ABD'nin donanım kısıtlamalarına yerel bir yanıt veriyor. Çünkü Çinli teknoloji devleri, sektöre güçlü alternatifler üretmeye devam ediyor.",
       "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://shiftdelete.net/gpt-6-2-astra-1808-eskiz-defteri-chabot"
+          "https://shiftdelete.net/huawei-ascend-910c-xing4-yapay-zeka-modeli-china-telecom"
         ]
-      },
-      "tone": "nötr"
+      }
     },
     {
-      "id": "teknoloji_8",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "Hissetmeyi geri kazandıran biyonik el: İlk kullanıcı evinde kullanmaya başladı",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/hissettirebilen-biyonik-el-ilk-kullanici-kullanmaya-basladi--213527",
-      "nid": "32afda5f16",
-      "pubDate": "2026-11-29T16:30:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/213527/1200x675hissettirebilen-biyonik-el-ilk-kullanici-kullanmaya-basladi.jpg",
+      "id": "ekonomi_31",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Mersin’de önümüzdeki 5 yılın istihdam haritası belli oldu",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/sehirler/mersinde-onumuzdeki-5-yilin-istihdam-haritasi-belli-oldu-haberi-934246",
+      "nid": "22a39101f4",
+      "pubDate": "2026-11-30T06:43:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/mersinde-onumuzdeki-5-yilin-istihdam-haritasi-belli-oldu-dzsf_cover.jpg",
       "owner": "Özel",
-      "summary": "Yapay Zeka Özeti: - Utah Üniversitesi, dokunma hissini geri kazandıran biyonik bir el geliştirdi. Sinir sistemine doğrudan bağlanan protez, ilk kez ev ortamında bağımsız şekilde kullanılmaya başlandı.",
+      "summary": "Mersin Ticaret ve Sanayi Odası (MTSO) Yönetim Kurulu Başkanı Serdar Yıldızgörer, önümüzdeki 5 yılda tarım, gıda sanayi, lojistik, dış ticaret, turizm ve enerji sektörlerinde nitelikli iş gücüne ihtiyaç duyulacağını belirterek gençlere bu alanlara yönelme çağrısı yaptı.",
       "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.donanimhaber.com/hissettirebilen-biyonik-el-ilk-kullanici-kullanmaya-basladi--213527"
+          "https://www.ekonomim.com/sehirler/mersinde-onumuzdeki-5-yilin-istihdam-haritasi-belli-oldu-haberi-934246"
         ]
-      },
-      "tone": "nötr"
+      }
+    },
+    {
+      "id": "gundem_58",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Trump'tan erken genel seçimlerin ardından İspanya'nın \"yeniden büyük olma şansının bulunduğu\" yorumu",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/dunya/trumptan-erken-genel-secimlerin-ardindan-ispanyanin-yeniden-buyuk-olma-sansinin-bulundugu-yorumu/4142488",
+      "nid": "606ac0f486",
+      "pubDate": "2026-11-30T06:41:53+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_2400713573ead505f7cc71f2990c99cc.jpg",
+      "owner": "Kamu",
+      "summary": "Bekir Aydoğan 30 Kasım 2026•Güncelleme: 30 Kasım 2026 Trump, sosyal medya hesabından İspanya’da dün yapılan erken genel seçimlere ilişkin açıklamada bulundu.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/dunya/trumptan-erken-genel-secimlerin-ardindan-ispanyanin-yeniden-buyuk-olma-sansinin-bulundugu-yorumu/4142488"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_32",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Fon soruşturmasında 14 kişi daha gözaltına alındı",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/gundem/fon-sorusturmasinda-14-kisi-daha-gozaltina-alindi-haberi-934244",
+      "nid": "ecc3d9f0f9",
+      "pubDate": "2026-11-30T06:38:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/fon-sorusturmasinda-14-kisi-daha-gozaltina-alindi-9waa_cover.jpg",
+      "other_sources": [
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/gundem/fon-sorusturmasinda-14-supheli-daha-gozaltinda-964857.html",
+          "pubDate": "2026-11-30T07:06:00+00:00",
+          "title": "Fon soruşturmasında 14 şüpheli daha gözaltında",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 2,
+      "owner": "Özel",
+      "summary": "İstanbul Cumhuriyet Başsavcılığı tarafından sermaye piyasalarında gerçekleştirilen işlemlere yönelik yürütülen fon soruşturması devam ediyor. Soruşturma kapsamında 14 şüpheli daha gözaltına alındı.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/gundem/fon-sorusturmasinda-14-kisi-daha-gozaltina-alindi-haberi-934244"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_33",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "IMF'den Türkiye'ye faiz uyarısı, yatırım fonlarına sıkı denetim çağrısı",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/imfden-turkiyeye-faiz-uyarisi-yatirim-fonlarina-siki-denetim-cagrisi-haberi-934245",
+      "nid": "e41bb53648",
+      "pubDate": "2026-11-30T06:38:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/imfden-turkiyeye-faiz-uyarisi-yatirim-fonlarina-siki-denetim-cagrisi-knka_cover.jpg",
+      "owner": "Özel",
+      "summary": "Uluslararası Para Fonu (IMF), Türkiye&#039;nin ekonomik istikrar programında önemli ilerleme kaydettiğini ancak ekonomideki kırılganlıkların sürdüğünü bildirdi.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/imfden-turkiyeye-faiz-uyarisi-yatirim-fonlarina-siki-denetim-cagrisi-haberi-934245"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_34",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Novo Türkiye Genel Müdürü Bike Başaklar: Türkiye obezitede ölçmeyi başardı, sıra izlemede",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/saglik/novo-turkiye-genel-muduru-bike-basaklar-turkiye-obezitede-olcmeyi-basardi-sira-izlemede-haberi-934242",
+      "nid": "799e5c5cdd",
+      "pubDate": "2026-11-30T06:35:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/novo-turkiye-genel-muduru-bike-basaklar-turkiye-obezitede-olcmeyi-basardi-sira-izlemede-j0rj_cover.gif",
+      "owner": "Özel",
+      "summary": "Obeziteyle mücadelede dijital altyapının rolü HIMSS Eurasia 2026’da ele alındı.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/saglik/novo-turkiye-genel-muduru-bike-basaklar-turkiye-obezitede-olcmeyi-basardi-sira-izlemede-haberi-934242"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_35",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Quick Sigorta'ya SEDDK'den 680 milyon TL idari para cezası",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/sirketler/quick-sigortaya-seddkden-680-milyon-tl-idari-para-cezasi-haberi-934241",
+      "nid": "a6915b7ae2",
+      "pubDate": "2026-11-30T06:33:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/07/28/quick-sigorta-halka-arz-oluyor-talep-toplama-tarihleri-belli-oldu-q0l8_cover.jpg",
+      "owner": "Özel",
+      "summary": "SEDDK, trafik sigortası poliçelerine ek teminatların primlendirilmesine ilişkin tespitler nedeniyle Quick Sigorta&#039;ya 680,5 milyon lira idari para cezası verdi.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/sirketler/quick-sigortaya-seddkden-680-milyon-tl-idari-para-cezasi-haberi-934241"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_36",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Türk kompozit sektörüne AB tehdidi: 250 milyon euroluk ihracat risk altında",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/sektorler/turk-kompozit-sektorune-ab-tehdidi-250-milyon-euroluk-ihracat-risk-altinda-haberi-934243",
+      "nid": "6ff9b26bbc",
+      "pubDate": "2026-11-30T06:33:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/adsiz-12-ofex_cover.jpg",
+      "owner": "Özel",
+      "summary": "Avrupa Komisyonu’nun kompozit girdilerine yönelik başlattığı korunma önlemi soruşturması, Türk kimya sektöründe endişe yarattı.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/sektorler/turk-kompozit-sektorune-ab-tehdidi-250-milyon-euroluk-ihracat-risk-altinda-haberi-934243"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_9",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Dolar/TL'de son durum ne? 30 Kasım 2026 Euro ve döviz fiyatları…",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/dolartlde-son-durum-ne-30-kasim-2026-euro-ve-doviz-fiyatlari-pkh2-3796024",
+      "nid": "2f4141c3ec",
+      "pubDate": "2026-11-30T06:30:01+00:00",
+      "image": null,
+      "owner": "Özel",
+      "summary": "Dolar/TL'de son durum ne? 30 Kasım 2026 Euro ve döviz fiyatları…",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:15:20+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.bloomberght.com/dolartlde-son-durum-ne-30-kasim-2026-euro-ve-doviz-fiyatlari-pkh2-3796024"
+        ]
+      }
     },
     {
       "id": "teknoloji_32",
       "cat": "Teknoloji",
       "catId": "teknoloji",
-      "title": "Google'ın yeni TPU'suna 512 GB bellek iddiası",
+      "title": "Savunmada dev adım: MKE tesisinde sona gelindi",
       "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/google-tpu-v10t-hbm5-512-gb-mediatek",
-      "nid": "c729572b6e",
-      "pubDate": "2026-11-29T16:07:41+00:00",
-      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/google-tpu-kapak-2911.webp",
+      "link": "https://shiftdelete.net/mke-kirikkale-enerjik-malzemeler-fabrikasi-tnt-nitrik-asit",
+      "nid": "46ec7a7e0e",
+      "pubDate": "2026-11-30T06:26:37+00:00",
+      "image": "https://shiftdelete.net/static/img/content/26-11/30/mke.webp",
       "owner": "Özel",
-      "summary": "Google TPU'nun 10. nesli için çip başına 512 GB özel HBM5 bellek iddiası gündemde.",
+      "summary": "Kırıkkale'de inşa edilen MKE enerjik malzemeler fabrikası için geri sayım başladı. Çünkü bu dev proje, patlayıcı üretiminde dışa bağımlılığı ciddi oranda azaltacak.",
       "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://shiftdelete.net/google-tpu-v10t-hbm5-512-gb-mediatek"
+          "https://shiftdelete.net/mke-kirikkale-enerjik-malzemeler-fabrikasi-tnt-nitrik-asit"
         ]
-      },
-      "tone": "nötr"
+      }
     },
     {
-      "id": "teknoloji_9",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "Samsung ilk insansı robotunu tanıtmak için hazırlık yapıyor",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/samsung-ilk-insansi-robotunu-tanitmak-icin-hazirlik-yapiyor--213538",
-      "nid": "ac6f36e010",
-      "pubDate": "2026-11-29T16:00:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/213538/1200x675samsung-ilk-insansi-robotunu-tanitmak-icin-hazirlik-yapiyor.jpg",
-      "owner": "Özel",
-      "summary": "Yapay Zeka Özeti: - Samsung, ilk insansı robotunu CES 2027 fuarında kamuoyuna tanıtmaya hazırlanıyor. Doğrudan üst yönetime bağlı robotik birimi tarafından geliştirilen prototip; hassas el becerileri ve yüksek vücut koordinasyonuyla dikkat çekiyor.",
+      "id": "dunya_13",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Emlak vergisi ödemeleri bugün sona eriyor",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/gundem/emlak-vergisi-odemeleri-bugun-sona-eriyor-964847.html",
+      "nid": "7e6061e057",
+      "pubDate": "2026-11-30T06:23:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2502000/emlakci-2502243.jpg",
+      "owner": "Kamu",
+      "summary": "2026 yılı emlak vergisinin ikinci taksit ödemeleri bugün sona eriyor. Yılda iki eşit taksitte tahsil edilen emlak vergisinin ilk taksiti mart, nisan ve mayıs aylarında, ikinci taksiti ise kasım ayında ödeniyor.",
       "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
+        "generated_at": "2026-11-30T07:15:20+00:00",
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://www.donanimhaber.com/samsung-ilk-insansi-robotunu-tanitmak-icin-hazirlik-yapiyor--213538"
+          "https://www.trthaber.com/haber/gundem/emlak-vergisi-odemeleri-bugun-sona-eriyor-964847.html"
         ]
-      },
-      "tone": "nötr"
-    },
-    {
-      "id": "teknoloji_33",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "App Store'da uygulama fiyatları artıyor",
-      "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/app-store-zam-turkiye-3-aralik-fiyat-guncellemesi",
-      "nid": "a1e4dd7b6b",
-      "pubDate": "2026-11-29T15:52:41+00:00",
-      "image": "https://ares.shiftdelete.net/static/en/2026/09/apple-plans-new-app-store-revenue-strategies-amid-internal-tension.webp",
-      "owner": "Özel",
-      "summary": "App Store zam kararı Türkiye'yi de kapsıyor. Apple, uygulama ve uygulama içi satın alma fiyatlarını 3 Aralık'ta güncelleyecek; abonelikler etkilenmeyecek.",
-      "score": 4,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://shiftdelete.net/app-store-zam-turkiye-3-aralik-fiyat-guncellemesi"
-        ]
-      },
-      "tone": "nötr"
-    },
-    {
-      "id": "teknoloji_34",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "iPhone Duo'nun ekranı canlı yayında kırıldı",
-      "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/iphone-duo-ekrani-canli-yayinda-kirildi",
-      "nid": "c72a3c94e2",
-      "pubDate": "2026-11-29T15:37:41+00:00",
-      "image": "https://ares.shiftdelete.net/static/sdnweb-haberbotu/hb/2feb45f1e4febdaceefc6284ce88ed7c37172e69.webp",
-      "owner": "Özel",
-      "summary": "iPhone Duo ekranı kırıldı ve o an canlı yayında kayda geçti. Koreli bir yayıncı telefonu kamera önünde açınca iç ekranın kırık olduğunu fark etti.",
-      "score": 4,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://shiftdelete.net/iphone-duo-ekrani-canli-yayinda-kirildi"
-        ]
-      },
-      "tone": "nötr"
-    },
-    {
-      "id": "teknoloji_10",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "ABD Hava Kuvvetleri’nin en kritik bilgi işlem platformu hacklendi",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/abd-hava-kuvvetleri-nin-en-kritik-bilgi-islem-platformu-hacklendi--213526",
-      "nid": "0a5a6607e4",
-      "pubDate": "2026-11-29T15:30:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/213526/1200x675abd-hava-kuvvetleri-nin-en-kritik-bilgi-islem-platformu-hacklendi.jpg",
-      "owner": "Özel",
-      "summary": "Yapay Zeka Özeti: - ABD Hava Kuvvetlerinin en kritik bulut platformu Cloud One siber saldırıya uğradı. Yükseltme çalışmaları sırasında fark edilen ihlalin; hassas askeri operasyonlar, personel ve lojistik verilerini tehlikeye attığı bildirildi.",
-      "score": 4,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-11-29T18:26:54+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.donanimhaber.com/abd-hava-kuvvetleri-nin-en-kritik-bilgi-islem-platformu-hacklendi--213526"
-        ]
-      },
-      "tone": "nötr"
+      }
     }
   ],
   "sources": [
     {
       "source": "Ekonomim",
       "owner": "Özel",
-      "n": 68,
+      "n": 67,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2612,15 +2536,7 @@
     {
       "source": "TRT Haber",
       "owner": "Kamu",
-      "n": 66,
-      "bait": 0,
-      "rate": 0.0,
-      "flag": false
-    },
-    {
-      "source": "DonanımHaber",
-      "owner": "Özel",
-      "n": 46,
+      "n": 64,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2634,9 +2550,17 @@
       "flag": false
     },
     {
+      "source": "DonanımHaber",
+      "owner": "Özel",
+      "n": 40,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
       "source": "ShiftDelete",
       "owner": "Özel",
-      "n": 32,
+      "n": 36,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2644,7 +2568,7 @@
     {
       "source": "Anadolu Ajansı",
       "owner": "Kamu",
-      "n": 22,
+      "n": 27,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2652,7 +2576,7 @@
     {
       "source": "Diken",
       "owner": "Özel",
-      "n": 19,
+      "n": 15,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2660,7 +2584,7 @@
     {
       "source": "Bloomberg HT",
       "owner": "Özel",
-      "n": 12,
+      "n": 13,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2684,7 +2608,15 @@
     {
       "source": "Webtekno",
       "owner": "Özel",
-      "n": 2,
+      "n": 3,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Webrazzi",
+      "owner": "Özel",
+      "n": 1,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -2692,25 +2624,25 @@
     {
       "source": "Hürriyet",
       "owner": "Özel",
-      "n": 10,
+      "n": 9,
       "bait": 1,
-      "rate": 0.1,
+      "rate": 0.111,
       "flag": false
     },
     {
       "source": "NTV",
       "owner": "Özel",
-      "n": 46,
+      "n": 47,
       "bait": 11,
-      "rate": 0.239,
+      "rate": 0.234,
       "flag": true
     },
     {
       "source": "MHA Haber",
       "owner": "Özel",
-      "n": 6,
+      "n": 7,
       "bait": 3,
-      "rate": 0.5,
+      "rate": 0.429,
       "flag": false
     }
   ],
@@ -2871,125 +2803,133 @@
     },
     "2026-11-30": {
       "ShiftDelete": [
-        9,
+        13,
+        0
+      ],
+      "Webrazzi": [
+        1,
+        0
+      ],
+      "Webtekno": [
+        1,
         0
       ],
       "DonanımHaber": [
-        11,
+        5,
         0
       ],
       "NTV": [
-        10,
+        11,
         3
       ],
       "BBC Türkçe": [
         10,
         0
       ],
-      "Bloomberg HT": [
-        4,
+      "Ekonomim": [
+        15,
         0
       ],
-      "Ekonomim": [
-        16,
+      "Bloomberg HT": [
+        5,
         0
       ],
       "TRT Haber": [
-        21,
+        19,
         0
       ],
       "Elle": [
         2,
         0
       ],
+      "MHA Haber": [
+        1,
+        0
+      ],
       "Anadolu Ajansı": [
-        2,
+        7,
         0
       ],
       "Diken": [
-        9,
-        0
-      ],
-      "Hürriyet": [
-        1,
+        5,
         0
       ]
     }
   },
   "weather": {
-    "temp": 4.2,
+    "temp": 4.6,
     "desc": "Kapalı",
     "city": "Çorlu"
   },
   "market": {
     "usdtry": 50.79,
     "eurtry": 55.55,
-    "gold_gram_try": 5974.76,
+    "gold_gram_try": 5984.08,
     "gram_altin": {
-      "alis": 5973.98,
-      "satis": 5974.76,
-      "change_pct": 0.17
+      "alis": 5983.29,
+      "satis": 5984.08,
+      "change_pct": 0.32
     },
     "ceyrek_altin": {
-      "alis": 9907,
-      "satis": 10185,
-      "change_pct": 1.63
+      "alis": 9913,
+      "satis": 10168,
+      "change_pct": 1.46
     },
     "yarim_altin": {
-      "alis": 19814,
-      "satis": 20370,
-      "change_pct": 1.63
+      "alis": 19826,
+      "satis": 20336,
+      "change_pct": 1.46
     },
     "tam_altin": {
-      "alis": 39506,
-      "satis": 40310,
-      "change_pct": 1.32
+      "alis": 39529,
+      "satis": 40243,
+      "change_pct": 1.15
     },
     "cumhuriyet_altin": {
-      "alis": 40600,
-      "satis": 41169,
-      "change_pct": 1.63
+      "alis": 40624,
+      "satis": 41100,
+      "change_pct": 1.46
     },
     "ons_altin": {
-      "alis": 3683.320068,
-      "satis": 3683.320068,
+      "alis": 3688.919922,
+      "satis": 3688.919922,
       "change_pct": 0.0
     },
     "gram_gumus": {
-      "alis": 71.99,
-      "satis": 72.09,
-      "change_pct": 0.91
+      "alis": 72.22,
+      "satis": 72.32,
+      "change_pct": 1.23
     },
     "has_altin": {
-      "alis": 5944.11,
-      "satis": 5944.89,
-      "change_pct": 0.17
+      "alis": 5953.38,
+      "satis": 5954.16,
+      "change_pct": 0.32
     },
     "y22_altin": {
-      "alis": 5528.56,
-      "satis": 5744.25,
-      "change_pct": 1.63
+      "alis": 5532.28,
+      "satis": 5735.05,
+      "change_pct": 1.47
     },
-    "market_open": false,
-    "updated_at": "08:58"
+    "market_open": true,
+    "updated_at": "10:17"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 3052737,
-      "change_pct": 1.112646237416653
+      "price": 3047861,
+      "change_pct": 0.9737781113105359
     },
     {
       "label": "Ethereum",
-      "price": 85034,
-      "change_pct": 1.535768694838252
+      "price": 84921,
+      "change_pct": 1.4570661906947366
     }
   ],
   "stocks": [
     {
       "label": "BIST 100",
-      "price": 10977.01,
-      "change_pct": 2.18
+      "price": 11071.57,
+      "change_pct": 0.86
     },
     {
       "label": "S&P 500",
@@ -3003,23 +2943,23 @@
     },
     {
       "label": "THY",
-      "price": 314.0,
-      "change_pct": 1.37
+      "price": 319.0,
+      "change_pct": 1.59
     },
     {
       "label": "Aselsan",
-      "price": 332.0,
-      "change_pct": 5.4
+      "price": 334.0,
+      "change_pct": 0.6
     },
     {
       "label": "Garanti BBVA",
-      "price": 138.1,
-      "change_pct": -1.43
+      "price": 138.7,
+      "change_pct": 0.43
     },
     {
       "label": "BİM",
-      "price": 370.75,
-      "change_pct": 2.99
+      "price": 375.75,
+      "change_pct": 1.35
     },
     {
       "label": "Apple",
