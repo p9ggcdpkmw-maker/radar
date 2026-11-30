@@ -1,4 +1,4 @@
-"""RSS kaynaklarını test eder: fetch_and_summarize.py'deki tüm feed'ler + argümanla verilen adaylar.
+"""RSS kaynaklarını test eder: radar/config.py.deki tüm feed'ler + argümanla verilen adaylar.
 
 Her URL için HTTP durumu, öğe sayısı ve ilk başlık yazdırılır. Kullanım:
   python tools/feed_probe.py [ek_url ...]
@@ -58,7 +58,7 @@ def probe(url):
 
 
 def main():
-    src = open(os.path.join(os.path.dirname(__file__), "..", "fetch_and_summarize.py"), encoding="utf-8").read()
+    src = open(os.path.join(os.path.dirname(__file__), "..", "radar", "config.py"), encoding="utf-8").read()
     urls = list(dict.fromkeys(re.findall(r'"(https?://[^"]+)"', "".join(re.findall(r'"feeds":\s*\[([^\]]*)\]', src)))))
     # Adres verildiyse yalnız onları test et (log kısa kalsın); verilmediyse bütün kaynaklar.
     for u in (sys.argv[1:] or urls):
