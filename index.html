@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=55">
+<link rel="stylesheet" href="style.css?v=57">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -28,7 +28,7 @@
 <button class="nav-i" data-view="radio"><span>📻</span>Dalga</button>
 <button class="nav-i" data-view="scores"><span>🏟️</span>Saha</button>
 <button class="nav-i" data-view="saved"><span>🗄️</span>Kasa</button>
-<button class="nav-i" data-view="menu"><span>⚙️</span>Konsol</button>
+<button class="nav-i" data-view="menu"><span>⚙️</span>Araçlar</button>
 </nav>
 <div class="sctl">
 <h4>Görünüm</h4>
@@ -98,7 +98,12 @@
 <div id="mkPane"></div>
 <button class="btn gh w" id="cMore" hidden>Tümünü göster</button>
 <div class="hours" id="mkHours"></div>
-<div class="cp vlc" style="margin-top:13px"><div class="cph">💰 Varlıklarım <button class="mini" data-vledit="m">✎ Düzenle</button></div><div id="vlMain"></div></div>
+<div class="cp vlc fxonly" style="margin-top:13px"><div class="cph">💰 Varlıklarım <button class="mini" data-vledit="m">✎ Düzenle</button></div><div id="vlMain"></div></div>
+<div class="cp fxonly" style="margin-top:13px"><div class="cph">🔔 Piyasa uyarısı <em>tarayıcı</em></div>
+<div class="row"><span>Uyarı açık</span><button class="sw" id="swAlert" aria-label="Piyasa uyarısı"></button></div>
+<div class="row col"><span>Eşik <b id="thVal">%3</b></span><input type="range" id="thRange" min="1" max="10" step="0.5" aria-label="Uyarı eşiği"></div>
+<p class="hint">Canlı takip açıkken eşik aşılırsa bildirim gelir.</p>
+</div>
 <div class="cp" style="margin-top:13px"><div class="cph">💼 Portföyüm <em>bu cihazda saklanır</em></div>
 <div class="cvr"><select class="sel sm" id="pfKind"><option value="coin">Kripto</option><option value="stk">Hisse</option></select><input id="pfSym" placeholder="BTC / THYAO"></div>
 <div class="cvr"><input id="pfAmt" type="number" step="any" min="0" placeholder="Adet"><input id="pfBuy" type="number" step="any" min="0" placeholder="Alış fiyatı"></div>
@@ -132,7 +137,23 @@
 <p class="legal">⚖️ Yayınlar ilgili kurumların kamuya açık akışlarıdır. RADAR yalnızca arayüzdür; telif ve lisans hakları yayıncılara aittir.</p>
 </section>
 <section class="view" id="v-saved">
-<div class="mh"><div><h2 class="vt">RADAR Kasa</h2><p class="vs" id="savedSub">—</p></div><button class="btn gh" id="expSaved">⬇ JSON indir</button></div>
+<div class="mh"><div><h2 class="vt">RADAR Kasa</h2><p class="vs" id="savedSub">—</p></div></div>
+<h3 class="st">⭐ Takip Listesi <em>Telegram'a bildirim olarak gider</em></h3>
+<div class="cp" id="favUnivBox" style="margin-bottom:14px"></div>
+<h3 class="st">📌 Kaydedilenler</h3>
+<div class="grid" id="savedGrid"></div>
+<h3 class="st">🕑 Sonra Okunacaklar <em id="laterCount"></em></h3>
+<div class="grid" id="laterGrid"></div>
+<h3 class="st">🎙️ Podcast <em>Bugünün özeti sesli</em></h3>
+<div class="cp" id="podcastBox">
+<button class="btn pri w" id="podcastPlay">▶️ Bugünün özetini dinle</button>
+<p class="hint" id="podcastStatus">Hazır. Tıkla, AI sesiyle bugünün en önemli 10 haberini dinle.</p>
+</div>
+<h3 class="st">📅 Yaklaşan Etkinlikler <em>son 7 gün</em></h3>
+<div class="grid" id="eventsGrid"></div>
+</section>
+<section class="view" id="v-menu">
+<h2 class="vt" style="margin-bottom:14px">Araçlar &amp; Ayarlar</h2>
 <h3 class="st">🧰 Günlük Araçlar <em>hava · namaz · deprem · çevirici</em></h3>
 <div class="wgs">
 <div class="wg wide" id="wgWeather"><div class="wgh">☀️ Hava · <span id="wxName">Çorlu</span> <button class="btn gh" id="wxRetry" style="margin-left:auto;font-size:11px;padding:2px 8px" hidden>↻ Tekrar dene</button></div><div class="wgb skb"></div></div>
@@ -146,25 +167,33 @@
 <div class="cvo" id="cvO">—</div><p class="hint" id="cvHint">Kur verisi bekleniyor…</p>
 </div>
 </div>
-<h3 class="st">⭐ Takip Listesi <em>Telegram'a bildirim olarak gider</em></h3>
-<div class="cp" id="favUnivBox" style="margin-bottom:14px"></div>
-<div class="grid" id="savedGrid"></div>
-<h3 class="st">🕑 Sonra Okunacaklar <em id="laterCount"></em></h3>
-<div class="grid" id="laterGrid"></div>
-<h3 class="st">🎙️ Podcast <em>Bugünün özeti sesli</em></h3>
-<div class="cp" id="podcastBox">
-<button class="btn pri w" id="podcastPlay">▶️ Bugünün özetini dinle</button>
-<p class="hint" id="podcastStatus">Hazır. Tıkla, AI sesiyle bugünün en önemli 10 haberini dinle.</p>
-</div>
-<h3 class="st">📅 Yaklaşan Etkinlikler <em>son 7 gün</em></h3>
-<div class="grid" id="eventsGrid"></div>
-<h3 class="st">📈 Kullanım İstatistikleri <em>bu cihazda</em></h3>
-<div class="cp" id="usageBox"></div>
-</section>
-<section class="view" id="v-menu">
-<h2 class="vt" style="margin-bottom:14px">RADAR Konsol</h2>
 <div class="mcols">
-<div class="cp"><div class="cph">🗺️ Site Haritası</div><p class="hint">RADAR'daki her bölüm ve özellik tek sayfada. Yeni gelenlere bu linki gönder.</p><button class="btn gh w" id="guideBtn">Haritayı aç</button></div>
+<div class="cp"><div class="cph">🌐 Çeviri</div>
+<div class="trr"><select class="sel" id="trFrom" aria-label="Kaynak dil"></select><button class="ib" id="trSwap" title="Dilleri değiştir">⇄</button><select class="sel" id="trTo" aria-label="Hedef dil"></select></div>
+<textarea class="ta" id="trIn" placeholder="Metni yapıştır ya da 🎙️ Konuş’a bas (en fazla 500 karakter)…"></textarea>
+<div class="cvr" style="margin:8px 0 0"><button class="btn gh" id="trMic" hidden aria-label="Konuşarak yaz">🎙️ Konuş</button><button class="btn pri" id="trGo" style="flex:1">Çevir</button></div><div class="tro" id="trOut">MyMemory · yedek Lingva</div>
+</div>
+</div>
+<h3 class="st">🔔 Bildirimler <em>Telegram · e-posta</em></h3>
+<div class="mcols">
+<div class="cp"><div class="cph">📡 Bildirim kanalları</div>
+<p class="hint">🔔 <b>Fiyat alarmı (Telegram):</b> bota <b>/alarm gram 6000</b> yaz; gram altın 6.000 ₺'yi geçince bir kez mesaj gelir. Liste: /alarmlar</p>
+<p class="hint">ntfy kanalları:</p>
+<div class="links" id="ntfyLinks">
+<a href="https://ntfy.sh/radar-teknoloji-x8f2" target="_blank" rel="noopener">Teknoloji</a>
+<a href="https://ntfy.sh/radar-gundem-x8f2" target="_blank" rel="noopener">Gündem</a>
+<a href="https://ntfy.sh/radar-oyun-x8f2" target="_blank" rel="noopener">Oyun</a>
+<a href="https://ntfy.sh/radar-piyasa-x8f2" target="_blank" rel="noopener">Piyasa</a>
+</div>
+</div>
+<div class="cp"><div class="cph">📧 RADAR Bülteni <em>günde 1 özet</em></div>
+<div class="row col"><span>Günün en önemli 10 haberi emailine gelsin</span><input id="nlEmail" type="email" placeholder="ornek@mail.com"></div>
+<button class="btn pri w" id="nlSub">📡 RADAR Bültenine abone ol</button>
+<p class="hint">RADAR · Buttondown altyapısı. Günde 1 özet, spam yok. İstediğin zaman tek tıkla çık.</p>
+</div>
+</div>
+<h3 class="st">🎨 Görünüm</h3>
+<div class="mcols">
 <div class="cp"><div class="cph">🎨 Görünüm</div>
 <div class="row"><span>Tema</span><div class="seg sm" id="themeSeg"><button data-theme="auto">🖥️ Sistem</button><button data-theme="light">☀️ Açık</button><button data-theme="sepia">📜 Sepia</button><button data-theme="dark">🌙 Koyu</button></div></div>
 <div class="row"><span>Yoğunluk</span><div class="seg sm" id="densSeg"><button data-d="comf">Rahat</button><button data-d="comp">Sıkı</button></div></div>
@@ -179,41 +208,26 @@
 <div class="row"><span>😌 Sakin mod <small style="color:var(--ink3)">olumsuz haberleri gizle</small></span><button class="sw" id="swCalm" aria-label="Sakin mod"></button></div>
 <div class="cph mt" id="prefsToggle" role="button" tabindex="0" style="cursor:pointer">🎯 İlgi alanları <em id="prefsState" style="margin-left:auto">kapalı</em></div><div class="prefs" id="prefs" hidden></div>
 </div>
-<div class="cp"><div class="cph">🔔 Piyasa uyarısı <em>tarayıcı</em></div>
-<div class="row"><span>Uyarı açık</span><button class="sw" id="swAlert" aria-label="Piyasa uyarısı"></button></div>
-<div class="row col"><span>Eşik <b id="thVal">%3</b></span><input type="range" id="thRange" min="1" max="10" step="0.5" aria-label="Uyarı eşiği"></div>
-<p class="hint">Canlı takip açıkken eşik aşılırsa bildirim gelir. Bot ayrıca %2'de ntfy gönderir.</p>
-<p class="hint">🔔 <b>Fiyat alarmı (Telegram):</b> bota <b>/alarm gram 6000</b> yaz; gram altın 6.000 ₺'yi geçince bir kez mesaj gelir. Liste: /alarmlar</p>
-<div class="cph mt">📡 ntfy kanalları</div>
-<div class="links" id="ntfyLinks">
-<a href="https://ntfy.sh/radar-teknoloji-x8f2" target="_blank" rel="noopener">Teknoloji</a>
-<a href="https://ntfy.sh/radar-gundem-x8f2" target="_blank" rel="noopener">Gündem</a>
-<a href="https://ntfy.sh/radar-oyun-x8f2" target="_blank" rel="noopener">Oyun</a>
-<a href="https://ntfy.sh/radar-piyasa-x8f2" target="_blank" rel="noopener">Piyasa</a>
-</div>
-</div>
-<div class="cp"><div class="cph">📧 RADAR Bülteni <em>günde 1 özet</em></div>
-<div class="row col"><span>Günün en önemli 10 haberi emailine gelsin</span><input id="nlEmail" type="email" placeholder="ornek@mail.com"></div>
-<button class="btn pri w" id="nlSub">📡 RADAR Bültenine abone ol</button>
-<p class="hint">RADAR · Buttondown altyapısı. Günde 1 özet, spam yok. İstediğin zaman tek tıkla çık.</p>
-</div>
 <div class="cp"><div class="cph">💰 Kuyumcu primi</div>
 <div class="row col"><span>Tahmini işçilik primi <b id="gpVal">%3</b></span><input type="range" id="goldPrim" min="0" max="15" step="0.5"></div>
 <p class="hint">Hesaplanan altın çeşitlerinin yanına kuyumcu satış tahmini ekler. Gerçek kuyumcu fiyatı değildir; piyasa/şehir farkı içermez.</p>
 </div>
-<div class="cp"><div class="cph">🌐 Çeviri</div>
-<div class="trr"><select class="sel" id="trFrom" aria-label="Kaynak dil"></select><button class="ib" id="trSwap" title="Dilleri değiştir">⇄</button><select class="sel" id="trTo" aria-label="Hedef dil"></select></div>
-<textarea class="ta" id="trIn" placeholder="Metni yapıştır ya da 🎙️ Konuş’a bas (en fazla 500 karakter)…"></textarea>
-<div class="cvr" style="margin:8px 0 0"><button class="btn gh" id="trMic" hidden aria-label="Konuşarak yaz">🎙️ Konuş</button><button class="btn pri" id="trGo" style="flex:1">Çevir</button></div><div class="tro" id="trOut">MyMemory · yedek Lingva</div>
 </div>
-<div class="cp"><div class="cph">🗄️ Veri</div>
+<h3 class="st">🗄️ Verilerim <em>bu cihazda</em></h3>
+<div class="mcols">
+<div class="cp"><div class="cph">🗄️ Verilerim</div>
 <button class="btn gh w" id="copyLink">🔗 Filtreli bağlantıyı kopyala</button>
-<button class="btn gh w" id="expSaved2">⬇ Kaydedilenleri indir</button>
+<button class="btn gh w" id="expSaved2">⬇ Kaydedilenleri indir (JSON)</button>
 <button class="btn gh w" id="expCsv">⬇ Piyasa verisini CSV indir (Excel)</button>
 <button class="btn dg w" id="wipe">🗑 Geçmişi sıfırla</button>
 </div>
+<div class="cp" id="usageBox"></div>
+</div>
+<h3 class="st">ℹ️ Bilgi</h3>
+<div class="mcols">
 <div class="cp"><div class="cph">🧭 Kaynaklarımız</div><div id="srcList"></div></div>
 <div class="cp"><div class="cph">ℹ️ Hakkında</div><div class="about" id="about"></div></div>
+<div class="cp"><div class="cph">🗺️ Site Haritası</div><p class="hint">RADAR'daki her bölüm ve özellik tek sayfada. Yeni gelenlere bu linki gönder.</p><button class="btn gh w" id="guideBtn">Haritayı aç</button></div>
 </div>
 </section>
 </main>
@@ -231,7 +245,7 @@
 <button class="tb" data-view="radio"><i>📻</i>Dalga</button>
 <button class="tb" data-view="scores"><i>🏟️</i>Saha</button>
 <button class="tb" data-view="saved"><i>🗄️</i>Kasa</button>
-<button class="tb" data-view="menu"><i>⚙️</i>Konsol</button>
+<button class="tb" data-view="menu"><i>⚙️</i>Araçlar</button>
 </nav>
 <div class="player" id="player">
 <button class="plb" id="plToggle" aria-label="Oynat/duraklat">▶</button>
@@ -283,7 +297,7 @@
 <div class="modal" id="mGuide" role="dialog" aria-modal="true" aria-labelledby="gTitle"><div class="moc sm">
 <button class="mx" data-close aria-label="Kapat">✕</button>
 <h2 class="mt" id="gTitle">🗺️ Site Haritası</h2>
-<div class="mbody guide"><p class="hint" style="margin:0 0 10px">RADAR'da her şey tek yerde, reklamsız. Bir karta dokun, oraya git.</p><div class="smap"><button class="smc" data-hgo="feed" data-hcat=""><i>📡</i><b>Tarama</b><span>Günün haberleri, AI özetleri, 60 saniyede gündem. Bir habere tıkla: kaç kaynak verdi, her biri nasıl başlık attı.</span></button><button class="smc" data-hgo="feed" data-hcat="burc"><i>♈</i><b>Burçlar</b><span>12 burcun günlük yorumu. ☆ ile kendi burcunu en üste al.</span></button><button class="smc" data-hgo="feed" data-hcat="oyun"><i>🎮</i><b>Ücretsiz Oyun</b><span>Steam, Epic, GOG'da şu an bedava olan oyunlar.</span></button><button class="smc" data-hgo="market" data-hcat=""><i>📈</i><b>Nabız</b><span>Dolar, euro, altın, kripto, borsa, ısı haritası. En altta 💰 Varlıklarım ve 💼 Portföyüm.</span></button><button class="smc" data-hgo="radio" data-hcat=""><i>📻</i><b>Dalga</b><span>Canlı radyo kanalları.</span></button><button class="smc" data-hgo="scores" data-hcat=""><i>🏟️</i><b>Saha</b><span>Canlı skorlar. Takımını ★ ile işaretle, tüm maçlarını gör.</span></button><button class="smc" data-hgo="saved" data-hcat=""><i>🗄️</i><b>Kasa</b><span>Hava, namaz vakitleri, son depremler, çevirici. Kaydettiğin haberler ve Telegram bağlantısı.</span></button><button class="smc" data-hgo="menu" data-hcat=""><i>⚙️</i><b>Konsol</b><span>Sesli çeviri, sabah bülteni, kaynaklarımız, görünüm ayarları.</span></button></div><div class="ma" style="margin:10px 0 4px"><button class="btn gh" id="mapCopy">🔗 Haritanın linkini kopyala</button></div>
+<div class="mbody guide"><p class="hint" style="margin:0 0 10px">RADAR'da her şey tek yerde, reklamsız. Bir karta dokun, oraya git.</p><div class="smap"><button class="smc" data-hgo="feed" data-hcat=""><i>📡</i><b>Tarama</b><span>Günün haberleri, AI özetleri, 60 saniyede gündem. Bir habere tıkla: kaç kaynak verdi, her biri nasıl başlık attı.</span></button><button class="smc" data-hgo="feed" data-hcat="burc"><i>♈</i><b>Burçlar</b><span>12 burcun günlük yorumu. ☆ ile kendi burcunu en üste al.</span></button><button class="smc" data-hgo="feed" data-hcat="oyun"><i>🎮</i><b>Ücretsiz Oyun</b><span>Steam, Epic, GOG'da şu an bedava olan oyunlar.</span></button><button class="smc" data-hgo="market" data-hcat=""><i>📈</i><b>Nabız</b><span>Dolar, euro, altın, kripto, borsa, ısı haritası. Döviz &amp; Altın'da 💰 Varlıklarım ve 🔔 uyarı; Kripto ve Hisseler'de 💼 Portföyüm.</span></button><button class="smc" data-hgo="radio" data-hcat=""><i>📻</i><b>Dalga</b><span>Canlı radyo kanalları.</span></button><button class="smc" data-hgo="scores" data-hcat=""><i>🏟️</i><b>Saha</b><span>Canlı skorlar. Takımını ★ ile işaretle, tüm maçlarını gör.</span></button><button class="smc" data-hgo="saved" data-hcat=""><i>🗄️</i><b>Kasa</b><span>Sana ait olanlar: takip listesi, kaydettiğin haberler, sonra okunacaklar, podcast, yaklaşan etkinlikler.</span></button><button class="smc" data-hgo="menu" data-hcat=""><i>⚙️</i><b>Araçlar</b><span>Hava, namaz vakitleri, depremler, çevirici, bildirimler, görünüm, verilerini indir, kaynaklarımız.</span></button></div><div class="ma" style="margin:10px 0 4px"><button class="btn gh" id="mapCopy">🔗 Haritanın linkini kopyala</button></div>
 <details class="smtips"><summary>💡 İpuçları ve gizli özellikler</summary>
 <p><b>📖 Okuma modu</b> — Habere tıkla, "Okuma modu"na bas: kaynak sayfa reklamsız, sade metin olarak açılır.</p>
 <p><b>🤖 AI ile sadeleştir</b> — Okuma modunun altındaki düğme metindeki abone ol / yazar bio'su gibi kalıpları temizler. Sonuç 7 gün tarayıcında saklanır.</p>
@@ -291,11 +305,11 @@
 <p><b>🕑 Sonra oku · 📌 Kaydet</b> — Kartlardaki düğmelerle haberi listeye al; hepsi Kasa'da durur.</p>
 <p><b>★ Favoriler</b> — Nabız'da kripto ve hisseleri, Saha'da takımları ★ ile işaretle. Favorilerin sağ sütunda ve "Takımlarım" filtresinde görünür.</p>
 <p><b>📲 Telegram bildirimi</b> — Kasa → "Telegram'a bağla" ile kod al, bota /start KOD yaz. Favori takımının golü, favori kaynağın haberi Telegram'a gelir. Komutlar için bota /yardim yaz.</p>
-<p><b>🔔 Piyasa uyarısı</b> — Konsol → Piyasa uyarısı: Nabız açıkken bir değer seçtiğin eşiği aşarsa tarayıcı bildirimi gelir.</p>
+<p><b>🔔 Piyasa uyarısı</b> — Nabız → Döviz &amp; Altın → Piyasa uyarısı: Nabız açıkken bir değer seçtiğin eşiği aşarsa tarayıcı bildirimi gelir.</p>
 <p><b>🕌 Ezan bildirimi</b> — Telegram botuna <b>/ezan İstanbul</b> yaz: imsak, öğle, ikindi, akşam ve yatsı vaktinde mesaj gelir. Kapatmak için <b>/ezan</b>.</p>
 <p><b>🌍 Deprem uyarısı · 🗞 Günde 2 özet</b> — Telegram botuna <b>/deprem</b> yaz: 4.0+ deprem olunca hemen haber gelir. <b>/ozet</b> ile bildirimleri anında → 30 dk → günde 2 kez (08:00, 20:00) arasında değiştir.</p>
 <p><b>🎯 Fiyat alarmı</b> — Telegram botuna <b>/alarm gram 6000</b> ya da <b>/alarm dolar 52</b> yaz. Fiyat o seviyeyi geçince bir kez mesaj gelir (5 dk'da bir kontrol). /alarmlar ile listele, /alarmsil 1 ile sil.</p>
-<p><b>☀️ Sabah brifingi</b> — Konsol → RADAR Bülteni'ne e-postanı yaz: her sabah 08:00'de manşetler, piyasa, maçlar ve hava.</p>
+<p><b>☀️ Sabah brifingi</b> — Araçlar → RADAR Bülteni'ne e-postanı yaz: her sabah 08:00'de manşetler, piyasa, maçlar ve hava.</p>
 <p><b>🔎 Hızlı arama</b> — Ctrl+K (Mac'te ⌘K) ile tüm haberlerde ara. 📅 menüsünden geçmiş günlerin arşivine bak.</p>
 <p><b>📻 Dalga</b> — Canlı radyo. Çalmayan kanal için "Kanal testi"ni çalıştır, ölüleri tek tuşla gizle.</p>
 </details>
@@ -325,6 +339,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js?v=55"></script>
+<script src="app.js?v=57"></script>
 </body>
 </html>

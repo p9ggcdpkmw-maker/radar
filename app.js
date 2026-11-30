@@ -331,16 +331,18 @@ $('#eqList').innerHTML=a.length?a.map(eqRow).join(''):'<p class="hint">Bu filtre
 function openEq(){openM('#mEq');if(!EQS)$('#eqList').innerHTML='<div class="skb"></div>';else renderEqList();eqLoad()}
 document.addEventListener('click',function(e){var t=e.target.closest('[data-eq],[data-gopray],#eq4');if(!t)return;
 if(t.id==='eq4'){EQ4=!EQ4;renderEqList();return}
-if(t.dataset.gopray!=null){setView('saved');setTimeout(function(){var w=$('#wgPray');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},200);return}
+if(t.dataset.gopray!=null){setView('menu');setTimeout(function(){var w=$('#wgPray');if(w)w.scrollIntoView({behavior:'smooth',block:'center'})},200);return}
 closeM();openEq()});
 /* ================= VARLIKLARIM =================
 Girilen miktarlar yalnız bu tarayıcıda (localStorage). Değer = bozdurma: altında kuyumcu alış (truncgil),
 dövizde piyasa kuru (kaynak alış vermiyor; fark binde birkaç). Fiyatı olmayan kalem toplama katılmaz, not düşülür. */
-var VL=LS.g('radar_varlik',{g:0,c:0,u:0,e:0}),VLK=[['g','g gram','Gram altın',2],['c','çeyrek','Çeyrek',0],['u','$','Dolar',0],['e','€','Euro',0]];
+var VL=LS.g('radar_varlik',{g:0,c:0,u:0,e:0}),VLK=[['g','g gram','Gram altın',2],['c','çeyrek','Çeyrek',0],['y','yarım','Yarım',0],['r','cumhuriyet','Cumhuriyet',0],['s','g gümüş','Gümüş (gram)',2],['u','$','Dolar',0],['e','€','Euro',0],['b','BTC','Bitcoin',4]];
 function vlHas(){return VLK.some(function(k){return +VL[k[0]]>0})}
 function vlPrices(){var hb={};wkAll().forEach(function(q){if(q.grp==='metal'&&q.alis>0)hb[normK(q.k)]=q});
 var gr=hb[normK('Gram Altın')],ce=hb[normK('Çeyrek Altın')],u=findFx('USDTRY'),e=findFx('EURTRY');
-return{g:gr?{v:gr.alis,p:gr.p}:null,c:ce?{v:ce.alis,p:ce.p}:null,
+var ye=hb[normK('Yarım Altın')],cu=hb[normK('Cumhuriyet Altını')],sv=findMetal(['ONSGUMUS','XAGUSD','XAG','SILVER']),bt=MT.live.BTCTRY||MT.bin.filter(function(x){return x.sym==='BTCTRY'})[0];
+return{g:gr?{v:gr.alis,p:gr.p}:null,c:ce?{v:ce.alis,p:ce.p}:null,y:ye?{v:ye.alis,p:ye.p}:(gr?{v:gr.alis*3.206,p:gr.p}:null),r:cu?{v:cu.alis,p:cu.p}:(gr?{v:gr.alis*6.611,p:gr.p}:null),
+s:(sv&&u)?{v:sv.v*u.v/31.1035,p:sv.p}:null,b:bt?{v:bt.v,p:bt.p}:null,
 u:u?{v:u.v,p:u.p}:(MK&&MK.usdtry?{v:MK.usdtry,p:null}:null),e:e?{v:e.v,p:e.p}:(MK&&MK.eurtry?{v:MK.eurtry,p:null}:null)}}
 function vlHTML(id){var P=vlPrices(),tot=0,chg=0,miss=[],parts=[],edit=VL._edit===id;
 if(edit)return '<div class="vlf">'+VLK.map(function(k){return '<label><span>'+k[2]+'</span><input class="inp" type="number" inputmode="decimal" min="0" step="any" data-vl="'+k[0]+'" value="'+(+VL[k[0]]||'')+'" placeholder="0"></label>'}).join('')+
@@ -723,6 +725,7 @@ var w2=$('.tblwrap',pane);if(w2&&sl)w2.scrollLeft=sl;
 $('#mkHours').innerHTML='';if(0)[].map(function(x){
 return '<div class="hc'+(x[1].open?' open':'')+'"><b>'+x[0]+' · '+(x[1].open?'AÇIK':'KAPALI')+'</b><span>'+x[1].hours+' · '+x[1].label+'</span></div>'}).join('');
 $$('#mkTabs button').forEach(function(b){b.classList.toggle('on',b.dataset.m===MT.tab)});
+$$('.fxonly').forEach(function(e){e.hidden=MT.tab!=='fx'});var pfc=$('#pfAdd')&&$('#pfAdd').closest('.cp');if(pfc)pfc.hidden=!(MT.tab==='crypto'||MT.tab==='stocks');
 if(MT.tab==='heat')requestAnimationFrame(function(){treemap(heatCoins())});
 redrawSparks();renderFav();renderRail()}
 // Arşivde ≥2 günlük kaydı olan satır (USD/TRY, EUR/TRY, Gram Altın) tıklanınca geçmiş grafiği açılır.
@@ -770,11 +773,11 @@ MT.detail=null;MT.detailKind='stk';MT.detailKey=k;
 fillDetail(q,'stk');openM('#mCoin')}
 function mkTickers(){if(S.view!=='market'||document.hidden)return;
 var age=Date.now()-MT.binTS;
-Promise.all([age>60000?binLoad():Promise.resolve(),wkLoad(),(Date.now()-(MT.cgmTS||0))>600000?cgMktLoad():Promise.resolve()]).then(renderMarket)}
+[age>60000?binLoad:null,wkLoad,(Date.now()-(MT.cgmTS||0))>600000?cgMktLoad:null].forEach(function(f){if(f)f().then(renderMarket,renderMarket)})}
 function mkEnter(){renderMarket();
 loadArch(12).then(function(){renderMarket()});
 if(!wgDone){wgDone=true;widgets()}
-Promise.all([binLoad(),wkLoad(),cgLoad(),fngLoad(),cgMktLoad()]).then(renderMarket);
+[binLoad,wkLoad,cgLoad,fngLoad,cgMktLoad].forEach(function(f){f().then(renderMarket,renderMarket)});  // her kaynak gelince çiz: 27 hisse → 319 gecikmesi CoinGecko'yu beklemekten geliyordu
 wsSet(null);
 clearInterval(MT.timer);MT.timer=setInterval(mkTickers,10000)}
 function mkLeave(){clearInterval(MT.timer);MT.timer=0;MT.detail=null;
@@ -836,10 +839,10 @@ if(SC.status!=='all'&&m.state!==SC.status)return;
 if(SC.favOnly&&!(SC.fav.has(m.home)||SC.fav.has(m.away)))return;
 if(SC.q){var q=SC.q.toLocaleLowerCase('tr');if((m.home+' '+m.away+' '+l.name).toLocaleLowerCase('tr').indexOf(q)<0)return}
 out.push({l:l,m:m})})});return out}
-function scRow(m){var st=m.state==='in'?scClock(m):m.state==='post'?'MS':(hhmm(m.start)+(cdTxt(m.start)?' · '+cdTxt(m.start):''));
+function scRow(m){var st=m.state==='in'?scClock(m):m.state==='post'?'MS':hhmm(m.start),cd=m.state==='pre'?cdTxt(m.start):'';
 var fH=SC.fav.has(m.home),fA=SC.fav.has(m.away);
 return '<div class="scm'+(SC.flash[m.id]?' '+SC.flash[m.id]:'')+'" data-scm="'+esc(m.id)+'" role="button" tabindex="0">'+
-'<span class="scst '+m.state+'">'+esc(st)+'</span>'+
+'<span class="scst '+m.state+'">'+esc(st)+(cd?'<small>'+esc(cd)+'</small>':'')+'</span>'+
 '<span class="scteams"><b>'+esc(m.home)+'<span class="scfav'+(fH?' on':'')+'" data-scf="'+esc(m.home)+'" role="button" tabindex="0" aria-label="Favori">'+(fH?'★':'☆')+'</span></b>'+
 '<b>'+esc(m.away)+'<span class="scfav'+(fA?' on':'')+'" data-scf="'+esc(m.away)+'" role="button" tabindex="0" aria-label="Favori">'+(fA?'★':'☆')+'</span></b>'+
 (scMicroRaw(m)?'<span class="scmicro">'+scMicroRaw(m)+'</span>':'')+'</span>'+
@@ -1097,7 +1100,9 @@ jget('https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+CITY.la+'
 var c=d.current||{},a=Number(c.european_aqi||0);
 var lv=a<=20?['İyi','var(--up)']:a<=40?['Orta','#84CC16']:a<=60?['Hassas','var(--warn)']:a<=80?['Kötü','#F97316']:['Çok kötü','var(--dn)'];
 wgb('wgAir').className='wgb';wgb('wgAir').innerHTML='<div class="aqi"><div class="aqn" style="background:'+lv[1]+'">'+Math.round(a)+'</div><div class="aql"><b>'+lv[0]+'</b><span>Avrupa AQI</span></div></div>'+
-'<div class="kv" style="margin-top:10px"><span>PM2.5</span><b>'+nf(c.pm2_5,1)+' µg/m³</b></div><div class="kv"><span>PM10</span><b>'+nf(c.pm10,1)+' µg/m³</b></div>'
+'<p class="hint" style="margin:8px 0">'+({'İyi':'Hava temiz, dışarıda her şey serbest.','Orta':'Kabul edilebilir; çok hassas kişiler uzun süre dışarıda kalmasın.','Hassas':'Astım, kalp ve solunum hastaları dışarıda yorulmasın.','Kötü':'Herkes için sağlıksız; dışarıda uzun egzersizden kaçın.','Çok kötü':'Tehlikeli; mümkünse dışarı çıkma.'}[lv[0]]||'')+'</p>'+
+'<div class="kv"><span>PM2.5 <small style="color:var(--ink3)">ince toz</small></span><b>'+nf(c.pm2_5,1)+' µg/m³</b></div><div class="kv"><span>PM10 <small style="color:var(--ink3)">kaba toz</small></span><b>'+nf(c.pm10,1)+' µg/m³</b></div>'+
+'<p class="hint" style="margin:6px 0 0">Avrupa AQI: 0-20 iyi · 21-40 orta · 41-60 hassas · 61-80 kötü · 80+ çok kötü.</p>'
 }).catch(function(){wgb('wgAir').className='wgb';wgb('wgAir').innerHTML='<p class="hint">Hava kalitesi verisi alınamadı.</p>'});
 prayGet().then(function(d){
 var t=(d.data&&d.data.timings)||{},map=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];PRAY={t:t,city:CITY.n,day:new Date().toDateString()};renderDay();
@@ -1326,7 +1331,8 @@ $('#app').dataset.rail=v==='feed'?'1':'0';
 if(v==='market')mkEnter();else mkLeave();
 if(v==='radio'){renderRadio();renderHealth();if(!MT.radioAuto){MT.radioAuto=true;setTimeout(testAll,500)}}
 if(v==='scores')scEnter();
-if(v==='saved'){renderSaved();renderUsage();renderFavUniv()}
+if(v==='saved'){renderSaved();renderFavUniv()}
+if(v==='menu')renderUsage();
 if(v==='feed'){renderCats();renderFeed()}
 scrollTo({top:0,behavior:'auto'});syncUrl();measure()}
 function hello(){var h=new Date().getHours(),g='İyi geceler',i='🌙';
@@ -1489,7 +1495,6 @@ $('#stSort').addEventListener('change',function(e){MT.stSort=e.target.value;rend
 $('#rTest').addEventListener('click',testAll);
 $('#rHide').addEventListener('click',hideBad);
 $('#rShow').addEventListener('click',showHidden);
-$('#expSaved').addEventListener('click',exportSaved);
 $('#expSaved2').addEventListener('click',exportSaved);
 $('#expCsv').addEventListener('click',exportCSV);
 $('#copyLink').addEventListener('click',function(){copyTxt(filterURL())});
@@ -1516,6 +1521,7 @@ $('#scSrc').addEventListener('click',function(){toast(this.title)});
 $('#scPrev').addEventListener('click',function(){scShift(-1)});
 $('#scNext').addEventListener('click',function(){scShift(1)});
 $('#scToday').addEventListener('click',function(){SC.date=scKey(new Date());scLoad(true)});
+$('#scCal').addEventListener('click',function(e){var i=$('#scDate');if(e.target!==i&&i.showPicker){try{i.showPicker()}catch(x){}}});
 $('#scDate').addEventListener('change',function(e){SC.date=scFromInput(e.target.value);scLoad(true)});
 $$('#scSport button').forEach(function(b){b.addEventListener('click',function(){SC.sport=b.dataset.s;LS.s('radar_sc_sport',SC.sport);SC.league='all';SC.data=null;scLoad(true)})});
 $$('#scStatusSeg button').forEach(function(b){b.addEventListener('click',function(){SC.status=b.dataset.t;renderScores()})});
