@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: '20'
+      - name: Bot bağımlılıkları + test araçları
+        run: pip install -q -r requirements.txt -r requirements-dev.txt
       - name: Kontroller
         run: bash tools/check.sh
       - name: main'e birleştir
