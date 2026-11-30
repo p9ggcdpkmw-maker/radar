@@ -2,6 +2,7 @@
 import json
 import os
 import re
+import sys
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 from xml.sax.saxutils import escape as _xml_escape
@@ -44,6 +45,27 @@ def source_report(items):
             "flag": bool(n >= 10 and b / n > BAIT_LIMIT)} for src, (n, b) in tot.items()]
     rep.sort(key=lambda r: (r["rate"], -r["n"]))
     return hist, rep
+
+
+# Tur hataları: veri kaybettiren hatalar burada sayılır, tur sonunda tek Telegram mesajıyla bildirilir.
+ERRORS = {}
+
+
+def note_error(where, reason, log=True):
+    """Hatayı görünür yap: 'modül.fonksiyon: kısa neden' stderr'e (log=True) + tur sonu listesine. Davranışı değiştirmez.
+    reason kısa ve sabit olmalı (istisna türü gibi): URL/token içermesin."""
+    key = f"{where}: {reason}"
+    ERRORS[key] = ERRORS.get(key, 0) + 1
+    if log:
+        print(f"  ! {key}", file=sys.stderr)
+
+
+def error_summary(limit=8):
+    """'ai.summarize_batch: JSON bozuk (3x)' satırları; hata yoksa boş metin."""
+    rows = [f"{k} ({n}x)" if n > 1 else k for k, n in list(ERRORS.items())[:limit]]
+    if len(ERRORS) > limit:
+        rows.append(f"… +{len(ERRORS) - limit} hata türü daha")
+    return "\n".join(rows)
 
 
 def tr_lower(text):

@@ -8,7 +8,7 @@ from datetime import datetime, timezone
 from email.utils import format_datetime
 from radar.ai import ask_ai, clean_json_response
 from radar.config import CATEGORIES, RSS_LIMIT, SITE_URL
-from radar.utils import write_atomic, xe
+from radar.utils import note_error, write_atomic, xe
 
 
 def generate_daily_briefings(all_news):
@@ -32,11 +32,13 @@ def generate_daily_briefings(all_news):
     for attempt in range(2):
         try:
             data = json.loads(clean_json_response(ask_ai(prompt)))
-        except Exception:
+        except Exception as e:
+            note_error("output.generate_daily_briefings", f"JSON bozuk ({type(e).__name__})")
             continue
         out = {k: str(data.get(k) or "").strip() for k in keys}
         if sum(1 for k in keys if len(out[k]) >= 60) < 3:   # en az 3 bölüm gerçekten dolu olmalı
             print(f"  ! Günün analizi eksik/bozuk geldi (deneme {attempt + 1})", file=sys.stderr)
+            note_error("output.generate_daily_briefings", "analiz eksik/bozuk", log=False)
             continue
         for k in keys:
             if len(out[k]) < 60:

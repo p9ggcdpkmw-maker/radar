@@ -124,6 +124,7 @@ def run(workdir, monkeypatch):
     monkeypatch.setattr(requests, "post", fake_post)
     monkeypatch.setattr(time, "sleep", lambda s: None)
     POSTS.clear()
+    bot.ERRORS.clear()
     for m in bot.mods():
         if vars(m).get("datetime") is _RealDT:
             monkeypatch.setattr(m, "datetime", FrozenDT)

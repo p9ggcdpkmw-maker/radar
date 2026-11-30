@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 from radar.ai import ask_ai, clean_json_response
 from radar.config import AY_ADI, BURC_BASLIK, BURC_KEYS, HEADERS, HORO_V, MAX_AGE_DAYS, MAX_TEXT_LENGTH, MILLIYET_BURC, MILLIYET_PERIOD, STORE_EK, TR_AY, WEATHER_DESC
-from radar.utils import _ascii_tr, source_name
+from radar.utils import _ascii_tr, note_error, source_name
 
 
 def fetch_gamerpower(cat):
@@ -25,6 +25,7 @@ def fetch_gamerpower(cat):
         data = r.json() if isinstance(r.json(), list) else []
     except Exception as e:
         print(f"  ! GamerPower alınamadı: {e}", file=sys.stderr)
+        note_error("fetchers.fetch_gamerpower", type(e).__name__, log=False)
         return items
     now_utc = datetime.now(timezone.utc)
     for g in data:
@@ -170,6 +171,7 @@ def fetch_horoscope():
                     "signs": [{"k": k, "text": data[k].strip()[:600]} for k in BURC_KEYS]}
     except Exception as ex:
         print(f"  ! Burç AI yedeği başarısız: {ex}", file=sys.stderr)
+        note_error("fetchers.fetch_horoscope", "tüm kaynaklar başarısız, dünkü veri", log=False)
     return old  # hiçbiri olmazsa dünkü veri (arayüz tarihini gösterir)
 
 
@@ -208,6 +210,7 @@ def fetch_category(cat, cache):
                 })
         except Exception as e:
             print(f"  ! Feed alınamadı ({feed_url}): {e}", file=sys.stderr)
+            note_error("fetchers.fetch_category", "feed alınamadı", log=False)
     seen, deduped = set(), []
     for it in items:
         if it["link"] in seen: continue
@@ -277,8 +280,8 @@ def fetch_market(old_market=None):
         rates = r.json().get("rates", {})
         usdtry = rates.get("TRY")
         if usdtry and rates.get("EUR"): eurtry = usdtry / rates.get("EUR")
-    except Exception:
-        pass
+    except Exception as e:
+        note_error("fetchers.fetch_market", f"döviz alınamadı ({type(e).__name__})")
     old_market = old_market or {}
     ist = timezone(timedelta(hours=3))
     now_ist = datetime.now(ist)
@@ -300,6 +303,7 @@ def fetch_market(old_market=None):
                 metals[key] = {"alis": q.get("alis") or v, "satis": v, "change_pct": q.get("p") or 0.0}
     except Exception as e:
         print(f"  ! radar-market altın hatası: {e}", file=sys.stderr)
+        note_error("fetchers.fetch_market", "altın alınamadı", log=False)
         
     def mval(k):
         v = metals.get(k)
@@ -325,7 +329,8 @@ def fetch_crypto(old_crypto=None):
         data = r.json()
         if "bitcoin" in data: cryptos.append({"label": "Bitcoin", "price": data["bitcoin"]["try"], "change_pct": data["bitcoin"].get("try_24h_change", 0)})
         if "ethereum" in data: cryptos.append({"label": "Ethereum", "price": data["ethereum"]["try"], "change_pct": data["ethereum"].get("try_24h_change", 0)})
-    except Exception:
+    except Exception as e:
+        note_error("fetchers.fetch_crypto", type(e).__name__)
         return old_crypto or []
     return cryptos
 
@@ -342,6 +347,8 @@ def fetch_stocks(old_stocks=None):
             results.append({"label": label, "price": round(price, 2), "change_pct": change_pct})
         except Exception:
             pass
+    if not results:
+        note_error("fetchers.fetch_stocks", "hiçbir hisse alınamadı")
     return results if results else (old_stocks or [])
 
 
@@ -351,5 +358,6 @@ def fetch_weather():
         r.raise_for_status()
         cw = r.json().get("current", {})
         return {"temp": cw.get("temperature_2m"), "desc": WEATHER_DESC.get(cw.get("weather_code"), "Bilinmiyor"), "city": "Çorlu"}
-    except Exception:
+    except Exception as e:
+        note_error("fetchers.fetch_weather", type(e).__name__)
         return None

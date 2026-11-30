@@ -5,7 +5,7 @@ import re
 import sys
 from radar.ai import ask_ai, clean_json_response
 from radar.config import EVENT_CLUSTER, SOURCE_OWNER
-from radar.utils import tr_lower
+from radar.utils import note_error, tr_lower
 
 
 def _ai_olay_gruplari(clusters):
@@ -29,6 +29,7 @@ def _ai_olay_gruplari(clusters):
         return out
     except Exception as e:
         print(f"  ! Olay kümeleme atlandı: {e}", file=sys.stderr)
+        note_error("clustering._ai_olay_gruplari", "JSON bozuk", log=False)
         return []
 
 

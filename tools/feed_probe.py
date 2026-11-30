@@ -1,4 +1,4 @@
-"""RSS kaynaklarını test eder: radar/config.py.deki tüm feed'ler + argümanla verilen adaylar.
+"""RSS kaynaklarını test eder: radar/config.py'deki tüm feed'ler + argümanla verilen adaylar.
 
 Her URL için HTTP durumu, öğe sayısı ve ilk başlık yazdırılır. Kullanım:
   python tools/feed_probe.py [ek_url ...]

@@ -6,7 +6,7 @@ import sys
 import time
 from bs4 import BeautifulSoup
 from radar.config import AI_MODEL_CF, AI_MODEL_GEMINI, AI_MODEL_GROQ, AI_PACE, AI_TEMPERATURE, AI_TEXT_LIMIT, CF_ACCT, CF_KEY, GEMINI_KEY, GROQ_KEY
-from radar.utils import clamp_int
+from radar.utils import clamp_int, note_error
 
 
 LAST_AI_MODEL = None
@@ -163,6 +163,7 @@ def ask_ai(prompt, is_json=True):
                 time.sleep(3)
 
     AI_STATS["bos"] += 1
+    note_error("ai.ask_ai", "AI yanıt vermedi", log=False)
     print("  ! AI yanıt vermedi — bu parti özetlenemedi (sonraki turda tekrar denenecek).", file=sys.stderr)
     return ""
 
@@ -216,4 +217,5 @@ def summarize_batch(items):
         return result
     except Exception as e:
         print(f"JSON Ayrıştırma Hatası: {e}", file=sys.stderr)
+        note_error("ai.summarize_batch", "JSON bozuk", log=False)
         return {}

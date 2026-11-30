@@ -14,7 +14,7 @@ from radar.config import AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORI
 from radar.fetchers import fetch_category, fetch_crypto, fetch_horoscope, fetch_horoscope_periods, fetch_market, fetch_stocks, fetch_text_and_image, fetch_weather
 from radar.notify import bd_send, ntfy, tg_send
 from radar.output import generate_daily_briefings, write_feeds, write_share_pages
-from radar.utils import is_bait, source_report, write_atomic
+from radar.utils import error_summary, is_bait, note_error, source_report, write_atomic
 
 
 def load_cache():
@@ -39,8 +39,8 @@ def load_cache():
         old_market = old.get("market")
         old_crypto = old.get("crypto")
         old_stocks = old.get("stocks")
-    except Exception:
-        pass
+    except Exception as e:
+        note_error("pipeline.load_cache", f"news.json okunamadı ({type(e).__name__})")
     return cache, briefings, alerts, old_market, old_crypto, old_stocks, briefings_at
 
 
@@ -297,3 +297,8 @@ def main():
         write_share_pages(all_items)
     except Exception as e:
         print(f"  ! Paylaşım sayfaları yazılamadı: {e}", file=sys.stderr)
+        note_error("output.write_share_pages", type(e).__name__, log=False)
+    # Tur sonu: veri kaybettiren hatalar varsa tek Telegram mesajı (token/URL içermez).
+    errs = error_summary()
+    if errs:
+        tg_send("⚠️ RADAR bot:\n" + errs)
