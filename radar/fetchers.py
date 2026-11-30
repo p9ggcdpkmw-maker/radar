@@ -11,7 +11,7 @@ from bs4 import BeautifulSoup
 from datetime import datetime, timedelta, timezone
 from urllib.parse import urlparse
 from radar.ai import ask_ai, clean_json_response
-from radar.config import AY_ADI, BURC_BASLIK, BURC_KEYS, HEADERS, HORO_V, MAX_AGE_DAYS, MAX_TEXT_LENGTH, MILLIYET_BURC, MILLIYET_PERIOD, STORE_EK, TR_AY, WEATHER_DESC
+from radar.config import AY_ADI, EN_FEEDS, BURC_BASLIK, BURC_KEYS, HEADERS, HORO_V, MAX_AGE_DAYS, MAX_TEXT_LENGTH, MILLIYET_BURC, MILLIYET_PERIOD, STORE_EK, TR_AY, WEATHER_DESC
 from radar.utils import _ascii_tr, note_error, source_name
 
 
@@ -211,6 +211,7 @@ def fetch_category(cat, cache):
                     "pubDate": pub_dt.isoformat(), "image": img,
                     "rss_desc": entry.get("summary", "")
                 })
+                if feed_url in EN_FEEDS: items[-1]["lang"] = "en"
         except Exception as e:
             print(f"  ! Feed alınamadı ({feed_url}): {e}", file=sys.stderr)
             note_error("fetchers.fetch_category", "feed alınamadı", log=False)
