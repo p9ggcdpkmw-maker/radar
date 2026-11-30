@@ -7,7 +7,8 @@ fail=0
 ok(){ echo "OK   $1"; }
 bad(){ echo "HATA $1"; fail=1; }
 
-for f in *.py tools/*.py; do
+for f in *.py tools/*.py radar/*.py tests/*.py; do
+  [ -e "$f" ] || continue
   python3 -m py_compile "$f" 2>/tmp/pyc.err && ok "$f" || { bad "$f"; cat /tmp/pyc.err; }
 done
 for f in workers/*.js; do
@@ -29,6 +30,14 @@ if o != c:
     print(f"HATA index.html <div> {o} açık / {c} kapalı"); sys.exit(1)
 print("OK   index.html div dengesi")
 PY
+
+# Bot testleri (saf fonksiyonlar + referans çıktı). pytest yoksa atla.
+if python3 -c "import pytest, requests, bs4, feedparser" 2>/dev/null; then
+  python3 -m pytest -q -p no:warnings -p no:cacheprovider tests 2>&1 | tail -n 15
+  [ "${PIPESTATUS[0]}" -eq 0 ] && ok "pytest" || bad "pytest"
+else
+  echo "UYARI pytest/bağımlılıklar yok, testler atlandı (pip install -r requirements.txt -r requirements-dev.txt)"
+fi
 
 [ $fail -eq 0 ] && echo "Tüm kontroller geçti." || echo "Kontroller BAŞARISIZ."
 exit $fail
