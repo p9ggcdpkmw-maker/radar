@@ -56,7 +56,7 @@ BAIT_LIMIT = 0.15  # 7 günlük tuzak oranı bunu aşan kaynak "Kaynaklarımız"
 
 
 CATEGORIES = [
-    # Oyun: üstte GamerPower ücretsiz oyun kampanyaları (API), altında oyun haberi RSS'leri (1 Türkçe + 3 İngilizce; İngilizceyi AI Türkçe özetler).
+    # Oyun: GamerPower ücretsiz oyun kampanyaları (API) + oyun haberi RSS'leri (1 Türkçe + 3 İngilizce; İngilizceyi AI Türkçe özetler).
     {"id": "oyun", "label": "Oyun", "api": "gamerpower", "feeds": ["https://www.merlininkazani.com/feed/", "https://feeds.ign.com/ign/games-all", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"]},
     {"id": "teknoloji", "label": "Teknoloji", "feeds": ["https://www.donanimhaber.com/rss/tum/", "https://shiftdelete.net/feed", "https://www.webtekno.com/rss.xml", "https://webrazzi.com/feed/"]},
     {"id": "bilim", "label": "Bilim", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},

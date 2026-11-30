@@ -34,7 +34,7 @@ Kurulumdan sonra bakım gerektirmez; bir şey bozulursa site kendi kendini ihbar
 ## ✨ Özellikler
 
 ### 📰 Haber
-- 7 kategoride RSS taraması (Gündem, Ekonomi, Teknoloji, Bilim, Dünya, Yaşam, Oyun) + Burçlar; **Oyun**: üstte Steam/Epic/GOG ücretsiz oyun kartları (GamerPower), altında oyun haberleri (Merlin'in Kazanı + IGN/GameSpot/Eurogamer; İngilizce haberler AI ile Türkçe başlık + özete çevrilir)
+- 7 kategoride RSS taraması (Gündem, Ekonomi, Teknoloji, Bilim, Dünya, Yaşam, Oyun) + Burçlar; **Oyun**: Steam/Epic/GOG ücretsiz oyun kampanyaları (GamerPower) + oyun haberleri, puana göre karışık sıralı; (Merlin'in Kazanı + IGN/GameSpot/Eurogamer; İngilizce haberler AI ile Türkçe başlık + özete çevrilir)
 - Her habere: **özet**, **önem puanı (1-10)**, **duygu tonu**, **"Neden önemli?"**, **sansasyonel dil skoru (0-10)**
 - Başlık kümelemesi: aynı olayı veren kaynaklar tek kartta (`+N kaynak`) + opsiyonel **AI olay kümeleme** (`EVENT_CLUSTER=1`)
 - **🧵 Olay örgüsü**: haberi ilk kim verdi, diğerleri kaç dakika sonra geçti
@@ -174,6 +174,7 @@ RSS çekiminde 0.5 sn rate-limit (ban koruması).
 | `tools/check.sh` | Sözdizimi, sürüm tutarlılığı, `news.json` şeması, testler; `ship.yml` bunu çalıştırıp `claude/*` dalını `main`'e birleştirir |
 | `morning_briefing.py` | Sabah brifingi (AI'sız; Telegram + Buttondown) |
 | `workers/` | 4 Cloudflare worker'ın kaynak kodu (otomatik deploy) |
+| `tools/screenshots.js` | README ekran görüntülerini canlı siteden yeniler: `node tools/screenshots.js` |
 | `tools/radio_probe.py` | Radyo kanallarını HTTP/DNS düzeyinde test eder |
 | `logo.png`, `icon-*.png` | Logo ve PWA ikonları |
 | `sw.js` / `manifest.json` | Offline önbellek ve kurulum manifesti |
