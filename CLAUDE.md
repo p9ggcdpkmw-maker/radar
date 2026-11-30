@@ -1,0 +1,24 @@
+# RADAR — çalışma kuralları
+
+Kullanıcı Türkçe yazar; cevaplar Türkçe, kısa, ilk satırda yapılacak iş. Gereksiz soru sorma: yalnız cevabı yapılacak işi değiştiren durumlarda sor.
+
+## Proje
+- Statik site (GitHub Pages): `index.html` + `app.js` + `style.css` + `sw.js`. Bot: `fetch_and_summarize.py` (Actions, ~3 saatte bir). Workers: `workers/*.js` (Cloudflare).
+- Maliyet hedefi 0₺: yalnız ücretsiz katmanlar. AI kotası özet/analiz içindir.
+- Kullanıcı metni her zaman `esc()` ile basılır. Sırlar (token) asla loglanmaz/commitlenmez.
+- `news.json`'daki eski alanlar silinmez (arayüz ve arşiv kullanıyor).
+
+## Akış (token tasarrufu)
+- Arayüz değişince: `python3 tools/bump.py` (önbellek sürümü), sonra `bash tools/check.sh`.
+- `claude/*` dalına push → `.github/workflows/ship.yml` kontrolleri çalıştırıp main'e birleştirir; `workers/` değiştiyse deploy'u da tetikler. Ayrı PR/merge gerekmez.
+- Canlı uç noktaları denetlemek için `radio-probe.yml` (`urls` girdisi; `page:URL` sayfa metni, JSON iskeleti).
+- Tarayıcı testi: `python3 -m http.server 8765` + Playwright, `serviceWorkers:'block'`, harici API'ler `route` ile sahte. Test sayfası localhost'ta çevrimiçi sayacına yazmaz.
+- Zamanlama GitHub cron'una güvenmez: haber botu ve sabah bülteni radar-notify (Cloudflare cron) tarafından da başlatılır.
+
+## Kod ilkeleri (Karpathy yönergelerinden uyarlandı)
+1. **Önce düşün:** varsayımı açıkça söyle; birden çok yorum varsa ve sonuç değişiyorsa seçenekleri göster. Daha basit yol varsa söyle.
+2. **Önce sadelik:** istenenden fazlası yok; tek kullanımlık soyutlama, istenmemiş ayar, imkânsız durum için hata yönetimi yok. 200 satır 50 olabiliyorsa yeniden yaz.
+3. **Cerrahi değişiklik:** yalnız gerekeni değiştir; komşu kodu "iyileştirme", mevcut stile uy. Kendi değişikliğinin öksüz bıraktığını temizle, eski ölü kodu sadece söyle.
+4. **Hedefle doğrula:** her işi doğrulanabilir hedefe çevir (ör. "hatayı yeniden üreten test → düzelt → test geçer"). Çok adımlı işte: `adım → doğrula: kontrol`. Doğrulamadığını "yapıldı" diye bildirme.
+
+Kaynak: https://github.com/multica-ai/andrej-karpathy-skills (MIT)
