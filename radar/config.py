@@ -63,9 +63,12 @@ CATEGORIES = [
     {"id": "ekonomi", "label": "Ekonomi", "feeds": ["https://www.bloomberght.com/rss", "https://www.ekonomim.com/rss"]},
     {"id": "dunya", "label": "Dünya", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.trthaber.com/sondakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},
     {"id": "yasam", "label": "Yaşam", "feeds": ["https://www.ntv.com.tr/yasam.rss", "https://www.ntv.com.tr/saglik.rss", "https://www.trthaber.com/saglik_articles.rss", "https://www.hamileyim.net/feed", "https://www.elle.com.tr/rss", "https://www.haberturk.com/rss/kategori/saglik.xml"]},
-    {"id": "gundem", "label": "Gündem", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.trthaber.com/sondakika.rss", "https://www.aa.com.tr/tr/rss/default?cat=guncel", "https://www.diken.com.tr/feed/", "https://www.hurriyet.com.tr/rss/anasayfa", "https://www.mhahaber.com/rss"]},
+    {"id": "gundem", "label": "Gündem", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.trthaber.com/sondakika.rss", "https://www.aa.com.tr/tr/rss/default?cat=guncel", "https://www.hurriyet.com.tr/rss/anasayfa", "https://www.mhahaber.com/rss"]},
 ]
 
+
+# İngilizce beslemeler: AI Türkçe başlık + özet üretir; kategori başı AI sınırına takılmaz (toplam MAX_AI_SUMMARIES yine geçerli).
+EN_FEEDS = {"https://feeds.ign.com/ign/games-all", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"}
 
 MAX_AGE_DAYS = 1.0
 MAX_TEXT_LENGTH = 3500

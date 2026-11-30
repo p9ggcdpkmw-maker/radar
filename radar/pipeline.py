@@ -31,7 +31,8 @@ def load_cache():
                         "summary": s, "image": it.get("image"), "score": it.get("score", 5),
                         "ai": it.get("ai"), "tone": it.get("tone"),
                         "why_important": it.get("why_important"),
-                        "bias_score": it.get("bias_score"),
+                        "bias_score": it.get("bias_score"), "title_en": it.get("title_en"),
+                        "title": it.get("title"),
                     }
         briefings = old.get("briefings", {})
         briefings_at = old.get("briefings_generated_at")
@@ -75,6 +76,7 @@ def main():
             if c.get("tone"): it["tone"] = c["tone"]
             if c.get("why_important"): it["why_important"] = c["why_important"]
             if c.get("bias_score") is not None: it["bias_score"] = c["bias_score"]
+            if c.get("title_en") and c.get("title"): it["title_en"], it["title"] = c["title_en"], c["title"]  # çevrilmiş başlık kalıcı
         elif not it.get("summary"):  # şablon özetli (GamerPower) öğeler AI'a gitmez
             need_summary.append(it)
         if not it.get("image") and c: it["image"] = c.get("image")
@@ -99,7 +101,11 @@ def main():
         per_cat, ai_q, rest = {}, [], []
         for it in need_summary:
             c = it.get("catId")
-            if per_cat.get(c, 0) < MAX_AI_PER_CAT and len(ai_q) < MAX_AI_SUMMARIES:
+            if len(ai_q) >= MAX_AI_SUMMARIES:
+                rest.append(it)
+            elif it.get("lang") == "en":
+                ai_q.append(it)  # İngilizce: Türkçeye çevrilmeli, kategori sınırına takılmaz
+            elif per_cat.get(c, 0) < MAX_AI_PER_CAT:
                 per_cat[c] = per_cat.get(c, 0) + 1
                 ai_q.append(it)
             else:
@@ -141,6 +147,8 @@ def main():
                         continue
                     summ = "Bu haberin tam metnine ulaşılamadı."
                 it["summary"] = summ
+                if it.get("lang") == "en" and res.get("title_tr"):
+                    it["title_en"], it["title"] = it["title"], res["title_tr"]
                 it["score"] = res.get("score", 5)
                 it["tone"] = res.get("tone", "nötr")
                 it["why_important"] = res.get("why_important", "")

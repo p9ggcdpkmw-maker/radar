@@ -178,7 +178,8 @@ def summarize_batch(items):
         if len(content) < 40:
             bos.append(it["id"])
             continue
-        lines.append(f"ID: {it['id']} | Başlık: {it['title']} | İçerik: {content[:AI_TEXT_LIMIT]}")
+        dil = " | Dil: İngilizce" if it.get("lang") == "en" else ""
+        lines.append(f"ID: {it['id']} | Başlık: {it['title']}{dil} | İçerik: {content[:AI_TEXT_LIMIT]}")
     if not lines:
         return {}
     if bos:
@@ -192,6 +193,7 @@ def summarize_batch(items):
         "3. 'tone': 'pozitif' / 'nötr' / 'negatif'\n"
         "4. 'why_important': neden okumalıyız (1 kısa cümle)\n"
         "5. 'bias_score': 0-10 dil abartısı (0 tarafsız, 10 tık tuzağı)\n"
+        "(Haberin 'Dil: İngilizce' ise ayrıca 'title_tr' alanına başlığın doğal Türkçe çevirisini yaz; Türkçe haberde bu alanı ekleme.)\n"
         "Sadece şu JSON'u ver, başka metin yazma:\n"
         '{"summaries":[{"id":"haber_id","summary":"özet","score":8,"tone":"nötr","why_important":"cümle","bias_score":3}]}\n\n'
         + "\n".join(lines)
@@ -213,6 +215,7 @@ def summarize_batch(items):
                 "tone": tone,
                 "why_important": item.get("why_important", ""),
                 "bias_score": clamp_int(item.get("bias_score"), 0, 10, None),
+                "title_tr": (item.get("title_tr") or "").strip(),
             }
         return result
     except Exception as e:
