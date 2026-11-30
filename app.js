@@ -1,5 +1,6 @@
 (function(){
 "use strict";
+/* ================= AYARLAR: servis adresleri (Worker URL'leri yalnız burada değişir) ================= */
 var MKT_URL='https://radar-market.69sygknn4y.workers.dev/market';
 var PROXY='https://radar-hls-proxy.69sygknn4y.workers.dev/?url=';
 var SCORES_URL='https://radar-scores.69sygknn4y.workers.dev/scores';
@@ -7,6 +8,7 @@ var CLEAN_URL='https://radar-scores.69sygknn4y.workers.dev/clean';
 var NOTIFY_URL='https://radar-notify.69sygknn4y.workers.dev';
 var TG_BOT_USER='Radarhaber_bot';
 var LAT=41.1601,LON=27.8055,TZ='Europe/Istanbul';
+/* ================= YARDIMCILAR ($, esc, LS, biçimleyiciler) ================= */
 var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
 var clamp=function(v,a,b){return v<a?a:v>b?b:v};
@@ -26,6 +28,7 @@ var safeUrl=function(u){return /^https?:\/\//i.test(String(u||'').trim())?String
 var ago=function(d){var t=new Date(d).getTime();if(isNaN(t))return'—';var m=(Date.now()-t)/6e4;if(m<0)return'az önce';if(m<60)return Math.round(m)+' dk';if(m<1440)return Math.round(m/60)+' sa';return Math.round(m/1440)+' gün'};
 var hhmm=function(d){var t=new Date(d);return isNaN(t.getTime())?'--:--':t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
 var normK=function(s){return String(s||'').toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'').toUpperCase()};
+/* ================= KATEGORİLER ================= */
 var CATS={gundem:{l:'Gündem',i:'📰',c:'#64748B'},ekonomi:{l:'Ekonomi',i:'💹',c:'#F5A524'},teknoloji:{l:'Teknoloji',i:'💻',c:'#3B82F6'},bilim:{l:'Bilim',i:'🔬',c:'#16C784'},dunya:{l:'Dünya',i:'🌍',c:'#8B5CF6'},oyun:{l:'Ücretsiz Oyun',i:'🎮',c:'#EC4899'},yasam:{l:'Yaşam',i:'🌿',c:'#14B8A6'},burc:{l:'Burçlar',i:'♈',c:'#A855F7'},sanat:{l:'Sanat',c:'#F97316'},doga:{l:'Doğa',c:'#84CC16'}};
 var ORDER=['all','gundem','ekonomi','teknoloji','bilim','dunya','yasam','oyun','burc'];
 var WC={0:['Açık','☀️'],1:['Az bulutlu','🌤️'],2:['Parçalı bulutlu','⛅'],3:['Kapalı','☁️'],45:['Sisli','🌫️'],48:['Kırağı','🌫️'],51:['Hafif çisenti','🌦️'],53:['Çisenti','🌦️'],55:['Yoğun çisenti','🌧️'],61:['Hafif yağmur','🌦️'],63:['Yağmur','🌧️'],65:['Şiddetli yağmur','⛈️'],66:['Dondurucu yağmur','🌧️'],67:['Dondurucu yağmur','🌧️'],71:['Hafif kar','🌨️'],73:['Kar','🌨️'],75:['Yoğun kar','❄️'],77:['Kar taneleri','❄️'],80:['Sağanak','🌦️'],81:['Sağanak','🌧️'],82:['Şiddetli sağanak','⛈️'],85:['Kar sağanağı','🌨️'],86:['Kar sağanağı','🌨️'],95:['Gök gürültülü','⛈️'],96:['Dolu','⛈️'],99:['Şiddetli dolu','⛈️']};
@@ -43,6 +46,7 @@ var BASE=[
 {n:'PowerTürk',d:'Türkçe pop',g:'Pop',urls:['https://live.powerapp.com.tr/powerturk/mpeg/icecast.audio']},
 {n:'Best FM',d:'Türkçe pop',g:'Pop',urls:['https://bestfm.radyotvonline.net/bestfm/playlist.m3u8','https://radyo.duhnet.tv/bestfm']}];
 var legacy=LS.raw('radar_theme');
+/* ================= UYGULAMA DURUMU (S) ================= */
 var S={view:LS.g('radar_view','feed'),cat:'all',tone:'all',q:'',saved:false,arch:'',
 theme:LS.g('radar_theme_mode',legacy==='dark'?'dark':legacy==='light'?'light':'auto'),
 dens:LS.g('radar_dens','comf'),fs:Number(LS.g('radar_fs',100)),
@@ -64,6 +68,7 @@ var STATIONS=[],OFF=new Set(LS.g('radar_radio_off',[])),EXTRA=[];
 var CITY=LS.g('radar_city',{n:'Çorlu',la:LAT,lo:LON});
 try{localStorage.removeItem('radar_buttondown_token')}catch(e){}
 var BD_USER='radarhaber';
+/* ================= PİYASA DURUMU (MT) ================= */
 var MT={tab:(function(t){return ['fx','stocks','crypto','heat'].indexOf(t)>=0?t:'fx'})(LS.g('radar_mk_tab','fx')),wk:{},wkOK:false,wkFail:0,wkAsOf:0,bin:[],binTS:0,binOK:false,binFail:0,ws:null,wsExtra:null,ticks:{},live:{},
 cg:null,fng:null,cf:'TRY',cs:'vol',cq:'',clim:100,cfav:new Set(LS.g('radar_cfav',[])),
 stq:'',stSort:'vol',stMkt:'all',stDir:'all',stfav:new Set(LS.g('radar_stfav',[])),
@@ -115,6 +120,7 @@ x.beginPath();x.arc(X(v.length-1),Y(v[v.length-1]),2.4,0,7);x.fillStyle=c;x.fill
 function redrawSparks(){$$('canvas[data-spark]').forEach(function(cv){try{spark(cv,JSON.parse(cv.dataset.spark),cv.dataset.color||null)}catch(e){}})}
 function jpost(u,body,opt){opt=opt||{};var c=new AbortController(),t=setTimeout(function(){c.abort()},opt.ms||10000);
 return fetch(u,{method:'POST',signal:c.signal,cache:'no-store',headers:opt.headers||{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(function(){return{}})}).catch(function(e){clearTimeout(t);throw e})}
+/* ================= AĞ YARDIMCILARI (jget/jpost) ================= */
 function jget(u,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||9000);
 return fetch(u,{signal:c.signal,cache:'no-store'}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(function(e){clearTimeout(t);throw e})}
 function rebuildHist(){HIST={};if(!ARCH)return;

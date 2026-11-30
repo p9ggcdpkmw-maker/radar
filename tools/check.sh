@@ -31,6 +31,9 @@ if o != c:
 print("OK   index.html div dengesi")
 PY
 
+# Canlı veri dosyası: şema ve analiz doluluğu (bozuk news.json main'e girmesin).
+python3 tools/schema_check.py || fail=1
+
 # Bot testleri (saf fonksiyonlar + referans çıktı). pytest yoksa atla.
 if python3 -c "import pytest, requests, bs4, feedparser" 2>/dev/null; then
   python3 -m pytest -q -p no:warnings -p no:cacheprovider tests 2>&1 | tail -n 15
