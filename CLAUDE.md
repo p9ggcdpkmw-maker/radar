@@ -4,6 +4,7 @@ Kullanıcı Türkçe yazar; cevaplar Türkçe, kısa, ilk satırda yapılacak i�
 
 ## Proje
 - Statik site (GitHub Pages): `index.html` + `app.js` + `style.css` + `sw.js`. Bot: `fetch_and_summarize.py` (Actions, ~3 saatte bir). Workers: `workers/*.js` (Cloudflare).
+- Bot kodu `radar/` paketinde (config → utils → notify → ai → clustering → fetchers → output → pipeline; alttaki üsttekini import etmez); hata mesajındaki dosya adı sorunun yeri. `fetch_and_summarize.py` yalnız giriş noktası. Testler: `tests/` (referans çıktı `tests/ref_output.json`; bilinçli çıktı değişikliğinde `REF_UPDATE=1 python3 -m pytest tests/test_ref.py`).
 - Maliyet hedefi 0₺: yalnız ücretsiz katmanlar. AI kotası özet/analiz içindir.
 - Kullanıcı metni her zaman `esc()` ile basılır. Sırlar (token) asla loglanmaz/commitlenmez.
 - `news.json`'daki eski alanlar silinmez (arayüz ve arşiv kullanıyor).
