@@ -1,11 +1,8 @@
 """RADAR bot bildirimleri: ntfy, Telegram, Buttondown. Token loglanmaz."""
-from radar.config import BTDN_TOKEN
-from radar.config import NTFY_TOKEN
-from radar.config import TG_CHAT
-from radar.config import TG_TOKEN
 import requests
 import sys
 import time
+from radar.config import BTDN_TOKEN, NTFY_TOKEN, TG_CHAT, TG_TOKEN
 
 
 def ntfy(topic, title, msg, tags="", priority=3):

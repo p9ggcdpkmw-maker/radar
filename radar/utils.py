@@ -1,17 +1,11 @@
 """RADAR bot yardımcıları: metin, kaynak adı, tıklama tuzağı, atomik yazma."""
-from datetime import datetime
-from datetime import timedelta
-from datetime import timezone
-from radar.config import BAIT_LIMIT
-from radar.config import BAIT_STRONG
-from radar.config import BAIT_WEAK
-from radar.config import SOURCE_NAMES
-from radar.config import SOURCE_OWNER
-from urllib.parse import urlparse
-from xml.sax.saxutils import escape as _xml_escape
 import json
 import os
 import re
+from datetime import datetime, timedelta, timezone
+from urllib.parse import urlparse
+from xml.sax.saxutils import escape as _xml_escape
+from radar.config import BAIT_LIMIT, BAIT_STRONG, BAIT_WEAK, SOURCE_NAMES, SOURCE_OWNER
 
 
 def is_bait(title):

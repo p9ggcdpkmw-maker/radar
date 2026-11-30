@@ -20,6 +20,19 @@ def defined(node):
     return set()
 
 
+def group_imports(stmts):
+    """'from m import a' satırlarını modül başına birleştirir; radar.* en sonda."""
+    plain, frm = set(), {}
+    for st in stmts:
+        if st.startswith("from "):
+            m, names = st[5:].split(" import ")
+            frm.setdefault(m, set()).update(n.strip() for n in names.split(","))
+        else:
+            plain.add(st)
+    order = sorted(frm, key=lambda m: (m.startswith("radar"), m))
+    return sorted(plain) + [f"from {m} import {', '.join(sorted(frm[m]))}" for m in order]
+
+
 def main(argv):
     src, doc, sel = "fetch_and_summarize.py", None, []
     target = argv[0]
@@ -96,14 +109,13 @@ def main(argv):
     os.makedirs("radar", exist_ok=True)
     if not os.path.exists("radar/__init__.py"):
         open("radar/__init__.py", "w").close()
-    head = sorted(set(imports)) + [f"from radar.{m} import {', '.join(sorted(v))}" for m, v in sorted(radar_imp.items())]
+    head = group_imports(imports + [f"from radar.{m} import {n}" for m, v in radar_imp.items() for n in v])
     if os.path.exists(target):
         old = open(target, encoding="utf-8").read().rstrip()
         oldt = ast.parse(old)
         last_imp = max([n.end_lineno for n in oldt.body if isinstance(n, (ast.Import, ast.ImportFrom))] + [0])
         ol = old.split("\n")
-        have = set(ol[:last_imp])
-        add = [h for h in head if h not in have]
+        add = [h for h in head if h not in ol[:last_imp]]
         if last_imp == 0:  # docstring sonrası
             last_imp = oldt.body[0].end_lineno if oldt.body and isinstance(oldt.body[0], ast.Expr) else 0
         out = "\n".join(ol[:last_imp] + add + ol[last_imp:]) + "\n\n\n" + code + "\n"
