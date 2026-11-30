@@ -909,7 +909,8 @@ def main():
             age_hours = (datetime.now(timezone.utc) - datetime.fromisoformat(briefings_at)).total_seconds() / 3600.0
         except Exception:
             age_hours = None
-    if (not briefings) or fresh_count > 0 or age_hours is None or age_hours >= BRIEFING_TTL_H:
+    broken = any(str(v).strip() in ("", "Analiz yok.") for k, v in (briefings or {}).items() if k != "maddeler")
+    if (not briefings) or broken or fresh_count > 0 or age_hours is None or age_hours >= BRIEFING_TTL_H:
         print(f"Günün analizi üretiliyor (yeni haber: {fresh_count})...")
         generated = generate_daily_briefings(all_items)
         if generated:
