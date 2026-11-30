@@ -2,6 +2,12 @@
 
 Bu dosya yeni bir oturumun tek görev tanımıdır. Önce `CLAUDE.md`'yi oku. Soru sorma: karar gereken yerde aşağıdaki varsayılanı uygula. Bitince tek kısa rapor yaz (ne yapıldı, ne doğrulandı, neyin doğrulanmadığı).
 
+## Çalışma tarzı (token tasarrufu — eklentiler yüklü olmasa da uygula)
+- Yanıt kısa: ilk satırda ne yapıldığı/yapılacağı; selamlama, özet tekrarı, kapanış cümlesi yok. Araç çağrıları arasında metin yazma; faz değişince tek satır.
+- Kod: istenenin en küçük değişikliği (taşıma = kopyala, yeniden yazma değil). Büyük dosyaları sohbete yazdırma/okutma: betikle taşı, yalnız hata ve sonuç satırlarını oku. Uzun komut çıktısını `| tail -n 15` ile kes.
+- Bir adımın sonucu net (geçti/kaldı) ise sonraki adıma hemen geç; durum anlatma.
+- Son raporu 10 satırı geçmeden yaz: yapılanlar, doğrulananlar, doğrulanmayanlar.
+
 ## Neden
 1281 satırlık tek dosya. Hata olunca satır aramak zor; bölününce hata `radar/ai.py` gibi dosya adıyla gelir. Bu oturumda iki kez bu dosyada hata yaptık (sözdizimi hatası botu durdurdu; bozuk AI cevabı iyi analizin üzerine yazıldı).
 
