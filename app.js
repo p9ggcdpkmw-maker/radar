@@ -1521,7 +1521,7 @@ $('#scSrc').addEventListener('click',function(){toast(this.title)});
 $('#scPrev').addEventListener('click',function(){scShift(-1)});
 $('#scNext').addEventListener('click',function(){scShift(1)});
 $('#scToday').addEventListener('click',function(){SC.date=scKey(new Date());scLoad(true)});
-$('#scCal').addEventListener('click',function(e){var i=$('#scDate');if(e.target!==i&&i.showPicker){try{i.showPicker()}catch(x){}}});
+$('#scCal').addEventListener('click',function(e){var i=$('#scDate');if(i.showPicker){try{i.showPicker()}catch(x){}}});
 $('#scDate').addEventListener('change',function(e){SC.date=scFromInput(e.target.value);scLoad(true)});
 $$('#scSport button').forEach(function(b){b.addEventListener('click',function(){SC.sport=b.dataset.s;LS.s('radar_sc_sport',SC.sport);SC.league='all';SC.data=null;scLoad(true)})});
 $$('#scStatusSeg button').forEach(function(b){b.addEventListener('click',function(){SC.status=b.dataset.t;renderScores()})});
