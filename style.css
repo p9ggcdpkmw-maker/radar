@@ -731,3 +731,11 @@ details.fold:not([open]){padding-bottom:12px}
 #v-menu .mas .mcol>*{margin:0}
 @media(max-width:600px){.cp.sitemap .hint{flex-basis:100%}.cp.sitemap .btn{width:100%}}
 .whrs{-webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
+/* mobil: kart başlığı dokunulabilir, kapalıyken yalnız başlık görünür */
+@media(max-width:900px){
+.mh{cursor:pointer;display:flex;align-items:center;gap:6px;-webkit-tap-highlight-color:transparent}
+.mh::after{content:"▾";margin-left:auto;color:var(--ink3);transition:transform .15s}
+.mclosed .mh::after{transform:rotate(-90deg)}
+.mfold.mclosed>*:not(.mh):not(.mhd){display:none}
+.mfold.mclosed #wgPray>.wgb,.mfold.mclosed #wgSun{display:none}
+}
