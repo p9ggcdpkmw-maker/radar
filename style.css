@@ -712,4 +712,17 @@ img.lic{object-fit:contain;background:#fff;padding:3px}
 #v-menu .wgs,#v-menu .mcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(280px,calc((100% - 26px)/3)),1fr));gap:13px;align-items:start;margin-bottom:6px}
 #v-menu .wgs>.wg,#v-menu .wgs>.cp,#v-menu .mcols>.cp{margin:0;min-width:0}
 #v-menu .wg.wide{grid-column:auto}
-@media(min-width:1200px){#usageBox{grid-column:span 2}}
+/* Araçlar: açılır-kapanır paneller, yığın panel, site haritası şeridi */
+details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::after{content:"▾";margin-left:auto;color:var(--ink3);transition:transform .15s}
+details.fold:not([open])>summary::after{transform:rotate(-90deg)}
+details.fold[open]>summary{margin-bottom:10px}
+details.fold:not([open]){padding-bottom:12px}
+.wgstack #wgSun{margin-top:14px;padding-top:12px;border-top:1px solid var(--ln)}
+.wxcity{margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)}
+.wxcity .row{padding:0}
+.cp.sitemap{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.cp.sitemap .cph{margin:0}.cp.sitemap .hint{flex:1;min-width:180px;margin:0}.cp.sitemap .btn{width:auto}
+#notifyPanel .cph.mt{margin-top:16px}
+.fxonly[hidden]{display:none}

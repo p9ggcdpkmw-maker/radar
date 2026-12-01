@@ -55,7 +55,7 @@ def main():
         print("HATA: Hiç haber çekilemedi. news.json korunuyor.", file=sys.stderr)
         sys.exit(1)
 
-    news_items = [it for it in all_items if it.get("catId") != "oyun"]
+    news_items = [it for it in all_items if not (it.get("catId") == "oyun" and it.get("source") in ("Steam", "Epic Games Store", "GOG"))]  # GamerPower kampanyaları kaynak raporuna girmez; oyun haberi RSS'leri girer
     for it in news_items:
         it["_bait"] = is_bait(it.get("title"))
     source_stats, sources_rep = source_report(news_items)
