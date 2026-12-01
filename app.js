@@ -1764,10 +1764,11 @@ return '<div class="mr ha"'+histAttr(r.n)+'><div class="mrn"><b>'+esc(r.n)+'</b>
 '<div class="mrp">'+(r.p!=null?'<span class="pill '+cls(r.p)+'">'+arw(r.p)+' '+pct(r.p)+'</span>':'<span class="pill fl">—</span>')+'</div></div>'}
 function mrHead(ha,cols){return '<div class="mr mrh'+(ha?' ha':'')+'"><span class="mrn"></span><span class="mrs"></span>'+cols.map(function(c,i){return '<span class="'+(i===cols.length-1?'mrp':'mrv')+'">'+c+'</span>'}).join('')+'</div>'}
 /* ===== Araçlar: masonry (kart en kısa sütuna konur; ölü alan kalmaz) ===== */
-var masoT=null;
+var masoT=null,masoLock=false;
 function masonry(){$$('#v-menu .wgs,#v-menu .mcols').forEach(function(box){
 if(!box._items)box._items=Array.prototype.slice.call(box.children);
 var w=box.clientWidth;if(!w)return;var n=Math.max(1,Math.min(3,Math.floor((w+13)/303)));
+if(masoLock&&box._n===n)return;box._n=n;
 box.classList.add('mas');while(box.firstChild)box.removeChild(box.firstChild);
 var cols=[];for(var i=0;i<n;i++){var c=document.createElement('div');c.className='mcol';box.appendChild(c);cols.push(c)}
 box._items.forEach(function(it){cols[0].appendChild(it)});
@@ -1779,7 +1780,7 @@ function masonryLater(){clearTimeout(masoT);masoT=setTimeout(masonry,120)}
 if(window.ResizeObserver){var mro=new ResizeObserver(masonryLater);$$('#v-menu .wgs>*,#v-menu .mcols>*').forEach(function(e){mro.observe(e)})}
 window.addEventListener('resize',masonryLater);masonryLater();
 /* ===== açılır-kapanır paneller (durum bu cihazda saklanır) ===== */
-(function(){var F=LS.g('radar_fold',{});$$('details.fold').forEach(function(d){var k=d.dataset.fold;if(F[k])d.open=true;d.addEventListener('toggle',function(){F[k]=d.open?1:0;LS.s('radar_fold',F)})})})();
+(function(){var F=LS.g('radar_fold',{});$$('details.fold').forEach(function(d){var k=d.dataset.fold;if(F[k])d.open=true;d.addEventListener('toggle',function(){masoLock=true;F[k]=d.open?1:0;LS.s('radar_fold',F)})})})();
 bindEvents();
 init();
 })();
