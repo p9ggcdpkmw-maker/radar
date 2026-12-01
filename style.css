@@ -709,8 +709,8 @@ img.lic{object-fit:contain;background:#fff;padding:3px}
 .cp[hidden]{display:none}
 .cp.fxonly[hidden]{display:none}
 /* Araçlar: tüm paneller aynı ızgarada yan yana, pencereyle küçülür/büyür */
-#v-menu .wgs,#v-menu .mcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(280px,calc((100% - 26px)/3)),1fr));gap:13px;align-items:start;margin-bottom:6px}
-#v-menu .wgs>.wg,#v-menu .wgs>.cp,#v-menu .mcols>.cp{margin:0;min-width:0}
+#v-menu .wgs,#v-menu .mcols{display:block;columns:3 290px;column-gap:13px;margin-bottom:6px}  /* masonry: kartlar sütunda üst üste dizilir, satır hizası/ölü alan yok */
+#v-menu .wgs>.wg,#v-menu .wgs>.cp,#v-menu .mcols>.cp{display:block;break-inside:avoid;margin:0 0 13px;min-width:0}
 #v-menu .wg.wide{grid-column:auto}
 /* Araçlar: açılır-kapanır paneller, yığın panel, site haritası şeridi */
 details.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px}
