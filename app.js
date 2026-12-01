@@ -1751,8 +1751,8 @@ reg.addEventListener('updatefound',function(){var nw=reg.installing;if(!nw)retur
 nw.addEventListener('statechange',function(){if(nw.state==='installed'&&navigator.serviceWorker.controller){swWait=nw;showBar()}})});};
 var go=function(){navigator.serviceWorker.register('sw.js').then(hook).catch(function(e){console.warn('SW kayıt hatası:', e)})};
 document.readyState==='complete'?go():addEventListener('load',go);
-navigator.serviceWorker.addEventListener('controllerchange',function(){location.reload()});
-$('#swReload').addEventListener('click',function(){var w=swWait||(swReg&&swReg.waiting);if(w)w.postMessage('SKIP_WAITING');else location.reload()});
+var swGo=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swGo)location.reload()});
+$('#swReload').addEventListener('click',function(){var w=swWait||(swReg&&swReg.waiting);swGo=true;if(w)w.postMessage('SKIP_WAITING');else location.reload()});
 setInterval(function(){if(swReg&&!document.hidden)swReg.update().catch(function(){})},1800000);}
 presBeat();setInterval(presBeat,300000);}
 /* --- Altın tablosu yardımcıları (haRow, mrHead) --- */

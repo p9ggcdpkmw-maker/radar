@@ -1,5 +1,5 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v72';
+const V = 'radar-v73';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
@@ -11,7 +11,8 @@ self.addEventListener('install', e => {
   e.waitUntil(
     caches.open(V)
       .then(c => Promise.allSettled(SHELL.map(u => c.add(new Request(u, { cache: 'reload' })))))
-      .then(() => self.skipWaiting())
+    /* skipWaiting yok: yeni sürüm bekler, kullanıcı bandaki "Yenile"ye basınca SKIP_WAITING ile devralır
+       (aksi halde radyo/okuma sırasında sayfa habersiz yenileniyordu). İlk kurulumda zaten bekleme olmaz. */
   );
 });
 
