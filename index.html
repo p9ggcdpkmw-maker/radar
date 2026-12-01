@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=61">
+<link rel="stylesheet" href="style.css?v=63">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -166,15 +166,9 @@
 <div class="cvr"><span style="font:800 12px var(--sans);color:var(--ink3)">→</span><select class="sel sm" id="cvT" aria-label="Hedef para"><option value="TRY">TRY</option></select></div>
 <div class="cvo" id="cvO">—</div><p class="hint" id="cvHint">Kur verisi bekleniyor…</p>
 </div>
+
 </div>
-<div class="mcols">
-<div class="cp"><div class="cph">🌐 Çeviri</div>
-<div class="trr"><select class="sel" id="trFrom" aria-label="Kaynak dil"></select><button class="ib" id="trSwap" title="Dilleri değiştir">⇄</button><select class="sel" id="trTo" aria-label="Hedef dil"></select></div>
-<textarea class="ta" id="trIn" placeholder="Metni yapıştır ya da 🎙️ Konuş’a bas (en fazla 500 karakter)…"></textarea>
-<div class="cvr" style="margin:8px 0 0"><button class="btn gh" id="trMic" hidden aria-label="Konuşarak yaz">🎙️ Konuş</button><button class="btn pri" id="trGo" style="flex:1">Çevir</button></div><div class="tro" id="trOut">MyMemory · yedek Lingva</div>
-</div>
-</div>
-<h3 class="st">🔔 Bildirimler <em>Telegram · e-posta</em></h3>
+<h3 class="st">🔔 Bildirim &amp; Çeviri <em>Telegram · e-posta · sesli çeviri</em></h3>
 <div class="mcols">
 <div class="cp"><div class="cph">📡 Bildirim kanalları</div>
 <p class="hint">🔔 <b>Fiyat alarmı (Telegram):</b> bota <b>/alarm gram 6000</b> yaz; gram altın 6.000 ₺'yi geçince bir kez mesaj gelir. Liste: /alarmlar</p>
@@ -190,6 +184,11 @@
 <div class="row col"><span>Günün en önemli 10 haberi emailine gelsin</span><input id="nlEmail" type="email" placeholder="ornek@mail.com"></div>
 <button class="btn pri w" id="nlSub">📡 RADAR Bültenine abone ol</button>
 <p class="hint">RADAR · Buttondown altyapısı. Günde 1 özet, spam yok. İstediğin zaman tek tıkla çık.</p>
+</div>
+<div class="cp"><div class="cph">🌐 Çeviri</div>
+<div class="trr"><select class="sel" id="trFrom" aria-label="Kaynak dil"></select><button class="ib" id="trSwap" title="Dilleri değiştir">⇄</button><select class="sel" id="trTo" aria-label="Hedef dil"></select></div>
+<textarea class="ta" id="trIn" placeholder="Metni yapıştır ya da 🎙️ Konuş’a bas (en fazla 500 karakter)…"></textarea>
+<div class="cvr" style="margin:8px 0 0"><button class="btn gh" id="trMic" hidden aria-label="Konuşarak yaz">🎙️ Konuş</button><button class="btn pri" id="trGo" style="flex:1">Çevir</button></div><div class="tro" id="trOut">MyMemory · yedek Lingva</div>
 </div>
 </div>
 <h3 class="st">🎨 Görünüm</h3>
@@ -339,6 +338,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script src="app.js?v=61"></script>
+<script src="app.js?v=63"></script>
 </body>
 </html>
