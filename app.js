@@ -1332,7 +1332,7 @@ if(v==='market')mkEnter();else mkLeave();
 if(v==='radio'){renderRadio();renderHealth();if(!MT.radioAuto){MT.radioAuto=true;setTimeout(testAll,500)}}
 if(v==='scores')scEnter();
 if(v==='saved'){renderSaved();renderFavUniv()}
-if(v==='menu')renderUsage();
+if(v==='menu'){renderUsage();renderAbout()}
 if(v==='feed'){renderCats();renderFeed()}
 scrollTo({top:0,behavior:'auto'});syncUrl();measure()}
 function hello(){var h=new Date().getHours(),g='İyi geceler',i='🌙';
