@@ -1,14 +1,11 @@
 """RADAR bot ayarları: ortam değişkenleri, kaynaklar, sabitler. Hiçbir radar modülünü import etmez."""
 import os
-import sys
 
 
 # --- YAPILANDIRMA ---
 GROQ_KEY = os.environ.get("GROQ_API_KEY", "").strip()
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "").strip()
-if not GROQ_KEY and not GEMINI_KEY:
-    print("HATA: Hiçbir API anahtarı bulunamadı!", file=sys.stderr)
-    sys.exit(1)
+# Anahtar kontrolü (ve çıkış) pipeline.main()'de: bu modülü import etmek (editör, araçlar, testler) süreci öldürmesin.
 
 
 AI_MODEL_GROQ   = os.environ.get("AI_MODEL_GROQ", "openai/gpt-oss-120b").strip()

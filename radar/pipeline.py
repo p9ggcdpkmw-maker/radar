@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape as _xml_escape
 from radar import ai
 from radar.ai import AI_STATS, extractive_summary, summarize_batch
 from radar.clustering import cluster_items
-from radar.config import AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, SITE_URL, TG_SESSIZ
+from radar.config import AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, GEMINI_KEY, GROQ_KEY, SITE_URL, TG_SESSIZ
 from radar.fetchers import fetch_category, fetch_crypto, fetch_horoscope, fetch_horoscope_periods, fetch_market, fetch_stocks, fetch_text_and_image, fetch_weather
 from radar.notify import bd_send, ntfy, tg_send
 from radar.output import generate_daily_briefings, write_feeds, write_share_pages
@@ -46,6 +46,9 @@ def load_cache():
 
 
 def main():
+    if not GROQ_KEY and not GEMINI_KEY:
+        print("HATA: Hiçbir API anahtarı bulunamadı!", file=sys.stderr)
+        sys.exit(1)
     cache, old_briefings, alerts_sent, old_market, old_crypto, old_stocks, old_briefings_at = load_cache()
     all_items = []
     print("Kategoriler çekiliyor...")

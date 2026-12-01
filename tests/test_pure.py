@@ -121,3 +121,24 @@ def test_source_report_prunes_dedupes_and_flags(tmp_path, monkeypatch):
     assert r["Temiz"]["flag"] is False and r["Temiz"]["owner"] == "Özel"
     assert "Dünkü tur" not in r
     assert rep[-1]["source"] == "Tuzak"                                        # sıra: tuzak oranı artan, en tuzaklı en sonda
+
+
+def test_config_import_without_keys_does_not_exit(tmp_path):
+    """Anahtar yokken `import radar.config` süreci öldürmemeli (çıkış pipeline.main()'in işi)."""
+    import os, subprocess, sys
+    env = {k: v for k, v in os.environ.items() if k not in ("GROQ_API_KEY", "GEMINI_API_KEY")}
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    r = subprocess.run([sys.executable, "-c", "import radar.config; print('ok')"], cwd=root, env=env,
+                       capture_output=True, text=True, timeout=30)
+    assert r.returncode == 0 and r.stdout.strip() == "ok"
+
+
+def test_main_exits_cleanly_without_keys(monkeypatch, capsys):
+    from radar import pipeline
+    monkeypatch.setattr(pipeline, "GROQ_KEY", "")
+    monkeypatch.setattr(pipeline, "GEMINI_KEY", "")
+    monkeypatch.setattr(requests, "get", lambda *a, **k: (_ for _ in ()).throw(AssertionError("ağ çağrıldı")))
+    with pytest.raises(SystemExit) as e:
+        pipeline.main()
+    assert e.value.code == 1
+    assert "Hiçbir API anahtarı bulunamadı" in capsys.readouterr().err
