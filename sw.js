@@ -1,5 +1,5 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v65';
+const V = 'radar-v66';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
