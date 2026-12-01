@@ -78,3 +78,46 @@ def test_cluster_items_no_ai(monkeypatch):
     assert out[0]["event_count"] == 2 and out[0]["other_sources"][0]["source"] == "TRT Haber"
     assert out[0]["other_sources"][0]["owner"] == "Kamu"
     assert "other_sources" not in out[1]
+
+
+def test_cluster_items_three_same_title(monkeypatch):
+    monkeypatch.setattr(requests, "post", lambda *a, **k: (_ for _ in ()).throw(AssertionError("AI çağrıldı")))
+    items = [_it(1, "Borsa güne yükselişle başladı bugün"), _it(2, "Borsa güne yükselişle başladı bugün", "TRT Haber"),
+             _it(3, "Borsa güne yükselişle başladı bugün", "BBC Türkçe")]
+    out = bot.cluster_items(items)
+    assert len(out) == 1 and out[0]["event_count"] == 3 and len(out[0]["other_sources"]) == 2
+
+
+def test_xe_escapes_and_strips_control_chars():
+    assert bot.xe('a & b < c > "d" \'e\'') == "a &amp; b &lt; c &gt; &quot;d&quot; &apos;e&apos;"
+    assert bot.xe("x\x00y\x08z\x1fw") == "xyzw"
+    assert bot.xe("satır\nsonu\tsekme") == "satır\nsonu\tsekme"  # \n ve \t korunur
+    assert bot.xe(None) == "" and bot.xe(5) == "5"
+
+
+def test_write_atomic(tmp_path):
+    p = tmp_path / "o.json"
+    bot.write_atomic(str(p), "ilk")
+    bot.write_atomic(str(p), "ikinci ü")
+    assert p.read_text(encoding="utf-8") == "ikinci ü"
+    assert not (tmp_path / "o.json.tmp").exists()
+
+
+def test_source_report_prunes_dedupes_and_flags(tmp_path, monkeypatch):
+    from datetime import datetime, timedelta, timezone
+    monkeypatch.chdir(tmp_path)
+    today = datetime.now(timezone(timedelta(hours=3))).date().isoformat()
+    eski = {f"2026-01-0{i}": {"Eski": [1, 0]} for i in range(1, 9)}      # 8 eski gün
+    eski[today] = {"Dünkü tur": [99, 99]}                                   # aynı gün = son tur, ezilmeli
+    (tmp_path / "news.json").write_text(json.dumps({"source_stats": eski}), encoding="utf-8")
+    items = [{"link": f"https://x/{i}", "source": "Tuzak", "_bait": i < 8} for i in range(10)]
+    items.append({"link": "https://x/0", "source": "Tuzak", "_bait": True})   # yinelenen bağlantı sayılmaz
+    items.append({"link": "https://y/1", "source": "Temiz"})
+    hist, rep = bot.source_report(items)
+    assert len(hist) == 7 and today in hist and "2026-01-01" not in hist      # 7 güne budandı
+    assert hist[today] == {"Tuzak": [10, 8], "Temiz": [1, 0]}                  # bugün ezildi, tekrarlar elendi
+    r = {x["source"]: x for x in rep}
+    assert r["Tuzak"]["n"] == 10 and r["Tuzak"]["bait"] == 8 and r["Tuzak"]["flag"] is True
+    assert r["Temiz"]["flag"] is False and r["Temiz"]["owner"] == "Özel"
+    assert "Dünkü tur" not in r
+    assert rep[-1]["source"] == "Tuzak"                                        # sıra: tuzak oranı artan, en tuzaklı en sonda
