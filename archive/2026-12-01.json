@@ -1,0 +1,3281 @@
+{
+  "updated": "2026-12-01T02:18:25.593487+00:00",
+  "meta": {
+    "generated_at": "2026-12-01T02:18:23+00:00",
+    "model": "openai/gpt-oss-120b",
+    "temperature": 0.2,
+    "prompt_version": "v1.3",
+    "item_count": 96,
+    "bd_sent_date": "2026-11-25",
+    "hl_slot": "2026-11-30-aksam",
+    "groq_warned": "",
+    "groq_calls": 9,
+    "gemini_calls": 0,
+    "cf_calls": 0
+  },
+  "briefings": {
+    "genel": "Bu haberlerde ABD'de bir idam davası, Türkiye'de emekli maaşı, Avrupa'da enflasyon ve büyüme uyarısı, yeni insansı robot ve Qualcomm'un işlemci sorunları gibi çeşitli konular ele alındı.",
+    "teknoloji": "UBTech, fabrikalarda 8 saat kesintisiz çalışabilen Walker S3 insansı robotunu tanıttı; Qualcomm ise yeni Snapdragon 8 Elite Extreme Gen 7 işlemcisinde bellek seçimi nedeniyle performans düşüşü riski taşıyor.",
+    "ekonomi": "ECB Başkanı Lagarde, enflasyonun yükselişi ve ekonomik büyüme riskleri konusunda uyarıda bulunarak faiz politikalarının veri odaklı kalacağını belirtti; ayrıca Türkiye'de en düşük emekli maaşının artırılması kararı temmuzda yapılan artış nedeniyle geçersiz sayıldı.",
+    "gundem": "ABD'de Nidal Hasan'ın idamı itiraz hakkı nedeniyle ertelendi; İspanya seçimlerinde sağ partilerin yükselişi AB'nin siyasi dengesini etkileyebilir; işitme engelli milli güreşçiler Avrupa şampiyonasında rekor kırdı.",
+    "maddeler": [
+      "ABD'de Nidal Hasan'ın idamı, ölüm cezasına itiraz hakkı nedeniyle geçici olarak durduruldu.",
+      "Anayasa Mahkemesi, en düşük emekli maaşının 20 bin TL'ye yükseltilmesinin geçersiz olduğunu kararlaştırdı.",
+      "ECB Başkanı Lagarde, enflasyon yükselişi ve büyüme riskleri konusunda veri odaklı faiz politikası uyarısı yaptı.",
+      "UBTech, 8 saat kesintisiz çalışabilen Walker S3 insansı robotu tanıttı.",
+      "Qualcomm'un yeni Snapdragon işlemcisi, bellek seçimi nedeniyle performans düşüşü riski taşıyor."
+    ]
+  },
+  "briefings_generated_at": "2026-12-01T02:18:23+00:00",
+  "horoscope": {
+    "v": 3,
+    "date": "2026-12-01",
+    "date_label": "1 Aralık günlük burç yorumları",
+    "source": "Milliyet",
+    "signs": [
+      {
+        "k": "koc",
+        "text": "İş, Para ve Kariyer: Sabah bir ödeme veya alışveriş konusunda beklenmedik bir gelişme yaşayabilirsiniz. Öğleden sonra önemli bir telefon gelebilir. Ancak iş yerinde öfkeyle konuşmayın, söyledikleriniz yanlış anlaşılabilir. Sağlık: Baş ağrıları ve kas gerginliklerine dikkat edin. Acelecilik yüzünden kendinizi yormayın. Aşk ve İlişkiler: Akşam saatlerinde beklenmedik bir mesaj alabilirsiniz. Uzun zamandır konuşmadığınız biri yeniden iletişim kurabilir. İlişkisi olan Koçlar küçük bir meseleyi büyütmemeli.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/koc-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "boga",
+        "text": "İş, Para ve Kariyer: Sabah maddi konularda önemli bir karar vermeniz gerekebilir. Ancak özellikle yüksek tutarlı alışverişlerde acele etmeyin. Akşam saatlerinde gelirlerinizi ilgilendiren beklenmedik bir haber alabilirsiniz. Sağlık: Boyun ve boğaz hassasiyetlerine dikkat edin. Günün yoğunluğu sizi yorabilir. Aşk ve İlişkiler: Partnerinizin söylediği bir söz sizi düşündürebilir. Akşam saatlerinde aranızdaki bir mesele açıklığa kavuşabilir. Bekâr Boğalar hiç beklemedikleri birinden ilgi görebilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/boga-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "ikizler",
+        "text": "İş, Para ve Kariyer: Sabah arkadaş çevrenizden biriyle para veya iş konusunda fikir ayrılığı yaşayabilirsiniz. Öğleden sonra perde arkasında yürütülen bir görüşmeden haber alabilirsiniz. Özellikle akşam duyduklarınızı hemen başkalarıyla paylaşmayın. Sağlık: Uyku düzensizlikleri ve mide hassasiyetlerine dikkat edin. Kendinize dinlenme zamanı ayırın. Aşk ve İlişkiler: Birinin sizden sakladığı duyguları öğrenebilirsiniz. Geçmişten gelen bir mesaj sizi şaşırtabilir. İlişkisi olan Yengeçler partnerlerinin davranışlarını daha fazla sorgulayabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/ikizler-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "yengec",
+        "text": "İş, Para ve Kariyer: Sabah bir belge, başvuru veya yolculuk konusunda aksilik yaşanabilir. Ancak öğleden sonra kariyerinizle ilgili önemli bir görüşme gündeme gelebilir. Akşam beklemediğiniz bir iş haberi alabilirsiniz. Sağlık: Sindirim hassasiyetlerine ve stres kaynaklı yorgunluklara dikkat edin. Aşk ve İlişkiler: Partnerinizle gelecek planları konusunda anlaşmazlık yaşayabilirsiniz. Bekâr Başaklar iş ortamında veya sosyal medya üzerinden yeni biriyle tanışabilir. .",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/yengec-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "aslan",
+        "text": "İş, Para ve Kariyer: Sabah ortak para, kredi veya ödeme konularında beklenmedik bir gelişme olabilir. Özellikle maddi anlaşmalarda şartları dikkatle okuyun. Akşam saatlerinde yurt dışı veya uzak şehirlerle bağlantılı bir haber alabilirsiniz. Sağlık: Bel ve sırt gerginliklerine dikkat edin. Gün içinde kendinizi gereğinden fazla zorlamayın. Aşk ve İlişkiler: Partnerinizle güven konusunda önemli bir konuşma yapabilirsiniz. Bekâr Teraziler uzak mesafeden biriyle iletişim kurabilir. Akşam saatlerinde sürpriz bir mesaj gelebilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/aslan-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "basak",
+        "text": "İş, Para ve Kariyer: Sabah bir belge, başvuru veya yolculuk konusunda aksilik yaşanabilir. Ancak öğleden sonra kariyerinizle ilgili önemli bir görüşme gündeme gelebilir. Akşam beklemediğiniz bir iş haberi alabilirsiniz. Sağlık: Sindirim hassasiyetlerine ve stres kaynaklı yorgunluklara dikkat edin. Aşk ve İlişkiler: Partnerinizle gelecek planları konusunda anlaşmazlık yaşayabilirsiniz. Bekâr Başaklar iş ortamında veya sosyal medya üzerinden yeni biriyle tanışabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/basak-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "terazi",
+        "text": "İş, Para ve Kariyer: Sabah ortak para, kredi veya ödeme konularında beklenmedik bir gelişme olabilir. Özellikle maddi anlaşmalarda şartları dikkatle okuyun. Akşam saatlerinde yurt dışı veya uzak şehirlerle bağlantılı bir haber alabilirsiniz. Sağlık: Bel ve sırt gerginliklerine dikkat edin. Gün içinde kendinizi gereğinden fazla zorlamayın. Aşk ve İlişkiler: Partnerinizle güven konusunda önemli bir konuşma yapabilirsiniz. Bekâr Teraziler uzak mesafeden biriyle iletişim kurabilir. Akşam saatlerinde sürpriz bir mesaj gelebilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/terazi-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "akrep",
+        "text": "İş ve kariyer: İşte sizden beklenenle evde yapmanız gereken çakışabilir. Bir görevi yetiştirmek için başka birini bekliyorsanız bunu açıkça bildirin; bütün gecikmeyi üstlenmeyin. Para: Ev veya aileyle ilgili bir masraf gündeme gelebilir. Alınacak ürünün fiyatı kadar teslim ve kurulum koşullarını da inceleyin. Aşk ve ilişkiler: Ev düzeni, aile ziyareti veya birlikte geçirilecek zaman konusunda anlaşma gerekebilir. İş stresinin konuşma tonunu sertleştirmesine izin vermeyin. Sağlık: Dinlenmeye geçtiğinizde bile telefonla iş takip edebilirsiniz. Akşamın bir bölümünü bildirimlerden uzak geçirmek rahatlamanıza yardımcı olabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/akrep-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "yay",
+        "text": "İş, Para ve Kariyer: Sabah iş yerinde birinin davranışına sinirlenebilirsiniz. Özellikle müşterilerle veya çalışma arkadaşlarınızla tartışmaya girmeyin. Öğleden sonra yeni bir iş birliği veya ortaklık görüşmesi yapabilirsiniz. Sağlık: Kas yorgunlukları ve bacak ağrılarına dikkat edin. Gün içinde kendinizi fazla zorlamayın. Aşk ve İlişkiler: Bugün ilişkilerinizde beklenmedik gelişmeler yaşanabilir. Partneriniz ani bir karar açıklayabilir. Bekâr Yaylar akşam saatlerinde sürpriz bir mesaj veya tanışmayla karşılaşabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/yay-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "oglak",
+        "text": "İş, Para ve Kariyer: Sabah planladığınız bir harcama bütçenizi zorlayabilir. Öğleden sonra iş temponuz hızlanıyor. Akşam saatlerinde çalışma düzeniniz veya gelirinizle ilgili yeni bir gelişme yaşayabilirsiniz. Sağlık: Sindirim sistemi ve eklem hassasiyetlerine dikkat edin. Özellikle yoğun iş temposunda dinlenmeye çalışın. Aşk ve İlişkiler: Hoşlandığınız kişiyle sabah küçük bir yanlış anlaşılma yaşayabilirsiniz. Akşam ise yeni bir konuşma aranızdaki durumu değiştirebilir. İlişkisi olan Oğlaklar birlikte yeni bir plan yapabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/oglak-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "kova",
+        "text": "İş, Para ve Kariyer: Sabah ev veya aileyle ilgili bir mesele planlarınızı değiştirebilir. Öğleden sonra yaratıcı çalışmalarınızla ilgili yeni bir fırsat doğabilir. Akşam saatlerinde beklenmedik bir teklif veya haber alabilirsiniz. Sağlık: Uyku düzenine ve zihinsel yorgunluğa dikkat edin. Kendinize zaman ayırın. Aşk ve İlişkiler: Bugün aşk hayatınızda sürprizler var. Hiç beklemediğiniz biri size ilgisini açıklayabilir. İlişkisi olan Kovalar ise partnerlerinden ani bir karar duyabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/kova-burcu-gunluk-yorum/"
+      },
+      {
+        "k": "balik",
+        "text": "İş, Para ve Kariyer: Sabah bir telefon görüşmesi veya kısa yolculukta aksilik yaşayabilirsiniz. Özellikle önemli belgeleri kontrol edin. Akşam saatlerinde ev, aile veya gayrimenkulle ilgili beklenmedik bir gelişme yaşanabilir. Sağlık: Boyun ve omuz gerginliklerine dikkat edin. Gün içinde dinlenmeyi ihmal etmeyin. Aşk ve İlişkiler: Yakın çevrenizden biriyle ilgili şaşırtıcı bir şey öğrenebilirsiniz. Bekâr Balıklar geçmişten biriyle yeniden iletişim kurabilir. İlişkisi olan Balıklar ise ailevi bir meseleyi partnerleriyle konuşabilir.",
+        "link": "https://www.milliyet.com.tr/pembenar/astroloji/balik-burcu-gunluk-yorum/"
+      }
+    ]
+  },
+  "horoscope_periods": {
+    "haftalik": {
+      "period": "2026-W49",
+      "signs": {
+        "koc": "Aşk & İlişkiler: Bu hafta ilişkiler sizin için “hızlanma ama test edilme” haftası. Bir konuşma ya da mesaj, haftanın başında gelir ama etkisi tüm haftaya yayılır. Karşınızdaki kişinin tutarlılığına özellikle dikkat ediyorsunuz. Flörtteyseniz hafta ilerledikçe karşı tarafın niyeti daha netleşir; ilişki ciddiyete evrilebilir. İlişkisi olan Koçlar için ise haftanın ortasından sonra “ben bu ilişkide neredeyim?” sorusu öne çıkar. Netlik kazanmak sizin elinizde. Sağlık: Enerji yüksek başlar ama haftanın ikinci yarısında düşebilir. Kendinizi fazla zorlamayın. Para: Hafta boyunca parayla ilgili küçük ama ardışık gelişmeler var. Tek seferlik büyük bir para değil; birkaç farklı yerden gelen kazanç ya da çözüm söz konusu. Harcamalarda acele etmeyin. İş & Kariyer: Bu hafta bir konu sizi öne çıkarıyor. Görünürlük artıyor. Özellikle hafta sonuna doğru “bu işi sen yap” denmesi olası. Bu, ilerisi için referans niteliğinde.",
+        "boga": "Aşk & İlişkiler: İlişkilerde güven ve süreklilik teması haftanın ana konusu. Karşınızdaki kişinin davranışlarını daha dikkatli gözlemliyorsunuz. Hafta başında sakin ilerleyen bir ilişki, hafta ortasında daha net bir hal alır. Yalnız Boğalar için tanışma var ama bu tanışma yavaş ilerler; hemen sonuç beklemeyin. Sağlık: Hafta boyunca bedensel yorgunluk hissi olabilir. Dinlenmeyi ihmal etmeyin. Para: Maddi konularda hafta genelinde denge var. Büyük riskler değil, sağlam adımlar kazandırır. Ev–yaşamla ilgili bir harcama gündeme gelebilir. İş & Kariyer: İş ortamında güven veren tavrınız sayesinde sorumluluklar artıyor. Bu hafta “istikrarlı olan kazanır” mottosu sizin için çalışıyor.",
+        "ikizler": "Aşk & İlişkiler: Haftanın yıldızlarından birisiniz. İlişkilerde iletişim trafiği artıyor. Birden fazla konuşma, mesaj, plan gündeme gelebilir. Flörtteyseniz haftanın ilerleyen günlerinde bir kişi diğerlerinden net şekilde ayrışır. İlişkisi olan İkizler için açık konuşmalar ilişkiyi ileri taşır. Sağlık: Zihinsel yorgunluk ön planda. Hafta sonuna doğru kendinizi toparlıyorsunuz. Para: Hafta genelinde şanslısınız. Küçük bir fikir, ek iş ya da bağlantı para getirebilir. Beklenmedik bir ödeme ihtimali yüksek. İş & Kariyer: İletişim, sunum, görüşme içeren işler çok verimli. Hafta sonunda yeni bir iş fikri şekillenebilir.",
+        "yengec": "Aşk & İlişkiler: Bu hafta duygusal değil, daha gerçekçi bir bakış açısı içindesiniz. Bir süredir kafanızı kurcalayan bir ilişki konusu hafta ortasında netleşir. Aileyle bağlantılı ilişkiler de gündeme gelebilir. Yalnız Yengeçler için geçmişten biriyle temas olası. Sağlık: Sindirim ve mide hassasiyetleri haftanın genelinde dikkat istiyor. Para: Hafta boyunca parayı daha çok düzenleme ve planlama ihtiyacı var. Büyük kazançtan çok kontrol önemli. İş & Kariyer: Arka planda yürüttüğünüz bir iş bu hafta somut hale gelir. Sabırlı duruşunuz karşılık buluyor.",
+        "aslan": "Aşk & İlişkiler: İlişkilerde ilgi üzerinizde ama siz seçici davranıyorsunuz. Haftanın başında flört, hafta ortasında netlik geliyor. İlişkisi olan Aslanlar için gurur–iletişim dengesini kurmak önemli; dinlerseniz kazanan siz olursunuz. Sağlık : Enerji yüksek ama temposuz kalırsanız düşebilir. Ritmi iyi ayarlayın. Para: Harcamalar artabilir. Keyif için yapılan harcamalarda ölçüyü kaçırmamaya dikkat. İş & Kariyer: Hafta boyunca sahnedesiniz. Özellikle hafta sonuna doğru bir başarı görünür hale gelir.",
+        "basak": "Aşk & İlişkiler: Bu hafta ilişkilerde kontrolü biraz bırakmanız gerekiyor. Sürekli analiz etmek yerine süreci izlemek daha faydalı. Eski bir ilişkiyle ilgili konu tekrar gündeme gelebilir; bu sefer daha net bakıyorsunuz. Sağlık: Yorgunluk birikmiş olabilir. Hafta sonu toparlanma zamanı. Para: Detaylara dikkat ettiğiniz sürece kazançlısınız. Küçük hatalar para kaybettirebilir. İş & Kariyer: Yoğun ama verimli bir hafta. Planlı çalışmanız sizi öne çıkarıyor.",
+        "terazi": "Aşk & İlişkiler: Haftanın en güçlü alanlarından biri aşk. İlişkilerde uyum, denge ve karşılıklı adımlar var. Yalnız Teraziler için yeni bir tanışma, ilişkisi olanlar için ise barışma ya da ileri adım olası. Sağlık: Ruh hali iyi oldukça beden de rahatlıyor. Para: Ortaklı işler, destekler ve iş birlikleri kazandırıyor. İş & Kariyer: Birlikte çalıştığınız kişilerden fayda görüyorsunuz. Doğru kişiyle yan yana geliyorsunuz.",
+        "akrep": "Aşk & İlişkiler: Bu hafta yüzeysel ilişkilerden uzaklaşıyorsunuz. Derinlik arıyorsunuz. Bir konuşma ilişkinin kaderini belirleyebilir. Ya daha sağlam bir bağ ya da net bir kopuş. Sağlık: Stres kaynaklı gerginliklere dikkat. Para: Ortak para, alacak–verecek konuları haftaya yayılıyor. Kontrol sizde olmalı. İş & Kariyer: Stratejik düşüncenizle doğru hamle yapıyorsunuz. Sessiz ama etkili bir hafta.",
+        "yay": "Aşk & İlişkiler: Hareketli bir hafta. Uzakta olan biriyle yakınlaşma, planların hızlanması mümkün. Hafta sonuna doğru aşk tarafında keyif artıyor. Sağlık: Enerji iyi ama dağınık. Düzen kurmak önemli. Para: Kazanç var ama harcama isteği de yüksek. Dengeyi kurun. İş & Kariyer: Yeni yollar, yeni fikirler gündemde. Rutini kırıyorsunuz.",
+        "oglak": "Aşk & İlişkiler: Bu hafta ilişkilerde ciddiyet ön planda. Geleceği olmayan bağlara mesafe koyabilirsiniz. Sağlam olan ilişki güçlenir. Sağlık: Bel, diz, kemik hassasiyetleri dikkat istiyor. Para: Kontrollü, planlı ama güvenli bir hafta. Uzun vadeli düşünüyorsunuz. İş & Kariyer: Sorumluluk artışı var ama bu sizi yukarı taşıyor. Emek görünür oluyor.",
+        "kova": "Aşk & İlişkiler: Sürprizli bir hafta. Beklenmedik bir mesaj ya da tanışma gündeme gelebilir. Rutini bozan gelişmeler heyecan yaratıyor. Sağlık: Uyku düzeni önemli. Para: Ani bir masraf çıkabilir ama hafta içinde dengelenir. İş & Kariyer: Yenilikçi fikirleriniz fark ediliyor. Farklı düşünmek kazandırıyor.",
+        "balik": "Aşk & İlişkiler: Bu hafta hayal değil, gerçek ön planda. Karşınızdaki kişinin tavrı netleşiyor. Belirsizlikler azalıyor, karar zamanı geliyor. Sağlık: Bağışıklık ve yorgunluk konularına dikkat. Para: Parayla ilgili bir konu hafta içinde çözüme kavuşuyor. İş & Kariyer: Destek aldığınız bir süreç. Birinin yardımıyla yol açılıyor."
+      }
+    },
+    "aylik": {
+      "period": "2026-12",
+      "signs": {
+        "koc": "KASIMDA AŞK KONUŞULURKEN ORTAK HESAP DA AÇILABİLİR. Bu ay sizi en çok düşündüren şey, birine ne kadar güvenebileceğiniz olabilir. Üstelik mesele yalnızca aşk değil. İş yaptığınız kişinin ödemeyi ne zaman yapacağı, ortağınızın hangi sorumluluğu üstleneceği, aile içinde konuşulan masrafın nasıl paylaşılacağı da aynı yere çıkıyor: Söylenenle yapılan birbirini tutuyor mu? İş ve para tarafında ilk yarıda bekleyen komisyon, prim, masraf iadesi ya da ortak ödeme yeniden gündeme gelebilir. Eksik bir belge yüzünden geciken işlemle ilgilenmeniz gerekebilir. 9 Kasım civarında hesabınızı yeniden düzenlemek, kime ne ödediğinizi ve kimden ne beklediğinizi açıkça görmek isteyebilirsiniz. Birinin “Yakında hallederiz” cevabı bu kez yeterli gelmeyebilir. 13 Kasım sonrasında daha somut bilgi alabilirsiniz; yine de tarih ve tutarı netleştirin. Kariyerde kendi yeteneğinizi daha görünür kullanabileceğiniz bir dönem var. Özellikle 16 Kasım civarında sunum, içerik, yaratıcı çalışma veya kendi adınızla yaptığınız bir iş dikkat çekebilir. Ancak beğenildiğiniz anda kapsamı ücretsiz büyütmeyin. Çocuklarla ilgili planlar ve keyif için yapılan harcamalar da bütçede daha fazla yer isteyebilir. Aşkta eski bir ilişki konuşması yeniden açılabilir. Haber gelmesi mümkün ama sizi asıl ilgilendiren, bu kez neyin farklı olacağı. 14 Kasım sonrasında ilişkinin devamına dair beklentileri daha açık konuşabilirsiniz. Bekârsanız, sosyal bir ortamda güçlü bir çekim hissedebilirsiniz. Sizi heyecanlandıran kişinin gerçekten müsait olup olmadığını öğrenin. 24 Kasım civarında gelecek bir mesaj veya yüz yüze konuşma belirsizliği azaltabilir. Ayın son günlerinde çalışma düzeni hızlanabilir. Her şeye aynı anda yetişmeye çalışmak yerine görevleri sıraya koyun; dinlenme saatini de boş bulursanız yapılacak bir şey gibi görmeyin. siniz. Uyku düzeni, baş-boyun gerginliği ve genel yorgunluk konusunda bedeninizin sinyallerini dikkate alın. Ay sonuna doğru temponuzu biraz düşürmek iyi gelebilir.",
+        "boga": "SİZİNLE DEVAM ETMEK İSTEYEN, BU AY NE ÖNERDİĞİNİ SÖYLEMEK ZORUNDA KALABİLİR. Kasımda ilişkilerinizi daha somut değerlendirebilirsiniz. Birinin sizi sevdiğini söylemesi kadar, sizinle nasıl bir düzen kurabildiğine bakacaksınız. Aynı durum müşteriler, ortaklar ve birlikte çalıştığınız kişiler için de geçerli. Sürekli niyet anlatılan ama adım atılmayan bir konu sabrınızı zorlayabilir. İş hayatında eski bir müşteri yeniden gelebilir veya daha önce anlaşamadığınız şartlar tekrar konuşulabilir. 9 Kasım civarında bir işbirliği gündeme gelebilir; geçmişte yarım kalmış bir görüşmenin yeni biçimi de olabilir bu. İlk yarıda kimin hangi işi yapacağı, ücretin neyi kapsadığı ve teslim zamanı üzerinde durun. 13 Kasım sonrasında görüşmelerin yönü daha anlaşılır hâle gelebilir. Ev ve aile tarafı da hareketli. Taşınma düşüncesi, evde alan açma, eşya değişikliği veya aileden birinin planı daha fazla zamanınızı isteyebilir. 16 Kasım civarında büyük bir heves doğabilir. Fakat 18–19 Kasım civarında ev için düşündüğünüz harcamanın başka bir ödemenizi sıkıştırıp sıkıştırmadığını kontrol edin. 24 Kasım dolunayı kazanç, ücret ve bütçe konularını görünür kılabilir. Aşkta ilişkinin adını veya devamını konuşmak isteyebilirsiniz. Partnerinizle aynı evde yaşamayı düşünüyorsanız romantik kısmın yanında günlük düzeni de konuşun. Kim nereye taşınacak, iş saatleri nasıl uyuşacak? Bekârsanız, eski bir tanışıklık yeniden hareketlenebilir. Ayın ikinci yarısında, gördüğünüz ilginin sürekliliğini daha iyi değerlendirebilirsiniz. 26 Kasım’dan sonra flört, çocuklar ve yaratıcı çalışmalar daha hareketli olabilir. Keyif alacağınız şeylere alan açın; bütün boş zamanınızı ev ve aile işlerine teslim etmeyin.",
+        "ikizler": "HERKESİN ACİL İŞİ SİZDEYSE, KASIMDA TAKVİM YENİDEN YAPILACAK. Bu ay bir işi ne kadar iyi yaptığınız kadar, ne kadarını üstlendiğiniz de önemli. Birinin yetiştiremediği dosya, diğerinin unuttuğu telefon, son anda değişen randevu… Bunları toparlarken kendi önceliklerinizin geriye düştüğünü fark edebilirsiniz. İş hayatında ilk yarı eski işleri düzeltmek ve aksayan yöntemi görmek için yoğun geçebilir. 9 Kasım civarında görev dağılımı, çalışma saatleri veya günlük düzenle ilgili yeni bir yaklaşım gerekebilir. Bir işi her seferinde son dakika kurtarıyorsanız sorun yalnızca yoğunluk değildir; sistem değişmek istiyor olabilir. 13 Kasım sonrasında eksik bilgi tamamlanabilir, beklenen cevap gelebilir. Kariyerde görüşmeler, sunumlar, eğitimler ve yakın çevreden gelen bağlantılar hareketli. 16 Kasım civarında söylemek istediğinizi daha cesur ifade edebilirsiniz. Ancak aynı hafta birden fazla işe söz vermeden önce ulaşım ve hazırlık süresini de hesaplayın. Para tarafında küçük ama tekrar eden giderler dikkat çekebilir. Kullanmadığınız hizmetlerin toplamı düşündüğünüzden yüksek çıkabilir. Aşkta eski bir flört yeniden yazabilir. 14 Kasım sonrasında konuşmanın gerçekten buluşmaya dönüşüp dönüşmediği daha belirgin olabilir. İlişkisi olanlar ise birbirlerine yalnızca günlük iş listesi aktardıklarını fark edebilir. Birlikte keyifli bir plan yapmak iyi gelebilir. Çocuklarla ilgili ertelenen bir karar da yeniden konuşulabilir. 24 Kasım dolunayı sizin burcunuzda. O tarihlerde kendi isteğinizi daha açık söyleyebilirsiniz. Bir görüşmede, ilişkide veya yaşam düzeninde tavrınız belirginleşebilir; fakat uykusuz ve gerginken bütün kararları aynı güne yığmayın. Ay sonunda evle ilgili işler hızlanırken kendinize ait zamanı korumanız gerekecek.",
+        "yengec": "GÜZEL KONUŞAN ÇOK OLABİLİR. SİZİNLE BULUŞAN KİM? Kasımda romantik beklentilerinizle günlük gerçekler arasındaki farkı daha açık görebilirsiniz. Yazışma çok güzel ilerlerken görüşmenin sürekli ertelenmesi, gelecek planlarının hep belirsiz kalması dikkatinizi çekebilir. Aynı durum işte de var: Beğenilen fikir ne zaman çalışmaya dönüşecek? İş ve kariyer tarafında yaratıcı yeteneğinizi kullandığınız çalışmalar öne çıkabilir. Yazı, tasarım, sunum, içerik veya kendi adınızla yürüttüğünüz bir proje için eski bir fikir geri gelebilir. 9 Kasım civarında o fikri yeniden ele almak isteyebilirsiniz. İlk yarıda hazırlığı tamamlamak, 13 Kasım sonrasında gelen cevaplarla yön belirlemek daha rahat olabilir. Para konusunda cesaretiniz artarken harcama isteğiniz de büyüyebilir. 16 Kasım civarında ücret istemek veya emeğinizi anlatmak için güçlü bir motivasyon hissedebilirsiniz. Fakat olası geliri hesabınıza yatmış gibi değerlendirmeyin. Özellikle keyif, çocuklar veya bir projeyi görünür kılmak için yapılacak masrafları kontrol edin. Aşkta geçmişten gelen bir kişi yeniden gündeme gelebilir. Siz de eski duygularla bugünkü beklentinizi karşılaştırabilirsiniz. 14 Kasım sonrasında aile ve ev düzeniyle ilgili konuşmalar daha anlaşılır hâle gelebilir. İlişkisi olanlar birlikte yaşam, aile ziyareti veya çocuklarla ilgili bir meseleyi yeniden planlayabilir. Bekârsanız, yalnızca heyecanı değil, karşınızdaki kişinin size ayırdığı gerçek zamanı da değerlendirin. 24 Kasım civarında biraz geri çekilme ihtiyacı duyabilirsiniz. Her davete katılmak yerine zihninizi dinlendirmek iyi gelebilir. Ay sonunda telefonlar ve kısa yolculuklar artabilir; programı boşluksuz doldurmayın.",
+        "aslan": "KAPIYI AÇACAK CESARET VAR. İÇERİDE NEYİ ÜSTLENECEĞİNİZİ DE SORUN. Kasımda daha görünür olabilirsiniz. İnsanların size dönüp bakması, fikrinizi sorması veya bir işi size önermesi mümkün. Bu ilgi hoşunuza giderken evde ve özel yaşamda çözülmesi gereken konular da beklemeyecek. Aynı anda her alanda güçlü görünmeye çalışmak yorabilir. İş ve kariyer tarafında özellikle 16 Kasım civarında büyük bir adım atma isteği doğabilir. Başvuru, sunum, tanıtım veya kendi işinizi büyütme düşüncesi hızlanabilir. Hazırlığınız varsa cesaretinizi kullanabilirsiniz. Fakat “Bunu da yaparım” diyerek sorumluluk listesini büyütmeyin. 18–19 Kasım civarında çalışma planıyla aile düzeni arasında gerilim oluşabilir. 9 Kasım yeniayı ev, aile ve yerleşim konularını öne çıkarıyor. Taşınma araştırması, evde yeni düzen veya bir aile meselesi gündeme gelebilir. İlk yarıda konuşulan ayrıntıları 13 Kasım sonrasında tekrar gözden geçirmek yararlı olabilir. Para tarafında ev masraflarıyla kişisel harcamaların aynı döneme yığılması mümkün. Aşkta kendinizi anlatmak için uzun süredir beklediğiniz konuşmayı yapabilirsiniz. 14 Kasım sonrasında mesajlaşmaların ve görüşme planlarının daha net ilerlemesi mümkün. Partnerinizden destek bekliyorsanız ne konuda destek istediğinizi söyleyin; sadece yanınızda durmasını mı, bir sorumluluğu paylaşmasını mı? Bekârsanız, görünür olduğunuz bir ortamda dikkat çekebilirsiniz. Sizi beğenmesi kadar yaşamınıza gerçekten alan açabilmesi de önemli olacak. 24 Kasım civarında arkadaşlıklar ve ortak hedefler konuşulabilir. Bir gruptaki rolünüz değişebilir. Ay sonunda para kazanmak için daha fazla çaba gösterirken işin bedelini baştan belirleyin.",
+        "basak": "BU AY BİR TELEFON, ÜÇ HAFTALIK BELİRSİZLİĞİ BİTİREBİLİR. Kasımda haberleşmeler belirleyici. Yanlış anlaşılan bir konu açıklığa kavuşabilir, bekleyen evrak tamamlanabilir, uzun süredir görüşemediğiniz biriyle konuşabilirsiniz. İlk yarıda aynı ayrıntıyı tekrar anlatmanız gerekebilir; karşı tarafın sizin kadar bilgi sahibi olduğunu varsaymayın. İş hayatında teklif, metin, sunum, satış veya eğitimle ilgili konular öne çıkıyor. 9 Kasım civarında eski bir çalışmayı yeni biçimde değerlendirebilirsiniz. Daha önce sonuç vermeyen bir görüşmenin eksik kalan kısmını fark edebilirsiniz. 13 Kasım sonrasında gelen cevaplar plan yapmanızı kolaylaştırabilir. Kariyeriniz açısından ayın en görünür dönemi 24 Kasım civarı olabilir. Bir çalışmanın sonucu, yöneticiden gelen geri bildirim veya üstlendiğiniz görev gündeme gelebilir. İstediğiniz unvanla yaptığınız iş birbirini tutmuyorsa bunu daha açık sorgulayabilirsiniz. Para tarafında 14 Kasım sonrasında ücret ve kazanç konularını yeniden konuşmak mümkün; ancak koşulları yazılı netleştirin. Aşkta iletişimi sürekli siz başlatıyorsanız bir süre bunun nasıl ilerlediğine bakmak isteyebilirsiniz. İlişkisi olanlar, gündelik sohbetin içinde asıl söylemek istediklerini ertelediklerini fark edebilir. Açık bir konuşma için kusursuz an beklemeyin. Bekârsanız, yakın çevrenizden ya da bir yolculuk sırasında tanıştığınız kişiyle iletişim gelişebilir. Tutarlılık, ilk heyecandan daha fazla şey anlatacak. Ayın büyük bölümünde zihinsel yorgunluk birikebilir. Her boş saati hazırlıkla doldurmayın. 26 Kasım’dan sonra Mars burcunuza geçerken daha girişken ve hareketli hissedebilirsiniz; hızınız arttığında çevrenizdekilere de aynı tempoyu dayatmamaya dikkat edin.",
+        "terazi": "KENDİNİZİ ANLATMAK İÇİN ÜCRETİNİZİ DÜŞÜRMEYİN. Kasımda para yalnızca bütçe meselesi olmayabilir. Yaptığınız işin ne kadar karşılık bulduğu, bir ilişkide ne kadar gözetildiğiniz ve kendi isteğinize ne kadar yer açtığınız üzerine düşünebilirsiniz. Özellikle memnun etmek için verdiğiniz tavizler daha görünür olabilir. İş hayatında eski bir teklif yeniden konuşulabilir. Bir müşteri sizden tekrar fiyat isteyebilir veya daha önce kabul ettiğiniz koşulları değiştirmek isteyebilirsiniz. 9 Kasım civarında gelir düzeninizi ele almak için güçlü bir farkındalık oluşabilir. Hangi iş zamanınızı alıyor, hangisi gerçek kazanç sağlıyor? 13 Kasım sonrasında rakamlar ve cevaplar daha anlaşılır olabilir. Kariyerde çevrenizden destek alma ihtimali var. 16 Kasım civarında bir tanıdık sizi önerebilir veya ortak bir projeye çağırabilir. Fakat sırf güçlü bir çevreye girmek için ödeme ve görev ayrıntılarını geçiştirmeyin. 18–19 Kasım civarında sosyal planlarla bütçe arasında denge gerekebilir. Venüs’ün 14 Kasım’da sizin burcunuzda ileri harekete geçmesi, ilişkilerde ve kendinize yaklaşımınızda yavaş yavaş açıklık getirebilir. Eski birinin dönüşünden daha önemli olan, sizin artık neyi kabul etmek istediğiniz. İlişkisi olanlar kendi ihtiyaçlarını daha rahat ifade edebilir. Bekârsanız, gördüğünüz ilgi karşısında hemen uyum sağlamaya çalışmadan kendi hızınızı koruyabilirsiniz. 24 Kasım dolunayı eğitim, yolculuk, başvuru veya uzaktaki kişilerle ilgili haberleri gündeme getirebilir. Bir karar için gereken bilgi tamamlanabilir. Ay sonunda ise biraz geri çekilip hazırlık yapmak isteyebilirsiniz. Her şeyi herkese anlatmadan önce kendiniz için netleştirmek iyi gelebilir.",
+        "akrep": "BU AY SİZİN ADINIZA VERİLEN KARARLARA DAHA AZ SESSİZ KALABİLİRSİNİZ. Kasımda odağınız kendinizsiniz. Nasıl çalışmak, kiminle birlikte olmak, hangi sorumluluğu sürdürmek istediğinizi daha açık görebilirsiniz. Ancak ayın ilk yarısında geçmişte verdiğiniz kararlar yeniden önünüze gelebilir. Bunları başarısızlık gibi okumayın; şartlar değişmiş olabilir. 9 Kasım yeniayı sizin burcunuzda. Kendinizle ilgili bir niyeti yeniden ele alabilir, kişisel bir projeye hazırlanabilir veya dışarıya verdiğiniz mesajı değiştirmek isteyebilirsiniz. İş açısından adınızı taşıyan çalışmalar, başvurular ve sunumlar önem kazanabilir. 13 Kasım sonrasında konuşmaların yönü daha netleşebilir. Kariyerde hareketli ve iddialı bir dönem var. Özellikle 16 Kasım civarında daha büyük sorumluluk alabilir, bir fırsata yaklaşabilir veya görünürlüğünüzü artırabilirsiniz. Fakat görevin büyümesi, yetkinizin de büyüdüğü anlamına gelmeyebilir. Ne yapacağınızı ve hangi imkânlarla yapacağınızı sorun. 18–19 Kasım civarında otoriteyle gerilim yaşamamak için hazırlıklı konuşun. Para tarafında 24 Kasım dolunayı ortak hesap, ödeme, komisyon veya masraf paylaşımını gündeme getirebilir. Beklediğiniz para hakkında bilgi alabilir, bir yükümlülüğün boyutunu daha net görebilirsiniz. Elinize geçmesi beklenen tutara göre harcamayı büyütmeyin. Aşkta ilk yarıda söylemek istediğinizle söyleyebildiğiniz farklı olabilir. Geçmiş bir ilişki zihninizi meşgul edebilir veya kapalı kalan bir konuşma yeniden açılabilir. 14 Kasım sonrasında kendi duygunuzu daha iyi ayırabilirsiniz. İlişkisi olanlar, susarak korumaya çalıştıkları konunun araya mesafe koyduğunu fark edebilir. Bekârsanız, gizlilik talep eden veya hayatında size belirsiz yer açan birini tanımak için acele etmeyin. Ay sonunda sosyal çevre hareketlenirken farklı insanlarla temas etmek iyi gelebilir.",
+        "yay": "KASIMIN BAŞINDA DİNLEYECEKSİNİZ. SONUNDA CEVABINIZ DAHA NET OLABİLİR. Ayın ilk yarısında biraz geri çekilmek isteyebilirsiniz. Her planınızı anlatmak, her davete katılmak gelmeyebilir içinizden. Dışarıdan sessiz görünürken içeride yeni bir düzenin hesabını yapıyor olabilirsiniz. İş açısından tamamlanmamış hazırlıklar, eski dosyalar ve perde arkasında yürüyen görüşmeler zaman isteyebilir. 9 Kasım civarında bir sorunun neden tekrar ettiğini fark edebilirsiniz. Sürekli son dakika çalışıyorsanız veya başkasının açığını kapatıyorsanız yöntemi gözden geçirmek gerekebilir. 13 Kasım sonrasında eksik bir bilgi tamamlanabilir. Kariyerde eğitim, yabancılarla bağlantılı işler, yayın ve yolculuk konuları büyüyebilir. 16 Kasım civarında cesur bir başvuru veya önemli bir görüşme gündeme gelebilir. Ancak 18–19 Kasım civarında programın gerçekçi olması önemli; ulaşım, hazırlık ve maliyeti aynı hesapta görün. Para tarafında henüz sonucu belli olmayan bir işi gelir saymayın. Aşkta arkadaşlıkla romantik ilgi arasındaki sınır yeniden konuşulabilir. Geçmişte görüştüğünüz biri sosyal çevreniz üzerinden haber gönderebilir. 14 Kasım sonrasında kiminle nasıl bir bağ kurmak istediğiniz daha anlaşılır olabilir. İlişkisi olanlar ortak gelecek planını konuşurken arkadaşların yorumunu fazla içeri taşımamaya dikkat etmeli. 24 Kasım dolunayı karşıt burcunuz İkizler’de. Partner, ortak veya müşteriyle bir konuşma belirleyici olabilir. İlişkinin devamı için ne gerektiği daha açık söylenebilir; bu her zaman ayrılık demek değildir, bazen ilk kez gerçekçi bir anlaşma yapılır. Ay sonunda kariyer temposu artabilir. Dinlenme payını baştan ayırmanız önemli olacak.",
+        "oglak": "HERKES “BİRLİKTE YAPARIZ” DİYOR. BU AY İSİMLERİN YANINA GÖREVLER YAZILACAK. Kasımda çevrenizdeki insanların niyetiyle katkısı arasındaki farkı daha net görebilirsiniz. Bir projeyi herkes istiyor ama takibini siz yapıyorsanız, bu düzeni konuşmak isteyebilirsiniz. Arkadaşlıklarda da yalnızca ihtiyaç olduğunda aranan kişi olmak yorabilir. İş açısından eski bir ekip veya bağlantı yeniden gündeme gelebilir. 9 Kasım civarında geleceğe yönelik bir proje üzerinde konuşabilirsiniz. İlk yarıda herkesin rolünü ve ayıracağı zamanı netleştirmek önemli. 13 Kasım sonrasında alınacak cevaplar, hangi planın uygulanabilir olduğunu görmenizi sağlayabilir. Kariyerde 14 Kasım sonrasında daha önce konuşulan bir görev, teklif veya iş ilişkisi yeniden değerlendirilebilir. Yöneticiyle beklentileri konuşmak mümkün. Ancak takdir edilmekle koşulların iyileşmesini birbirine karıştırmayın; ihtiyacınız olan değişikliği somut söyleyin. Para tarafında 16 Kasım civarında ortak kaynak, prim, komisyon veya bir başkasının katkısıyla ilgili hareketlilik olabilir. Büyük bir tutar konuşulurken yükümlülüklerin de büyümesini gözden kaçırmayın. 18–19 Kasım civarında arkadaşlarla para alışverişinde sınırların açık olması önemli. Aşkta ortak hedefler öne çıkıyor. Partnerinizle aynı geleceği istediğinizi sanırken takvimlerinizin farklı olduğunu görebilirsiniz. Biriniz yakın zamanda adım beklerken diğeri hazırlık aşamasında olabilir. Bekârsanız, arkadaş çevresinden biriyle yakınlaşma ihtimali var; çevrenin beklentisinden önce kendi isteğinizi dinleyin. 24 Kasım dolunayı çalışma düzeni ve günlük sorumlulukları görünür kılabilir. Yetişmeyen işlerin nedenini dürüstçe değerlendirin. Ay sonunda eğitim, yolculuk veya yeni bir alan için hazırlık hızlanabilir; her boşluğu görevle doldurmayın.",
+        "kova": "İŞTEKİ UNVANINIZLA YAPTIĞINIZ İŞ AYNI DEĞİLSE, BU AY KONU AÇILABİLİR. Kasımda mesleki yönünüz ve dışarıdan nasıl görüldüğünüz önem kazanıyor. Daha fazla sorumluluk alırken aynı yetkide kaldığınızı veya emeğinizin yeterince görünmediğini fark edebilirsiniz. Bu kez yalnızca yakınmak yerine ne istediğinizi belirlemek gerekecek. 9 Kasım civarında kariyerle ilgili bir niyet güçlenebilir. Eski bir başvuru yeniden gündeme gelebilir, yöneticinizle görüşme yapabilir veya kendi işinizin sunumunu değiştirmek isteyebilirsiniz. İlk yarıda bilgiyi toplamak ve hazırlık yapmak önemli. 13 Kasım sonrasında bekleyen bir cevap ya da görevle ilgili açıklama gelebilir. Ortaklıklar ve müşteriler tarafı hareketli. 16 Kasım civarında güçlü bir işbirliği ihtimali doğabilir. Fakat karşınızdaki kişinin büyüklüğü, size sunulan koşulların otomatik olarak uygun olduğu anlamına gelmez. 18–19 Kasım civarında yetki ve iş paylaşımı tartışılabilir. Para konusunda neyin sizin sorumluluğunuzda olduğunu açık tutun. Aşkta ilişki daha fazla alan isteyebilir. Partneriniz gelecek hakkında konuşmak, birlikte plan yapmak veya sizin programınızda daha görünür olmak isteyebilir. Yoğunluğunuz gerçek olsa bile iletişimi sürekli sonraya bırakmak mesafe yaratabilir. Bekârsanız, iddialı ve dikkat çeken biriyle tanışabilirsiniz. İlk etki güçlü olabilir; karar verirken gündelik tavrını da görün. 24 Kasım dolunayı aşk, flört, çocuklar ve yaratıcı çalışmalar alanını aydınlatıyor. Bir ilişkinin yönü konuşulabilir, bir projenin sonucu görülebilir. Ay sonunda ortak para ve masraf konuları hızlanabilir. Keyif için yapılan planın bütçesini de konuşmayı ihmal etmeyin.",
+        "balik": "“BİR ARA YAPARIZ” DEDİĞİNİZ PLANIN BU AY TARİHİ SORULABİLİR. Kasımda bulunduğunuz çevrenin dışına bakabilirsiniz. Başka bir yerde yaşamak, yeni bir eğitim almak, işinizi farklı insanlara ulaştırmak veya uzun zamandır ertelediğiniz yolculuğu yapmak isteyebilirsiniz. Fakat önce eksik bilgi ve yarım kalan başvurularla ilgilenmeniz gerekebilir. İş ve kariyer tarafında eğitim, yayın, yabancılarla bağlantılı işler ve uzak çevrelerden gelen haberler önem kazanıyor. 9 Kasım civarında daha önce düşündüğünüz bir hedefi yeniden ele alabilirsiniz. İlk yarıda belge, tarih ve koşulları kontrol edin. 13 Kasım sonrasında eksik kalan cevabın gelmesi planı ilerletebilir. Günlük iş düzeninizde ise büyüyen bir tempo var. 16 Kasım civarında yeni görev, müşteri veya yoğun bir çalışma dönemi gündeme gelebilir. Bunun kazanca katkısı kadar zamanınıza etkisini de düşünün. 18–19 Kasım civarında yetişme baskısıyla gereğinden fazla söz vermeyin. Para tarafında 14 Kasım sonrasında ortak ödeme, iade veya gelir paylaşımıyla ilgili konuşmalar daha açık ilerleyebilir. Aşkta uzaklık ve gelecek planı öne çıkabilir. Uzak mesafeli bir ilişkide görüşme tarihi belirlemek isteyebilirsiniz. Birlikte yaşama düşüncesi varsa kimin düzeninin nasıl değişeceğini konuşun. Bekârsanız, eğitimde, yolculukta veya farklı bir çevre üzerinden tanıştığınız biri ilginizi çekebilir. Güzel sohbeti tanışmanın başlangıcı olarak görün; devamını davranışlar gösterecek. 24 Kasım dolunayı ev ve aile konularını görünür kılabilir. Yerleşim, ev düzeni veya aile içindeki bir sorumluluk hakkında karar konuşulabilir. 26 Kasım’dan sonra ortaklıklar ve ilişkiler daha hareketli. Fikir ayrılıklarını biriktirmeden söylemek, ayın sonunda gereksiz bir patlamayı önleyebilir."
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "bilim_5",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "ABD'de Nidal Hasan'ın kurşuna dizilerek idamı ertelendi",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cm7927yqvpgwo?at_medium=RSS&at_campaign=rss",
+      "nid": "4dc6789cf0",
+      "pubDate": "2026-12-01T00:25:34+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/9e69/live/35bc8da0-ed1d-11f1-bc2e-d12cfccb0c38.png",
+      "owner": "Uluslararası",
+      "summary": "ABD'de bir federal yargıç, Fort Hood saldırısının sorumlusu eski subay Nidal Hasan'ın idamını, ölüm cezasına itiraz etme hakkı tanımak amacıyla geçici olarak durdurdu.",
+      "score": 9,
+      "tone": "negatif",
+      "why_important": "İdamın ertelenmesi, ABD adalet sistemindeki tartışmaları yeniden gündeme getiriyor.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:23+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cm7927yqvpgwo?at_medium=RSS&at_campaign=rss"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_57",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "En düşük emekli aylığı yargıya taşınmıştı: AYM kararını verdi",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/en-dusuk-emekli-ayligi-yargiya-tasinmisti-aym-kararini-verdi-haberi-934433",
+      "nid": "5dc168733e",
+      "pubDate": "2026-11-30T21:24:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/01/en-dusuk-emekli-ayligi-yargiya-tasinmisti-aym-kararini-verdi-tffe_cover.jpg",
+      "owner": "Özel",
+      "summary": "Anayasa Mahkemesi, en düşük emekli maaşının Ocak 2026’da 20 bin TL’ye yükseltilmesi kararının temmuzda yapılan yeni artış nedeniyle artık geçerli olmadığını belirterek davayı reddetti.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:54+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/en-dusuk-emekli-ayligi-yargiya-tasinmisti-aym-kararini-verdi-haberi-934433"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Emekli maaşları ve yasal düzenlemeler geniş kitleleri etkiler.",
+      "bias_score": 1
+    },
+    {
+      "id": "gundem_58",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "ECB Başkanı Lagarde'dan enflasyon ve büyüme uyarısı",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/ekonomi/ecb-baskani-lagardedan-enflasyon-ve-buyume-uyarisi/4143358",
+      "nid": "ce32712ab0",
+      "pubDate": "2026-11-30T21:05:20+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/01/thumbs_b_c_c65e2f4abbc3b04c993fe112d5c240c4.jpg",
+      "owner": "Kamu",
+      "summary": "ECB Başkanı Lagarde, Avrupa Parlamentosu'nda enflasyonun yükselişi ve ekonomik büyümenin riskleri konusunda uyarıda bulundu, faiz politikalarının veri odaklı ve toplantı bazlı kalacağını belirtti.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:06+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/ekonomi/ecb-baskani-lagardedan-enflasyon-ve-buyume-uyarisi/4143358"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Euro bölgesinin para politikası ve ekonomik istikrarı için kritik bir değerlendirme.",
+      "bias_score": 1
+    },
+    {
+      "id": "teknoloji_3",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Fabrikalarda 8 saat mesai yapabilen insansı robot üretildi",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/fabrikalarda-8-saat-mesai-yapabilen-insansi-robot-uretildi--213573",
+      "nid": "95900a75d3",
+      "pubDate": "2026-11-30T20:20:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213573/1200x675fabrikalarda-8-saat-mesai-yapabilen-insansi-robot-uretildi.jpg",
+      "owner": "Özel",
+      "summary": "UBTech, fabrikalarda 8 saat kesintisiz çalışabilen, taşıma, yükleme ve kalite kontrol gibi görevleri yerine getirebilen Walker S3 insansı robotunu tanıttı.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:43+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/fabrikalarda-8-saat-mesai-yapabilen-insansi-robot-uretildi--213573"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Uzun süreli çalışma yeteneği, üretim verimliliğini artırabilir.",
+      "bias_score": 1
+    },
+    {
+      "id": "bilim_2",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "İspanya'nın seçimi Avrupa için ne anlama geliyor?",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/c8zx9nryk1r6o?at_medium=RSS&at_campaign=rss",
+      "nid": "a6bcb91c92",
+      "pubDate": "2026-12-01T00:16:32+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/bb37/live/8dff1010-ed17-11f1-a094-5fdc692f3e33.png",
+      "owner": "Uluslararası",
+      "summary": "İspanya seçimleri, sağ partilerin yükselişi durumunda Avrupa'nın siyasi dengelerini ve AB içinde aşırı sağın artışını etkileyebilir.",
+      "score": 8,
+      "tone": "nötr",
+      "why_important": "Seçim sonuçları, Avrupa'nın gelecekteki politik yönelimlerini şekillendirebilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:23+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/c8zx9nryk1r6o?at_medium=RSS&at_campaign=rss"
+        ]
+      }
+    },
+    {
+      "id": "dunya_8",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Bakan Güler: TürkAmerikan savunma ilişkilerinde yeni bir sayfa açmak için tarihi bir fırsata sahibiz",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/gundem/bakan-guler-turk-amerikan-savunma-iliskilerinde-yeni-bir-sayfa-acmak-icin-tarihi-bir-firsata-sahibiz-964944.html",
+      "nid": "84d10bb942",
+      "pubDate": "2026-11-30T21:29:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/yasar-guler-abd-2507465.jpg",
+      "owner": "Kamu",
+      "summary": "Türk Savunma Bakanı Yaşar Güler, Pentagon'da ABD Savunma Bakanı ile el sıkıştıktan sonra iki ülke arasındaki savunma işbirliğinin yeni fırsatlar sunduğunu belirtti.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:42+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/gundem/bakan-guler-turk-amerikan-savunma-iliskilerinde-yeni-bir-sayfa-acmak-icin-tarihi-bir-firsata-sahibiz-964944.html"
+        ]
+      },
+      "tone": "pozitif",
+      "why_important": "Türkiye-ABD savunma ilişkileri bölgesel güvenlik açısından önem taşıyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "gundem_56",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "İşitme engelli milli güreşçilerden Avrupa şampiyonası rekoru",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/spor/isitme-engelli-milli-gurescilerden-avrupa-sampiyonasi-rekoru/4143357",
+      "nid": "1ea49caa66",
+      "pubDate": "2026-11-30T21:05:01+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/01/thumbs_b_c_15104f1c6d27b1c0b12ac7f246f517b7.jpg",
+      "owner": "Kamu",
+      "summary": "İşitme engelli milli güreşçiler, Avrupa Şampiyonası'nda yıldızlar, gençler ve büyükler kategorilerinde toplam 58 madalya kazanarak Rusya rekorunu kırdı.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:18+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/spor/isitme-engelli-milli-gurescilerden-avrupa-sampiyonasi-rekoru/4143357"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Türkiye'nin engelli sporundaki başarısı gösteriliyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_8",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Eski Fransa Cumhurbaşkanı Sarkozy Libya davasında temyizi de kaybetti",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cmqj5qzzq02qo?at_medium=RSS&at_campaign=rss",
+      "nid": "c2f429a287",
+      "pubDate": "2026-11-30T20:57:18+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/84cb/live/68cc7a10-e81e-11f1-ab42-55d8d8278025.jpg",
+      "owner": "Uluslararası",
+      "summary": "Eski Fransa Cumhurbaşkanı Nicolas Sarkozy, Libya'dan mali kaynak sağlama suçundan aldığı mahkumiyet kararına yaptığı temyiz başvurusu reddedildi ve cezasını sürdürüyor.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cmqj5qzzq02qo?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Üst düzey bir politikacının yargı süreci ülke içi ve dışı hukuk normlarını etkiler.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_10",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "İspanya'da sağın seçim zaferi: Aşırı sağcı Vox hükümete girerse ne olur?",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cqevr1zjpz38o?at_medium=RSS&at_campaign=rss",
+      "nid": "12c487a371",
+      "pubDate": "2026-11-30T12:33:52+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/c3ab/live/cf5f40d0-ec49-11f1-ab49-81fc5f09120f.png",
+      "owner": "Uluslararası",
+      "summary": "İspanya'da sağ partiler seçimlerde çoğunluğu elde ederek yeni bir hükümet kurma şansını yakaladı; Muhafazakar Halk Partisi %32 oy alırken, aşırı sağ Vox %16 oy kazandı.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:45:08+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cqevr1zjpz38o?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Hükümet yapısındaki değişim Avrupa siyasetini etkileyebilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_4",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Qualcomm'un yeni amiral gemisi işlemcisi hüsrana neden olabilir",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/qualcomm-un-yeni-amiral-gemisi-islemcisi-husrana-neden-olabilir--213575",
+      "nid": "963e40b7c9",
+      "pubDate": "2026-11-30T19:58:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213575/1200x675qualcomm-un-yeni-amiral-gemisi-islemcisi-husrana-neden-olabilir.jpg",
+      "owner": "Özel",
+      "summary": "Qualcomm'un yeni Snapdragon 8 Elite Extreme Gen 7 işlemcisi, maliyet nedeniyle LPDDR6 yerine LPDDR5X bellek kullanacağı iddiasıyla performans düşüşü riski taşıyor.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/qualcomm-un-yeni-amiral-gemisi-islemcisi-husrana-neden-olabilir--213575"
+        ]
+      },
+      "tone": "negatif",
+      "why_important": "Bellek değişikliği, cihazların oyun ve yapay zeka performansını etkileyebilir.",
+      "bias_score": 3
+    },
+    {
+      "id": "bilim_12",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Çözüm sürecinde teyit-tespit için hangi adımlar kaldı, Öcalan'ın da yer alacağı komisyon ne zaman kurulacak?",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cmn0dg5j1e4xo?at_medium=RSS&at_campaign=rss",
+      "nid": "343a5d3ab7",
+      "pubDate": "2026-11-30T07:23:33+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/79f7/live/55ed9220-ec8e-11f1-99b6-a35a62fa4264.jpg",
+      "owner": "Uluslararası",
+      "summary": "Milli Güvenlik Kurulu’nun 26 Kasım toplantısında PKK’nın silah bırakma teyidi için karar alınmadı ve Öcalan’ın da dahil olacağı bir komisyonun kurulma zamanı belirsizliğini koruyor. Bu belirsizlik, çözüm sürecinin ilerleyişi ve güvenlik politikaları açısından kritik bir eksikliği işaret ediyor.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:34:24+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cmn0dg5j1e4xo?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "negatif",
+      "why_important": "Çözüm sürecinin seyrini ve bölgesel istikrarı etkileyebilir.",
+      "bias_score": 3
+    },
+    {
+      "id": "gundem_52",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "İsrail resmi televizyonu: Netanyahu, Trump'ın reddine rağmen İran'a saldırı için baskı yapmaya devam ediyor",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/dunya/israil-resmi-televizyonu-netanyahu-trumpin-reddine-ragmen-irana-saldiri-icin-baski-yapmaya-devam-ediyor/4143389",
+      "nid": "4d8b4fc350",
+      "pubDate": "2026-11-30T22:43:01+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/01/thumbs_b_c_0ffcd3ef7a091f6d4aa0c32ee46666c4.jpg",
+      "owner": "Kamu",
+      "summary": "İsrail devlet televizyonu, ABD onayıyla olası bir İran saldırısı planı nedeniyle ülkenin en yüksek tehlike seviyesinde olduğunu bildirdi. Netanyahu'nun, Tahran'ın kimyasal silah iddiası üzerine baskı yapmaya devam ettiği iddia edildi.",
+      "score": 8,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/dunya/israil-resmi-televizyonu-netanyahu-trumpin-reddine-ragmen-irana-saldiri-icin-baski-yapmaya-devam-ediyor/4143389"
+        ]
+      },
+      "tone": "negatif",
+      "why_important": "Bölgedeki askeri gerilimlerin artması uluslararası güvenliği etkileyebilir.",
+      "bias_score": 5
+    },
+    {
+      "id": "oyun_0",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Bread and Fred — Epic Games Store'da ücretsiz",
+      "source": "Epic Games Store",
+      "link": "https://www.gamerpower.com/open/bread-and-fred-epic-games-giveaway",
+      "nid": "5ff70a48c7",
+      "pubDate": "2026-11-26T11:01:56+00:00",
+      "image": "https://www.gamerpower.com/offers/1b/6b0857f437cbd.jpg",
+      "summary": "3 Aralık'a kadar ücretsiz · normal fiyatı $14.99.",
+      "score": 7,
+      "tone": "pozitif",
+      "why_important": "",
+      "owner": "Özel",
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-29T15:13:52+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.gamerpower.com/open/bread-and-fred-epic-games-giveaway"
+        ]
+      }
+    },
+    {
+      "id": "oyun_1",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Contractor: The Clean Up Part 2 — Epic Games Store'da ücretsiz",
+      "source": "Epic Games Store",
+      "link": "https://www.gamerpower.com/open/contractor-the-clean-up-part-2-epic-games-giveaway",
+      "nid": "db8b8b9a0a",
+      "pubDate": "2026-11-17T08:23:27+00:00",
+      "image": "https://www.gamerpower.com/offers/1b/6afc554f06761.jpg",
+      "summary": "2 Aralık'a kadar ücretsiz · normal fiyatı $4.99.",
+      "score": 7,
+      "tone": "pozitif",
+      "why_important": "",
+      "owner": "Özel",
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:50:06+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.gamerpower.com/open/contractor-the-clean-up-part-2-epic-games-giveaway"
+        ]
+      }
+    },
+    {
+      "id": "oyun_2",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Dwarven Realms Key — Steam'de ücretsiz",
+      "source": "Steam",
+      "link": "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway",
+      "nid": "00a5e9299a",
+      "pubDate": "2026-07-16T13:15:06+00:00",
+      "image": "https://www.gamerpower.com/offers/1b/6a59119a8eb8d.jpg",
+      "summary": "normal fiyatı $9.99.",
+      "score": 7,
+      "tone": "pozitif",
+      "why_important": "",
+      "owner": "Özel",
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-29T15:13:52+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.gamerpower.com/open/dwarven-realms-steam-key-giveaway"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_2",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "AMD, Zen 6 işlemcilerinde isimlendirmeyi değiştiriyor: Ryzen AIR serisi ortaya çıktı",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/amd-zen-6-da-isimlendirmeyi-degistiriyor-ryzen-air-ortaya-cikti--213588",
+      "nid": "311dfeef5c",
+      "pubDate": "2026-11-30T20:40:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213588/1200x675amd-zen-6-da-isimlendirmeyi-degistiriyor-ryzen-air-ortaya-cikti.jpg",
+      "owner": "Özel",
+      "summary": "AMD, Zen 6 mimarisine sahip yeni mobil işlemcilerde isimlendirmeyi değiştirerek Ryzen AIR serisini tanıtacak ve bu modellerin CES 2027'de duyurulmasını planlıyor.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/amd-zen-6-da-isimlendirmeyi-degistiriyor-ryzen-air-ortaya-cikti--213588"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yeni işlemci serisi, mobil cihaz performansı ve enerji verimliliği açısından sektöre yön verebilir.",
+      "bias_score": 1
+    },
+    {
+      "id": "dunya_2",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Bakan Güler'den TürkiyeABD savunma ilişkilerini geleceğe taşımakta kararlıyız mesajı",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/gundem/bakan-gulerden-turkiye-abd-savunma-iliskilerini-gelecege-tasimakta-kararliyiz-mesaji-964950.html",
+      "nid": "3aa7c520f0",
+      "pubDate": "2026-12-01T01:53:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2494000/yasar-guleraa-2495496.jpg",
+      "owner": "Kamu",
+      "summary": "Milli Savunma Bakanı Güler, Washington'da ABD savunma yetkilileriyle görüşerek Türkiye-ABD savunma işbirliğinin ve NATO'nun geleceğinin güçlendirilmesi gerektiğini vurguladı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "İki ülke arasındaki savunma ilişkileri bölgesel güvenliği etkiler.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:16:58+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/gundem/bakan-gulerden-turkiye-abd-savunma-iliskilerini-gelecege-tasimakta-kararliyiz-mesaji-964950.html"
+        ]
+      }
+    },
+    {
+      "id": "oyun_35",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Rockstar Games, GTA 6'nın Gelecek Güncellemeler İçin Tasarlandığını Onayladı",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/rockstar-games-confirms-gta-6-was-designed-with-future-updates-in-mind",
+      "nid": "8deade7a97",
+      "pubDate": "2026-12-01T00:37:15+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/12/01/gta-6-jason-m4-1796084582769.jpg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Rockstar Games, GTA 6 haritasının ileride genişletilebilmesi için uzun vadeli bir yapı ile tasarlandığını belirtti.",
+      "title_en": "Rockstar Games Confirms GTA 6 Was Designed With Future Updates in Mind",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Gelecek güncellemeler oyunun ömrünü uzatabilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:10+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/rockstar-games-confirms-gta-6-was-designed-with-future-updates-in-mind"
+        ]
+      }
+    },
+    {
+      "id": "oyun_37",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "GTA 6'nın Modası O Kadar İyi Ki Oyuncular Lucia'nın Kıyafetlerini Kullanarak Bir Giyinme Oyunu Yaptı",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/gta-6s-fashion-is-so-good-that-players-made-a-dress-up-game-using-lucias-clothing",
+      "nid": "4c1eebbd26",
+      "pubDate": "2026-12-01T00:31:28+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/11/18/gta-6s-ultimate-edition-locks-off-exclusive-mission-and-shop-mk6v-1794994870424.jpg",
+      "lang": "en",
+      "other_sources": [
+        {
+          "source": "DonanımHaber",
+          "link": "https://www.donanimhaber.com/gta-6-nin-cikisi-red-dead-redemption-2-ye-yaradi--213576",
+          "pubDate": "2026-11-30T19:36:00+00:00",
+          "title": "GTA 6'nın çıkışı Red Dead Redemption 2'ye yaradı: Oyuncu sayısında rekor artış",
+          "owner": "Özel"
+        },
+        {
+          "source": "GameSpot",
+          "link": "https://www.gamespot.com/articles/man-claims-to-be-jason-from-gta-6-after-unhinged-crime-spree/",
+          "pubDate": "2026-11-30T22:17:01+00:00",
+          "title": "Man Claims To Be Jason From GTA 6 After Unhinged Crime Spree",
+          "owner": "Özel"
+        },
+        {
+          "source": "IGN",
+          "link": "https://www.ign.com/articles/rockstar-plans-to-use-gta-6s-foundation-to-make-games-much-faster-compares-future-to-gtas-fast-ps2-dev-cycle",
+          "pubDate": "2026-11-30T22:46:57+00:00",
+          "title": "Rockstar Plans to Use GTA 6's Foundation to Make Games Much Faster, Compares Future to GTA's Fast PS2 Dev Cycle",
+          "owner": "Özel"
+        },
+        {
+          "source": "Merlin'in Kazanı",
+          "link": "https://www.merlininkazani.com/call-of-duty-world-at-war-rtx-modu-haber-264698",
+          "pubDate": "2026-11-30T22:59:00+00:00",
+          "title": "GTA 4 RTX Modunun Geliştiricisi Bu Kez Call of Duty: World at War'ı Yeniledi",
+          "owner": "Özel"
+        },
+        {
+          "source": "Merlin'in Kazanı",
+          "link": "https://www.merlininkazani.com/gta-6-nin-lucia-si-nfl-i-salladi-haber-264701",
+          "pubDate": "2026-11-30T23:17:00+00:00",
+          "title": "GTA 6'nın Lucia'sı NFL'i Salladı",
+          "owner": "Özel"
+        }
+      ],
+      "event_count": 6,
+      "event_title": "GTA 6 related",
+      "owner": "Özel",
+      "summary": "GTA 6 hayranları oyunun geniş kıyafet ve saç seçenekleri sayesinde bir web sitesi ve Lucia'nın kıyafetlerine dayalı bir giyinme oyunu oluşturdu.",
+      "title_en": "GTA 6's Fashion Is So Good That Players Made a Dress Up Game Using Lucia's Clothing",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Oyunun moda unsurları topluluk etkileşimini artırıyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:23+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/gta-6s-fashion-is-so-good-that-players-made-a-dress-up-game-using-lucias-clothing"
+        ]
+      }
+    },
+    {
+      "id": "oyun_0",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Atomic Heart: The CUBE Archive File 3 Fragmanı Yayınlandı",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/atomic-heart-the-cube-archive-file-3-fragmani-yayinlandi-haber-264704",
+      "nid": "50b213f8fc",
+      "pubDate": "2026-11-30T23:37:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264704.jpg",
+      "owner": "Özel",
+      "summary": "Mundfish, Atomic Heart: The CUBE için üçüncü arşiv dosyası fragmanını yayınladı; videoda örümcek benzeri bir mekanik yaratık gösterildi.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Yeni fragman, oyunun gizemli evrenine dair merakı artırıyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:35+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/atomic-heart-the-cube-archive-file-3-fragmani-yayinlandi-haber-264704"
+        ]
+      }
+    },
+    {
+      "id": "oyun_2",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Henry Cavill'lı Voltron Filminden İlk Görüntüler Yayınlandı",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/henry-cavill-li-voltron-filminden-ilk-goruntuler-yayinlandi-sinema-264702",
+      "nid": "1edcbe5c33",
+      "pubDate": "2026-11-30T23:29:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264702.jpg",
+      "owner": "Özel",
+      "summary": "Prime Video, Henry Cavill'ın başrolünde oynadığı canlı aksiyon Voltron filminin ilk görüntülerini yayınladı; Cavill, Alryn Kralı olarak yer alıyor ve fragmanın yayın tarihi belirlendi.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Popüler bir karakterin yeniden canlandırılması sinema ve dizi izleyicileri için önemli bir haber.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:47+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/henry-cavill-li-voltron-filminden-ilk-goruntuler-yayinlandi-sinema-264702"
+        ]
+      }
+    },
+    {
+      "id": "dunya_4",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Türkiye, Gagauz Özerk Yeri'nde seçimlerin huzur içerisinde tamamlanmasından memnun",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/gundem/turkiye-gagauz-ozerk-yerinde-secimlerin-huzur-icerisinde-tamamlanmasindan-memnun-964948.html",
+      "nid": "e22988fad9",
+      "pubDate": "2026-11-30T23:10:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1760000/disisleri-bakanligi-depo-1761807.jpg",
+      "owner": "Kamu",
+      "summary": "Türkiye Dışişleri Bakanlığı, Moldova'nın Gagauz Özerk Yeri'nde 15 ve 29 Kasım 2026 tarihlerinde gerçekleşen başkanlık ve halk topluşu seçimlerinin sorunsuz tamamlanmasından memnuniyet duyduğunu belirtti. Seçim sonuçlarının bölge halkı ve Moldova için hayırlı olmasını dileyerek yeni başkan Alexandr Stoianoglo'yu tebrik etti.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Bölgesel istikrar ve Türkiye‑Moldova ilişkileri açısından önemli bir gelişme.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:59+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/gundem/turkiye-gagauz-ozerk-yerinde-secimlerin-huzur-icerisinde-tamamlanmasindan-memnun-964948.html"
+        ]
+      }
+    },
+    {
+      "id": "dunya_6",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Los Angeles'ta şiddetli fırtına öncesi acil durum ilan edildi",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/dunya/los-angelesta-siddetli-firtina-oncesi-acil-durum-ilan-edildi-964946.html",
+      "nid": "ebade5147b",
+      "pubDate": "2026-11-30T22:40:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2288000/abd-kasirga-reu-2288136.jpg",
+      "other_sources": [
+        {
+          "source": "Anadolu Ajansı",
+          "link": "https://www.aa.com.tr/tr/dunya/abdnin-los-angeles-kentinde-siddetli-firtina-oncesi-acil-durum-ilan-edildi/4143387",
+          "pubDate": "2026-11-30T22:14:32+00:00",
+          "title": "ABD'nin Los Angeles kentinde \"şiddetli fırtına\" öncesi acil durum ilan edildi",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 2,
+      "owner": "Kamu",
+      "summary": "Los Angeles Belediyesi, yaklaşan şiddetli yağış ve rüzgarların su baskını, ağaç devrilmesi ve elektrik kesintisi riskleri yaratacağını belirterek, Salı günü evden çalışılması ve araç kullanımının sınırlanması çağrısında bulundu.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:42+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/dunya/los-angelesta-siddetli-firtina-oncesi-acil-durum-ilan-edildi-964946.html"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Şiddetli hava koşulları halkın güvenliğini etkileyebilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "ekonomi_53",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Halk TV soruşturmasında Ece Üner'e ev hapsi kararı",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/gundem/halk-tv-sorusturmasi-ece-uner-ve-deniz-bayramoglu-icin-adli-kontrol-talebi-haberi-934385",
+      "nid": "bf0f08553d",
+      "pubDate": "2026-11-30T22:05:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/ece-uner-1200x675-1280x720-xfm5_cover.jpg",
+      "owner": "Özel",
+      "summary": "Halk TV sahibi Cafer Mahiroğlu'nun soruşturması kapsamında spiker Ece Üner'e ev hapsi ve yurt dışına çıkış yasağı getirildi.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:06+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/gundem/halk-tv-sorusturmasi-ece-uner-ve-deniz-bayramoglu-icin-adli-kontrol-talebi-haberi-934385"
+        ]
+      },
+      "tone": "negatif",
+      "why_important": "Medya çalışanlarının yargılanması basın özgürlüğü açısından kritik bir gelişmedir.",
+      "bias_score": 2
+    },
+    {
+      "id": "gundem_55",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Milli Savunma Bakanı Güler, ABD'li mevkidaşı Hegseth ile Pentagon'da görüştü",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/gundem/milli-savunma-bakani-guler-abdli-mevkidasi-hegseth-ile-pentagonda-gorustu/4143374",
+      "nid": "2e690f07b9",
+      "pubDate": "2026-11-30T21:27:25+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/01/thumbs_b_c_cb8896f90011a938020f89c774e419c4.jpg",
+      "owner": "Kamu",
+      "summary": "Milli Savunma Bakanı Yaşar Güler, ABD Savunma Bakanı Pete Hegseth ile Pentagon’da bir araya gelerek iki ülkenin savunma ilişkilerini güçlendirme fırsatını değerlendireceklerini belirtti.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:54+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/gundem/milli-savunma-bakani-guler-abdli-mevkidasi-hegseth-ile-pentagonda-gorustu/4143374"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Türkiye‑ABD savunma iş birliğinin geleceği hakkında bilgi verir.",
+      "bias_score": 2
+    },
+    {
+      "id": "dunya_9",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Türkiye'den Lüksemburg'da savunma finansmanı ve mali işbirliği için iki imza",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/ekonomi/turkiyeden-luksemburgda-savunma-finansmani-ve-mali-isbirligi-icin-iki-imza-964943.html",
+      "nid": "1d3038cbda",
+      "pubDate": "2026-11-30T21:15:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/turkiye-anlasma-aa-2507464.jpg",
+      "owner": "Kamu",
+      "summary": "NATO Ankara Zirvesi'nde kararlaştırılan savunma finansmanı bankasının kuruluş anlaşması, 30 Kasım'da Lüksemburg'da imzalandı; Türkiye, Arnavutluk, Belçika, Kanada, Letonya, Lüksemburg, Romanya, Ukrayna ve Yunanistan katıldı.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:06+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/ekonomi/turkiyeden-luksemburgda-savunma-finansmani-ve-mali-isbirligi-icin-iki-imza-964943.html"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Savunma sanayileri için yeni finansman kaynağı oluşturuluyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_1",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Honor X90 Pro Max ortaya çıktı: 7 inç ekran ve 13.500 mAh batarya!",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/honor-x90-pro-max-ortaya-cikti-13-500-mah-batarya-ile-gelecek--213578",
+      "nid": "e409d590cb",
+      "pubDate": "2026-11-30T20:59:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213578/1200x675honor-x90-pro-max-ortaya-cikti-13-500-mah-batarya-ile-gelecek.jpg",
+      "owner": "Özel",
+      "summary": "Honor, 6,96 inç ekran ve 13.500 mAh batarya ile 90W hızlı şarj destekli X90 Pro Max modelini Aralık'ta Çin'de tanıtacak.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:18+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/honor-x90-pro-max-ortaya-cikti-13-500-mah-batarya-ile-gelecek--213578"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Uzun pil ömrüyle orta segment telefon pazarında rekabeti artırabilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_45",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "CapCut ChatGPT eklentisi kullanıma açıldı",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/capcut-chatgpt-eklentisi-acildi",
+      "nid": "440cd7d468",
+      "pubDate": "2026-11-30T19:45:52+00:00",
+      "image": "https://ares.shiftdelete.net/2026/05/capcut-pad-ile-tablette-masaustu-kalitesinde-video-duzenleme.webp",
+      "owner": "Özel",
+      "summary": "CapCut, ChatGPT entegrasyonu ile ABD'de kullanıma sunuldu; kullanıcılar sohbet aracılığıyla yapay zekâ destekli video oluşturup düzenleyebilecek.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:49:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/capcut-chatgpt-eklentisi-acildi"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yapay zekâ video üretiminde yeni bir araç sağlıyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_7",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Huawei CEO'su Trump'a minnettar: \"Teşekkürler, yaptırımlarınız önümüzü açtı\"",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/huawei-ceo-su-trump-in-yaptirimlari-onumuzu-acti--213579",
+      "nid": "67cf609e55",
+      "pubDate": "2026-11-30T18:52:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213579/1200x675huawei-ceo-su-trump-in-yaptirimlari-onumuzu-acti.jpg",
+      "owner": "Özel",
+      "summary": "Huawei CEO'su, ABD'nin uyguladığı teknoloji ambargolarının şirketi yerli çip üretimine yönlendirdiğini belirterek Trump'a teşekkür etti.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:33:23+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/huawei-ceo-su-trump-in-yaptirimlari-onumuzu-acti--213579"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Çin'in teknoloji bağımsızlığı ve küresel rekabet üzerindeki etkisi.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_9",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Bilim insanları yeni bir boya türü geliştirdi: Otomotiv ve havacılıkta fark yaratabilir",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/bilim-insanlari-solmayan-ve-pigment-icermeyen-boya-gelistirdi--213585",
+      "nid": "73468e84dc",
+      "pubDate": "2026-11-30T18:30:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213585/1200x675bilim-insanlari-solmayan-ve-pigment-icermeyen-boya-gelistirdi.jpg",
+      "owner": "Özel",
+      "summary": "Kobe Üniversitesi'nde görevli malzeme mühendisleri, pigment yerine mikroskobik silikon kürelerin ışıkla etkileşimini kullanan bir yapısal renk boyası geliştirdi; bu teknoloji otomotiv ve havacılıkta ağırlık ve dayanıklılık avantajları sağlayabilir.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T18:34:14+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/bilim-insanlari-solmayan-ve-pigment-icermeyen-boya-gelistirdi--213585"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yeni malzeme, sektörel verimliliği artırabilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_11",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Küresel TV satışları düştü: Mini LED televizyonların payı hızla artıyor",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/kuresel-tv-satislari-dustu-mini-led-televizyonlarin-payi-artiyor--213584",
+      "nid": "be57bea262",
+      "pubDate": "2026-11-30T17:47:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213584/1200x675kuresel-tv-satislari-dustu-mini-led-televizyonlarin-payi-artiyor.jpg",
+      "owner": "Özel",
+      "summary": "Küresel TV satışları %5 azalarak 49,9 milyon adede düştü, ancak Mini LED televizyonların sevkiyatları %162 artarak pazar payını %17’ye yükseltti.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T18:34:51+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/kuresel-tv-satislari-dustu-mini-led-televizyonlarin-payi-artiyor--213584"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Mini LED’in hızlı yükselişi sektördeki dönüşümü gösteriyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_4",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Belçika'daki üniversiteden diploma açıklaması: 'İmamoğlu cezaevinden ilk öğrencimiz değil'",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cjp3vxe706e9o?at_medium=RSS&at_campaign=rss",
+      "nid": "d2a2fe4fec",
+      "pubDate": "2026-11-30T16:58:01+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/bbb3/live/3e53b290-ecbe-11f1-99a1-253766e7ad8b.jpg",
+      "owner": "Uluslararası",
+      "summary": "Yeni Parti Genel Başkanı Özgür Özel, İBB Başkanı Ekrem İmamoğlu'nun Brüksel Özgür Üniversitesi'nden lisans diploması aldığını ve adaylığının önünde bir engel olmadığını duyurdu.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:44:08+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cjp3vxe706e9o?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "İmamoğlu'nun adaylık koşulları ve akademik geçmişi kamuoyunda merak ediliyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_46",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Anthropic modeli erteledi: Yeni güvenlik adımı",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/anthropic-modeli-erteledi",
+      "nid": "2fde440393",
+      "pubDate": "2026-11-30T16:42:36+00:00",
+      "image": "https://ares.shiftdelete.net/2026/10/anthropic-claude-fable-5-5-icin-geri-sayim-basladi.webp",
+      "owner": "Özel",
+      "summary": "Anthropic, yeni yapay zeka sisteminin ön eğitimini en az 6 hafta geciktirdiğini duyurdu.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T17:02:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/anthropic-modeli-erteledi"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Gecikme, modelin güvenlik ve performansını etkileyebilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "yasam_11",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Güçlü Silüetlerin Peşinde",
+      "source": "Elle",
+      "link": "https://www.elle.com.tr/moda/moda-haberleri/guclu-siluetlerin-pesinde",
+      "nid": "3046b18d98",
+      "pubDate": "2026-11-30T10:50:47+00:00",
+      "image": "https://i.elle.com.tr/elle/c8f9b707-086b-46b4-b0df-90041943022e-image00001%20copy.jpg",
+      "owner": "Özel",
+      "summary": "İrem Karaca ve Sinem Özçelik, tekstil deneyimlerini estetik yaklaşımlarıyla birleştirerek MAQRÉ markasını kurdu; marka güçlü silüetler, özgün materyal seçimleri ve modern feminenliği vurgulayan bir tasarım dili benimsiyor. İki kurucu, tasarım sürecinin çizimden üretime kadar her aşamasının marka kimliğine etkisini açıkladı.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:45:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.elle.com.tr/moda/moda-haberleri/guclu-siluetlerin-pesinde"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Moda sektöründeki yeni tasarım yaklaşımını anlamak için önemlidir.",
+      "bias_score": 2
+    },
+    {
+      "id": "yasam_8",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "10 yaşında kemik kanserini yendi. Gökyüzüne balon bırakıldı, sevincine ortak oldular",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/saglik/galeri-10-yasinda-kemik-kanserini-yendi-gokyuzune-balon-birakildi-sevincine-ortak-oldular-1753242",
+      "nid": "66d0ccd7b8",
+      "pubDate": "2026-11-30T06:55:13+00:00",
+      "image": "https://images.ntv.com.tr/images/2-170224.jpg",
+      "owner": "Özel",
+      "summary": "Mersin'de 10 yaşındaki Aydın Yumlu, bir yıl süren tedavinin ardından osteosarkom kanserini yendi ve kutlama amacıyla gökyüzüne balon bırakıldı.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T07:16:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/saglik/galeri-10-yasinda-kemik-kanserini-yendi-gokyuzune-balon-birakildi-sevincine-ortak-oldular-1753242"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Kanser tedavisi başarısı ve moral kaynağıdır.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_9",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Halk TV soruşturmasında Ece Üner ve Deniz Bayramoğlu'na adli kontrol",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cmge3r8983wno?at_medium=RSS&at_campaign=rss",
+      "nid": "b666a2cc8d",
+      "pubDate": "2026-12-01T01:02:03+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/0f1f/live/60ee9110-ea40-11f1-a094-5fdc692f3e33.jpg",
+      "owner": "Uluslararası",
+      "summary": "Halk TV'nin sahibi Cafer Mahiroğlu'na yönelik soruşturma kapsamında 27 Kasım'da gözaltına alınan dokuz kişi adliyeye sevk edildi.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:34:11+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cmge3r8983wno?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Medya özgürlüğü ve yargı süreçleri kamuoyu için kritik bir konudur.",
+      "bias_score": 3
+    },
+    {
+      "id": "teknoloji_6",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Anadolu Grubu, Türkiye’de motosiklet üretimine hazırlanıyor",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/anadolu-grubu-turkiye-de-motosiklet-uretimine-hazirlaniyor--213577",
+      "nid": "20c72b85f4",
+      "pubDate": "2026-11-30T19:14:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213577/1200x675anadolu-grubu-turkiye-de-motosiklet-uretimine-hazirlaniyor.jpg",
+      "owner": "Özel",
+      "summary": "Anadolu Grubu, Piaggio ortaklığıyla Türkiye'de yerli motosiklet üretimine hazırlanıyor ve ilk modelin 2027'de üretileceğini planlıyor.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:32:47+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/anadolu-grubu-turkiye-de-motosiklet-uretimine-hazirlaniyor--213577"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yerli üretim, ithalat vergilerini azaltarak ekonomik fayda sağlayabilir.",
+      "bias_score": 3
+    },
+    {
+      "id": "teknoloji_13",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Uçtan uca şifreli ilk yapay zeka sohbet robotu Bel-0 tanıtıldı",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/uctan-uca-sifreli-ilk-yapay-zeka-sohbet-robotu-bel-0-tanitildi--213586",
+      "nid": "d818ecd252",
+      "pubDate": "2026-11-30T17:03:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213586/1200x675uctan-uca-sifreli-ilk-yapay-zeka-sohbet-robotu-bel-0-tanitildi.jpg",
+      "owner": "Özel",
+      "summary": "Belfort Labs, tam homomorfik şifreleme kullanan ve verileri şifreli halde işleyen ilk yapay zeka sohbet robotu Bel-0'ı tanıttı; model şu an standart modellere göre 70 kat daha yavaş çalışıyor ve performans iyileştirmeleri 2029'a kadar planlanıyor.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T18:35:27+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/uctan-uca-sifreli-ilk-yapay-zeka-sohbet-robotu-bel-0-tanitildi--213586"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Uçtan uca şifreleme, kullanıcı gizliliği için kritik bir gelişme.",
+      "bias_score": 3
+    },
+    {
+      "id": "gundem_130",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "ABD Temsilciler Meclisi’nden CIA’e suçlama: Kennedy suikastında gerçekleri gizledi",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/dunya/abd-temsilciler-meclisinden-ciae-suclama-kennedy-suikastinda-gercekleri-gizledi-43396746",
+      "nid": "1960976287",
+      "pubDate": "2026-11-30T21:59:08+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b0df1885a65b27fdb57b114.jpg",
+      "owner": "Özel",
+      "summary": "ABD Temsilciler Meclisi, CIA'nın Kennedy suikastı şüphelisi Lee Harvey Oswald'ı uzun süre izlediğini ve bu bilgiyi kamudan sakladığını belirten bir rapor yayımladı.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:18+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.hurriyet.com.tr/dunya/abd-temsilciler-meclisinden-ciae-suclama-kennedy-suikastinda-gercekleri-gizledi-43396746"
+        ]
+      },
+      "tone": "negatif",
+      "why_important": "Kamuoyunun tarihî bir suikast hakkında eksik bilgilere sahip olabileceği ortaya çıktı.",
+      "bias_score": 4
+    },
+    {
+      "id": "dunya_5",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Bazı il ve ilçelerde eğitime bir gün ara verildi",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/turkiye/bazi-il-ve-ilcelerde-egitime-bir-gun-ara-verildi-964947.html",
+      "nid": "93785bbf66",
+      "pubDate": "2026-11-30T22:45:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2142000/kar-tatili-cocuk-kar-yagisi-aa-2143254.jpg",
+      "owner": "Kamu",
+      "summary": "Kırklareli ve Sinop'ta kar ve buzlanma riskine bağlı olarak bazı il ve ilçelerde 1 Aralık'ta eğitim bir gün ara verildi.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Hava koşulları nedeniyle eğitim hizmetlerinin kesintiye uğraması öğrenci ve personel güvenliğini etkiler.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:18:11+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/turkiye/bazi-il-ve-ilcelerde-egitime-bir-gun-ara-verildi-964947.html"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_54",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Borsa İstanbul'dan altın ve gümüş piyasasında yeni düzenlemeler",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/borsa-istanbuldan-altin-ve-gumus-piyasasinda-yeni-duzenlemeler-haberi-934436",
+      "nid": "3695ca50ee",
+      "pubDate": "2026-11-30T22:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/01/borsa-istanbuldan-altin-ve-gumus-piyasasinda-yeni-duzenlemeler-7fac_cover.jpg",
+      "owner": "Özel",
+      "summary": "Borsa İstanbul, kıymetli madenler ve taşlar piyasasında altın ve gümüş işlemlerine ilişkin fiyat aralıkları, emir saatleri, iptal süreleri ve komisyonlarda yeni düzenlemeler getirdi.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:06+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/borsa-istanbuldan-altin-ve-gumus-piyasasinda-yeni-duzenlemeler-haberi-934436"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yeni kurallar, yatırımcıların işlem maliyetlerini ve likiditesini doğrudan etkiler.",
+      "bias_score": 1
+    },
+    {
+      "id": "teknoloji_14",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "İş laptoplarında MIL-STD-810H testi neyi kanıtlıyor? Casper NevoPro P40 ve Nirvana serisinin test sonuçları",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/casper-nevopro-p40-ve-nirvana-mil-std-810h-testi-neyi-kanitliyor--213494",
+      "nid": "70286cf841",
+      "pubDate": "2026-11-30T17:00:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213494/1200x675casper-nevopro-p40-ve-nirvana-mil-std-810h-testi-neyi-kanitliyor.jpg",
+      "owner": "Özel",
+      "summary": "Casper, NevoPro P40 ve Nirvana X100/X200 laptoplarını MIL-STD-810H standardına göre test ederek sıcaklık, toz ve darbe gibi çevresel koşullara dayanıklılıklarını belgeledi.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T17:02:14+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/casper-nevopro-p40-ve-nirvana-mil-std-810h-testi-neyi-kanitliyor--213494"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "İş ortamında dayanıklı cihaz seçimi performans ve maliyet açısından kritiktir.",
+      "bias_score": 1
+    },
+    {
+      "id": "yasam_1",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Tarihi doku sanata dönüşüyor. El emeğiyle hazırlıyorlar",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-tarihi-doku-sanata-donusuyor-el-emegiyle-hazirliyorlar-1753320",
+      "nid": "d96d92f95a",
+      "pubDate": "2026-11-30T13:30:10+00:00",
+      "image": "https://images.ntv.com.tr/images/AW843542_03-926199.jpg",
+      "owner": "Özel",
+      "summary": "Kırşehir Ahi Çarşısı'nda kadınlar, tarihi mekanların görsellerini el işiyle dekoratif ürünlere dönüştürerek kültürel mirası sanata taşıyor.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:43:44+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/galeri-tarihi-doku-sanata-donusuyor-el-emegiyle-hazirliyorlar-1753320"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yerel kültür ve el emeği ekonomisinin desteklenmesi önemlidir.",
+      "bias_score": 1
+    },
+    {
+      "id": "oyun_34",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Critical Role, Hololive VTuber'larıyla 'Shattered Legends' İşbirliğini Gerçekleştirdi",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/critical-role-hololive-shattered-legends-character-reveal",
+      "nid": "8823956d50",
+      "pubDate": "2026-12-01T01:00:00+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/11/25/hololive-x-critical-role-blogroll-1795633381022.jpg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Critical Role ve Japon sanal prodüksiyon şirketi hololive, 'Shattered Legends' adlı ilk ortak projeyi duyurdu; dizi, gerçek ve sanal prodüksiyon tekniklerini birleştirerek yeni karakterler tanıtıyor.",
+      "title_en": "How Critical Role Brought Hololive VTubers Into the Room for Shattered Legends",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "İki farklı medya platformunun işbirliği, içerik üretiminde yeni trendler yaratıyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:16:58+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/critical-role-hololive-shattered-legends-character-reveal"
+        ]
+      }
+    },
+    {
+      "id": "oyun_36",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "The Legend of Zelda: Ocarina of Time Remake'inde Sheik Açığa Çıktı, Oyuncuların Tepkileri Değerli",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/the-legend-of-zelda-ocarina-of-time-remake-players-are-experiencing-the-sheik-reveal-for-the-first-time-and-their-reactions-are-priceless",
+      "nid": "bdbcc20730",
+      "pubDate": "2026-12-01T00:35:20+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/12/01/the-legend-of-zelda-ocarina-of-time-sheik-1796084002312.png",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Oyunseverler, Zelda: Ocarina of Time remakede Sheik'in aslında Prenses Zelda olduğunu ilk kez gördüklerinde şaşkın tepkiler verdi.",
+      "title_en": "The Legend of Zelda: Ocarina of Time Remake Players Are Experiencing the Sheik Reveal for the First Time, and Their Reactions Are Priceless",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Klasik bir oyun twistinin yeni nesil oyunculara etkisini gösteriyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:10+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/the-legend-of-zelda-ocarina-of-time-remake-players-are-experiencing-the-sheik-reveal-for-the-first-time-and-their-reactions-are-priceless"
+        ]
+      }
+    },
+    {
+      "id": "oyun_38",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "LA Noire 2 Teorileri GTA 6 Kredileri İncelendikten Sonra Artıyor",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/la-noire-2-theories-heat-up-after-fans-dig-into-gta-6-credits",
+      "nid": "e1b2a7e8c5",
+      "pubDate": "2026-12-01T00:14:36+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/07/07/la-noire-cover-art-1783462785433.jpg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Hayranlar, GTA 6 kredilerindeki bir ayrıntıyı fark ederek LA Noire'un olası bir devam oyunu olabileceği teorisini güçlendirdi.",
+      "title_en": "LA Noire 2 Theories Heat Up After Fans Dig Into GTA 6 Credits",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Gelecek Rockstar projesi hakkında spekülasyonlar oyuncu topluluğunu etkiliyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:35+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/la-noire-2-theories-heat-up-after-fans-dig-into-gta-6-credits"
+        ]
+      }
+    },
+    {
+      "id": "oyun_1",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Dave Bautista'nın Star Wars: Starfighter Filmindeki Gizli Rolü Ortaya Çıktı",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/dave-bautista-nin-star-wars-starfighter-filmindeki-gizli-rolu-ortaya-cikti-sinema-264703",
+      "nid": "437f626883",
+      "pubDate": "2026-11-30T23:32:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264703.jpg",
+      "owner": "Özel",
+      "summary": "Dave Bautista, Star Wars: Starfighter filminin ilk fragmanında sesini duyuran gizli bir karakterle ortaya çıktı, ancak kim olduğu henüz resmi olarak açıklanmadı.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Hayranların filmdeki sürpriz oyuncu kadrosunu öğrenmesi ilgiyi artırır.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:47+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/dave-bautista-nin-star-wars-starfighter-filmindeki-gizli-rolu-ortaya-cikti-sinema-264703"
+        ]
+      }
+    },
+    {
+      "id": "oyun_7",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Mass Effect: Andromeda'nın Büyük Hatası Yıllar Sonra Açıklandı",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/mass-effect-andromeda-nin-buyuk-hatasi-yillar-sonra-aciklandi-haber-264697",
+      "nid": "9fbba4c298",
+      "pubDate": "2026-11-30T22:55:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264697.jpg",
+      "owner": "Özel",
+      "summary": "Eski BioWare yapımcısı Mark Darrah, Mass Effect: Andromeda'nın beklentileri karşılayamamasının temel nedeninin, geliştirme sürecinde prosedürsel gezegen oluşturma teknolojisine aşırı zaman ve kaynak harcanması olduğunu açıkladı. Bu kararın oyunun diğer bölümlerine de olumsuz etkileri olduğu vurgulandı.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Oyunun başarısızlığına dair içgörüler, oyun geliştirme süreçlerine ışık tutuyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:59+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/mass-effect-andromeda-nin-buyuk-hatasi-yillar-sonra-aciklandi-haber-264697"
+        ]
+      }
+    },
+    {
+      "id": "oyun_8",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Crimson Desert 2.06.01 Yaması Yayınlandı: İşte Yenilikler",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/crimson-desert-2-06-01-yamasi-haber-264696",
+      "nid": "58bc3cdf63",
+      "pubDate": "2026-11-30T22:31:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264696.jpg",
+      "owner": "Özel",
+      "summary": "Crimson Desert'ın 2.06.01 yaması, görsel renk hatalarını ve oynanış sorunlarını düzelterek teknik problemleri gideriyor, yeni içerik eklemiyor.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:54+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/crimson-desert-2-06-01-yamasi-haber-264696"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Oyuncuların oyun deneyimi iyileşiyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "ekonomi_0",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "ABD'den Çin'de faaliyet gösteren şirketlerine risk uyarısı",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/abd-den-cin-de-faaliyet-gosteren-sirketlerine-risk-uyarisi-3796137",
+      "nid": "8943cf3bbd",
+      "pubDate": "2026-11-30T21:58:50+00:00",
+      "image": "https://geoim.bloomberght.com/l/2026/12/01/ver1796076123/3796137/jpg/1280x720",
+      "owner": "Özel",
+      "summary": "ABD, Çin'in yeni düzenlemelerinin Amerikan şirketlerine hukuki ve operasyonel riskler oluşturduğunu belirterek, firmaları önlem almaya çağırdı.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:18+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bloomberght.com/abd-den-cin-de-faaliyet-gosteren-sirketlerine-risk-uyarisi-3796137"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Şirketlerin Çin'deki faaliyetleri artan düzenlemelerle tehdit altında.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_6",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Kuzey Kore'deki barbekü restoranı haberleri ülke ekonomisi için ne anlatıyor?",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cmlydkewzk5ro?at_medium=RSS&at_campaign=rss",
+      "nid": "58ef690364",
+      "pubDate": "2026-11-30T21:53:42+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/de0c/live/e16a33d0-e711-11f1-8eab-2f1116919fa3.jpg",
+      "owner": "Uluslararası",
+      "summary": "Kuzey Kore'de devlet kontrolündeki gazeteye göre, Eylül ayından itibaren başkentte ve diğer şehirlerde bulgogi servisi yapan şık barbekü restoranları açıldı ve müşteriler Batı tarzı kıyafetler ya da geleneksel hanbok giyiyor.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cmlydkewzk5ro?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Ülkenin ekonomik ve kültürel açılımını gösteriyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "gundem_124",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Uzak Şehir'in 75. bölümünde neler oldu? 'Ben senin babanım Alya'",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/kelebek/televizyon/uzak-sehirin-75-bolumunde-neler-oldu-43396718",
+      "nid": "88bd4cc0b0",
+      "pubDate": "2026-11-30T21:29:59+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b0deaace4260a756c0795e0.jpg",
+      "owner": "Özel",
+      "summary": "Uzak Şehir'in 75. bölümünde DNA testi Cihan'ın eline geçer, Sadakat testi Ufuk'a ait olarak gösterir ve 2 milyon Euro karşılığında susmayı teklif eder; aynı bölümde hastane durumu ve karakterler arasındaki gerilim artar.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:42+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.hurriyet.com.tr/kelebek/televizyon/uzak-sehirin-75-bolumunde-neler-oldu-43396718"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Dizi hayranları yeni gelişmeleri ve karakter dinamiklerini takip etmeli.",
+      "bias_score": 2
+    },
+    {
+      "id": "ekonomi_58",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Borsada yukarı yönlü devre kesici 6 yıl sonra yeniden devrede",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/borsa-istanbulda-yukari-yonlu-devre-kesici-donemi-basliyor-haberi-934431",
+      "nid": "847db36d9b",
+      "pubDate": "2026-11-30T21:22:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/01/borsa-istanbulda-yukari-yonlu-devre-kesici-donemi-basliyor-bb1d_cover.jpg",
+      "owner": "Özel",
+      "summary": "Borsa İstanbul, Mart 2020’de kaldırılan pay bazlı yukarı yönlü devre kesiciyi yeniden devreye alarak, sürekli işlem gören hisselerde %5 tetikleme oranı belirledi.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:03:54+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/borsa-istanbulda-yukari-yonlu-devre-kesici-donemi-basliyor-haberi-934431"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Piyasa volatilitesini kontrol etmeye yönelik yeni bir düzenleme getiriyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_10",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "SANY, 100 tonluk sürücüsüz elektrikli maden kamyonunu tanıttı",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/sany-100-tonluk-surucusuz-elektrikli-maden-kamyonunu-tanitti--213582",
+      "nid": "05d2692a04",
+      "pubDate": "2026-11-30T18:08:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213582/1200x675sany-100-tonluk-surucusuz-elektrikli-maden-kamyonunu-tanitti.jpg",
+      "owner": "Özel",
+      "summary": "SANY, 100 ton kapasiteli sürücüsüz elektrikli maden kamyonu ve uzun ömürlü bataryalı otonom yol silindiri tanıtarak otonom şantiye vizyonunu ilerletti.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T18:34:26+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/sany-100-tonluk-surucusuz-elektrikli-maden-kamyonunu-tanitti--213582"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Enerji verimliliği ve iş güvenliği açısından yeni otomasyon teknolojileri sunuyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_11",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Kılıçdaroğlu'ndan Özel açıklaması: 'Dokunulmazlığının kaldırılmasını doğru bulmam'",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/c615epk94578o?at_medium=RSS&at_campaign=rss",
+      "nid": "e8221f38ee",
+      "pubDate": "2026-11-30T11:46:06+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/746a/live/d9ceebb0-ecad-11f1-aefe-a973a49fb758.jpg",
+      "owner": "Uluslararası",
+      "summary": "CHP Genel Başkanı Kemal Kılıçdaroğlu, Yeni Parti Genel Başkanı Özgür Özel'in dokunulmazlığının kaldırılmasını doğru bulduğunu belirtti.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:45:20+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/c615epk94578o?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Parti liderlerinin yasal bağlamdaki tutumları siyasi dinamikleri etkileyebilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "yasam_6",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Kütahya'da antika pazarı ziyaretçilerine nostaljik anlar yaşatıyor",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-kutahyada-antika-pazari-ziyaretcilerine-nostaljik-anlar-yasatiyor-1753243",
+      "nid": "c4135c4e5f",
+      "pubDate": "2026-11-30T07:25:23+00:00",
+      "image": "https://images.ntv.com.tr/images/AW843053_04-575506.jpg",
+      "owner": "Özel",
+      "summary": "Kütahya’da her ay düzenlenen antika pazarı, Osmanlı döneminden günümüze uzanan tarihi objeleri sergileyerek ziyaretçilere nostaljik bir deneyim sunuyor. Etkinlik, kültürel mirasın korunması ve yeni nesillere aktarılması amacıyla düzenleniyor.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:34:24+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/galeri-kutahyada-antika-pazari-ziyaretcilerine-nostaljik-anlar-yasatiyor-1753243"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Kültürel mirasın yerel ekonomiye ve toplumsal hafızaya katkısını gösterir.",
+      "bias_score": 2
+    },
+    {
+      "id": "oyun_66",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "World of Warcraft yöneticisi Blizzard'ın klasik oyunlarından sorumlu oldu, Starcraft ve Diablo da dahil: \"Bir ekip kuruyorum\"",
+      "source": "Eurogamer",
+      "link": "https://www.eurogamer.net/world-of-warcraft-boss-blizzard-legacy-games-starcraft-diablo",
+      "nid": "9098354dea",
+      "pubDate": "2026-11-30T22:37:10+00:00",
+      "image": "https://assetsio.gnwcdn.com/starcraft-2030-blizzard-dan-hay.jpg?width=690&quality=85&format=jpg&auto=webp",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "World of Warcraft oyun yöneticisi Ion Hazzikostas, Blizzard'ın klasik oyunlarından sorumlu yeni yürütme yapımcısı olarak atandı; Holly Longdale ise bu oyunlar için bir ekip kurma görevini üstlendi.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:42+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.eurogamer.net/world-of-warcraft-boss-blizzard-legacy-games-starcraft-diablo"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Şirketin klasik oyun stratejisi değişiyor.",
+      "bias_score": 3,
+      "title_en": "World of Warcraft boss is now in charge of Blizzard's legacy games, including Starcraft and Diablo: \"I'm assembling a team\""
+    },
+    {
+      "id": "bilim_7",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Özgür Özel: 'Ekrem Başkan'ın adaylığının önünde bir engel yoktur'",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/c6z9d1vxx80zo?at_medium=RSS&at_campaign=rss",
+      "nid": "e3b27f7e53",
+      "pubDate": "2026-11-30T17:45:59+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/0f1e/live/f34bba70-ecdd-11f1-bea7-dbdff43ac2cf.jpg",
+      "owner": "Uluslararası",
+      "summary": "Yeni Parti Genel Başkanı Özgür Özel, tutuklanan Ekrem İmamoğlu’nun Belçika’da bir üniversiteden diploma aldığını belirterek cumhurbaşkanlığı adaylığı için engel kalmadığını söyledi.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T18:34:51+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/c6z9d1vxx80zo?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Siyasi adaylık koşulları ve adayların geçmişi seçmen kararlarını etkileyebilir.",
+      "bias_score": 4
+    },
+    {
+      "id": "dunya_10",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "İran: ABD'nin uyguladığı kuşatma kesinlikle kırılacak",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/dunya/iran-abdnin-uyguladigi-kusatma-kesinlikle-kirilacak-964942.html",
+      "nid": "8c38cfdea2",
+      "pubDate": "2026-11-30T20:50:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1950000/iran-abd-reu-1951157.jpg",
+      "owner": "Kamu",
+      "summary": "İran, ABD'nin uyguladığı kuşatmanın kırılacağına dair plan ve mekanizmaların hazır olduğunu, sahada askeri üstünlük sağlandığını iddia etti.",
+      "score": 6,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:04:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/dunya/iran-abdnin-uyguladigi-kusatma-kesinlikle-kirilacak-964942.html"
+        ]
+      },
+      "tone": "negatif",
+      "why_important": "Bölgesel güvenlik ve ABD-İran ilişkileri açısından kritik bir gelişme.",
+      "bias_score": 5
+    },
+    {
+      "id": "ekonomi_61",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "14 KALEM MEFRUŞAT ALIMI",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/resmi-ilanlar/14-kalem-mefrusat-alimi-ilan-932909",
+      "nid": "3a5af683a7",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/23/resmi-ilan1-fdux_cover.jpg",
+      "owner": "Özel",
+      "summary": "<img align=\"right\" border=\"0\" height=\"84\" src=\"https://img.ekonomim.com/rcman/Cw150h84q95gc/storage/files/images/2026/11/23/resmi-ilan1-fdux_cover.jpg\" style=\"border: navy 1px solid;\" width=\"150\" />",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:18:11+00:00",
+        "method": "extractive-fallback (AI yanıt vermedi)",
+        "source_urls": [
+          "https://www.ekonomim.com/resmi-ilanlar/14-kalem-mefrusat-alimi-ilan-932909"
+        ]
+      }
+    },
+    {
+      "id": "dunya_3",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Bakan Güler, Türkiye'nin Washington Büyükelçiliği ve Askeri Ataşeliğini ziyaret etti",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/gundem/bakan-guler-turkiyenin-washington-buyukelciligi-ve-askeri-ataseligini-ziyaret-etti-964949.html",
+      "nid": "bed79370d7",
+      "pubDate": "2026-12-01T00:33:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/bakan-guler-aa-2507466.jpg",
+      "owner": "Kamu",
+      "summary": "Savunma Bakanı Hulusi Akar, ABD Savunma Bakanı ile görüşmesinin ardından Washington Büyükelçiliği ve Askeri Ataşeliği'ni ziyaret etti.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Türkiye-ABD savunma ilişkilerindeki güncel temasları yansıtıyor.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:10+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/gundem/bakan-guler-turkiyenin-washington-buyukelciligi-ve-askeri-ataseligini-ziyaret-etti-964949.html"
+        ]
+      }
+    },
+    {
+      "id": "oyun_39",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Walmart'ın En İyi Cyber Monday Oyuncak Fırsatları: Dev Pokémon Peluşu, Konuşan Mario ve Uzaktan Kontrol Star Wars Yürüyüşçüsü",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/best-toy-walmart-cyber-monday-sale-deals",
+      "nid": "b51296ad29",
+      "pubDate": "2026-12-01T00:07:21+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/11/30/best-toy-walmart-cyber-monday-sale-deals-cover-1796074151455.jpg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Walmart, Cyber Monday'de 35 doların altında fiyatlarla büyük franchise temalı oyuncaklar sunuyor.",
+      "title_en": "Walmart’s Best Cyber Monday Toy Deals Include a Giant Pokémon Plush, Talking Mario, and Remote-Controlled Star Wars Walker",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Uygun fiyatlı popüler oyuncaklar, tatil alışverişi planlayan aileler için faydalı.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:35+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/best-toy-walmart-cyber-monday-sale-deals"
+        ]
+      }
+    },
+    {
+      "id": "oyun_4",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Dune'un Yeni Shai-Hulud LEGO Seti Ortaya Çıktı",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/dune-un-yeni-shai-hulud-lego-seti-ortaya-cikti-haber-264700",
+      "nid": "340a19f2fd",
+      "pubDate": "2026-11-30T23:12:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264700.jpg",
+      "owner": "Özel",
+      "summary": "LEGO, Dune evreninden ilham alan dev kum solucanı Shai-Hulud setini tanıttı; set, detaylı figürler ve araçlarla birlikte yakında satışa sunulabilir.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Seri hayranları yeni koleksiyon ürünlerini merak ediyor.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:47+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/dune-un-yeni-shai-hulud-lego-seti-ortaya-cikti-haber-264700"
+        ]
+      }
+    },
+    {
+      "id": "dunya_7",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Borsa İstanbul'da yukarı yönlü devre kesici uygulanacak",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/ekonomi/borsa-istanbulda-yukari-yonlu-devre-kesici-uygulanacak-964945.html",
+      "nid": "dbe7e24cef",
+      "pubDate": "2026-11-30T22:38:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2392000/borsa-istanbul-aa-2392320.jpg",
+      "other_sources": [
+        {
+          "source": "Anadolu Ajansı",
+          "link": "https://www.aa.com.tr/tr/ekonomi/borsa-istanbulda-yuzde-5-tetikleme-oranli-yukari-yonlu-devre-kesici-uygulanacak/4143388",
+          "pubDate": "2026-11-30T22:15:47+00:00",
+          "title": "Borsa İstanbul'da yüzde 5 tetikleme oranlı yukarı yönlü devre kesici uygulanacak",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 2,
+      "owner": "Kamu",
+      "summary": "Borsa İstanbul, 1 Aralık'tan itibaren hisse fiyatı gün içinde %5 yükseldiğinde yüzde 5 tetikleme oranıyla yukarı yönlü devre kesici mekanizmasını devreye alacağını duyurdu.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:42+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/ekonomi/borsa-istanbulda-yukari-yonlu-devre-kesici-uygulanacak-964945.html"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Piyasa volatilitesini sınırlamayı amaçlıyor.",
+      "bias_score": 1
+    },
+    {
+      "id": "teknoloji_8",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "64 GB RAM'li en iyi laptoplar: Yapay zeka ve mühendislik için hangisi alınır?",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/yapay-zeka-ve-muhendislik-icin-64-gb-ram-li-en-iyi-laptoplar--213479",
+      "nid": "75b42dd453",
+      "pubDate": "2026-11-30T18:45:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213479/1200x675yapay-zeka-ve-muhendislik-icin-64-gb-ram-li-en-iyi-laptoplar.jpg",
+      "owner": "Özel",
+      "summary": "64 GB RAM'e sahip laptop modelleri, yapay zeka ve mühendislik uygulamaları için yüksek performans sunacak şekilde listelendi.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:33:23+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/yapay-zeka-ve-muhendislik-icin-64-gb-ram-li-en-iyi-laptoplar--213479"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yüksek bellek gerektiren profesyonel yazılımların donanım ihtiyaçlarını gösteriyor.",
+      "bias_score": 1
+    },
+    {
+      "id": "yasam_10",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Soğuk Hava Uykumuzu Nasıl Etkiliyor",
+      "source": "Elle",
+      "link": "https://www.elle.com.tr/guzellik/saglik/soguk-hava-uykumuzu-nasil-etkiliyor",
+      "nid": "98aa592c8f",
+      "pubDate": "2026-11-30T18:30:53+00:00",
+      "image": "https://i.elle.com.tr/elle/7765f728-a6fd-4509-9df4-c034baac9093-kapak-1.png",
+      "owner": "Özel",
+      "summary": "Soğuk havalarda vücudun iç sıcaklığı düşerken, el ve ayak damarları genişleyerek ısıyı cilt üzerinden dışarı verir, bu da uyku konforunu etkiler.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:33:35+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.elle.com.tr/guzellik/saglik/soguk-hava-uykumuzu-nasil-etkiliyor"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Uyku kalitesi ve sağlık üzerindeki etkileri önemlidir.",
+      "bias_score": 1
+    },
+    {
+      "id": "teknoloji_16",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "1.2kg, defter gibi hep taşı! ''Asus Vivobook S14''",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/1-2kg-defter-gibi-hep-tasi-asus-vivobook-s14--213525",
+      "nid": "193af2b686",
+      "pubDate": "2026-11-30T16:53:16+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213525/1200x6751-2kg-defter-gibi-hep-tasi-asus-vivobook-s14.jpg",
+      "owner": "Özel",
+      "summary": "Asus Vivobook S14, 14 inç ekran ve 1.2 kg alüminyum gövdesiyle hafif ve taşınabilir bir dizüstü bilgisayar olarak tanıtıldı.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T17:02:26+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/1-2kg-defter-gibi-hep-tasi-asus-vivobook-s14--213525"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Taşınabilirlik arayan kullanıcılar için yeni bir ürün seçeneği sunuyor.",
+      "bias_score": 1
+    },
+    {
+      "id": "yasam_12",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "TÜMBİFED'de Mehmet Hüsrev yeniden genel başkan seçildi",
+      "source": "Habertürk",
+      "link": "https://www.haberturk.com/saglik/tumbifed-de-mehmet-husrev-yeniden-genel-baskan-secildi-3931250",
+      "nid": "979ad3f4b5",
+      "pubDate": "2026-11-30T12:33:15+00:00",
+      "image": "https://im.haberturk.com/l/2026/11/30/ver1796041954/3931250/jpg/1920x1080",
+      "owner": "Özel",
+      "summary": "TÜMBİFED'in olağanüstü genel kurulunda Mehmet Hüsrev yeniden genel başkan seçildi ve 2027 projeleri ile yaklaşan ödül töreni görüşüldü.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:45:08+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.haberturk.com/saglik/tumbifed-de-mehmet-husrev-yeniden-genel-baskan-secildi-3931250"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Federasyonun liderliği ve planları iş dünyasını yönlendirebilir.",
+      "bias_score": 1
+    },
+    {
+      "id": "yasam_3",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "81 yaşındaki Ahmet dede ilk günkü heyecanla mesleğini yapıyor. 1957 yılında bu işe başlamış",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-81-yasindaki-ahmet-dede-ilk-gunku-heyecanla-meslegini-yapiyor-1957-yilinda-bu-ise-baslamis-1753262",
+      "nid": "d3cb33d2fb",
+      "pubDate": "2026-11-30T08:37:58+00:00",
+      "image": "https://images.ntv.com.tr/images/AW843118_01-890158.jpg",
+      "owner": "Özel",
+      "summary": "81 yaşındaki Ahmet Çoban, 1957'den beri marangozluk yapıyor ve hâlâ aynı heyecanla çalışmaya devam ediyor.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:33:59+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/galeri-81-yasindaki-ahmet-dede-ilk-gunku-heyecanla-meslegini-yapiyor-1957-yilinda-bu-ise-baslamis-1753262"
+        ]
+      },
+      "tone": "pozitif",
+      "why_important": "Uzun ömürlü meslek yaşamı, emeklilik sonrası aktif kalmanın örneği.",
+      "bias_score": 1
+    },
+    {
+      "id": "oyun_41",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "RayNeo GT Max AR Gözlükleriyle Black Friday ve Cyber Monday Satışı Sırasında Deneyim",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/rayneos-black-friday-sale-includes-discounts-on-ar-glasses-and-more",
+      "nid": "caf811fda4",
+      "pubDate": "2026-11-30T22:45:00+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/11/30/rayneo-glasses-1796079594041.jpeg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "RayNeo, Black Friday ve Cyber Monday döneminde AR gözlüklerinde indirimler sunarak GT Max modelini 335 dolara ve Modern Warfare 4 sınırlı sürümünü tanıttı.",
+      "title_en": "We Go Hands-On With RayNeo GT Max AR Glasses During Its Black Friday and Cyber Monday Sale",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "AR teknolojisinin tüketici fiyatlarındaki düşüşü sektörel gelişmeleri gösteriyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:18:11+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/rayneos-black-friday-sale-includes-discounts-on-ar-glasses-and-more"
+        ]
+      }
+    },
+    {
+      "id": "yasam_2",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "2027 yılı sinema destek bütçesi yüzde 36 artırıldı",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-2027-yili-sinema-destek-butcesi-yuzde-36-artirildi-1753297",
+      "nid": "2859e283c7",
+      "pubDate": "2026-11-30T20:24:08+00:00",
+      "image": "https://images.ntv.com.tr/images/GÖRSEL-344605.jpeg",
+      "owner": "Özel",
+      "summary": "Kültür ve Turizm Bakanlığı, 2027 sinema destek bütçesini %36 artırarak yerli dizilere ve kültürel tanıtım projelerine daha fazla kaynak ayıracak.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:45:20+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/galeri-2027-yili-sinema-destek-butcesi-yuzde-36-artirildi-1753297"
+        ]
+      },
+      "tone": "pozitif",
+      "why_important": "Kültürel içerik üretimi ve sektörel büyüme için mali destek artışı kritik öneme sahiptir.",
+      "bias_score": 2
+    },
+    {
+      "id": "bilim_3",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Cezaevleri Genel Müdürlüğü: İmamoğlu herhangi bir üniversiteye kayıt yaptırmadı",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cqd014398859o?at_medium=RSS&at_campaign=rss",
+      "nid": "c65022f0ee",
+      "pubDate": "2026-11-30T19:59:06+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/ffa3/live/d16054d0-ecf5-11f1-acab-11ae6ecdc5c2.jpg",
+      "owner": "Uluslararası",
+      "summary": "Cezaevleri Genel Müdürlüğü, Ekrem İmamoğlu'nun tutuklu olduğu süre boyunca herhangi bir üniversiteye kayıt yaptırmadığını duyurdu.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:49:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cqd014398859o?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Siyasi figürlerin tutukluluk dönemindeki eğitim durumuna dair net bilgi veriyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "yasam_5",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Danilo Zanna sessizliğini bozdu. Eski eşiyle davalık mı oldu?",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-danilo-zanna-sessizligini-bozdu-eski-esiyle-davalik-mi-oldu-1753252",
+      "nid": "3f1b92a26a",
+      "pubDate": "2026-11-30T08:02:43+00:00",
+      "image": "https://images.ntv.com.tr/images/danilo-657486.jpg",
+      "owner": "Özel",
+      "summary": "Şef Danilo Zanna, eski eşi Tuğçe Demirbilek ile ilgili hakaret davası iddialarını yalanlayarak mahkeme süreci olmadığını belirtti.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:34:11+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/galeri-danilo-zanna-sessizligini-bozdu-eski-esiyle-davalik-mi-oldu-1753252"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "İddiaların gerçekliği ve kişisel itibar açısından önem taşır.",
+      "bias_score": 2
+    },
+    {
+      "id": "oyun_33",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Pokémon Hayranının Annesi Van Gogh Tarzı Pikachu Kartı Yaptı, Gerçeğe Neredeyse Aynı",
+      "source": "IGN",
+      "link": "https://www.ign.com/articles/pokmon-fans-mom-makes-hand-painted-van-gogh-pikachu-card-and-its-almost-identical-to-the-real-thing",
+      "nid": "f49d29470c",
+      "pubDate": "2026-12-01T01:17:09+00:00",
+      "image": "https://assets-prd.ignimgs.com/2026/12/01/pikachu-felt-hat-hand-painted-fan-mom-1796087641268.jpg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Bir Pokémon hayranının annesi, Van Gogh Müzesi iş birliğiyle çıkan özel Pikachu kartını el boyamasıyla yeniden yarattı; kart hâlâ nadir ve yüksek fiyatlı.",
+      "title_en": "Pokémon Fan's Mom Makes Hand-Painted Van Gogh Pikachu Card, and It's Almost Identical to the Real Thing",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Nadir koleksiyon ürünlerinin değeri ve popüler kültür etkisi gösteriliyor.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:16:58+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ign.com/articles/pokmon-fans-mom-makes-hand-painted-van-gogh-pikachu-card-and-its-almost-identical-to-the-real-thing"
+        ]
+      }
+    },
+    {
+      "id": "oyun_5",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Geliştirilme Aşamasındaki Assassin's Creed Remake Hayal Oldu",
+      "source": "Merlin'in Kazanı",
+      "link": "https://www.merlininkazani.com/gelistirilme-asamasindaki-assassin-s-creed-remake-hayal-oldu-haber-264699",
+      "nid": "c4593969d6",
+      "pubDate": "2026-11-30T23:01:00+00:00",
+      "image": "https://www.merlininkazani.com/social-image/article/264699.jpg",
+      "owner": "Özel",
+      "summary": "Ubisoft, Assassin's Creed serisinin ilk remake'i olan Black Flag Resynced'in başarılı olduğunu duyurdu ve bu projenin seride tek remake olacağını ima etti. Ancak Insider Gaming kurucusu Tom Henderson, ikinci bir Assassin's Creed remake'inin iptal edildiğini sosyal medyada açıkladı.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Serinin gelecekteki yeniden yapım planları ve hayran beklentileri hakkında bilgi veriyor.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-01T02:17:59+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.merlininkazani.com/gelistirilme-asamasindaki-assassin-s-creed-remake-hayal-oldu-haber-264699"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_26",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Apple, yeni (RED) ürünlerini duyurdu",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/apple-yepyeni-red-urun-koleksiyonunu-tanitti--213583",
+      "nid": "6b8b4dd838",
+      "pubDate": "2026-11-30T18:54:28+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213583/1200x675apple-yepyeni-red-urun-koleksiyonunu-tanitti.jpg",
+      "owner": "Özel",
+      "summary": "Apple, Dünya AIDS Günü'ne özel (RED) koleksiyonunu Türkiye'de satışa sundu; ürünler arasında HomePod mini 2, Apple Watch Series 12 ve diğer aksesuarlar yer alıyor.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T19:33:11+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/apple-yepyeni-red-urun-koleksiyonunu-tanitti--213583"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yeni ürün lansmanı tüketici tercihleri ve şirketin sosyal sorumluluk kampanyalarını gösterir.",
+      "bias_score": 3
+    },
+    {
+      "id": "yasam_0",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Şehit Cengiz Topel'in ismini kullanmıştı. Rapçi Lvbel C5 özür dilemek zorunda kaldı",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/sehit-cengiz-topelin-ismini-kullanmisti-rapci-lvbel-c5-ozur-dilemek-zorunda-kaldi-1753312",
+      "nid": "5698b6010e",
+      "pubDate": "2026-11-30T13:34:50+00:00",
+      "image": "https://images.ntv.com.tr/images/lvbel-242093.jpg",
+      "owner": "Özel",
+      "summary": "Rapçi Lvbel C5, yeni şarkısında şehit Cengiz Topel'in adını kullandığı için eleştiri aldı ve sözleri değiştirerek özür diledi.",
+      "score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:43:20+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/sehit-cengiz-topelin-ismini-kullanmisti-rapci-lvbel-c5-ozur-dilemek-zorunda-kaldi-1753312"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Sanatçının kamuoyu tepkileri ve tarihî figürlerin kullanımına dair tartışmaları yansıtıyor.",
+      "bias_score": 4
+    },
+    {
+      "id": "ekonomi_59",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "BİM’DE İNDİRİMLER SÜRÜYOR! YENİ LİSTE BELLİ OLDU (BİM 6-12 ARALIK)",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/foto-galeri/aktuel/bimde-indirimler-suruyor-yeni-liste-belli-oldu-bim-6-12-aralik-s1-galeri-934432",
+      "nid": "527bc260cc",
+      "pubDate": "2026-11-30T21:17:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/01/bimde-indirimler-suruyor-yeni-liste-belli-oldu-bim-6-12-aralik-pfp9_cover.gif",
+      "owner": "Özel",
+      "summary": "Tüketicilerin her hafta yakından takip ettiği aktüel ürün kampanyalarında yeni takvim netleşti. BİM raflarında 6-12 Aralık tarihleri arasında geçerli olacak indirim günlerinde teknolojiden ev tekstiline ve hobi ürünlerine kadar çok sayıda alternatif dikkat çekiyor.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/foto-galeri/aktuel/bimde-indirimler-suruyor-yeni-liste-belli-oldu-bim-6-12-aralik-s1-galeri-934432"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_1",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Resmi Gazete'de bugün (01.12.2026)",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/resmi-gazete-de-bugun-01122026-3796136",
+      "nid": "a9e4331a25",
+      "pubDate": "2026-11-30T21:04:37+00:00",
+      "image": "https://geoim.bloomberght.com/l/2026/12/01/ver1796072713/3796136/jpg/1280x720",
+      "owner": "Özel",
+      "summary": "YÜRÜTME VE İDARE BÖLÜMÜ KURUL KARARI –– Kamu Kurum ve Kuruluşları Tarafından Yapılan Genel Amaçlı Malî Raporlamanın Kavramsal Çerçevesi YARGI BÖLÜMÜ ANAYASA MAHKEMESİ KARARLARI –– Anayasa Mahkemesinin 28/7/2026 Tarihli ve E: 2025/254, K: 2026/178 Sayılı Kararı –– Anayasa…",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.bloomberght.com/resmi-gazete-de-bugun-01122026-3796136"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_60",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "BİM YENİ HAFTA AKTÜEL ÜRÜNLER KATALOĞU YAYINLANDI! (BİM 8-14 ARALIK)",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/foto-galeri/aktuel/bim-yeni-hafta-aktuel-urunler-katalogu-yayinlandi-bim-8-14-aralik-s1-galeri-934430",
+      "nid": "aff8db431e",
+      "pubDate": "2026-11-30T21:04:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/01/bim-yeni-hafta-aktuel-urunler-katalogu-yayinlandi-bim-4-10-aralik-qms6_cover.gif",
+      "owner": "Özel",
+      "summary": "Ev ekonomisine can suyu olacak dev indirim hareketi, bu kez 8-14 Aralık tarihleri arasında BİM raflarında hayat buluyor.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/foto-galeri/aktuel/bim-yeni-hafta-aktuel-urunler-katalogu-yayinlandi-bim-8-14-aralik-s1-galeri-934430"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_62",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Tarihte bugün: 1 Aralık",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/foto-galeri/yasam/tarihte-bugun-1-aralik-s1-galeri-934189",
+      "nid": "62beae1ca0",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2024/12/01/tarihte-bugun-1-aralik-jnt1_cover.jpg",
+      "owner": "Özel",
+      "summary": "1 Aralık tarihi, tarih boyunca birçok olaya tanıklık etmiştir. Peki, tarihte bugün Türkiye’de ve dünyada yaşanan gelişmeler neler?",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/foto-galeri/yasam/tarihte-bugun-1-aralik-s1-galeri-934189"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_63",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Bu yıl halka arz edilen 36 hissenin 25'i ekside",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/bu-yil-halka-arz-edilen-36-hissenin-25i-ekside-haberi-934401",
+      "nid": "0141eab88a",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/bu-yil-halka-arz-edilen-36-hissenin-25i-ekside-hl2c_cover.jpg",
+      "owner": "Özel",
+      "summary": "2026 yılının son ayının ilk gününde halka arzlar geçmiş yılların performansından çok uzakta bulunuyor. SPK fon krizinden bu yana halka arz izni vermiyor, bu yıl gerçekleştirilen 36 şirket halka arzının 25&#039;inin fiyatı halka arz fiyatının altında kaldı.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/bu-yil-halka-arz-edilen-36-hissenin-25i-ekside-haberi-934401"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_64",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Muhalefetten fon tasfiyesinde 'hukuki korumaya' itiraz geldi",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/muhalefetten-fon-tasfiyesinde-hukuki-korumaya-itiraz-geldi-haberi-934402",
+      "nid": "5231e03d43",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/muhalefetten-fon-tasfiyesinde-hukuki-korumaya-itiraz-geldi-rrxq_cover.jpg",
+      "owner": "Özel",
+      "summary": "Bu hafta Meclis&#039;te görüşülecek olan torba kanunda yer alan yatırım fonlarının tasfiyesinde görev alanlara hukuki, idari ve mali sorumluluk getiren düzenleme muhalefetin itirazına neden oldu.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/muhalefetten-fon-tasfiyesinde-hukuki-korumaya-itiraz-geldi-haberi-934402"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_65",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "100 milyar liralık yeni 'Nefes' yolda",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/100-milyar-liralik-yeni-nefes-yolda-haberi-934403",
+      "nid": "f0e321e771",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/100-milyar-liralik-yeni-nefes-yolda-4ebr_cover.jpg",
+      "owner": "Özel",
+      "summary": "Kasım ayı başında devreye alınan 50 milyar TL&#039;lik paketin dar şube kotaları ve teminat kesintileri nedeniyle beklentiyi karşılamaması üzerine, TOBB&#039;un da girişimleriyle ekonomi yönetimi yeni bir adım atmaya hazırlanıyor.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/100-milyar-liralik-yeni-nefes-yolda-haberi-934403"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_66",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Ekimde işsizlik yüzde 8.3, atıl işgücü yüzde 31.6 oldu",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/ekimde-issizlik-yuzde-83-atil-isgucu-yuzde-316-oldu-haberi-934405",
+      "nid": "2397daf2ab",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/ekimde-issizlik-yuzde-83-atil-isgucu-yuzde-316-oldu-pgwb_cover.jpg",
+      "owner": "Özel",
+      "summary": "Ekim ayında işsizlik önceki aya göre 0.1 puan azalarak yüzde 8.3’e gerilerken, atıl işgücü oranı 0.4 puanlık artışla yüzde 31.6’ya yükseldi.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/ekimde-issizlik-yuzde-83-atil-isgucu-yuzde-316-oldu-haberi-934405"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "ekonomi_67",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Ekonomik baskı İspanyol seçmeni sağa kaydırdı",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/ekonomik-baski-ispanyol-secmeni-saga-kaydirdi-haberi-934406",
+      "nid": "8323af1fdc",
+      "pubDate": "2026-11-30T21:00:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/11/30/ekonomik-baski-ispanyol-secmeni-saga-kaydirdi-ni0d_cover.jpg",
+      "owner": "Özel",
+      "summary": "İspanya&#039;da seçmen, sekiz yıllık sosyalist iktidarı sona erdirirken ekonomik büyümenin gündelik yaşama yansımamasına tepki gösterdi. GSYİH&#039;deki güçlü büyümeyi cüzdanlarında göremeyen halk, konut krizi ve hayat pahalılığından şikayetçi",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/ekonomik-baski-ispanyol-secmeni-saga-kaydirdi-haberi-934406"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "gundem_116",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Milli Savunma Bakanı Güler, ABD'li mevkidaşı ile Pentagon'da görüştü: F-35 sürecine \"stratejik öncelik\" vurgusu",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/gundem/milli-savunma-bakani-guler-abdde-43396717",
+      "nid": "5a9ca44d2e",
+      "pubDate": "2026-11-30T20:59:00+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b0de39a716333c09cfecbb6.jpg",
+      "owner": "Özel",
+      "summary": "Güncelleme Tarihi: ABD Savunma Bakanı Pete Hegseth ile Pentagon’da bir araya gelen Milli Savunma Bakanı Yaşar Güler, \"Türk-Amerikan savunma ilişkilerinde yeni bir sayfa açmak için tarihi bir fırsata sahibiz.\" diye konuştu.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.hurriyet.com.tr/gundem/milli-savunma-bakani-guler-abdde-43396717"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "gundem_57",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Almanya’da ithalat fiyatlarında enerji maliyetlerinin etkisiyle 4 yılın en hızlı artışı görüldü",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/ekonomi/almanya-da-ithalat-fiyatlarinda-enerji-maliyetlerinin-etkisiyle-4-yilin-en-hizli-artisi-goruldu/4143347",
+      "nid": "2e1fdc4b69",
+      "pubDate": "2026-11-30T20:58:59+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/11/30/thumbs_b_c_b20d4445ec654c4d2570b0235ae154cf.jpg",
+      "owner": "Kamu",
+      "summary": "Almanya Federal İstatistik Ofisi (Destatis) verilerine göre, ithalat fiyatları ekim ayında bir önceki aya kıyasla yüzde 1,8 yükseldi. Yıllık bazdaki yüzde 12,2'lik artış ise Kasım 2022'deki yüzde 12,3'lük yükselişten bu yana kaydedilen en keskin artış oldu.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/ekonomi/almanya-da-ithalat-fiyatlarinda-enerji-maliyetlerinin-etkisiyle-4-yilin-en-hizli-artisi-goruldu/4143347"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "dunya_12",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "14. Ufka Yolculuk Bilgi ve Kültür Yarışması'nın kayıtları başladı",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/kultur-sanat/14-ufka-yolculuk-bilgi-ve-kultur-yarismasinin-kayitlari-basladi-964940.html",
+      "nid": "db58630e55",
+      "pubDate": "2026-11-30T20:22:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2506000/14-ufka-yolculuk-bilgi-ve-kultur-yarismasiaa-2507463.jpg",
+      "owner": "Kamu",
+      "summary": "Yarışmanın Koordinasyon Merkezinden yapılan açıklamaya göre, bugüne kadar 6,5 milyonu aşkın katılımcıya ulaşan yarışma, 14. yılında \"Yapay Zeka ve İnsan\" teması ve \"Kontrol Kimde?\" sloganıyla gerçekleştirilecek.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.trthaber.com/haber/kultur-sanat/14-ufka-yolculuk-bilgi-ve-kultur-yarismasinin-kayitlari-basladi-964940.html"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "dunya_11",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Nvidia, İsrail'de yapay zeka fabrikası kuracak",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/dunya/nvidia-israilde-yapay-zeka-fabrikasi-kuracak-964941.html",
+      "nid": "dc98dde4dd",
+      "pubDate": "2026-11-30T20:19:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/1924000/nvidia-reu-1925678.jpg",
+      "owner": "Kamu",
+      "summary": "Tel Aviv'de düzenlenen \"Nvidia Yapay Zeka Ekosistemi Resepsiyonu\"nda, Nvidia'nın söz konusu \"yapay zeka fabrikasının\" Crusoe, Highrise AI, Nebius ve SDS AI şirketleri ile birlikte kuracağı duyuruldu.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.trthaber.com/haber/dunya/nvidia-israilde-yapay-zeka-fabrikasi-kuracak-964941.html"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "dunya_13",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Gökçeada ve Bozcaada'ya feribot seferleri yapılamayacak",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/turkiye/gokceada-ve-bozcaadaya-feribot-seferleri-yapilamayacak-964939.html",
+      "nid": "e31718b85e",
+      "pubDate": "2026-11-30T20:00:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2400000/feribot-2401809.jpg",
+      "owner": "Kamu",
+      "summary": "Gökçeada ve Bozcaada'ya feribot seferleri yapılamayacak Çanakkale'de yarın etkili olması beklenen fırtına nedeniyle Kabatepe-Gökçeada ve Geyikli-Bozcaada hatlarında planlanan karşılıklı feribot seferleri iptal edildi.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:19+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.trthaber.com/haber/turkiye/gokceada-ve-bozcaadaya-feribot-seferleri-yapilamayacak-964939.html"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "yasam_9",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Bakan Memişoğlu: 1,5 milyon kayıtlı hastamıza evde sağlık hizmeti sunuyoruz",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/saglik/bakan-memisoglu-15-milyon-kayitli-hastamiza-evde-saglik-hizmeti-sunuyoruz-964905.html",
+      "nid": "711a8e4b22",
+      "pubDate": "2026-11-30T11:41:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2454000/kemal-memisogluaa-2455440.jpg",
+      "owner": "Kamu",
+      "summary": "Bakan Memişoğlu, NSosyal hesabından yaptığı paylaşımda, sağlık hizmetini hastanelerden evlere, ihtiyaç duyan her haneye taşıdıklarını belirtti. Memişoğlu, şunları kaydetti: \"Halihazırda 1,5 milyon kayıtlı hastamıza evde sağlık hizmeti sunuyoruz.",
+      "score": 4,
+      "ai": {
+        "model": "extractive",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T13:43:09+00:00",
+        "method": "extractive (AI kotası korunuyor)",
+        "source_urls": [
+          "https://www.trthaber.com/haber/saglik/bakan-memisoglu-15-milyon-kayitli-hastamiza-evde-saglik-hizmeti-sunuyoruz-964905.html"
+        ]
+      },
+      "tone": "nötr"
+    },
+    {
+      "id": "yasam_7",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Kışın bardak bardak içiliyor ama dikkat. Ölçülü tüketin uyarısı",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/saglik/galeri-kisin-bardak-bardak-iciliyor-ama-dikkat-olculu-tuketin-uyarisi-1753251",
+      "nid": "044b5c2ac3",
+      "pubDate": "2026-11-30T07:37:10+00:00",
+      "image": "https://images.ntv.com.tr/images/iStock-1205347536-433809.jpg",
+      "owner": "Özel",
+      "summary": "Kış aylarında bitki çayı tüketiminin artmasıyla birlikte, Eskişehirli aktar Metin Ağılönü, ölçülü tüketilmesi gerektiği konusunda uyarıda bulundu.",
+      "score": 4,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:34:11+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/saglik/galeri-kisin-bardak-bardak-iciliyor-ama-dikkat-olculu-tuketin-uyarisi-1753251"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Sağlık risklerini önlemek için tüketim alışkanlıkları bilinçlendirilmelidir.",
+      "bias_score": 1
+    },
+    {
+      "id": "ekonomi_50",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "İsmail Küçükkaya ve İsmail Saymaz'ın ardından Sözcü TV'de iki ayrılık daha",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/gundem/ismail-kucukkaya-ve-ismail-saymazin-ardindan-sozcu-tvde-iki-ayrilik-daha-haberi-934439",
+      "nid": "ab19e6ee19",
+      "pubDate": "2026-11-30T22:40:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/01/ismail-kucukkaya-ve-ismail-saymazin-ardindan-sozcu-tvde-iki-ayrilik-daha-dz2y_cover.jpg",
+      "owner": "Özel",
+      "summary": "Sözcü TV, daha önce Kayyum atanan programcıların ardından Özlem Gürses ve Damla Doğan Tuncel'in de kanaldan ayrıldığını duyurdu. Bu gelişme, kanalın personel değişiminde artışa işaret ediyor.",
+      "score": 4,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T23:02:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/gundem/ismail-kucukkaya-ve-ismail-saymazin-ardindan-sozcu-tvde-iki-ayrilik-daha-haberi-934439"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Medya kuruluşlarındaki personel hareketleri yayın politikalarını etkileyebilir.",
+      "bias_score": 3
+    },
+    {
+      "id": "yasam_4",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Doğal ilaç diye 4 ay tüketiliyor. Sofrada yerini aldı",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-dogal-ilac-diye-4-ay-tuketiliyor-sofrada-yerini-aldi-1753261",
+      "nid": "f3bdfd1efd",
+      "pubDate": "2026-11-30T08:24:10+00:00",
+      "image": "https://images.ntv.com.tr/images/AW843117_01-332117.jpg",
+      "owner": "Özel",
+      "summary": "Gaziantep'in soğan kebabı, soğuk algınlığına iyi geldiği inancıyla sonbahar ve kış aylarında yaklaşık dört ay boyunca sofralarda yer alıyor.",
+      "score": 4,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T10:33:59+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/galeri-dogal-ilac-diye-4-ay-tuketiliyor-sofrada-yerini-aldi-1753261"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Yerel mutfağın sağlık iddiaları ve mevsimsel tüketim trendi.",
+      "bias_score": 3
+    },
+    {
+      "id": "teknoloji_12",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Christopher Nolan beğenilmeyen filmi savundu: \"İnsanlar yıllarca bu filmi konuşacak\"",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/christopher-nolan-dan-digger-a-buyuk-ovgu--213587",
+      "nid": "cd7b65c80c",
+      "pubDate": "2026-11-30T17:25:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/213587/1200x675christopher-nolan-dan-digger-a-buyuk-ovgu.jpg",
+      "owner": "Özel",
+      "summary": "Christopher Nolan, Alejandro Iñárritu'nun gişede başarısız olan 'Digger' filmini savunarak, filmin derinliğinin yıllarca konuşulacağını söyledi.",
+      "score": 4,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-11-30T18:35:15+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/christopher-nolan-dan-digger-a-buyuk-ovgu--213587"
+        ]
+      },
+      "tone": "pozitif",
+      "why_important": "Ünlü yönetmenlerin film eleştirileri izleyici algısını şekillendirebilir.",
+      "bias_score": 4
+    }
+  ],
+  "sources": [
+    {
+      "source": "TRT Haber",
+      "owner": "Kamu",
+      "n": 73,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "BBC Türkçe",
+      "owner": "Uluslararası",
+      "n": 53,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Anadolu Ajansı",
+      "owner": "Kamu",
+      "n": 35,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "ShiftDelete",
+      "owner": "Özel",
+      "n": 29,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Bloomberg HT",
+      "owner": "Özel",
+      "n": 15,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Habertürk",
+      "owner": "Özel",
+      "n": 14,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Elle",
+      "owner": "Özel",
+      "n": 12,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Diken",
+      "owner": "Özel",
+      "n": 10,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "DonanımHaber",
+      "owner": "Özel",
+      "n": 67,
+      "bait": 1,
+      "rate": 0.015,
+      "flag": false
+    },
+    {
+      "source": "Ekonomim",
+      "owner": "Özel",
+      "n": 85,
+      "bait": 4,
+      "rate": 0.047,
+      "flag": false
+    },
+    {
+      "source": "Hürriyet",
+      "owner": "Özel",
+      "n": 14,
+      "bait": 1,
+      "rate": 0.071,
+      "flag": false
+    },
+    {
+      "source": "NTV",
+      "owner": "Özel",
+      "n": 58,
+      "bait": 12,
+      "rate": 0.207,
+      "flag": true
+    },
+    {
+      "source": "MHA Haber",
+      "owner": "Özel",
+      "n": 10,
+      "bait": 4,
+      "rate": 0.4,
+      "flag": true
+    },
+    {
+      "source": "Webtekno",
+      "owner": "Özel",
+      "n": 4,
+      "bait": 2,
+      "rate": 0.5,
+      "flag": false
+    }
+  ],
+  "source_stats": {
+    "2026-11-27": {
+      "DonanımHaber": [
+        12,
+        0
+      ],
+      "ShiftDelete": [
+        6,
+        0
+      ],
+      "Webtekno": [
+        2,
+        0
+      ],
+      "NTV": [
+        13,
+        4
+      ],
+      "BBC Türkçe": [
+        11,
+        0
+      ],
+      "Ekonomim": [
+        14,
+        0
+      ],
+      "Bloomberg HT": [
+        6,
+        0
+      ],
+      "TRT Haber": [
+        17,
+        0
+      ],
+      "Elle": [
+        4,
+        0
+      ],
+      "Habertürk": [
+        6,
+        0
+      ],
+      "MHA Haber": [
+        5,
+        2
+      ],
+      "Diken": [
+        3,
+        0
+      ],
+      "Anadolu Ajansı": [
+        4,
+        0
+      ],
+      "Hürriyet": [
+        1,
+        0
+      ]
+    },
+    "2026-11-28": {
+      "DonanımHaber": [
+        12,
+        0
+      ],
+      "ShiftDelete": [
+        8,
+        0
+      ],
+      "NTV": [
+        14,
+        2
+      ],
+      "BBC Türkçe": [
+        11,
+        0
+      ],
+      "Ekonomim": [
+        20,
+        0
+      ],
+      "TRT Haber": [
+        15,
+        0
+      ],
+      "Habertürk": [
+        6,
+        0
+      ],
+      "Elle": [
+        2,
+        0
+      ],
+      "Diken": [
+        4,
+        0
+      ],
+      "Anadolu Ajansı": [
+        8,
+        0
+      ],
+      "Hürriyet": [
+        3,
+        0
+      ],
+      "MHA Haber": [
+        1,
+        1
+      ]
+    },
+    "2026-11-29": {
+      "DonanımHaber": [
+        11,
+        0
+      ],
+      "ShiftDelete": [
+        9,
+        0
+      ],
+      "BBC Türkçe": [
+        10,
+        0
+      ],
+      "NTV": [
+        9,
+        2
+      ],
+      "Ekonomim": [
+        18,
+        0
+      ],
+      "Bloomberg HT": [
+        2,
+        0
+      ],
+      "TRT Haber": [
+        13,
+        0
+      ],
+      "Elle": [
+        2,
+        0
+      ],
+      "Anadolu Ajansı": [
+        8,
+        0
+      ],
+      "Diken": [
+        3,
+        0
+      ],
+      "Hürriyet": [
+        5,
+        1
+      ]
+    },
+    "2026-11-30": {
+      "ShiftDelete": [
+        4,
+        0
+      ],
+      "DonanımHaber": [
+        15,
+        0
+      ],
+      "Webtekno": [
+        1,
+        1
+      ],
+      "BBC Türkçe": [
+        10,
+        0
+      ],
+      "NTV": [
+        11,
+        2
+      ],
+      "Ekonomim": [
+        15,
+        0
+      ],
+      "Bloomberg HT": [
+        5,
+        0
+      ],
+      "TRT Haber": [
+        15,
+        0
+      ],
+      "Elle": [
+        2,
+        0
+      ],
+      "Habertürk": [
+        1,
+        0
+      ],
+      "Anadolu Ajansı": [
+        8,
+        0
+      ],
+      "MHA Haber": [
+        4,
+        1
+      ],
+      "Hürriyet": [
+        2,
+        0
+      ]
+    },
+    "2026-12-01": {
+      "DonanımHaber": [
+        17,
+        1
+      ],
+      "ShiftDelete": [
+        2,
+        0
+      ],
+      "Webtekno": [
+        1,
+        1
+      ],
+      "NTV": [
+        11,
+        2
+      ],
+      "BBC Türkçe": [
+        11,
+        0
+      ],
+      "Ekonomim": [
+        18,
+        4
+      ],
+      "Bloomberg HT": [
+        2,
+        0
+      ],
+      "TRT Haber": [
+        13,
+        0
+      ],
+      "Elle": [
+        2,
+        0
+      ],
+      "Habertürk": [
+        1,
+        0
+      ],
+      "Anadolu Ajansı": [
+        7,
+        0
+      ],
+      "Hürriyet": [
+        3,
+        0
+      ]
+    }
+  },
+  "weather": {
+    "temp": 3.0,
+    "desc": "Hafif yağmur",
+    "city": "Çorlu"
+  },
+  "market": {
+    "usdtry": 50.84,
+    "eurtry": 55.36,
+    "gold_gram_try": 5892.81,
+    "gram_altin": {
+      "alis": 5891.76,
+      "satis": 5892.81,
+      "change_pct": -0.51
+    },
+    "ceyrek_altin": {
+      "alis": 9754,
+      "satis": 9956,
+      "change_pct": -0.47
+    },
+    "yarim_altin": {
+      "alis": 19508,
+      "satis": 19971,
+      "change_pct": -0.48
+    },
+    "tam_altin": {
+      "alis": 38897,
+      "satis": 39521,
+      "change_pct": -0.48
+    },
+    "cumhuriyet_altin": {
+      "alis": 39914,
+      "satis": 40425,
+      "change_pct": -0.48
+    },
+    "ons_altin": {
+      "alis": 3623.300049,
+      "satis": 3623.300049,
+      "change_pct": 0.0
+    },
+    "gram_gumus": {
+      "alis": 70.13,
+      "satis": 70.23,
+      "change_pct": -0.05
+    },
+    "has_altin": {
+      "alis": 5862.3,
+      "satis": 5863.34,
+      "change_pct": -0.51
+    },
+    "y22_altin": {
+      "alis": 5443.64,
+      "satis": 5648.91,
+      "change_pct": -0.48
+    },
+    "market_open": false,
+    "updated_at": "05:18"
+  },
+  "crypto": [
+    {
+      "label": "Bitcoin",
+      "price": 3041529,
+      "change_pct": -0.007776161692331897
+    },
+    {
+      "label": "Ethereum",
+      "price": 85150,
+      "change_pct": 1.5260847503322283
+    }
+  ],
+  "stocks": [
+    {
+      "label": "BIST 100",
+      "price": 10944.88,
+      "change_pct": -0.29
+    },
+    {
+      "label": "S&P 500",
+      "price": 7344.73,
+      "change_pct": 0.65
+    },
+    {
+      "label": "Nasdaq",
+      "price": 24479.21,
+      "change_pct": 1.45
+    },
+    {
+      "label": "THY",
+      "price": 315.5,
+      "change_pct": 0.48
+    },
+    {
+      "label": "Aselsan",
+      "price": 330.5,
+      "change_pct": -0.45
+    },
+    {
+      "label": "Garanti BBVA",
+      "price": 140.2,
+      "change_pct": 1.52
+    },
+    {
+      "label": "BİM",
+      "price": 370.75,
+      "change_pct": 0.0
+    },
+    {
+      "label": "Apple",
+      "price": 354.0,
+      "change_pct": -1.27
+    },
+    {
+      "label": "Microsoft",
+      "price": 487.2,
+      "change_pct": -1.15
+    },
+    {
+      "label": "Nvidia",
+      "price": 152.55,
+      "change_pct": 1.37
+    }
+  ],
+  "alerts_sent": {
+    "Bitcoin": "2026-11-30",
+    "Ethereum": "2026-11-30",
+    "Nvidia": "2026-11-27",
+    "Aselsan": "2026-11-30",
+    "Nasdaq": "2026-11-30",
+    "S&P 500": "2026-11-25",
+    "Microsoft": "2026-11-25",
+    "BIST 100": "2026-11-30",
+    "Garanti BBVA": "2026-11-26",
+    "BİM": "2026-11-30",
+    "THY": "2026-11-26",
+    "Apple": "2026-11-25"
+  }
+}
