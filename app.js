@@ -1779,6 +1779,15 @@ box._items.forEach(function(it,i){cols[best?best[i]:0].appendChild(it)})})}
 function masonryLater(){clearTimeout(masoT);masoT=setTimeout(masonry,120)}
 if(window.ResizeObserver){var mro=new ResizeObserver(masonryLater);$$('#v-menu .wgs>*,#v-menu .mcols>*').forEach(function(e){mro.observe(e)})}
 window.addEventListener('resize',masonryLater);$('#v-menu').addEventListener('click',function(e){if(e.target.closest('summary,#prefsToggle'))masoLock=true},true);masonryLater();
+/* ===== mobil: Araçlar kartlarının hepsi açılır-kapanır (PC'de yalnız <details> olanlar) ===== */
+(function(){var MQ=window.matchMedia('(max-width:900px)'),S2=LS.g('radar_mfold',{});
+var defs=[['#wgWeather','w','.wgh'],['.wgstack','p','#wgPray>.wgh'],['#wgAir','a','.wgh'],['#v-menu .cp:not(.fold):not(.sitemap)','t','.cph']];
+function setup(card,key,hs){var h=card.querySelector(hs.charAt(0)==='#'?hs:':scope>'+hs)||card.querySelector(hs);if(!h)return;card.classList.add('mfold');card.dataset.mk=key;h.classList.add('mh');if(h.parentElement!==card)h.parentElement.classList.add('mhd');
+if(S2[key])card.classList.add('mclosed');h.addEventListener('click',function(e){if(!MQ.matches||e.target.closest('button,a,input,select'))return;
+card.classList.toggle('mclosed');S2[key]=card.classList.contains('mclosed')?1:0;LS.s('radar_mfold',S2);masonryLater()})}
+var seen=0;defs.forEach(function(d){$$(d[0]).forEach(function(c){setup(c,d[1]+(seen++),d[2])})});
+/* çeviri + görünüm kartları aynı seçiciyle geliyor: anahtarlar sıra numarasıyla benzersiz */
+})();
 /* ===== açılır-kapanır paneller (durum bu cihazda saklanır) ===== */
 (function(){var F=LS.g('radar_fold',{});$$('details.fold').forEach(function(d){var k=d.dataset.fold;if(F[k])d.open=true;d.addEventListener('toggle',function(){masoLock=true;F[k]=d.open?1:0;LS.s('radar_fold',F)})})})();
 bindEvents();
