@@ -708,3 +708,8 @@ img.lic{object-fit:contain;background:#fff;padding:3px}
 .scst{line-height:1.25}
 .cp[hidden]{display:none}
 .cp.fxonly[hidden]{display:none}
+/* Araçlar: tüm paneller aynı ızgarada yan yana, pencereyle küçülür/büyür */
+#v-menu .wgs,#v-menu .mcols{display:grid;grid-template-columns:repeat(auto-fill,minmax(max(280px,calc((100% - 26px)/3)),1fr));gap:13px;align-items:start;margin-bottom:6px}
+#v-menu .wgs>.wg,#v-menu .wgs>.cp,#v-menu .mcols>.cp{margin:0;min-width:0}
+#v-menu .wg.wide{grid-column:auto}
+@media(min-width:1200px){#usageBox{grid-column:span 2}}
