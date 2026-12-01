@@ -1778,7 +1778,7 @@ for(var c=0;c<n;c++){as[i]=c;sums[c]+=hs[i];if(Math.max.apply(null,sums)<bm)go(i
 box._items.forEach(function(it,i){cols[best?best[i]:0].appendChild(it)})})}
 function masonryLater(){clearTimeout(masoT);masoT=setTimeout(masonry,120)}
 if(window.ResizeObserver){var mro=new ResizeObserver(masonryLater);$$('#v-menu .wgs>*,#v-menu .mcols>*').forEach(function(e){mro.observe(e)})}
-window.addEventListener('resize',masonryLater);masonryLater();
+window.addEventListener('resize',masonryLater);$('#v-menu').addEventListener('click',function(e){if(e.target.closest('summary,#prefsToggle'))masoLock=true},true);masonryLater();
 /* ===== açılır-kapanır paneller (durum bu cihazda saklanır) ===== */
 (function(){var F=LS.g('radar_fold',{});$$('details.fold').forEach(function(d){var k=d.dataset.fold;if(F[k])d.open=true;d.addEventListener('toggle',function(){masoLock=true;F[k]=d.open?1:0;LS.s('radar_fold',F)})})})();
 bindEvents();
