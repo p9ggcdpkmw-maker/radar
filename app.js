@@ -1763,6 +1763,21 @@ return '<div class="mr ha"'+histAttr(r.n)+'><div class="mrn"><b>'+esc(r.n)+'</b>
 '<div class="mrv al">'+(r.al!=null?price(r.al):'—')+'</div><div class="mrv">'+price(r.v)+'</div>'+
 '<div class="mrp">'+(r.p!=null?'<span class="pill '+cls(r.p)+'">'+arw(r.p)+' '+pct(r.p)+'</span>':'<span class="pill fl">—</span>')+'</div></div>'}
 function mrHead(ha,cols){return '<div class="mr mrh'+(ha?' ha':'')+'"><span class="mrn"></span><span class="mrs"></span>'+cols.map(function(c,i){return '<span class="'+(i===cols.length-1?'mrp':'mrv')+'">'+c+'</span>'}).join('')+'</div>'}
+/* ===== Araçlar: masonry (kart en kısa sütuna konur; ölü alan kalmaz) ===== */
+var masoT=null;
+function masonry(){$$('#v-menu .wgs,#v-menu .mcols').forEach(function(box){
+if(!box._items)box._items=Array.prototype.slice.call(box.children);
+var w=box.clientWidth;if(!w)return;var n=Math.max(1,Math.min(3,Math.floor((w+13)/303)));
+box.classList.add('mas');while(box.firstChild)box.removeChild(box.firstChild);
+var cols=[];for(var i=0;i<n;i++){var c=document.createElement('div');c.className='mcol';box.appendChild(c);cols.push(c)}
+box._items.forEach(function(it){cols[0].appendChild(it)});
+var hs=box._items.map(function(it){return it.offsetHeight+13}),k=box._items.length,best=null,bm=1e9,as=new Array(k).fill(0);
+if(n>1){(function go(i,sums){if(i===k){var m=Math.max.apply(null,sums);if(m<bm-1){bm=m;best=as.slice()}return}
+for(var c=0;c<n;c++){as[i]=c;sums[c]+=hs[i];if(Math.max.apply(null,sums)<bm)go(i+1,sums);sums[c]-=hs[i]}})(0,new Array(n).fill(0))}
+box._items.forEach(function(it,i){cols[best?best[i]:0].appendChild(it)})})}
+function masonryLater(){clearTimeout(masoT);masoT=setTimeout(masonry,120)}
+if(window.ResizeObserver){var mro=new ResizeObserver(masonryLater);$$('#v-menu .wgs>*,#v-menu .mcols>*').forEach(function(e){mro.observe(e)})}
+window.addEventListener('resize',masonryLater);masonryLater();
 /* ===== açılır-kapanır paneller (durum bu cihazda saklanır) ===== */
 (function(){var F=LS.g('radar_fold',{});$$('details.fold').forEach(function(d){var k=d.dataset.fold;if(F[k])d.open=true;d.addEventListener('toggle',function(){F[k]=d.open?1:0;LS.s('radar_fold',F)})})})();
 bindEvents();
