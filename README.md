@@ -104,7 +104,7 @@ Araçlar & Ayarlar → Günlük Araçlar: hava (7 gün + saatlik), hava kalitesi
               GitHub Pages (statik barındırma)
                            ▲
 ┌─ Tarayıcı ───────────────┴────────────────────────────────┐
-│ index.html + style.css + app.js                           │
+│ index.html + style.css + app.js + js/*.js (ES modülleri)  │
 │   ├─ Binance WebSocket  → kripto tikleri (doğrudan)       │
 │   ├─ radar-market worker→ hisse/endeks/döviz/metal (30 sn)│
 │   ├─ Open-Meteo/Aladhan → yaşam widget'ları (şehir-aware) │
@@ -162,7 +162,7 @@ RSS çekiminde 0.5 sn rate-limit (ban koruması).
      ```bash
      curl -s "https://api.telegram.org/bot<TG_TOKEN>/setWebhook" -d "url=https://radar-notify.<hesap>.workers.dev/tg" -d "secret_token=<TG_WEBHOOK_SECRET>"
      ```
-   - Adresleri `app.js` başındaki `MKT_URL`, `SCORES_URL`, `NOTIFY_URL`, `PROXY` satırlarına yaz
+   - Adresleri `js/util.js` başındaki `MKT_URL`, `SCORES_URL`, `NOTIFY_URL`, `PROXY` satırlarına yaz
 5. **Actions → RADAR Haber Botu → Run workflow** → 2-3 dk sonra site dolu.
 
 > **AI kotası:** her turda yalnız önbellekte olmayan *yeni* haberler özetlenir (kategori başı en fazla 6, tur başı en fazla 40; İngilizce haberler bu kategori sınırına takılmaz çünkü çevrilmeleri gerekir). Sınırı aşanlar AI'sız (metnin ilk cümleleri) özetlenir. Ücretsiz Groq kotasına rahat sığar; dolarsa Gemini/Cloudflare yedeği devreye girer.
@@ -173,7 +173,9 @@ RSS çekiminde 0.5 sn rate-limit (ban koruması).
 
 | Dosya | Görev |
 |---|---|
-| `index.html` / `style.css` / `app.js` | Arayüz: HTML iskeleti, stiller, uygulama kodu (dosya adlarında `?v=` sürümü; değişince `sw.js` sürümüyle birlikte artırılır) |
+| `index.html` / `style.css` / `app.js` | Arayüz: HTML iskeleti, stiller, giriş modülü (dosya adlarında `?v=` sürümü; `python3 tools/bump.py` hepsini ve `sw.js` sürümünü birlikte artırır) |
+| `js/*.js` | Arayüz ES modülleri: `util` (yardımcılar, ağ, Worker adresleri) → `state` (S/MT/SC… durum, `G` yeniden atanan değişkenler, `H` üst katman kancaları) → `feed` (haber, kategori, arama, modal) → `market` (Nabız) → `scores` (Saha + canlı şerit) → `radio` (Dalga) → `tools` (Araçlar widget'ları, masonry) → `settings` (görünüm, menü); alttaki üsttekini import etmez, üst katman fonksiyonu alttan `H.fn()` ile çağrılır. Modül adresleri `?v=N` taşır (`bump.py` hepsini günceller). |
+| `tests/browser/` | Tarayıcı regresyon testleri (Playwright, mobil + PC): `node tests/browser/run.mjs` |
 | `fetch_and_summarize.py` + `radar/` | Haber botu. Giriş dosyası ince; kod `radar/` paketinde (config → utils → notify → ai → clustering → fetchers → output → pipeline). Hata mesajındaki dosya adı sorunun yeri |
 | `tests/` | pytest: saf fonksiyonlar + referans çıktı (`REF_UPDATE=1` ile bilinçli güncellenir) |
 | `tools/check.sh` | Sözdizimi, sürüm tutarlılığı, `news.json` şeması, testler; `ship.yml` bunu çalıştırıp `claude/*` dalını `main`'e birleştirir |

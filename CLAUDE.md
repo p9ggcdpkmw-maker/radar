@@ -3,7 +3,8 @@
 Kullanıcı Türkçe yazar; cevaplar Türkçe, kısa, ilk satırda yapılacak iş. Gereksiz soru sorma: yalnız cevabı yapılacak işi değiştiren durumlarda sor.
 
 ## Proje
-- Statik site (GitHub Pages): `index.html` + `app.js` + `style.css` + `sw.js`. Bot: `fetch_and_summarize.py` (Actions, ~3 saatte bir). Workers: `workers/*.js` (Cloudflare).
+- Statik site (GitHub Pages): `index.html` + `app.js` + `js/*.js` + `style.css` + `sw.js`. Bot: `fetch_and_summarize.py` (Actions, ~3 saatte bir). Workers: `workers/*.js` (Cloudflare).
+- Arayüz kodu: `app.js` giriş (olay bağlama, gezinme, `init`) + `js/` ES modülleri, derleyici yok: `util` (yardımcılar, ağ, Worker adresleri) → `state` (S/MT/SC… durum, `G` yeniden atanan değişkenler, `H` üst katman kancaları) → `feed` (haber, kategori, arama, modal) → `market` (Nabız) → `scores` (Saha + canlı şerit) → `radio` (Dalga) → `tools` (Araçlar widget'ları, masonry) → `settings` (görünüm, menü); alttaki üsttekini import etmez, üst katman fonksiyonu alttan `H.fn()` ile çağrılır. Modül adresleri `?v=N` taşır (`bump.py` hepsini günceller).
 - Bot kodu `radar/` paketinde (config → utils → notify → ai → clustering → fetchers → output → pipeline; alttaki üsttekini import etmez); hata mesajındaki dosya adı sorunun yeri. `fetch_and_summarize.py` yalnız giriş noktası. Testler: `tests/` (referans çıktı `tests/ref_output.json`; bilinçli çıktı değişikliğinde `REF_UPDATE=1 python3 -m pytest tests/test_ref.py`).
 - Maliyet hedefi 0₺: yalnız ücretsiz katmanlar. AI kotası özet/analiz içindir.
 - Kullanıcı metni her zaman `esc()` ile basılır. Sırlar (token) asla loglanmaz/commitlenmez.
