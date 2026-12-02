@@ -1,4 +1,4 @@
-"""Dalga kanallarını test eder (BASE, varsa CAND; index.html'den okunur).
+"""Dalga kanallarını test eder (BASE, varsa CAND; index.html/app.js'den okunur).
 
 Her URL'den ilk baytlar okunur; HTTP kodu, içerik türü ve m3u8 başlığı kontrol
 edilir. Sonuç: OK / ÖLÜ (DNS, bağlantı reddi, 404/410) / ŞÜPHELİ (403, zaman
@@ -49,7 +49,7 @@ def probe(url):
 
 
 def main():
-    html = open(os.path.join(os.path.dirname(__file__), "..", "index.html"), encoding="utf-8").read()
+    html = "".join(open(os.path.join(os.path.dirname(__file__), "..", f), encoding="utf-8").read() for f in ("index.html", "app.js"))
     rows = ["| Liste | Kanal | Sonuç | Detay | URL |", "|---|---|---|---|---|"]
     for var, name, urls in stations(html):
         for u in urls:
