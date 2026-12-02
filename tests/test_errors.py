@@ -33,3 +33,32 @@ def test_single_telegram_message(tmp_path, monkeypatch):
     assert "fetchers.fetch_stocks: hiçbir hisse alınamadı" in warn[0]
     assert "fetchers.fetch_category: feed alınamadı" in warn[0]
     assert "GIZLI123" not in warn[0]
+
+
+def test_feed_retry_and_host_in_message(monkeypatch):
+    """Geçici zaman aşımı bir kez yeniden denenir (hata sayılmaz); kalıcı hata mesajında feed alan adı görünür, URL değil."""
+    import requests
+    from radar import fetchers, utils
+    bot.ERRORS.clear()
+    monkeypatch.setattr(fetchers, "FEED_RETRY_S", 0)
+    rss = b'<?xml version="1.0"?><rss version="2.0"><channel><title>t</title></channel></rss>'
+    calls = {"n": 0}
+
+    class R:
+        content = rss
+        def raise_for_status(self): pass
+
+    def flaky(url, **k):
+        calls["n"] += 1
+        if "kalici" in url:
+            raise requests.Timeout("sürekli")
+        if calls["n"] == 1:
+            raise requests.Timeout("bir kez")
+        return R()
+    monkeypatch.setattr(requests, "get", flaky)
+    cat = {"id": "x", "label": "X", "feeds": ["https://gecici.example.com/rss", "https://www.kalici.example.org/feed?tok=GIZLI"]}
+    fetchers.fetch_category(cat, {})
+    msg = utils.error_summary()
+    assert "kalici.example.org" in msg and "gecici.example.com" not in msg
+    assert "GIZLI" not in msg and "tok=" not in msg
+    assert calls["n"] == 4  # geçici: 2 deneme (2.si başarılı); kalıcı: 2 deneme

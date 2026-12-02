@@ -175,6 +175,18 @@ def fetch_horoscope():
     return old  # hiçbiri olmazsa dünkü veri (arayüz tarihini gösterir)
 
 
+FEED_RETRY_S = 3
+
+
+def _get_feed(url):
+    """Geçici ağ hatasında (zaman aşımı / bağlantı kopması) bir kez daha dener; HTTP hata kodlarında (403, 404…) denemez."""
+    try:
+        return requests.get(url, headers=HEADERS, timeout=15)
+    except (requests.Timeout, requests.ConnectionError):
+        _time.sleep(FEED_RETRY_S)
+        return requests.get(url, headers=HEADERS, timeout=15)
+
+
 def fetch_category(cat, cache):
     free = []
     if cat.get("api") == "gamerpower":
@@ -185,7 +197,7 @@ def fetch_category(cat, cache):
     now_utc = datetime.now(timezone.utc)
     for feed_url in cat["feeds"]:
         try:
-            r = requests.get(feed_url, headers=HEADERS, timeout=15)
+            r = _get_feed(feed_url)
             r.raise_for_status()
             feed = feedparser.parse(r.content)
             for entry in feed.entries:
@@ -214,7 +226,7 @@ def fetch_category(cat, cache):
                 if feed_url in EN_FEEDS: items[-1]["lang"] = "en"
         except Exception as e:
             print(f"  ! Feed alınamadı ({feed_url}): {e}", file=sys.stderr)
-            note_error("fetchers.fetch_category", "feed alınamadı", log=False)
+            note_error("fetchers.fetch_category", "feed alınamadı", log=False, detail=urlparse(feed_url).netloc)  # hangi kaynak: alan adı yeter, URL/token yok
     seen, deduped = set(), []
     for it in items:
         if it["link"] in seen: continue

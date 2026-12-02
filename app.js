@@ -167,17 +167,12 @@ return jget(p+'?t='+Date.now(),12000).then(function(d){
 NEWS=Array.isArray(d.items)?d.items:[];HORO=d.horoscope||null;HORP=d.horoscope_periods||{};SRCS=Array.isArray(d.sources)?d.sources:[];renderSources();META=d.meta||null;BRIEF=d.briefings||{};
 MK=d.market||null;CR=Array.isArray(d.crypto)?d.crypto:[];ST=Array.isArray(d.stocks)?d.stocks:[];
 rebuildHist();booting=false;S.limit=24;
-renderCats();renderFeed();renderBrief();renderRail();renderMarket();renderSaved();renderLater();renderEvents();renderUsage();checkStale();renderAbout();
+renderCats();renderFeed();renderBrief();renderRail();renderMarket();renderSaved();renderLater();renderEvents();renderUsage();renderAbout();
 $('#sideMeta').textContent=(META&&META.model?String(META.model).split('/').pop():'—')+' · '+NEWS.length+' haber';
 deepLink();
 }).catch(function(e){booting=false;
 $('#newsGrid').innerHTML='<div class="empty"><b>📡</b><p>Veri alınamadı: '+esc(errTR(e))+'. Bağlantını kontrol edip biraz sonra tekrar dene.</p></div>';
 toast('Veri alınamadı','err')})}
-function checkStale(){var n=$('#stale');if(S.arch){n.className='note';return}
-var g=META&&META.generated_at;if(!g){n.className='note';return}
-var m=(Date.now()-new Date(g).getTime())/6e4;if(!isFinite(m)){n.className='note';return}
-var t=m<60?Math.round(m)+' dakika':m<1440?Math.round(m/60)+' saat':Math.round(m/1440)+' gün';
-if(m>=20){n.className='note info show';n.innerHTML='🕒 Son güncelleme: '+t+' önce'}else n.className='note'}
 function loadArch(n){if(ARCH)return Promise.resolve(ARCH);if(archLoading)return archLoading;
 archLoading=jget('archive/index.json?t='+Date.now(),9000).then(function(ix){
 var ds=(ix.dates||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).slice(0,n||12);
@@ -1710,7 +1705,7 @@ document.addEventListener('focusout',function(){document.body.classList.remove('
 if(mq){var mh=function(){if(S.theme==='auto')applyTheme()};mq.addEventListener?mq.addEventListener('change',mh):mq.addListener(mh)}
 document.addEventListener('visibilitychange',function(){
 if(document.hidden){clearInterval(MT.timer);MT.timer=0}
-else{hello();checkStale();tickClock();
+else{hello();tickClock();
 if(S.view==='market'){mkTickers();clearInterval(MT.timer);MT.timer=setInterval(mkTickers,10000);
 if(!MT.ws||MT.ws.readyState>1)wsSet(MT.wsExtra)}}});
 if('IntersectionObserver'in window){
@@ -1740,7 +1735,7 @@ if(S.view!=='market')Promise.all([binLoad(),cgLoad(),fngLoad()]).then(function()
 // Varlık girilmişse altın alış fiyatı için worker'ı açılışta da çek (girilmemişse Nabız'a girilene kadar ertelenir).
 if(S.view!=='market'&&vlHas())wkLoad().then(renderVL,function(){});
 setInterval(function(){if(!S.arch&&!document.hidden)loadData()},3e5);
-setInterval(function(){hello();checkStale()},6e4);
+setInterval(hello,6e4);
 setInterval(tickClock,10000);
 setInterval(function(){if(curSt>=0&&STATIONS[curSt]&&reallyPlaying()){var n=STATIONS[curSt].n;
 MT.playedOk.add(n);if(MT.rtest[n]!=='ok'){MT.rtest[n]='ok';if(S.view==='radio'){renderRadio();renderHealth()}}}},2000);

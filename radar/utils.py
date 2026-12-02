@@ -49,20 +49,29 @@ def source_report(items):
 
 # Tur hataları: veri kaybettiren hatalar burada sayılır, tur sonunda tek Telegram mesajıyla bildirilir.
 ERRORS = {}
+ERROR_DETAILS = {}  # hata anahtarı -> ayrıntı listesi (örn. sorunlu feed alan adları); mesajda tek satırda birleşir
 
 
-def note_error(where, reason, log=True):
+def note_error(where, reason, log=True, detail=None):
     """Hatayı görünür yap: 'modül.fonksiyon: kısa neden' stderr'e (log=True) + tur sonu listesine. Davranışı değiştirmez.
     reason kısa ve sabit olmalı (istisna türü gibi): URL/token içermesin."""
     key = f"{where}: {reason}"
+    if key not in ERRORS:
+        ERROR_DETAILS.pop(key, None)
     ERRORS[key] = ERRORS.get(key, 0) + 1
+    if detail and detail not in ERROR_DETAILS.setdefault(key, []):
+        ERROR_DETAILS[key].append(detail)
     if log:
         print(f"  ! {key}", file=sys.stderr)
 
 
 def error_summary(limit=8):
     """'ai.summarize_batch: JSON bozuk (3x)' satırları; hata yoksa boş metin."""
-    rows = [f"{k} ({n}x)" if n > 1 else k for k, n in list(ERRORS.items())[:limit]]
+    def row(k, n):
+        d = ERROR_DETAILS.get(k)
+        s = f"{k} ({n}x)" if n > 1 else k
+        return s + (" [" + ", ".join(d[:6]) + (", …" if len(d) > 6 else "") + "]" if d else "")
+    rows = [row(k, n) for k, n in list(ERRORS.items())[:limit]]
     if len(ERRORS) > limit:
         rows.append(f"… +{len(ERRORS) - limit} hata türü daha")
     return "\n".join(rows)

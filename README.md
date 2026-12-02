@@ -47,7 +47,7 @@ Kurulumdan sonra bakım gerektirmez; bir şey bozulursa site kendi kendini ihbar
 - **🎙️ Podcast**: günün en önemli 10 haberini tarayıcı TTS sesiyle dinle (hız/ses seçilebilir)
 - **📅 Yaklaşan Etkinlikler**: başlıkta etkinlik anahtar kelimesi (konser, fuar, maç…) geçen haftalık haberler
 - **📈 Kullanım İstatistikleri** (Araçlar → Verilerim): haber açma/kaydetme/podcast sayaçları (yalnızca bu cihazda)
-- Bayat veri: sitede yalnız nötr "Son güncelleme: X önce" satırı çıkar (ziyaretçiye alarm yok). Haber 4 saatten eskiyse worker botu yeniden başlatır ve **yalnız sahibine** (`TELEGRAM_CHAT`) Telegram sağlık mesajı gider
+- Bayat veri/bot hataları sitede görünmez; yalnız sahibine (`TELEGRAM_CHAT`) Telegram'a gider: tur sonu tek hata mesajı (feed alan adıyla; geçici zaman aşımı bir kez yeniden denenir) ve haber 4 saatten eskiyse worker botu başlatıp sağlık mesajı tetikler
 - Filtreli bağlantı kopyalama, kaydedilenleri JSON dışa aktarma (Araçlar → Verilerim)
 - Klavye kısayolları: `j/k` gez, `o/Enter` aç, `s` kaydet, `l` beğen, `t` sonra oku, `/` ara
 
@@ -192,7 +192,7 @@ RSS çekiminde 0.5 sn rate-limit (ban koruması).
 - **Actions:** son koşu yeşil mi; log sonunda `news.json başarıyla yazıldı.` + `AI özeti → Groq: N · Gemini: 0 · boş cevap: 0` gör. `boş cevap > 0` ise kota/sağlık sorunu.
 - **Bot:** `/stats` → toplam haber, son güncelleme, model, AI çağrı sayaçları; `/categories` → kategori dağılımı.
 - **Site:** Piyasa üstündeki çipler → `hisseler: worker 30 sn` (yeşil) ve `kripto: CANLI · tik`. Griyse worker'ı kontrol et.
-- **Bayat veri:** akışın üstünde `⚠️ Veri X saat önce` uyarısı çıkıyorsa Actions'a bak.
+- **Bayat veri:** sitede uyarı çıkmaz; Telegram'a (yalnız sahibe) `🩺 RADAR sağlık kontrolü` / `⚠️ RADAR bot` mesajı gelir, ona göre Actions'a bak.
 - **RSS aboneliği:** `.../radar/feed.xml` + kategori başına `feed-<id>.xml`.
 
 ---
