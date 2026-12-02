@@ -41,7 +41,12 @@ const KV=env.RADAR_KV,last=+(await KV.get("wd:last")||0);if(Date.now()-last<60*6
 await KV.put("wd:last",String(Date.now()));
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
-console.log("watchdog: haber "+Math.round(age/36e5)+" sa eski, bot başlatıldı → HTTP "+r.status)}catch(e){console.log("watchdog hata: "+e.message)}}
+console.log("watchdog: haber "+Math.round(age/36e5)+" sa eski, bot başlatıldı → HTTP "+r.status)}catch(e){console.log("watchdog hata: "+e.message)}
+// 4 saati aşan gecikme gerçek arıza: sahibine (yalnız TELEGRAM_CHAT) Telegram uyarısı için health.yml'yi çalıştır; 6 saatte bir.
+if(age>4*36e5){const la=+(await KV.get("wd:alert")||0);if(Date.now()-la>6*36e5){await KV.put("wd:alert",String(Date.now()));
+try{const r2=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/health.yml/dispatches",{method:"POST",
+headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
+console.log("watchdog: sahibe sağlık uyarısı → HTTP "+r2.status)}catch(e){console.log("watchdog uyarı hata: "+e.message)}}}}
 // Son depremler (AFAD, resmi). Saatler UTC gelir. Bellekte 60 sn önbellek; site /deprem ile okur.
 let EQ={t:0,d:[]};
 async function quakes(){if(Date.now()-EQ.t<60e3&&EQ.d.length)return EQ.d;

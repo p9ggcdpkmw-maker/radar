@@ -177,8 +177,7 @@ function checkStale(){var n=$('#stale');if(S.arch){n.className='note';return}
 var g=META&&META.generated_at;if(!g){n.className='note';return}
 var m=(Date.now()-new Date(g).getTime())/6e4;if(!isFinite(m)){n.className='note';return}
 var t=m<60?Math.round(m)+' dakika':m<1440?Math.round(m/60)+' saat':Math.round(m/1440)+' gün';
-if(m>=180){n.className='note warn show';n.innerHTML='⚠️ <b>Veri '+t+' önce güncellendi.</b> Haber botu çalışmamış olabilir — Actions sekmesine bak.'}
-else if(m>=20){n.className='note info show';n.innerHTML='🕒 Son güncelleme: '+t+' önce'}else n.className='note'}
+if(m>=20){n.className='note info show';n.innerHTML='🕒 Son güncelleme: '+t+' önce'}else n.className='note'}
 function loadArch(n){if(ARCH)return Promise.resolve(ARCH);if(archLoading)return archLoading;
 archLoading=jget('archive/index.json?t='+Date.now(),9000).then(function(ix){
 var ds=(ix.dates||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).slice(0,n||12);
