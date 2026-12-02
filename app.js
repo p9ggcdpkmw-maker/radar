@@ -1,10 +1,11 @@
 /* RADAR — app.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './js/state.js?v=85';
-import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,TZ,clamp,copyTxt,esc,hhmm,jget,jpost,nf,redrawSparks,toast} from './js/util.js?v=85';
-import {BASE,BD_USER,CATS,EXTRA,FV,LANGS,MT,OFF,ORDER,S,SC,STATIONS,wx} from './js/state.js?v=85';
-import {DL_LIST,applyTheme,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,mq,openM,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,setTheme,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=85';
-import {binLoad,cgLoad,cgMktLoad,findFx,fngLoad,gramBase,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkAll,wkLoad,wsSet} from './js/market.js?v=85';
-import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=85';
+import {G,H} from './js/state.js?v=86';
+import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,TZ,clamp,copyTxt,esc,hhmm,jget,jpost,nf,redrawSparks,toast} from './js/util.js?v=86';
+import {BD_USER,CATS,FV,LANGS,MT,ORDER,S,SC,STATIONS,wx} from './js/state.js?v=86';
+import {DL_LIST,applyTheme,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,mq,openM,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,setTheme,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=86';
+import {binLoad,cgLoad,cgMktLoad,findFx,fngLoad,gramBase,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkAll,wkLoad,wsSet} from './js/market.js?v=86';
+import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=86';
+import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=86';
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
@@ -92,129 +93,6 @@ var a=Number($('#cvA').value||0),f=$('#cvF').value,t=$('#cvT').value;
 if(!G.CVR[f]||!G.CVR[t]){$('#cvO').textContent='—';return}
 var v=a*G.CVR[f]/G.CVR[t];
 $('#cvO').textContent=isFinite(v)?nf(v,v>=1000?2:4)+' '+t:'—'}
-/* ================= RADYO ================= */
-function buildStations(){STATIONS.length=0;
-BASE.forEach(function(s){if(!OFF.has(s.n))STATIONS.push(s)});
-EXTRA.forEach(function(x){if(!OFF.has(x.n)&&!STATIONS.some(function(s){return s.n===x.n}))STATIONS.push(x)})}
-function rebuildStations(){var nm=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:null;
-buildStations();G.curSt=-1;
-if(nm)STATIONS.forEach(function(s,i){if(s.n===nm)G.curSt=i});
-renderRadio();renderHealth()}
-function renderRadio(){var order=STATIONS.map(function(s,i){return i}).sort(function(a,b){return (S.fav.has(STATIONS[b].n)?1:0)-(S.fav.has(STATIONS[a].n)?1:0)});
-$('#radioGrid').innerHTML=order.map(function(i){var s=STATIONS[i],playing=G.curSt===i&&!$('#audio').paused,t=MT.rtest[s.n];
-var badge=t==='ok'?'<span class="rsg ok">✓ çalışıyor</span>':t==='bad'?'<span class="rsg bad">✗ yanıt yok</span>':t==='busy'?'<span class="rsg">test…</span>':'';
-return '<div class="rs'+(G.curSt===i?' on':'')+'" data-i="'+i+'"><div class="rsp" role="button" tabindex="0" aria-label="Oynat">'+(playing?'❚❚':'▶')+'</div>'+
-'<div class="rsb"><b>'+esc(s.n)+'</b><span>'+esc(s.d)+'</span><br><span class="rsg">'+esc(s.g)+'</span>'+
-(s.urls.length>1?'<span class="rsg mir">'+s.urls.length+' mirror</span>':'')+badge+'</div>'+
-'<span class="rsf'+(S.fav.has(s.n)?' on':'')+'" role="button" tabindex="0" data-f="'+esc(s.n)+'" aria-label="Favori">'+(S.fav.has(s.n)?'★':'☆')+'</span></div>'}).join('')}
-function renderHealth(){var ok=0,bad=0;
-STATIONS.forEach(function(s){if(MT.rtest[s.n]==='ok')ok++;else if(MT.rtest[s.n]==='bad')bad++});
-$('#rhStat').textContent=ok+' çalışıyor · '+bad+' yanıt yok · '+(STATIONS.length-ok-bad)+' bekliyor';
-$('#rHide').hidden=bad===0;$('#rShow').hidden=OFF.size===0}
-function reallyPlaying(){var a=$('#audio');
-return !!a&&!a.paused&&(a.readyState>=2||a.currentTime>0||(a.buffered&&a.buffered.length>0))}
-function cleanupAttempt(){var a=$('#audio');
-if(G.attOk){a.removeEventListener('playing',G.attOk);G.attOk=null}
-if(G.attErr){a.removeEventListener('error',G.attErr);G.attErr=null}}
-function destroyHls(){if(G.hls){try{G.hls.destroy()}catch(e){}G.hls=null}}
-var HLS_P=null;
-function loadHls(){return HLS_P||(HLS_P=new Promise(function(ok,no){var x=document.createElement('script');x.src='https://cdn.jsdelivr.net/npm/hls.js@1.5.13/dist/hls.min.js';x.crossOrigin='anonymous';x.onload=ok;x.onerror=function(){HLS_P=null;no()};document.head.appendChild(x)}))}
-function attempt(s,tok){cleanupAttempt();destroyHls();
-var a=$('#audio');a.volume=S.vol;a.muted=S.muted;
-var u=s.urls[G.mIdx]||s.urls[0],isH=u.indexOf('.m3u8')>=0,url=isH?PROXY+encodeURIComponent(u):u;
-clearTimeout(G.wd);
-G.wd=setTimeout(function(){if(tok!==G.playTok)return;reallyPlaying()?radioSuccess(s):radioFail(s,tok)},25000);
-$('#plState').textContent='bağlanıyor… ('+(G.mIdx+1)+'/'+s.urls.length+')';
-G.attOk=function(){if(tok===G.playTok)radioSuccess(s)};
-G.attErr=function(){if(tok===G.playTok)radioFail(s,tok)};
-a.addEventListener('playing',G.attOk);a.addEventListener('error',G.attErr);
-var go=function(){if(tok===G.playTok)radioFail(s,tok)};
-if(isH&&!window.Hls&&!a.canPlayType('application/vnd.apple.mpegurl')){loadHls().then(function(){if(tok===G.playTok)attempt(s,tok)},go);return}
-if(isH&&window.Hls&&window.Hls.isSupported()){
-G.hls=new window.Hls({maxBufferLength:20});G.hls.loadSource(url);G.hls.attachMedia(a);
-G.hls.on(window.Hls.Events.MANIFEST_PARSED,function(){if(tok===G.playTok)a.play().catch(go)});
-G.hls.on(window.Hls.Events.ERROR,function(ev,d){if(d&&d.fatal)go()})}
-else{a.src=url;a.play().catch(go)}}
-function radioSuccess(s){clearTimeout(G.wd);cleanupAttempt();G.radioBusy=false;
-MT.playedOk.add(s.n);MT.rtest[s.n]='ok';
-$('#plState').textContent=S.muted?'sessiz · çalıyor':'canlı çalıyor';
-renderRadio();renderHealth();plSync()}
-function radioFail(s,tok){if(tok!==G.playTok)return;
-if(reallyPlaying()){radioSuccess(s);return}
-clearTimeout(G.wd);cleanupAttempt();G.mIdx++;
-if(G.mIdx<s.urls.length){attempt(s,tok);return}
-G.radioBusy=false;
-if(!MT.playedOk.has(s.n))MT.rtest[s.n]='bad';
-$('#plState').textContent='açılamadı ('+s.urls.length+' mirror denendi)';
-var now=Date.now();
-if(!MT.toastOnce[s.n]||now-MT.toastOnce[s.n]>600000){MT.toastOnce[s.n]=now;
-toast('⚠️ '+esc(s.n)+' şu an açılamadı — tüm mirrorlar denendi','err')}
-renderRadio();renderHealth()}
-function play(i){var a=$('#audio'),s=STATIONS[i];if(!s)return;
-if(G.curSt===i&&!a.paused){a.pause();return}
-G.curSt=i;G.mIdx=0;G.playTok++;G.radioBusy=true;pushRecent(s.n);
-$('#plName').textContent=s.n;$('#plState').textContent='bağlanıyor…';mediaSync(s);
-$('#player').classList.add('on');measure();
-attempt(s,G.playTok);renderRadio()}
-function probe(u){return new Promise(function(res){
-var done=false,fin=function(v){if(!done){done=true;res(v)}};
-var isH=u.indexOf('.m3u8')>=0;
-var ac=new AbortController(),t1=setTimeout(function(){ac.abort()},9000);
-fetch(PROXY+encodeURIComponent(u),{cache:'no-store',signal:ac.signal}).then(function(r){
-clearTimeout(t1);if(!r.ok)throw 0;
-if(isH)return r.text().then(function(tx){if(tx.indexOf('#EXT')<0)throw 0;fin(true)});
-var ct=(r.headers.get('content-type')||'').toLowerCase();
-if(ct&&ct.indexOf('audio')<0&&ct.indexOf('mpeg')<0&&ct.indexOf('octet-stream')<0&&ct.indexOf('mp4')<0)throw 0;
-fin(true)}).catch(function(){
-clearTimeout(t1);
-var ac2=new AbortController(),t2=setTimeout(function(){ac2.abort()},6000);
-fetch(u,{mode:'no-cors',cache:'no-store',signal:ac2.signal}).then(function(){clearTimeout(t2);fin(true)}).catch(function(){clearTimeout(t2);fin(false)})});
-setTimeout(function(){fin(false)},17000)})}
-async function testAll(){if(MT.testing)return;MT.testing=true;
-var btn=$('#rTest');btn.disabled=true;var ok=0;
-for(var i=0;i<STATIONS.length;i++){var s=STATIONS[i];
-MT.rtest[s.n]='busy';renderHealth();
-var good=false;
-for(var m=0;m<s.urls.length;m++){if(await probe(s.urls[m])){good=true;break}}
-if(good||MT.playedOk.has(s.n)){MT.rtest[s.n]='ok';ok++}else MT.rtest[s.n]='bad';
-renderRadio();renderHealth()}
-MT.testing=false;btn.disabled=false;
-toast('🩺 Test bitti: '+ok+'/'+STATIONS.length+' kanal çalışıyor')}
-function hideBad(){STATIONS.forEach(function(s){if(MT.rtest[s.n]==='bad')OFF.add(s.n)});
-LS.s('radar_radio_off',Array.from(OFF));rebuildStations()}
-function showHidden(){OFF.clear();LS.s('radar_radio_off',[]);rebuildStations()}
-function pushRecent(n){var r=LS.g('radar_radio_recent',[]);r=[n].concat(r.filter(function(x){return x!==n})).slice(0,5);LS.s('radar_radio_recent',r);renderRecent()}
-function renderRecent(){var r=LS.g('radar_radio_recent',[]),box=$('#recentRow');if(!box)return;
-if(!r.length){box.innerHTML='';box.style.display='none';return}
-box.style.display='';box.innerHTML='<span style="font:900 10px var(--sans);letter-spacing:1.2px;color:var(--ink3);align-self:center">SON:</span>'+r.map(function(n){return '<div class="trend" role="button" tabindex="0" data-rn="'+esc(n)+'">📻 '+esc(n)+'</div>'}).join('')}
-function stationStep(d){if(!STATIONS.length)return;var i=G.curSt<0?(d>0?0:STATIONS.length-1):(G.curSt+d+STATIONS.length)%STATIONS.length;play(i);toast('📻 '+esc(STATIONS[i].n))}
-function mediaSync(s){if(!('mediaSession'in navigator))return;try{
-navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:'RADAR Radyo · canlı',album:'RADAR',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
-navigator.mediaSession.setActionHandler('play',function(){var a=$('#audio');if(G.curSt<0)play(0);else a.play().catch(function(){})});
-navigator.mediaSession.setActionHandler('pause',function(){$('#audio').pause()});
-navigator.mediaSession.setActionHandler('previoustrack',function(){stationStep(-1)});
-navigator.mediaSession.setActionHandler('nexttrack',function(){stationStep(1)});
-navigator.mediaSession.setActionHandler('seekbackward',null);
-navigator.mediaSession.setActionHandler('seekforward',null);
-navigator.mediaSession.setActionHandler('seekto',null);
-}catch(e){}}
-function plSync(){var a=$('#audio'),on=!a.paused;
-if('mediaSession'in navigator){try{navigator.mediaSession.playbackState=on?'playing':'paused'}catch(e){}}
-$('#player').classList.toggle('playing',on);
-$('#plToggle').textContent=on?'❚❚':'▶';
-if(G.curSt>=0&&!G.radioBusy)$('#plState').textContent=on?(S.muted?'sessiz · çalıyor':'canlı çalıyor'):'duraklatıldı';
-if(S.view==='radio')renderRadio()}
-function citySet(){var q=$('#cityIn').value.trim();if(!q)return;
-jget('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=tr',8000).then(function(d){
-var r=(d.results||[])[0];if(!r){toast('Şehir bulunamadı','warn');return}
-G.CITY={n:r.name,la:r.latitude,lo:r.longitude};LS.s('radar_city',G.CITY);
-$('#cityNow').textContent=G.CITY.n;$('#cityIn').value='';widgets();prayLoad();toast('📍 '+esc(G.CITY.n))
-}).catch(function(){toast('Şehir araması başarısız','err')})}
-function measure(){var tb=$('#tabbar'),pl=$('#player');
-var tH=(tb&&getComputedStyle(tb).display!=='none')?tb.offsetHeight:0;
-var pH=(pl&&pl.classList.contains('on'))?pl.offsetHeight:0;
-document.documentElement.style.setProperty('--tab',tH+'px');
-document.documentElement.style.setProperty('--pl',pH+'px')}
 /* ================= NAV / URL ================= */
 function setView(v){S.view=v;LS.s('radar_view',v);
 $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
@@ -683,4 +561,4 @@ var seen=0;defs.forEach(function(d){$$(d[0]).forEach(function(c){setup(c,d[1]+(s
 bindEvents();
 init();
 // Alt katmanların çağırdığı fonksiyonlar (H kancası)
-Object.assign(H,{widgets,setView,syncUrl,renderSources,renderAbout});
+Object.assign(H,{prayLoad,widgets,setView,syncUrl,renderSources,renderAbout});
