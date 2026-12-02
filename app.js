@@ -532,41 +532,8 @@ function coinIc(b){var cg=MT.cgm&&MT.cgm[String(b).toUpperCase()];if(cg&&cg.img&
 function fngCard(){if(!MT.fng)return '';var a=+MT.fng.value,col=a<25?'var(--dn)':a<45?'var(--warn)':a<55?'var(--ink3)':a<75?'#84CC16':'var(--up)';
 var tr={'Extreme Fear':'Aşırı korku','Fear':'Korku','Neutral':'Nötr','Greed':'Açgözlülük','Extreme Greed':'Aşırı açgözlülük'}[MT.fng.value_classification]||MT.fng.value_classification||'';
 return '<div class="hero fngc"><div class="hhh">😨 Korku &amp; Açgözlülük</div><div class="hv" style="color:'+col+'">'+esc(MT.fng.value)+'</div><div class="hd"><span style="color:var(--ink3);font:700 12px var(--sans)">'+esc(tr)+'</span></div><div class="fbar"><i style="left:'+Math.max(0,Math.min(100,a))+'%"></i></div></div>'}
-function mCryptoOld(){var rows=binRows(),show=rows.slice(0,MT.clim);
-var head='<div class="strip">'+
-(MT.cg?'<div class="scard"><b>Küresel kapitalizasyon</b><span>$'+vol(MT.cg.total_market_cap&&MT.cg.total_market_cap.usd)+'</span><i>24s '+pct(MT.cg.market_cap_change_percentage_24h_usd)+'</i></div>':'')+
-(MT.cg?'<div class="scard"><b>BTC payı</b><span>%'+nf(MT.cg.market_cap_percentage&&MT.cg.market_cap_percentage.btc,1)+'</span><i>ETH %'+nf(MT.cg.market_cap_percentage&&MT.cg.market_cap_percentage.eth,1)+'</i></div>':'')+
-(MT.fng?'<div class="scard"><b>Korku &amp; Açgözlülük</b><span>'+esc(MT.fng.value)+'</span><i>'+esc(MT.fng.value_classification||'')+'</i></div>':'')+
-'<div class="scard"><b>Listelenen çift</b><span>'+MT.bin.length+'</span><i>Binance 24s</i></div></div>';
-var tbl='<div class="tblwrap"><table class="tbl st9"><thead><tr><th class="l">Coin</th><th data-s="price">Fiyat ⇅</th><th data-s="chg">%24s ⇅</th><th>1s</th><th>7g</th><th>30g</th><th data-s="vol">Hacim(24s) ⇅</th><th class="l">Gün aralığı</th><th>★</th></tr></thead><tbody>'+
-show.map(coinRow).join('')+'</tbody></table></div>'+
-'<p class="hint">Fiyatlar Binance\'ten gelir. TRY çiftleri ₺, diğerleri $ gösterilir. ★ favoriler üste çıkar. Satır tıkla → detay.</p>';
-return head+tbl}
 function cap2(v,grp){if(!isFinite(v)||v<=0)return'—';var s=grp==='bist'?' ₺':' $',n=Number(v);
 if(n>=1e12)return nf(n/1e12,2)+' Tn'+s;if(n>=1e9)return nf(n/1e9,1)+' Mr'+s;if(n>=1e6)return nf(n/1e6,1)+' Mn'+s;return nf(n,0)+s}
-function mStocksOld(){var all=stPool(),rows=all.filter(function(r){return MT.stMkt==='all'||r.grp===MT.stMkt});
-var q=(MT.stq||'').toLocaleUpperCase('tr');
-if(q)rows=rows.filter(function(r){return (r.disp+' '+(r.n||'')).toLocaleUpperCase('tr').indexOf(q)>=0});
-if(MT.stDir==='up')rows=rows.filter(function(r){return (r.p||0)>0});
-if(MT.stDir==='dn')rows=rows.filter(function(r){return (r.p||0)<0});
-rows.sort(function(a,b){var fa=MT.stfav.has(a.k)?0:1,fb=MT.stfav.has(b.k)?0:1;if(fa!==fb)return fa-fb;
-if(MT.stSort==='chg')return (b.p||0)-(a.p||0);if(MT.stSort==='price')return (b.v||0)-(a.v||0);
-if(MT.stSort==='name')return String(a.disp).localeCompare(String(b.disp),'tr');return (b.vol||0)-(a.vol||0)});
-var ix=idxRows(),idx=ix.length?'<div class="strip">'+ix.map(function(r){return '<div class="scard"><b>'+esc(r.n||r.k)+'</b><span>'+price(r.v)+'</span><i class="'+cls(r.p)+'">'+pct(r.p)+'</i></div>'}).join('')+'</div>':'';
-var stars='';var wp=all.filter(function(x){return x.p!=null});
-if(wp.length>=6){var up=wp.slice().sort(function(a,b){return b.p-a.p}).slice(0,3),dn=wp.slice().sort(function(a,b){return a.p-b.p}).slice(0,3);
-var sc=function(list,t){return '<div class="scard"><b>'+t+'</b>'+list.map(function(x){return '<div style="display:flex;justify-content:space-between;gap:10px;font:700 11.5px var(--mono);padding:2px 0"><span>'+esc(x.disp)+'</span><span class="'+cls(x.p)+'">'+pct(x.p)+'</span></div>'}).join('')+'</div>'};
-stars='<div class="strip">'+sc(up,'🚀 En çok yükselen')+sc(dn,'🩸 En çok düşen')+'</div>'}
-var tbl=rows.length?'<div class="tblwrap"><table class="tbl st7"><thead><tr><th class="l">Sembol</th><th class="l">Ad</th><th>Fiyat</th><th>%</th><th>Hacim</th><th>P. Değeri</th><th>★</th></tr></thead><tbody>'+
-rows.map(function(r){var cs=r.grp==='bist'?' ₺':' $';
-return '<tr data-stk="'+esc(r.k)+'"><td class="l"><b style="font:800 12.5px var(--mono)">'+esc(r.disp)+'</b></td>'+
-'<td class="l"><span class="sn">'+esc(r.n||r.disp)+'<i> · '+(r.grp==='bist'?'BIST':'ABD')+'</i></span></td>'+
-'<td>'+price(r.v)+cs+'</td><td class="'+cls(r.p)+'">'+(r.p!=null?arw(r.p)+' '+pct(r.p):'—')+'</td>'+
-'<td>'+((r.vol||0)>0?vol(r.vol)+cs:'—')+'</td><td>'+cap2(r.mcap,r.grp)+'</td>'+
-'<td><span class="stx'+(MT.stfav.has(r.k)?' on':'')+'" role="button" tabindex="0" data-stfav="'+esc(r.k)+'">'+(MT.stfav.has(r.k)?'★':'☆')+'</span></td></tr>'}).join('')+
-'</tbody></table></div>':'<p class="hint" style="padding:14px">Filtreyle eşleşen hisse yok. Filtreleri gevşet.</p>';
-return idx+stars+'<div class="gh2">Hisseler<span>'+rows.length+' / '+all.length+'</span></div><div class="mkb">'+tbl+'</div>'+
-'<p class="hint">Liste işlem hacmine göre sıralıdır (TradingView ilk 50 + Yahoo + bot yedeği). BIST verisi ~15 dk gecikmeli olabilir. Satıra tıkla → detay. ★ favoriler üste çıkar.</p>'}
 function rowHTML(r){var h=r.h&&r.h.length>1?r.h:[];var bd=r.liveNow?' <span class="up">CANLI</span>':'';
 var al=(r.al!=null?r.al:r.alis);
 var vr=(al!=null)?'<div class="mrv">'+price(al)+'<i style="font-style:normal;color:var(--ink3);font-size:11px"> / '+price(r.v)+'</i></div>':'<div class="mrv">'+price(r.v)+'</div>';
@@ -574,37 +541,6 @@ var spB=(r.spreadPct!=null)?'<span class="pill fl" title="Alış-satış makası
 return '<div class="mr"'+histAttr(r.n)+'><div class="mrn"><b>'+esc(r.n)+'</b><span>'+esc(r.s||'')+bd+'</span></div>'+
 '<canvas class="mrs" data-spark=\''+JSON.stringify(h)+'\'></canvas>'+vr+
 '<div class="mrp">'+spB+(r.p!=null?'<span class="pill '+cls(r.p)+'">'+arw(r.p)+' '+pct(r.p)+'</span>':'<span class="pill fl">—</span>')+'</div></div>'}
-function mFxOld(){var rows=[];
-[['USDTRY','USD/TRY'],['EURTRY','EUR/TRY'],['GBPTRY','GBP/TRY'],['CHFTRY','CHF/TRY'],['JPYTRY','JPY/TRY']].forEach(function(p){
-var q=findFx(p[0]);
-if(q)rows.push({n:p[1],s:'worker · 30 sn',v:q.v,p:q.p,h:q.s&&q.s.length>1?q.s:hist(p[1]),liveNow:MT.wkOK});
-else if(p[0]==='USDTRY'&&MK&&MK.usdtry)rows.push({n:p[1],s:'bot',v:MK.usdtry,p:null,h:hist(p[1])});
-else if(p[0]==='EURTRY'&&MK&&MK.eurtry)rows.push({n:p[1],s:'bot',v:MK.eurtry,p:null,h:hist(p[1])})});
-var gb=gramBase(),g=gb.v,sil=findMetal(['ONSGUMUS','XAGUSD','XAG','SILVER']);
-var HAopen=!!(MT.ha&&MT.ha.open),HAat=(MT.ha&&MT.ha.at)||'';
-var haByName={};wkAll().forEach(function(q){if(q.grp==='metal'&&q.alis!=null)haByName[normK(q.k)]=q});
-var goldRows=GOLD.map(function(x){var v,pp,src,al=null,spr=null;
-var hq=haByName[normK(x[0])];
-if(hq){v=hq.satis;al=hq.alis;pp=hq.p;spr=hq.spreadPct;src='truncgil · '+(HAopen?'canlı '+HAat:'kapanış '+HAat)}
-else if(x[3]==='silver'){if(!sil)return null;v=sil.v;pp=sil.p;src='ons · $ · spot'}
-// Ons USD'dir: gold-api yoksa gram TL'den dolara çevir (eskiden TL×31 gösteriyordu).
-else if(x[3]==='ons'){v=gb.ons?gb.ons.v:((g!=null&&gb.usdV)?g*31.1035/gb.usdV:null);pp=gb.ons?gb.ons.p:gb.p;src='ons · $ · '+(gb.ons?'spot':'hesaplanmış')}
-else{if(g==null)return null;v=g*x[1];pp=gb.p;src='hesaplanmış'}
-if(v==null)return null;
-if(spr==null&&al>0&&v>=al)spr=(v-al)/al*100;
-var sub=[];if(hq)sub.push('makas %'+spr.toFixed(2).replace('.',','));else if(x[3]==='calc')sub.push(src);if(x[3]==='ons'||x[3]==='silver')sub.push(src);var kuy=x[3]==='calc'?'kuyumcu ~'+nf(v*(1+GPRIM/100),0)+' ₺':'';
-return{n:x[0],s:sub.join(' · '),kuy:kuy,v:v,al:al,p:pp,h:x[0]==='Gram Altın'?hist('Gram Altın'):[]}}).filter(Boolean);
-return '<div class="gh2">Döviz<span>'+rows.length+' parite</span></div><div class="mkb">'+mrHead(false,['Fiyat','Değişim'])+rows.map(rowHTML).join('')+'</div>'+
-'<div class="gh2" style="margin-top:14px">Altın &amp; Gümüş<span>'+goldRows.length+' çeşit</span></div><div class="mkb">'+mrHead(true,['Alış','Satış','Fark'])+goldRows.map(haRow).join('')+'</div>'+
-'<p class="hint">Altın alış / satış fiyatları <b>truncgil</b>\'den gelir. Has ve gram altın uluslararası spot fiyattan hesaplanır; <b>Kapalıçarşı primi dahil değildir</b> (zaman zaman %5\'i aşar), bu yüzden Haremaltın gibi sitelerden düşük görünebilir. Ons altın ve gümüş spot fiyattır. Kuyumcu tahmini %'+GPRIM+' işçilik ile hesaplanır; gerçek kuyumcu fiyatı değildir.</p>'}
-function mHeatOld(){var st=stPool().filter(function(r){return r.p!=null});
-return '<div class="gh2">Kripto ısı haritası<span>hacim = boyut · %24s = renk</span></div>'+
-'<div class="tree" id="treeBox"></div>'+
-'<div class="gh2" style="margin-top:14px">Hisse ısı haritası<span>'+st.length+' enstrüman</span></div>'+
-'<div class="heat">'+st.map(function(r){var p=clamp(r.p,-6,6),a=Math.abs(p)/6;
-var col=p>=0?'color-mix(in srgb,var(--up) '+(20+a*70)+'%,var(--sf2))':'color-mix(in srgb,var(--dn) '+(20+a*70)+'%,var(--sf2))';
-return '<div class="ht" role="button" tabindex="0" data-hk="'+esc(r.k)+'" style="background:'+col+'"><b>'+esc(r.disp)+'</b><i>'+pct(r.p)+'</i><span>'+price(r.v)+'</span></div>'}).join('')+'</div>'+
-'<p class="hint">Kutu boyutu = işlem hacmi. Yeşil yükseliş, kırmızı düşüş; renk koyuluğu büyüklüğü gösterir. Kutuya tıkla → detay.</p>'}
 
 // Döviz & Altın (A): Dolar + Gram Altın büyük kartlar, diğer dövizler listesi, altın alış/satış/gün tablosu
 function mFx(){var gb=gramBase(),FL={'EUR/TRY':['🇪🇺','Euro'],'GBP/TRY':['🇬🇧','Sterlin'],'CHF/TRY':['🇨🇭','İsviçre Frangı'],'JPY/TRY':['🇯🇵','Japon Yeni']};

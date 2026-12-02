@@ -151,13 +151,18 @@ RSS çekiminde 0.5 sn rate-limit (ban koruması).
    - `TELEGRAM_TOKEN` + `TELEGRAM_CHAT` (bot bildirimleri ve komut botu)
    - `NTFY_TOKEN` (push bildirimleri, opsiyonel) · `NTFY_TOPIC` (yalnızca bot hata bildirimi için özel kanal)
    - `BUTTONDOWN_TOKEN` (sabah brifingi e-postası; site aboneliği tokensiz çalışır)
+   - `CF_API_TOKEN` + `CF_ACCOUNT_ID` (Cloudflare Workers AI yedeği, opsiyonel) · `CLOUDFLARE_API_TOKEN` (worker deploy; hesap kimliği yine `CF_ACCOUNT_ID`'den okunur)
 3. **Variables** (isteğe bağlı, hepsinin kodda varsayılanı var):
    `AI_TEMPERATURE` · `AI_PROMPT_VER` · `SITE_URL` · `AI_PACE_SECONDS` (10) · `AI_TEXT_LIMIT` (700) · `EVENT_CLUSTER` (0 = kapalı) · `FAV_TEAMS` (brifingde ★ takımlar, virgülle) · `BOT_DAILY_EMAIL` (1 = haber botunun eski günlük e-postasını da aç)
-4. Cloudflare'da `workers/` klasöründeki 4 worker'ı kur (`main`'e `workers/` değişikliği girince `deploy-workers.yml` otomatik deploy eder; ilk kurulumda `CLOUDFLARE_API_TOKEN` + `CLOUDFLARE_ACCOUNT_ID` secret'ı gerekir):
-   - `radar-market`, `radar-hls-proxy`: ek ayar yok
+4. Cloudflare'da `workers/` klasöründeki 4 worker'ı kur (`main`'e `workers/` değişikliği girince `deploy-workers.yml` otomatik deploy eder; ilk kurulumda Actions secret'ları `CLOUDFLARE_API_TOKEN` + `CF_ACCOUNT_ID` gerekir):
+   - `radar-market`: ek ayar yok · `radar-hls-proxy`: ek ayar yok (yalnız `ALLOW` listesindeki radyo/haber alan adlarını proxy'ler; yeni kaynak eklenince listeye ekle)
    - `radar-scores`: secret `GROQ_API_KEY` (AI sadeleştir için)
-   - `radar-notify`: KV binding `RADAR_KV`, secret `TG_TOKEN`, cron `*/5 * * * *`, Telegram webhook → `.../tg`
-   - Adresleri `index.html` içindeki `MKT_URL`, `SCORES_URL`, `NOTIFY_URL`, `PROXY` satırlarına yaz
+   - `radar-notify`: KV binding `RADAR_KV`, cron `*/5 * * * *`; Worker secret'ları: `TG_TOKEN` (bot token'ı), `GH_TOKEN` (watchdog: Actions workflow dispatch yetkili GitHub token), `TG_WEBHOOK_SECRET` (harf/rakam/_/-, 1-256 karakter), isteğe bağlı `SCAN_KEY` (yalnız elle `/scan` için)
+   - Telegram webhook'u secret'la kur (token'ı kendi terminalinde yaz):
+     ```bash
+     curl -s "https://api.telegram.org/bot<TG_TOKEN>/setWebhook" -d "url=https://radar-notify.<hesap>.workers.dev/tg" -d "secret_token=<TG_WEBHOOK_SECRET>"
+     ```
+   - Adresleri `app.js` başındaki `MKT_URL`, `SCORES_URL`, `NOTIFY_URL`, `PROXY` satırlarına yaz
 5. **Actions → RADAR Haber Botu → Run workflow** → 2-3 dk sonra site dolu.
 
 > **AI kotası:** her turda yalnız önbellekte olmayan *yeni* haberler özetlenir (kategori başı en fazla 6, tur başı en fazla 40; İngilizce haberler bu kategori sınırına takılmaz çünkü çevrilmeleri gerekir). Sınırı aşanlar AI'sız (metnin ilk cümleleri) özetlenir. Ücretsiz Groq kotasına rahat sığar; dolarsa Gemini/Cloudflare yedeği devreye girer.
