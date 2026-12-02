@@ -1657,7 +1657,7 @@ function presRender(n){if(n==null)n=PRES_LAST;else PRES_LAST=n;$$('.pres').forEa
 e.hidden=false;var h='<span class="pav"></span><b>'+n+'</b><small>çevrimiçi</small>';if(e.innerHTML!==h)e.innerHTML=h;e.title=n>1?(n+' kişi şu an RADAR\'da'):'Şu an yalnız sen'})}
 // Yerel test (localhost) çevrimiçi sayısını şişirmesin: otomatik testler her pencerede yeni ziyaretçi sayılıyordu.
 var PRES_LOCAL=/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
-function presBeat(){if(PRES_LOCAL)return;jpost(NOTIFY_URL+'/presence',{id:PRES_ID}).then(function(d){return d&&d.n!=null?d:jget(NOTIFY_URL+'/presence',8000)}).then(function(d){presRender(d.n||0)}).catch(function(){presRender(null)})}
+function presBeat(){if(PRES_LOCAL||document.hidden)return;jpost(NOTIFY_URL+'/presence',{id:PRES_ID}).then(function(d){return d&&d.n!=null?d:jget(NOTIFY_URL+'/presence',8000)}).then(function(d){presRender(d.n||0)}).catch(function(){presRender(null)})}
 function init(){
 buildStations();
 applyTheme();hello();tickClock();renderPrefs();renderAbout();
@@ -1690,7 +1690,7 @@ document.readyState==='complete'?go():addEventListener('load',go);
 var swGo=false;navigator.serviceWorker.addEventListener('controllerchange',function(){if(swGo)location.reload()});
 $('#swReload').addEventListener('click',function(){var w=swWait||(swReg&&swReg.waiting);swGo=true;if(w)w.postMessage('SKIP_WAITING');else location.reload()});
 setInterval(function(){if(swReg&&!document.hidden)swReg.update().catch(function(){})},1800000);}
-presBeat();setInterval(presBeat,300000);}
+presBeat();setInterval(presBeat,600000);}
 /* --- Altın tablosu yardımcıları (haRow, mrHead) --- */
 // Altın satırı: Alış | Satış | Fark sütunları; makas ve kuyumcu tahmini alt satırda.
 function haRow(r){var h=r.h&&r.h.length>1?r.h:[];

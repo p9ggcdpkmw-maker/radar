@@ -9,6 +9,8 @@ const r=await (b?b.fetch(u,{headers:{"user-agent":"RADAR"}}):fetch(u,{headers:{"
 if(!r.ok){console.log("gj HTTP",r.status,u.split("?")[0]);return null}return await r.json()}catch(e){console.log("gj hata",u.split("?")[0],String(e));return null}}
 // KV list de günde 1000 ile sınırlı: sayıyı isolate belleğinde 60 sn tut.
 let PRES={t:0,n:0};
+// Aynı kimlik için son KV yazma zamanı (isolate belleği): <8 dk ise put atlanır (ücretsiz KV yazma kotası).
+const PRES_W=new Map();
 async function presN(env){if(Date.now()-PRES.t<60000)return PRES.n;const l=await env.RADAR_KV.list({prefix:"pres:"});PRES={t:Date.now(),n:(l.keys||[]).length};return PRES.n}
 // Özet: üst sınır içinde son cümle sonunda kes; cümle sonu yoksa kelimede kes.
 function cutSent(s,n){s=String(s||"").replace(/\s+/g," ").trim();if(s.length<=n)return s;
@@ -179,8 +181,11 @@ if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
 if(url.pathname==="/presence"&&req.method==="POST"){const d=await readJson(req,2000);
 if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||"")))return json({error:"id yok"},400);
-// TTL, istemci aralığının (300 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
-await env.RADAR_KV.put("pres:"+String(d.id).slice(0,40),"1",{expirationTtl:660});return json({ok:true,n:await presN(env)})}
+// TTL, istemci aralığının (600 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
+const pid=String(d.id).slice(0,40),now=Date.now();
+if(!(now-(PRES_W.get(pid)||0)<480000)){if(PRES_W.size>5000)PRES_W.clear();PRES_W.set(pid,now);
+await env.RADAR_KV.put("pres:"+pid,"1",{expirationTtl:1320})}
+return json({ok:true,n:await presN(env)})}
 if(url.pathname==="/presence")return json({n:await presN(env)});
 if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()});
 // Yedek plan kontrolü: anahtar var mı ve GitHub kabul ediyor mu (yalnız okuma; botu başlatmaz, anahtarı göstermez).
