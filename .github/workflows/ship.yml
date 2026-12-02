@@ -18,7 +18,7 @@ concurrency:
 jobs:
   ship:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -31,6 +31,15 @@ jobs:
           node-version: '20'
       - name: Bot bağımlılıkları + test araçları
         run: pip install -q -r requirements.txt -r requirements-dev.txt
+      - name: Playwright önbelleği
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-1.63.0-chromium
+      - name: Playwright (tarayıcı testleri için)
+        run: |
+          npm i --no-save --no-package-lock --silent playwright@1.63.0
+          npx playwright install --with-deps chromium
       - name: Kontroller
         run: bash tools/check.sh
       - name: main'e birleştir
@@ -43,7 +52,7 @@ jobs:
             git fetch -q origin main "$BR"
             git checkout -q -B main origin/main
             if ! git merge --no-edit "origin/$BR"; then echo "Birleştirme çakıştı, elle çözülmeli."; exit 1; fi
-            bash tools/check.sh >/dev/null || { echo "Birleşmiş hali kontrolden geçmedi."; exit 1; }
+            RADAR_NO_BROWSER=1 bash tools/check.sh >/dev/null || { echo "Birleşmiş hali kontrolden geçmedi."; exit 1; }
             git push -q origin main && break
             sleep 5
           done

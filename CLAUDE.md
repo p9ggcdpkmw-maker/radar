@@ -13,7 +13,7 @@ Kullanıcı Türkçe yazar; cevaplar Türkçe, kısa, ilk satırda yapılacak i�
 - Arayüz değişince: `python3 tools/bump.py` (önbellek sürümü), sonra `bash tools/check.sh`.
 - `claude/*` dalına push → `.github/workflows/ship.yml` kontrolleri çalıştırıp main'e birleştirir; `workers/` değiştiyse deploy'u da tetikler. Ayrı PR/merge gerekmez.
 - Canlı uç noktaları denetlemek için `radio-probe.yml` (`urls` girdisi; `page:URL` sayfa metni, JSON iskeleti).
-- Tarayıcı testi: `python3 -m http.server 8765` + Playwright, `serviceWorkers:'block'`, harici API'ler `route` ile sahte. Test sayfası localhost'ta çevrimiçi sayacına yazmaz.
+- Tarayıcı regresyon testleri: `node tests/browser/run.mjs [filtre]` (9 akış × mobil/PC; kendi sunucusunu açar, dış API'ler `route` ile sahte/kesik; `PROFILES=pc` ile tek profil). `check.sh` Playwright varsa çalıştırır; ship.yml CI'da koşar. Test sayfası localhost'ta çevrimiçi sayacına yazmaz.
 - Zamanlama GitHub cron'una güvenmez: haber botu ve sabah bülteni radar-notify (Cloudflare cron) tarafından da başlatılır.
 
 ## Kod ilkeleri (Karpathy yönergelerinden uyarlandı)

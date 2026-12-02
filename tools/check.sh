@@ -48,5 +48,14 @@ else
   echo "UYARI pytest/bağımlılıklar yok, testler atlandı (pip install -r requirements.txt -r requirements-dev.txt)"
 fi
 
+# Tarayıcı regresyon testleri (Playwright). Yoksa ya da RADAR_NO_BROWSER=1 ise atla.
+if [ "${RADAR_NO_BROWSER:-0}" = "1" ]; then
+  echo "UYARI tarayıcı testleri atlandı (RADAR_NO_BROWSER=1)"
+elif node -e "require('playwright')" 2>/dev/null && [ -f tests/browser/run.mjs ]; then
+  node tests/browser/run.mjs >/tmp/browser.out 2>&1 && ok "$(tail -n 1 /tmp/browser.out)" || { bad "tarayıcı testleri"; grep -E "^HATA|Tarayıcı testleri" /tmp/browser.out | tail -n 12; }
+else
+  echo "UYARI Playwright yok, tarayıcı testleri atlandı (npm i playwright && npx playwright install chromium)"
+fi
+
 [ $fail -eq 0 ] && echo "Tüm kontroller geçti." || echo "Kontroller BAŞARISIZ."
 exit $fail
