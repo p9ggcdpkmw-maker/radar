@@ -470,15 +470,6 @@ q=q.slice();q.sort(function(a,b){
 var fa=MT.cfav.has(a.sym)?0:1,fb=MT.cfav.has(b.sym)?0:1;if(fa!==fb)return fa-fb;
 if(MT.cs==='chg')return b.p-a.p;if(MT.cs==='price')return b.v-a.v;return b.vol-a.vol});
 return q}
-function coinRow(x){var live=MT.live[x.sym],v=live?live.v:x.v,p=live?live.p:x.p,cm=MT.cgm[x.base.toUpperCase()]||{};
-return '<tr data-sym="'+esc(x.sym)+'"><td class="l"><span class="cn"><i style="background:'+(x.quote==='TRY'?'var(--gold)':'var(--cy)')+'"></i>'+esc(x.base)+
-'<span style="color:var(--ink3);font:700 10px var(--mono)">/'+esc(x.quote)+'</span></span></td>'+
-'<td class="cv">'+fmtC(v)+(x.quote==='TRY'?' ₺':' $')+'</td>'+
-'<td class="cp '+cls(p)+'">'+arw(p)+' '+pct(p)+'</td>'+
-'<td class="'+cls(cm.h1)+'">'+pctS(cm.h1)+'</td><td class="'+cls(cm.d7)+'">'+pctS(cm.d7)+'</td><td class="'+cls(cm.d30)+'">'+pctS(cm.d30)+'</td>'+
-'<td>'+vol(x.vol)+(x.quote==='TRY'?' ₺':' $')+'</td>'+
-'<td>'+hlBar(v,x.lo,x.hi)+'</td>'+
-'<td><span class="stx'+(MT.cfav.has(x.sym)?' on':'')+'" role="button" tabindex="0" data-fav="'+esc(x.sym)+'">'+(MT.cfav.has(x.sym)?'★':'☆')+'</span></td></tr>'}
 function gauge(v){var a=clamp(Number(v||0),0,100),ang=a/100*180-90;
 var col=a<25?'var(--dn)':a<45?'var(--warn)':a<55?'var(--ink3)':a<75?'#84CC16':'var(--up)';
 return '<div class="gauge"><svg width="120" height="70" viewBox="0 0 120 70">'+
@@ -534,13 +525,6 @@ var tr={'Extreme Fear':'Aşırı korku','Fear':'Korku','Neutral':'Nötr','Greed'
 return '<div class="hero fngc"><div class="hhh">😨 Korku &amp; Açgözlülük</div><div class="hv" style="color:'+col+'">'+esc(MT.fng.value)+'</div><div class="hd"><span style="color:var(--ink3);font:700 12px var(--sans)">'+esc(tr)+'</span></div><div class="fbar"><i style="left:'+Math.max(0,Math.min(100,a))+'%"></i></div></div>'}
 function cap2(v,grp){if(!isFinite(v)||v<=0)return'—';var s=grp==='bist'?' ₺':' $',n=Number(v);
 if(n>=1e12)return nf(n/1e12,2)+' Tn'+s;if(n>=1e9)return nf(n/1e9,1)+' Mr'+s;if(n>=1e6)return nf(n/1e6,1)+' Mn'+s;return nf(n,0)+s}
-function rowHTML(r){var h=r.h&&r.h.length>1?r.h:[];var bd=r.liveNow?' <span class="up">CANLI</span>':'';
-var al=(r.al!=null?r.al:r.alis);
-var vr=(al!=null)?'<div class="mrv">'+price(al)+'<i style="font-style:normal;color:var(--ink3);font-size:11px"> / '+price(r.v)+'</i></div>':'<div class="mrv">'+price(r.v)+'</div>';
-var spB=(r.spreadPct!=null)?'<span class="pill fl" title="Alış-satış makası">makas %'+r.spreadPct.toFixed(2).replace('.',',')+'</span>':'';
-return '<div class="mr"'+histAttr(r.n)+'><div class="mrn"><b>'+esc(r.n)+'</b><span>'+esc(r.s||'')+bd+'</span></div>'+
-'<canvas class="mrs" data-spark=\''+JSON.stringify(h)+'\'></canvas>'+vr+
-'<div class="mrp">'+spB+(r.p!=null?'<span class="pill '+cls(r.p)+'">'+arw(r.p)+' '+pct(r.p)+'</span>':'<span class="pill fl">—</span>')+'</div></div>'}
 
 // Döviz & Altın (A): Dolar + Gram Altın büyük kartlar, diğer dövizler listesi, altın alış/satış/gün tablosu
 function mFx(){var gb=gramBase(),FL={'EUR/TRY':['🇪🇺','Euro'],'GBP/TRY':['🇬🇧','Sterlin'],'CHF/TRY':['🇨🇭','İsviçre Frangı'],'JPY/TRY':['🇯🇵','Japon Yeni']};
