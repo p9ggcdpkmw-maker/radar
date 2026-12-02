@@ -169,12 +169,16 @@ if(addN.length)await KV.put("seen:news",JSON.stringify(seenN.concat(addN.map(i=>
 const ks=Object.keys(seenS);if(ks.length>400){const t={};ks.slice(-400).forEach(k=>t[k]=seenS[k]);seenS=t}
 Object.keys(seenS).forEach(k=>{if(k.indexOf("s:")===0&&Date.now()-seenS[k]>864e5)delete seenS[k]});
 const outS=JSON.stringify(seenS);if(outS!==rawS)await KV.put("seen:sc",outS);}
+// Güvenlik yardımcıları: gövde boyutu sınırı, eşleşme kodu biçimi, favori listesi temizliği.
+async function readJson(req,max){const raw=await req.text().catch(()=>"");if(raw.length>(max||20000))return null;try{return JSON.parse(raw)}catch(e){return null}}
+const CODE_RE=/^[0-9A-Za-zİı]{4,16}$/;
+function cleanFavs(a){if(!Array.isArray(a))return[];return a.slice(0,300).filter(o=>o&&typeof o==="object"&&!Array.isArray(o)).map(o=>{const r={};Object.keys(o).slice(0,10).forEach(k=>{const v=o[k];if(typeof v==="string")r[k]=v.slice(0,120);else if(typeof v==="number"||typeof v==="boolean")r[k]=v});return r})}
 export default{async scheduled(ev,env,ctx){ctx.waitUntil(scan(env))},async fetch(req,env){
 const url=new URL(req.url);
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
-if(url.pathname==="/presence"&&req.method==="POST"){const d=await req.json().catch(()=>null);
-if(!d||!d.id)return json({error:"id yok"},400);
+if(url.pathname==="/presence"&&req.method==="POST"){const d=await readJson(req,2000);
+if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||"")))return json({error:"id yok"},400);
 // TTL, istemci aralığının (300 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
 await env.RADAR_KV.put("pres:"+String(d.id).slice(0,40),"1",{expirationTtl:660});return json({ok:true,n:await presN(env)})}
 if(url.pathname==="/presence")return json({n:await presN(env)});
@@ -183,21 +187,23 @@ if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()})
 if(url.pathname==="/wd"){if(!env.GH_TOKEN)return json({token:false});
 const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify"}}).catch(()=>null);
 return json({token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last")})}
-if(url.pathname==="/scan"){await scan(env);return json({ok:true,scanned:true})}
+// Tarama ağır ve bildirim gönderir: dışarıdan çağrı yalnız SCAN_KEY secret'ı tanımlı ve başlık eşleşirse (yoksa uç yok sayılır).
+if(url.pathname==="/scan"){if(!env.SCAN_KEY||req.headers.get("x-scan-key")!==env.SCAN_KEY)return json({error:"yok"},404);await scan(env);return json({ok:true,scanned:true})}
 if(url.pathname==="/pair"&&req.method==="POST"){
-const d=await req.json().catch(()=>null);
-if(!d||!d.code)return json({error:"code gerekli"},400);
-await KV.put("pend:"+d.code,JSON.stringify({favs:Array.isArray(d.favs)?d.favs:[],ts:Date.now()}),{expirationTtl:900});
+const d=await readJson(req);
+if(!d||!CODE_RE.test(String(d.code||"")))return json({error:"code gerekli"},400);
+await KV.put("pend:"+d.code,JSON.stringify({favs:cleanFavs(d.favs),ts:Date.now()}),{expirationTtl:900});
 return json({ok:true});}
 if(url.pathname==="/fav"&&req.method==="POST"){
-const d=await req.json().catch(()=>null);if(!d)return json({error:"body yok"},400);
-let chat=d.chat||"";
-if(!chat&&d.code)chat=(await KV.get("chatof:"+d.code))||"";
+const d=await readJson(req);if(!d)return json({error:"body yok"},400);
+if(!CODE_RE.test(String(d.code||"")))return json({error:"code gerekli"},400);
+const chat=(await KV.get("chatof:"+d.code))||"";
 if(!chat)return json({error:"eslesme yok - once Telegram'da /start"},404);
-await KV.put("favs:"+chat,JSON.stringify(Array.isArray(d.favs)?d.favs:[]));
+await KV.put("favs:"+chat,JSON.stringify(cleanFavs(d.favs)));
 return json({ok:true});}
 if(url.pathname==="/tg"){
-const up=await req.json().catch(()=>null);
+if(env.TG_WEBHOOK_SECRET&&req.headers.get("x-telegram-bot-api-secret-token")!==env.TG_WEBHOOK_SECRET)return new Response("forbidden",{status:403});
+const up=await readJson(req,65000);
 if(!up||!up.message)return new Response("ok");
 const msg=up.message,chat=String(msg.chat.id),text=String(msg.text||"");
 const send=t=>fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:t,disable_web_page_preview:true})});
@@ -205,7 +211,7 @@ if(text.indexOf("/start")===0){
 const code=(text.split(" ")[1]||"").trim();
 const pend=code?await KV.get("pend:"+code):null;
 if(pend){const p=JSON.parse(pend);
-await KV.put("favs:"+chat,JSON.stringify(p.favs||[]));
+await KV.put("favs:"+chat,JSON.stringify(cleanFavs(p.favs)));
 await KV.put("chat:"+chat,"1");
 await KV.put("chatof:"+code,chat);
 await KV.delete("pend:"+code);
