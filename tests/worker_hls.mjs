@@ -32,8 +32,11 @@ const P = 'https://radar-hls-proxy.example/?url=';
 const call = (u, method = 'GET') => W.fetch(new Request(P + encodeURIComponent(u), {method}));
 
 // 1) Kilit: tüm radyo istasyonları ve haber kaynakları izinli
-const app = fs.readFileSync(path.join(root, 'app.js'), 'utf8');
-const base = app.slice(app.indexOf('var BASE=['), app.indexOf('];', app.indexOf('var BASE=[')));
+const jsDir = path.join(root, 'js');
+const app = [path.join(root, 'app.js'), ...(fs.existsSync(jsDir) ? fs.readdirSync(jsDir).map(f => path.join(jsDir, f)) : [])]
+  .map(f => fs.readFileSync(f, 'utf8')).join('\n');
+const bi = app.search(/var BASE=\[/);
+const base = app.slice(bi, app.indexOf('];', bi));
 const stations = [...base.matchAll(/'(https?:\/\/[^']+)'/g)].map(m => m[1]);
 const cfg = fs.readFileSync(path.join(root, 'radar', 'config.py'), 'utf8');
 const feeds = [...cfg.slice(cfg.indexOf('CATEGORIES')).matchAll(/"(https?:\/\/[^"]+)"/g)].map(m => m[1]);

@@ -1,4 +1,4 @@
-"""Dalga kanallarını test eder (BASE, varsa CAND; index.html/app.js'den okunur).
+"""Dalga kanallarını test eder (BASE, varsa CAND; index.html/app.js/js/*.js'den okunur).
 
 Her URL'den ilk baytlar okunur; HTTP kodu, içerik türü ve m3u8 başlığı kontrol
 edilir. Sonuç: OK / ÖLÜ (DNS, bağlantı reddi, 404/410) / ŞÜPHELİ (403, zaman
@@ -49,7 +49,9 @@ def probe(url):
 
 
 def main():
-    html = "".join(open(os.path.join(os.path.dirname(__file__), "..", f), encoding="utf-8").read() for f in ("index.html", "app.js"))
+    root = os.path.join(os.path.dirname(__file__), "..")
+    files = ["index.html", "app.js"] + sorted(os.path.join("js", f) for f in os.listdir(os.path.join(root, "js")) if f.endswith(".js")) if os.path.isdir(os.path.join(root, "js")) else ["index.html", "app.js"]
+    html = "".join(open(os.path.join(root, f), encoding="utf-8").read() for f in files)
     rows = ["| Liste | Kanal | Sonuç | Detay | URL |", "|---|---|---|---|---|"]
     for var, name, urls in stations(html):
         for u in urls:
