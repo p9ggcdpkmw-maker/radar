@@ -1,12 +1,13 @@
 /* RADAR — app.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './js/state.js?v=87';
-import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,copyTxt,esc,hhmm,jget,jpost,redrawSparks,toast} from './js/util.js?v=87';
-import {BD_USER,CATS,FV,LANGS,MT,ORDER,S,SC,STATIONS} from './js/state.js?v=87';
-import {DL_LIST,applyTheme,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,mq,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,setTheme,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=87';
-import {binLoad,cgLoad,cgMktLoad,fngLoad,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkAll,wkLoad,wsSet} from './js/market.js?v=87';
-import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=87';
-import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=87';
-import {converterCalc,eqLoad,openEq,prayLoad,renderDay,widgets} from './js/tools.js?v=87';
+import {G,H} from './js/state.js?v=88';
+import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,copyTxt,esc,hhmm,jget,jpost,redrawSparks,toast} from './js/util.js?v=88';
+import {BD_USER,CATS,FV,LANGS,MT,S,SC,STATIONS} from './js/state.js?v=88';
+import {DL_LIST,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=88';
+import {binLoad,cgLoad,cgMktLoad,fngLoad,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkLoad,wsSet} from './js/market.js?v=88';
+import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=88';
+import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=88';
+import {converterCalc,eqLoad,openEq,prayLoad,renderDay,widgets} from './js/tools.js?v=88';
+import {applyTheme,doTranslate,exportCSV,exportSaved,mq,renderAbout,renderPrefs,renderSources,setTheme,togglePref} from './js/settings.js?v=88';
 /* ================= NAV / URL ================= */
 function setView(v){S.view=v;LS.s('radar_view',v);
 $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
@@ -53,51 +54,6 @@ toast('Yenileniyor…');loadData();
 if(S.view==='market')Promise.all([binLoad(),wkLoad(),cgLoad(),fngLoad()]).then(renderMarket)}
 function toggleMute(){S.muted=!S.muted;LS.s('radar_muted',S.muted);$('#audio').muted=S.muted;
 plSync();toast(S.muted?'Tüm sesler kapatıldı':'Ses açık')}
-/* ================= MENÜ ================= */
-var PREFS_OPEN=LS.g('radar_prefs_open',false);
-function renderPrefs(){var box=$('#prefs');box.innerHTML=ORDER.filter(function(k){return k!=='all'}).map(function(k){var on=!S.prefs||S.prefs.indexOf(k)>=0;
-return '<div class="pref'+(on?' on':'')+'" role="button" tabindex="0" data-k="'+k+'"><i style="background:'+CATS[k].c+'"></i>'+CATS[k].l+'<span class="bx">✓</span></div>'}).join('');
-box.hidden=!PREFS_OPEN;var st=$('#prefsState');if(st)st.textContent=PREFS_OPEN?'açık':'kapalı'}
-function togglePref(k){var base=ORDER.filter(function(x){return x!=='all'});var c=S.prefs?S.prefs.slice():base.slice();
-c.indexOf(k)>=0?c=c.filter(function(x){return x!==k}):c.push(k);
-if(!c.length){toast('En az bir kategori seçili olmalı','warn');return}
-S.prefs=c.length===base.length?null:c;
-S.prefs?LS.s('radar_prefs',S.prefs):LS.d('radar_prefs');
-renderPrefs();renderFeed()}
-// Kaynaklarımız: seçim kriteri + kaynak başına 7 günlük tıklama tuzağı oranı (bot ölçer).
-function renderSources(){var box=$('#srcList');if(!box)return;
-if(!G.SRCS.length){box.innerHTML='<p class="hint" style="margin:0">Kaynak istatistiği botun bir sonraki turunda oluşur.</p>';return}
-box.innerHTML='<p class="hint" style="margin:0 0 8px">RADAR yalnız tıklama tuzağı yapmayan kaynakları kullanır. Her başlık "kimdir, kaç yaşında", "işte…", "şok", BÜYÜK HARF ünlem gibi kalıplara göre taranır; tuzak başlıklar akışa hiç girmez. Etiket sahiplik türüdür (Kamu · Özel · Uluslararası), yorum değildir.</p>'+
-'<div class="srct">'+G.SRCS.map(function(r){var pc=Math.round((r.rate||0)*100);return '<div class="srcr'+(r.flag?' bad':'')+'"><b>'+esc(r.source)+'</b><span class="own o-'+esc(r.owner)+'">'+esc(r.owner)+'</span><span>'+r.n+' haber</span><span class="'+(pc?'w':'g')+'">'+(pc?'%'+pc+' tuzak'+(r.flag?' ⚠️':''):'✓ temiz')+'</span><button class="mini hsb" data-hsrc="'+esc(r.source)+'" title="Bu kaynağı akışta gizle/göster">'+(S.hideSrc.indexOf(r.source)>=0?'👁':'🚫')+'</button></div>'}).join('')+'</div><p class="hint" style="margin:8px 0 0">Son 7 gün · oran = kaynağın akıştan çıkarılan başlıkları. ⚠️ = %15 üstü, kaynak gözden geçirilir.</p>'}
-function renderAbout(){$('#about').innerHTML='<p><b>RADAR</b> · sunucusuz haber &amp; piyasa terminali.</p>'+
-'<p style="margin-top:8px">Model: <code>'+esc(G.META&&G.META.model||'—')+'</code><br>Haber: <code>'+G.NEWS.length+'</code> · Kripto çifti: <code>'+MT.bin.length+'</code><br>Üretim: <code>'+(G.META&&G.META.generated_at?new Date(G.META.generated_at).toLocaleString('tr-TR'):'—')+'</code></p>'+
-'<p style="margin-top:8px">Özetler AI ürünüdür, hata içerebilir; kaynak bağlantısı her zaman verilir. Kripto verisi Binance\'ten canlıdır. Hisseler ücretsiz kaynaklardan ~15 dk gecikmelidir. Altın fiyatları <b>truncgil</b>\'den gelir (alış/satış); has/gram altın uluslararası spot bazlıdır, Kapalıçarşı primi dahil değildir. Kuyumcu tahmini işçilik primiyle hesaplanır, gerçek kuyumcu fiyatı değildir. Piyasa saatleri resmî tatilleri içermez.</p>'}
-function exportSaved(){var items=G.NEWS.filter(function(n){return S.savedSet.has(n.link)});
-var missing=Array.from(S.savedSet).filter(function(l){return !G.NEWS.some(function(n){return n.link===l})});
-if(!items.length&&!missing.length){toast('Kaydedilmiş haber yok','warn');return}
-var blob=new Blob([JSON.stringify({exported_at:new Date().toISOString(),count:items.length,items:items,not_in_feed:missing},null,2)],{type:'application/json'});
-var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='radar-kayit-'+new Date().toISOString().slice(0,10)+'.json';
-document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);toast('JSON indirildi')}
-function exportCSV(){var wk=wkAll();
-if(!MT.bin.length&&!wk.length){toast('Piyasa verisi yok — önce Piyasa sekmesini aç','warn');return}
-var rows=[['Tur','Sembol','Ad','Fiyat','Degisim_Yuzde','Hacim','Piyasa_Degeri','Kaynak']];
-MT.bin.slice().sort(function(a,b){return b.vol-a.vol}).slice(0,100).forEach(function(x){rows.push(['kripto',x.sym,x.base+'/'+x.quote,x.v,x.p==null?'':x.p.toFixed(2),x.vol,'','Binance'])});
-wk.forEach(function(q){if(['st','bist','us','idx','fx','metal'].indexOf(q.grp)>=0)rows.push([q.grp,q.k,q.n||q.k,q.v,q.p==null?'':Number(q.p).toFixed(2),q.vol||'',q.mcap||'',q.src||'worker'])});
-var csv='\uFEFF'+rows.map(function(r){return r.map(function(c){c=String(c==null?'':c);return /[";\n\r]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')}).join('\r\n');
-var blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
-var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='radar-piyasa-'+new Date().toISOString().slice(0,10)+'.csv';
-document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);
-toast('CSV indirildi (Excel uyumlu)')}
-function doTranslate(){var txt=$('#trIn').value.trim(),out=$('#trOut');
-if(!txt){out.textContent='Bir metin gir.';return}
-if(txt.length>500){out.textContent='En fazla 500 karakter çevrilebilir.';return}
-var f=$('#trFrom').value,t=$('#trTo').value;out.textContent='Çevriliyor…';
-jget('https://api.mymemory.translated.net/get?q='+encodeURIComponent(txt)+'&langpair='+(f==='auto'?'Autodetect':f)+'|'+t,10000).then(function(d){
-var r=d&&d.responseData&&d.responseData.translatedText;
-if(r&&r.indexOf('MYMEMORY WARNING')<0){out.textContent=r;return}throw 0
-}).catch(function(){return jget('https://lingva.ml/api/v1/'+(f==='auto'?'auto':f)+'/'+t+'/'+encodeURIComponent(txt),10000).then(function(d){
-if(d&&d.translation){out.textContent=d.translation;return}throw 0})
-}).catch(function(){out.textContent='Çeviri yapılamadı. Metni kısaltıp tekrar dene.'})}
 /* ================= OLAY BAĞLAMA (en sonda, DOM hazır) ================= */
 function bindEvents(){
 $$('#sideNav .nav-i,#tabbar .tb').forEach(function(b){b.addEventListener('click',function(){setView(b.dataset.view)})});
@@ -120,7 +76,7 @@ bindSw('swCalm',function(){return S.calm},function(v){S.calm=v;LS.set('radar_cal
 bindSw('swAlert',function(){return S.alert},function(v){S.alert=v;LS.s('radar_alert_on',v);MT.alr={};
 if(v&&'Notification'in window&&Notification.permission==='default')Notification.requestPermission().catch(function(){})});
 $('#toTop').addEventListener('click',function(){scrollTo({top:0,behavior:S.nomotion?'auto':'smooth'})});
-$('#prefsToggle').addEventListener('click',function(){PREFS_OPEN=!PREFS_OPEN;LS.s('radar_prefs_open',PREFS_OPEN);renderPrefs()});
+$('#prefsToggle').addEventListener('click',function(){G.PREFS_OPEN=!G.PREFS_OPEN;LS.s('radar_prefs_open',G.PREFS_OPEN);renderPrefs()});
 $('#thRange').addEventListener('input',function(e){S.th=Number(e.target.value);$('#thVal').textContent='%'+S.th;LS.s('radar_alert_th',S.th);MT.alr={}});
 $$('#briefTabs button').forEach(function(b){b.addEventListener('click',function(){S.brief=b.dataset.b;stopSpeak();renderBrief()})});
 $('#briefText').addEventListener('click',function(e){if(e.target.closest('[data-briefmore]')){S.briefOpen=!S.briefOpen;renderBrief()}});
@@ -446,4 +402,4 @@ presBeat();setInterval(presBeat,600000);}
 bindEvents();
 init();
 // Alt katmanların çağırdığı fonksiyonlar (H kancası)
-Object.assign(H,{setView,syncUrl,renderSources,renderAbout});
+Object.assign(H,{setView,syncUrl});

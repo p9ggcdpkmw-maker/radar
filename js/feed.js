@@ -1,7 +1,7 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=87';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,redrawSparks,safeUrl,toast} from './util.js?v=87';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=87';
+import {G,H} from './state.js?v=88';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=88';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=88';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -11,25 +11,6 @@ export function ask(t,x,fn){$('#cfTitle').textContent=t;$('#cfText').textContent
 function biasBadge(it){var r=it&&it.bias_score;if(r==null||r==='')return'';var v=Number(r);if(!isFinite(v))return'';
 var b=v>=7?['bhi','⚠️ Sansasyonel']:v>=4?['bmd','⚡ Hafif abartılı']:['blo','✅ Tarafsız dil'];
 return '<span class="badge '+b[0]+'" title="AI dil analizi '+v+'/10 · kesin değildir">'+b[1]+'</span>'}
-export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
-export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
-var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
-document.documentElement.setAttribute('data-theme',mode);
-var mt=$('meta[name=theme-color]');if(mt)mt.content=mode==='dark'?'#0B1020':mode==='sepia'?'#F3EAD3':'#FAF7F2';
-document.body.classList.toggle('noimg',S.noimg);document.body.classList.toggle('compact',S.dens==='comp');
-document.body.classList.toggle('nomotion',S.nomotion);
-document.documentElement.style.setProperty('--fs',String(S.fs/100));
-var g=mode==='dark'?'☀️':mode==='sepia'?'🌙':'📜';$('#btnTheme').textContent=g;$('#btnThemeM').textContent=g;
-$('#audio').muted=S.muted;syncCtl();redrawSparks()}
-function syncCtl(){
-$$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.theme===S.theme)});
-$$('#densSeg button,#densSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.d===S.dens)});
-['fontRange','fontRange2'].forEach(function(id){var e=$('#'+id);if(e)e.value=S.fs});
-$('#fsVal').textContent=S.fs+'%';$('#fsVal2').textContent=S.fs+'%';
-var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert};
-Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on',!!m[id])});
-$('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
-export function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
 var DL_DONE=false;
 // Derin link parametreleri yüklemede yakalanır: syncUrl() veri gelmeden URL'den news/match/sym'i siliyordu.
 var DL_Q=new URLSearchParams(location.search);
@@ -178,7 +159,7 @@ else if(k==='calm'){S.calm=false;LS.set('radar_calm',false)}
 else if(k==='all'){S.q='';S.tone='all';S.cat='all';S.saved=false;S.h12=false;S.biasOff=false;
 LS.set('radar_age_12h',false);LS.set('radar_bias_filter',false);$('#paIn').value='';
 $$('#toneSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.tone==='all')});renderCats()}
-syncCtl();S.limit=24;renderFeed()}
+H.syncCtl();S.limit=24;renderFeed()}
 export function toggleSave(l){trackUsage('Kaydet');S.savedSet.has(l)?S.savedSet.delete(l):S.savedSet.add(l);LS.s('radar_saved',Array.from(S.savedSet));renderSaved();renderUsage()}
 export function toggleLater(l){trackUsage('Sonra oku');S.later.has(l)?S.later.delete(l):S.later.add(l);LS.s('radar_later',Array.from(S.later));renderLater();renderUsage()}
 export function trackUsage(action){var u=LS.g('radar_usage',{});u[action]=(u[action]||0)+1;LS.s('radar_usage',u)}
