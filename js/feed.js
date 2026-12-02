@@ -1,7 +1,7 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=83';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,redrawSparks,safeUrl,toast} from './util.js?v=83';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=83';
+import {G,H} from './state.js?v=84';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,redrawSparks,safeUrl,toast} from './util.js?v=84';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=84';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -30,11 +30,6 @@ var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomo
 Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on',!!m[id])});
 $('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
 export function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
-function rebuildHist(){G.HIST={};if(!G.ARCH)return;
-G.ARCH.forEach(function(a){var d=a.data,push=function(k,v){if(v==null||!isFinite(v))return;(G.HIST[k]=G.HIST[k]||[]).push({t:a.date,v:Number(v)})};
-if(d.market){push('USD/TRY',d.market.usdtry);push('EUR/TRY',d.market.eurtry);push('Gram Altın',d.market.gold_gram_try)}
-(d.crypto||[]).forEach(function(c){push(c.label,c.price)});(d.stocks||[]).forEach(function(s){push(s.label,s.price)})})}
-export function hist(k){return (G.HIST[k]||[]).map(function(p){return p.v})}
 var DL_DONE=false;
 // Derin link parametreleri yüklemede yakalanır: syncUrl() veri gelmeden URL'den news/match/sym'i siliyordu.
 var DL_Q=new URLSearchParams(location.search);
@@ -71,7 +66,7 @@ export function loadData(path){var p=path||S.arch||'news.json';
 return jget(p+'?t='+Date.now(),12000).then(function(d){
 G.NEWS=Array.isArray(d.items)?d.items:[];G.HORO=d.horoscope||null;G.HORP=d.horoscope_periods||{};G.SRCS=Array.isArray(d.sources)?d.sources:[];H.renderSources();G.META=d.meta||null;G.BRIEF=d.briefings||{};
 G.MK=d.market||null;G.CR=Array.isArray(d.crypto)?d.crypto:[];G.ST=Array.isArray(d.stocks)?d.stocks:[];
-rebuildHist();G.booting=false;S.limit=24;
+H.rebuildHist();G.booting=false;S.limit=24;
 renderCats();renderFeed();renderBrief();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
 $('#sideMeta').textContent=(G.META&&G.META.model?String(G.META.model).split('/').pop():'—')+' · '+G.NEWS.length+' haber';
 deepLink();
@@ -83,7 +78,7 @@ G.archLoading=jget('archive/index.json?t='+Date.now(),9000).then(function(ix){
 var ds=(ix.dates||[]).slice().sort(function(a,b){return String(b.date).localeCompare(String(a.date))}).slice(0,n||12);
 return Promise.allSettled(ds.map(function(d){return jget(d.path+'?t='+Date.now(),12000)})).then(function(res){
 G.ARCH=[];res.forEach(function(r,i){if(r.status==='fulfilled'&&r.value)G.ARCH.push({date:ds[i].date,data:r.value})});
-G.ARCH.sort(function(a,b){return String(a.date).localeCompare(String(b.date))});rebuildHist();return G.ARCH})
+G.ARCH.sort(function(a,b){return String(a.date).localeCompare(String(b.date))});H.rebuildHist();return G.ARCH})
 }).catch(function(){G.ARCH=[];return G.ARCH}).then(function(r){G.archLoading=null;return r});
 return G.archLoading}
 /* ================= AKIŞ ================= */

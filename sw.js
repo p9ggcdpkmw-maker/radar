@@ -1,12 +1,13 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v83';
+const V = 'radar-v84';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './logo.png',
-  './js/feed.js?v=83',
-  './js/state.js?v=83',
-  './js/util.js?v=83'
+  './js/feed.js?v=84',
+  './js/market.js?v=84',
+  './js/state.js?v=84',
+  './js/util.js?v=84'
 ];
 const INDEX = './index.html';
 
