@@ -1,5 +1,14 @@
 const CAT={football:[["tur.1","🇹🇷","Süper Lig"],["tur.2","🇹🇷","1. Lig"],["tur.cup","🇹🇷","Türkiye Kupası"],["eng.1","🏴","Premier Lig"],["eng.2","🏴","Championship"],["esp.1","🇪🇸","La Liga"],["ita.1","🇮🇹","Serie A"],["ger.1","🇩🇪","Bundesliga"],["fra.1","🇫🇷","Ligue 1"],["ned.1","🇳🇱","Eredivisie"],["por.1","🇵🇹","Primeira Liga"],["sco.1","🏴","İskoçya Premiership"],["bel.1","🇧🇪","Pro League"],["gre.1","🇬🇷","Yunanistan Süper Lig"],["uefa.champions","🏆","Şampiyonlar Ligi"],["uefa.europa","🏆","Avrupa Ligi"],["uefa.europa.conf","🏆","Konferans Ligi"],["usa.1","🇺🇸","MLS"],["bra.1","🇧🇷","Brasileirão"],["arg.1","🇦🇷","Liga Profesional"],["mex.1","🇲🇽","Liga MX"],["jpn.1","🇯🇵","J1 League"],["kor.1","🇰🇷","K League 1"],["ksa.1","🇸🇦","Suudi Pro Lig"]],basketball:[["nba","🇺🇸","NBA"],["wnba","🇺🇸","WNBA"],["mens-college-basketball","🇺🇸","NCAA"],["euroleague","🇪🇺","EuroLeague"],["tur.1","🇹🇷","BSL"]]};
 const CACHE=new Map();
+// Bir sporun bir günlük verisi (45 sn / geçmiş gün 10 dk önbellek). /scores ve /live aynı önbelleği kullanır.
+async function dayBody(sport,date){const key=sport+"|"+date;const now=Date.now();const ttl=date===todayKey()?45000:600000;const hit=CACHE.get(key);
+if(hit&&now-hit.ts<ttl)return hit.body;
+let leagues=[];
+if(sport==="volleyball"){leagues=(await volleyDay(date))||[]}
+else{const res=await Promise.allSettled(CAT[sport].map(l=>league(sport,l[0],l[1],l[2],date)));res.forEach(r=>{if(r.status==="fulfilled"&&r.value)leagues.push(r.value)})}
+const body={as_of:now,sport,date,leagues};CACHE.set(key,{ts:now,body});
+if(CACHE.size>60){for(const[k,v]of CACHE){if(now-v.ts>600000)CACHE.delete(k)}}
+return body}
 // ESPN Türk takım adlarını ASCII veriyor (Besiktas). Kelime kelime düzelt; listede olmayan aynen kalır.
 // Bildirim/favori eşleşmesi bu adlarla yapıldığı için düzeltme burada, tek kaynakta.
 const TRW={Besiktas:"Beşiktaş",Fenerbahce:"Fenerbahçe",Basaksehir:"Başakşehir",Goztepe:"Göztepe",Kasimpasa:"Kasımpaşa",Caykur:"Çaykur",
@@ -153,14 +162,12 @@ const c=await aiClean(text,env);if(!c)return json({error:"AI yanıt vermedi"},50
 CLEAN.set(k,{ts:Date.now(),text:c});if(CLEAN.size>60){for(const[k2,v]of CLEAN){if(Date.now()-v.ts>7*864e5)CLEAN.delete(k2)}}
 return json({clean:c})}
 if(url.pathname==="/team"){const sp=url.searchParams.get("sport")==="basketball"?"basketball":"football";return json(await teamSchedule(sp,(url.searchParams.get("q")||"").slice(0,40)))}
-if(url.pathname!=="/scores")return json({error:"use /scores, /match, /team veya /clean"},404);
+// Canlı şerit: üç sporun BUGÜN (TR günü) canlı maçları tek istekte; Saha'da hangi spor/tarih seçili olursa olsun.
+if(url.pathname==="/live"){const tr=new Date(Date.now()+3*36e5),d8=tr.getUTCFullYear()+String(tr.getUTCMonth()+1).padStart(2,"0")+String(tr.getUTCDate()).padStart(2,"0");
+const SP=["football","basketball","volleyball"];const res=await Promise.allSettled(SP.map(s=>dayBody(s,d8)));const live=[];let total=0;
+res.forEach((r,i)=>{if(r.status!=="fulfilled")return;(r.value.leagues||[]).forEach(l=>(l.matches||[]).forEach(m=>{total++;if(m.state==="in")live.push({sport:SP[i],lid:l.id,lname:l.name,flag:l.flag,m})}))});
+return json({as_of:Date.now(),date:d8,total,live})}
+if(url.pathname!=="/scores")return json({error:"use /scores, /live, /match, /team veya /clean"},404);
 let sport=url.searchParams.get("sport")||"football";if(sport!=="basketball"&&sport!=="volleyball")sport="football";
 const date=(url.searchParams.get("date")||todayKey()).replace(/-/g,"");
-const key=sport+"|"+date;const now=Date.now();const ttl=date===todayKey()?45000:600000;const hit=CACHE.get(key);
-if(hit&&now-hit.ts<ttl)return json(hit.body);
-let leagues=[];
-if(sport==="volleyball"){leagues=(await volleyDay(date))||[]}
-else{const res=await Promise.allSettled(CAT[sport].map(l=>league(sport,l[0],l[1],l[2],date)));res.forEach(r=>{if(r.status==="fulfilled"&&r.value)leagues.push(r.value)})}
-const body={as_of:now,sport,date,leagues};CACHE.set(key,{ts:now,body});
-if(CACHE.size>60){for(const[k,v]of CACHE){if(now-v.ts>600000)CACHE.delete(k)}}
-return json(body)}};
+return json(await dayBody(sport,date))}};

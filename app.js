@@ -3,7 +3,7 @@
 /* ================= AYARLAR: servis adresleri (Worker URL'leri yalnız burada değişir) ================= */
 var MKT_URL='https://radar-market.69sygknn4y.workers.dev/market';
 var PROXY='https://radar-hls-proxy.69sygknn4y.workers.dev/?url=';
-var SCORES_URL='https://radar-scores.69sygknn4y.workers.dev/scores';
+var SCORES_URL='https://radar-scores.69sygknn4y.workers.dev/scores',LIVE_URL=SCORES_URL.replace('/scores','/live');
 var CLEAN_URL='https://radar-scores.69sygknn4y.workers.dev/clean';
 var NOTIFY_URL='https://radar-notify.69sygknn4y.workers.dev';
 var TG_BOT_USER='Radarhaber_bot';
@@ -921,23 +921,26 @@ var rows=ms.map(function(m){var dt=new Date(m.start),res=m.state==='post'?(m.hs+
 return '<div class="tmr'+(m.state==='post'?' done':'')+'" data-scjump="'+scKey(dt)+'" role="button" tabindex="0" title="O günün maçlarına git"><span>'+esc(dt.toLocaleDateString('tr-TR',{day:'2-digit',month:'short'}))+'</span><b>'+esc(m.home)+'</b><em>'+esc(res)+'</em><b>'+esc(m.away)+'</b></div>'}).join('')||'<p class="hint" style="margin:0">Fikstür yok.</p>';
 var oth=q&&d.others&&d.others.length?'<div class="tmo">Bunu mu aradın: '+d.others.map(function(o){return '<button class="chip" data-scq="'+esc(o)+'">'+esc(o)+'</button>'}).join('')+'</div>':'';
 return '<div class="tmc"><div class="tmh">📅 <b>'+esc(d.team.name)+'</b><span>'+esc(d.team.flag+' '+d.team.lname)+' · tüm tarihler</span></div>'+rows+oth+'</div>'}).join('')}
+var LV={d:null,ts:0,err:false,loading:false},SPE={football:'⚽',basketball:'🏀',volleyball:'🏐'};
+function liveLoad(force){if(LV.loading||(!force&&Date.now()-LV.ts<30000))return;LV.loading=true;
+jget(LIVE_URL+'?t='+Date.now(),12000).then(function(d){LV.d=d;LV.err=false}).catch(function(){LV.err=true}).then(function(){LV.loading=false;LV.ts=Date.now();renderLiveRow()})}
+function liveSrc(){if(LV.d&&!LV.err&&Array.isArray(LV.d.live))return{tot:LV.d.total||0,live:LV.d.live.map(function(x){return{sport:x.sport,m:x.m}})};
+if(SC.data&&!SC.err&&SC.date===scKey(new Date())){var live=[],tot=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]).forEach(function(m){tot++;if(m.state==='in')live.push({sport:SC.sport,m:m})})});return{tot:tot,live:live}}
+return null}
 function renderLiveRow(){var box=$('#liveRow');if(!box)return;requestAnimationFrame(function(){rowArrows('liveRow')});
-if(!SC.data||SC.err){box.hidden=true;box.innerHTML='';return}
-var live=[],tot=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]).forEach(function(m){tot++;if(m.state==='in')live.push(m)})});
-if(!live.length){if(!tot){box.hidden=true;box.innerHTML='';return}
+var src=liveSrc();if(!src){box.hidden=true;box.innerHTML='';return}
+var live=src.live,tot=src.tot;
+if(!live.length){box.classList.remove('mq');if(!tot){box.hidden=true;box.innerHTML='';return}
 box.hidden=false;box.innerHTML='<div class="trend" data-gotoscores role="button" tabindex="0">🏟️ Bugün '+tot+' maç · sonuçlar ›</div>';return}
-var items=live.map(function(m){return '<div class="trend live" data-live="'+esc(m.id)+'" role="button" tabindex="0">'+esc(m.home)+' <b>'+m.hs+'–'+m.as+'</b> '+esc(m.away)+' <b>'+esc(scClock(m))+'</b></div>'}).join('');
-// Şerit her zaman kayar (kullanıcı isteği; telefonun ya da RADAR'ın 'hareketi azalt' ayarı durdurmaz).
+var items=live.map(function(x){var m=x.m;return '<div class="trend live" data-live="'+esc(m.id)+'" data-lsport="'+esc(x.sport)+'" role="button" tabindex="0">'+(SPE[x.sport]||'')+' '+esc(m.home)+' <b>'+m.hs+'–'+m.as+'</b> '+esc(m.away)+' <b>'+esc(scClock(m))+'</b></div>'}).join('');
 var tag='<span class="lvtag">🔴 CANLI</span>';
 box.hidden=false;box.classList.add('mq');
 box.innerHTML=tag+'<div class="mqv"><div class="mqt">'+items+'</div></div>';
 mqStart(box,items,0)}
-// Genişlik sayfa çizilmeden ölçülürse 0 çıkıyordu (iPhone'da şerit hiç kaymıyordu): görünür olana kadar tekrar dene.
 function mqStart(box,items,tries){requestAnimationFrame(function(){var v=box.querySelector('.mqv'),t=box.querySelector('.mqt');if(!v||!t)return;
 if(!v.clientWidth){if(tries<20)setTimeout(function(){mqStart(box,items,tries+1)},300);return}
-if(t.scrollWidth<=v.clientWidth+4){t.classList.remove('run');return}   // sığıyorsa kaydırmaya gerek yok
-t.innerHTML=items+items;var w=t.scrollWidth/2,dur=Math.max(12,w/45);   // ~45 px/sn
-// Skorlar 45 sn'de bir yenileniyor: kaldığı yerden devam etsin diye negatif gecikme.
+t.innerHTML=items;var u=t.scrollWidth+8,k=Math.max(1,Math.ceil(v.clientWidth/u)),one=new Array(k+1).join(items);
+t.innerHTML=one+one;var w=t.scrollWidth/2,dur=Math.max(12,w/45);
 window._mq0=window._mq0||Date.now();t.style.setProperty('--mqd',dur+'s');t.style.animationDuration=dur+'s';t.style.animationDelay=(-((Date.now()-window._mq0)/1000%dur))+'s';t.classList.add('run')})}
 function scOpen(id){var found=null;((SC.data&&SC.data.leagues)||[]).forEach(function(l){(l.matches||[]).forEach(function(m){if(m.id===id)found={l:l,m:m}})});if(!found)return;SC.detail=found;
 $('#mtKick').textContent=found.l.flag+' '+found.l.name;
@@ -1066,7 +1069,7 @@ var fav=(m[2]==='-')===(who==='h')?H:A;return fav}
 function scClock(m){var c=String(m.clock||''),dt=String(m.detail||'');
 if(/^(HT|Halftime|Half Time)$/i.test(dt))return 'İY';
 return (dt.indexOf('+')>=0&&c.indexOf('+')<0)?dt:(c||dt||'CANLI')}
-function scInit(){SC.date=scKey(new Date());var di=$('#scDate');if(di)di.value=scToInput(SC.date);scLoad(true)}
+function scInit(){SC.date=scKey(new Date());var di=$('#scDate');if(di)di.value=scToInput(SC.date);scLoad(true);liveLoad(true)}
 function scEnter(){renderScores();scLoad(false)}
 /* ================= YAŞAM WIDGET'LARI ================= */
 function wgb(id){return $('#'+id+' .wgb')}
@@ -1658,7 +1661,10 @@ if(el=t.closest('[data-rn]')){var nm=el.dataset.rn;for(var ri=0;ri<STATIONS.leng
 if(el=t.closest('[data-scf]')){scToggleFav(el.dataset.scf);return}
 if(el=t.closest('[data-lc]')){var lk2=el.dataset.lc;SC.collapsed[lk2]=!SC.collapsed[lk2];renderScores();return}
 if(el=t.closest('[data-scretry]')){scLoad(true);return}
-if(el=t.closest('[data-live]')){var mid=el.dataset.live;setView('scores');SC.status='in';renderScores();scOpen(mid);return}
+if(el=t.closest('[data-live]')){var mid=el.dataset.live,lsp=el.dataset.lsport||SC.sport,lday=scKey(new Date());setView('scores');SC.status='in';
+if(lsp===SC.sport&&SC.date===lday){renderScores();scOpen(mid);return}
+SC.sport=lsp;LS.s('radar_sc_sport',lsp);SC.date=lday;SC.league='all';SC.data=null;SC.dataKey='';
+scLoad(true).then(function(){if(SC.dataKey!==lsp+'|'+lday)return scLoad(true)}).then(function(){scOpen(mid)});return}
 if(el=t.closest('[data-gotoscores]')){setView('scores');return}
 if(el=t.closest('[data-scm]')){scOpen(el.dataset.scm);return}
 if(el=t.closest('[data-fvdel]')){var fp=el.dataset.fvdel.split('|');FV.del(fp[0],fp[1]);return}
@@ -1740,7 +1746,7 @@ setInterval(function(){if(curSt>=0&&STATIONS[curSt]&&reallyPlaying()){var n=STAT
 MT.playedOk.add(n);if(MT.rtest[n]!=='ok'){MT.rtest[n]='ok';if(S.view==='radio'){renderRadio();renderHealth()}}}},2000);
 renderRecent();measure();setTimeout(measure,300);setTimeout(measure,1200);
 scInit();scheduleReminders();
-setInterval(function(){if(!document.hidden&&(S.view==='scores'||S.view==='feed'))scLoad(false)},45000);
+setInterval(function(){if(!document.hidden&&(S.view==='scores'||S.view==='feed')){scLoad(false);liveLoad(false)}},45000);
 if('serviceWorker'in navigator&&location.protocol!=='file:'){
 var swReg=null,swWait=null;
 var showBar=function(){var b=$('#swBar');if(b)b.hidden=false};
