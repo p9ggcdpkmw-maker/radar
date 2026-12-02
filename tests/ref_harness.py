@@ -25,6 +25,7 @@ class FrozenDT(_RealDT):
 class Resp:
     def __init__(self, body=b"", status=200, js=None):
         self.status_code, self.headers = status, {}
+        self.ok = status < 400
         self._js = js
         self.content = body if isinstance(body, bytes) else body.encode("utf-8")
         self.text = self.content.decode("utf-8")

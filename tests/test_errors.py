@@ -62,3 +62,63 @@ def test_feed_retry_and_host_in_message(monkeypatch):
     assert "kalici.example.org" in msg and "gecici.example.com" not in msg
     assert "GIZLI" not in msg and "tok=" not in msg
     assert calls["n"] == 4  # geçici: 2 deneme (2.si başarılı); kalıcı: 2 deneme
+
+
+class _R:
+    def __init__(self, status, js):
+        self.status_code, self.ok, self._js = status, status < 400, js
+
+    def json(self):
+        return self._js
+
+
+def _tg(monkeypatch, responses):
+    notify = importlib.import_module("radar.notify")
+    monkeypatch.setattr(notify, "TG_TOKEN", "GIZLI123")
+    monkeypatch.setattr(notify, "TG_CHAT", "42")
+    calls, sleeps = [], []
+    monkeypatch.setattr(notify.requests, "post", lambda url, **k: calls.append(url) or responses.pop(0))
+    monkeypatch.setattr(notify.time, "sleep", lambda s: sleeps.append(s))
+    bot.ERRORS.clear()
+    notify.tg_send("merhaba")
+    return calls, sleeps
+
+
+def test_tg_send_400_no_retry(monkeypatch, capsys):
+    calls, sleeps = _tg(monkeypatch, [_R(400, {"ok": False, "description": "Bad Request: chat not found"})])
+    assert len(calls) == 1 and sleeps == []
+    assert bot.ERRORS == {"notify.tg_send: HTTP 400": 1}
+    assert "GIZLI123" not in capsys.readouterr().err + bot.error_summary()
+
+
+def test_tg_send_429_waits_retry_after(monkeypatch):
+    calls, sleeps = _tg(monkeypatch, [_R(429, {"ok": False, "parameters": {"retry_after": 99}}), _R(200, {"ok": True})])
+    assert len(calls) == 2 and sleeps == [20.0]
+    assert bot.ERRORS == {}
+
+
+def test_tg_send_429_twice_noted(monkeypatch):
+    calls, sleeps = _tg(monkeypatch, [_R(429, {"parameters": {"retry_after": 5}}), _R(429, {"parameters": {"retry_after": 5}})])
+    assert len(calls) == 2 and sleeps == [5.0]
+    assert bot.ERRORS == {"notify.tg_send: HTTP 429": 1}
+
+
+def test_tg_send_ok_false_in_body(monkeypatch):
+    _tg(monkeypatch, [_R(200, {"ok": False})])
+    assert bot.ERRORS == {"notify.tg_send: HTTP 200": 1}
+
+
+def test_extractive_new_items_notify(tmp_path, monkeypatch):
+    """AI kotası dışında (extractive) özetlenen yeni haberler de bildirime girer."""
+    monkeypatch.setenv("MAX_AI_SUMMARIES", "0")
+    topics = []
+    orig = ref_harness.fake_post
+
+    def spy(url, *a, json=None, **k):
+        if "ntfy" in url:
+            topics.append(json["topic"])
+        return orig(url, *a, json=json, **k)
+    monkeypatch.setattr(ref_harness, "fake_post", spy)
+    out = ref_harness.run(tmp_path, monkeypatch)
+    assert any(i["ai"]["model"] == "extractive" for i in out["news"]["items"])
+    assert "radar-teknoloji-x8f2" in topics

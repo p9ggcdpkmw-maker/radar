@@ -3,6 +3,7 @@ import requests
 import sys
 import time
 from radar.config import BTDN_TOKEN, NTFY_TOKEN, TG_CHAT, TG_TOKEN
+from radar.utils import note_error
 
 
 def ntfy(topic, title, msg, tags="", priority=3):
@@ -37,10 +38,31 @@ def tg_send(text, retry=2, silent=False, markup=None):
     if not TG_TOKEN or not TG_CHAT: return
     for attempt in range(retry):
         try:
-            requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-                          json={"chat_id": TG_CHAT, "text": text[:4000],
-                                "disable_web_page_preview": True,
-                                "disable_notification": silent, **({"reply_markup": markup} if markup else {})}, timeout=10)
+            r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
+                              json={"chat_id": TG_CHAT, "text": text[:4000],
+                                    "disable_web_page_preview": True,
+                                    "disable_notification": silent, **({"reply_markup": markup} if markup else {})}, timeout=10)
+            # Sonuç denetlenir: 429'da retry_after (en çok 20 sn) beklenip tekrar denenir, 5xx tekrar denenir,
+            # diğer hatalar tekrar denenmez ama tur hata listesine yazılır. Mesajda token yok (yalnız HTTP kodu).
+            if r.status_code == 429 or r.status_code >= 500:
+                try:
+                    wait = float((r.json().get("parameters") or {}).get("retry_after", 3))
+                except Exception:
+                    wait = 3.0
+                wait = max(1.0, min(wait, 20.0))
+                print(f"  ! Telegram HTTP {r.status_code} ({attempt+1}/{retry})", file=sys.stderr)
+                if attempt < retry-1:
+                    time.sleep(wait)
+                    continue
+                note_error("notify.tg_send", f"HTTP {r.status_code}", log=False)
+                return
+            try:
+                ok = r.ok and r.json().get("ok", True) is not False
+            except ValueError:
+                ok = r.ok
+            if not ok:
+                print(f"  ! Telegram HTTP {r.status_code}: mesaj gönderilemedi", file=sys.stderr)
+                note_error("notify.tg_send", f"HTTP {r.status_code}", log=False)
             return
         except Exception as e:
             err_msg = str(e).replace(TG_TOKEN, "***TOKEN***") if TG_TOKEN else str(e)

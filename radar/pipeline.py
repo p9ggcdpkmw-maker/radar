@@ -99,6 +99,7 @@ def main():
     # Kota: turda kategori başına en fazla MAX_AI_PER_CAT yeni haber AI'a gider (kaynak eklemek kotayı büyütmesin);
     # kalanlar AI'sız (metnin ilk cümleleri) özetlenir, önbelleğe girer, bir daha kota harcamaz.
     MAX_AI_PER_CAT = int(os.environ.get("MAX_AI_PER_CAT", "6"))
+    new_items = list(need_summary)  # AI'ya gidenler + kota dışında extractive özetlenenler: bildirim ve analiz tazeliği bunları sayar
     if need_summary:
         need_summary.sort(key=lambda x: x.get("pubDate", ""), reverse=True)
         per_cat, ai_q, rest = {}, [], []
@@ -172,7 +173,7 @@ def main():
     all_items.sort(key=lambda x: (x.get("score", 0), -(x.get("bias_score") or 0), x.get("pubDate", "")), reverse=True)
 
     # --- Briefing: yeni haber yoksa ve tazeyse yeniden üretme (kota tasarrufu) ---
-    fresh_count = sum(1 for it in need_summary
+    fresh_count = sum(1 for it in new_items
                       if it.get("summary") and "tam metnine ulaşılamadı" not in it["summary"])
     briefings, briefings_at = old_briefings, old_briefings_at
     age_hours = None
@@ -224,7 +225,7 @@ def main():
              "chart_with_upwards_trend")
         tg_send(f"📈 Piyasa Alarmı — {len(alarm_lines)} hareket\n" + "\n".join(alarm_lines))
     new_by_cat = {}
-    for it in need_summary:
+    for it in new_items:
         if it.get("summary") and "tam metnine ulaşılamadı" not in it["summary"]:
             new_by_cat.setdefault(it["catId"], []).append(it)
     # Eskiden her turda yalnız sayılar gidiyordu ("30 yeni haber · Gündem: 6…"): okunacak bir şey yoktu.
