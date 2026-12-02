@@ -1,9 +1,10 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v80';
+const V = 'radar-v81';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
-  './apple-touch-icon.png', './favicon-32.png', './logo.png'
+  './apple-touch-icon.png', './favicon-32.png', './logo.png',
+  './js/util.js?v=81'
 ];
 const INDEX = './index.html';
 

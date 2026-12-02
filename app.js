@@ -1,33 +1,5 @@
-(function(){
-"use strict";
-/* ================= AYARLAR: servis adresleri (Worker URL'leri yalnız burada değişir) ================= */
-var MKT_URL='https://radar-market.69sygknn4y.workers.dev/market';
-var PROXY='https://radar-hls-proxy.69sygknn4y.workers.dev/?url=';
-var SCORES_URL='https://radar-scores.69sygknn4y.workers.dev/scores',LIVE_URL=SCORES_URL.replace('/scores','/live');
-var CLEAN_URL='https://radar-scores.69sygknn4y.workers.dev/clean';
-var NOTIFY_URL='https://radar-notify.69sygknn4y.workers.dev';
-var TG_BOT_USER='Radarhaber_bot';
-var LAT=41.1601,LON=27.8055,TZ='Europe/Istanbul';
-/* ================= YARDIMCILAR ($, esc, LS, biçimleyiciler) ================= */
-var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
-var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
-var clamp=function(v,a,b){return v<a?a:v>b?b:v};
-var LS={g:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
-s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
-raw:function(k){try{return localStorage.getItem(k)}catch(e){return null}},
-set:function(k,v){try{localStorage.setItem(k,String(v))}catch(e){}},
-d:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-var nf=function(v,d){var n=Number(v||0);return n.toLocaleString('tr-TR',{minimumFractionDigits:d==null?2:d,maximumFractionDigits:d==null?2:d})};
-var price=function(v){var n=Number(v||0);return nf(n,n>=1000?0:n>=100?2:n>=1?3:4)};
-var fmtC=function(v){var n=Number(v||0);if(!isFinite(n))return'—';if(n>=1000)return nf(n,0);if(n>=1)return nf(n,2);if(n>=0.01)return nf(n,4);return nf(n,6)};
-var vol=function(v){try{return Number(v||0).toLocaleString('tr-TR',{notation:'compact',maximumFractionDigits:1})}catch(e){return nf(v,0)}};
-var pct=function(v){var n=Number(v||0);return (n>0.001?'+':n<-0.001?'−':'')+Math.abs(n).toFixed(2).replace('.',',')+'%'};
-var cls=function(v){return Number(v||0)>0.001?'up':Number(v||0)<-0.001?'dn':'fl'};
-var arw=function(v){return Number(v||0)>0.001?'▲':Number(v||0)<-0.001?'▼':'●'};
-var safeUrl=function(u){return /^https?:\/\//i.test(String(u||'').trim())?String(u).trim():'#'};
-var ago=function(d){var t=new Date(d).getTime();if(isNaN(t))return'—';var m=(Date.now()-t)/6e4;if(m<0)return'az önce';if(m<60)return Math.round(m)+' dk';if(m<1440)return Math.round(m/60)+' sa';return Math.round(m/1440)+' gün'};
-var hhmm=function(d){var t=new Date(d);return isNaN(t.getTime())?'--:--':t.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'})};
-var normK=function(s){return String(s||'').toLowerCase().replace(/ç/g,'c').replace(/ğ/g,'g').replace(/ı/g,'i').replace(/ö/g,'o').replace(/ş/g,'s').replace(/ü/g,'u').replace(/[^a-z0-9]/g,'').toUpperCase()};
+/* RADAR — app.js (tools/split_app.mjs ile app.js'ten taşındı) */
+import {$,$$,CLEAN_URL,LAT,LIVE_URL,LON,LS,MKT_URL,NOTIFY_URL,PROXY,SCORES_URL,TG_BOT_USER,TZ,ago,arw,clamp,cls,copyTxt,errTR,esc,fmtC,hhmm,jget,jpost,nf,normK,pct,price,redrawSparks,safeUrl,spark,toast,vol} from './js/util.js?v=81';
 /* ================= KATEGORİLER ================= */
 var CATS={gundem:{l:'Gündem',i:'📰',c:'#64748B'},ekonomi:{l:'Ekonomi',i:'💹',c:'#F5A524'},teknoloji:{l:'Teknoloji',i:'💻',c:'#3B82F6'},bilim:{l:'Bilim',i:'🔬',c:'#16C784'},dunya:{l:'Dünya',i:'🌍',c:'#8B5CF6'},oyun:{l:'Oyun',i:'🎮',c:'#EC4899'},yasam:{l:'Yaşam',i:'🌿',c:'#14B8A6'},burc:{l:'Burçlar',i:'♈',c:'#A855F7'},sanat:{l:'Sanat',c:'#F97316'},doga:{l:'Doğa',c:'#84CC16'}};
 var ORDER=['all','gundem','ekonomi','teknoloji','bilim','dunya','yasam','oyun','burc'];
@@ -75,8 +47,6 @@ stq:'',stSort:'vol',stMkt:'all',stDir:'all',stfav:new Set(LS.g('radar_stfav',[])
 detail:null,detailKind:null,detailKey:null,alr:{},timer:0,rtest:{},playedOk:new Set(),toastOnce:{},radioAuto:false,testing:false};
 // "Script error." = başka alan adındaki script (hls.js CDN, Safari eklentisi); tarayıcı detayı gizler, gösterilecek bir şey yok.
 window.onerror=function(msg,src){if(/^Script error\.?$/i.test(String(msg))||(src&&src.indexOf(location.origin)!==0))return false;var n=Date.now();if(n-lastErrT>30000){lastErrT=n;try{toast('⚠️ Script hatası: '+esc(String(msg).slice(0,90)),'err')}catch(e){}}return false};
-function toast(m,k){var t=document.createElement('div');t.className='toast'+(k?' '+k:'');t.innerHTML=m;$('#toasts').appendChild(t);
-setTimeout(function(){t.style.transition='opacity .3s,transform .3s';t.style.opacity='0';t.style.transform='translateX(18px)';setTimeout(function(){t.remove()},320)},3000)}
 function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -105,24 +75,6 @@ var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomo
 Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on',!!m[id])});
 $('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
 function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
-function spark(cv,vals,color){if(!cv)return;var w=cv.clientWidth||84,h=cv.clientHeight||28,dpr=Math.min(2,window.devicePixelRatio||1);
-cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);var x=cv.getContext('2d');if(!x)return;
-x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,w,h);
-var v=(vals||[]).filter(function(n){return isFinite(n)});
-if(v.length<2){x.strokeStyle='rgba(130,145,175,.35)';x.lineWidth=1;x.beginPath();x.moveTo(2,h-4);x.lineTo(w-2,h-4);x.stroke();return}
-var mn=Math.min.apply(null,v),mx=Math.max.apply(null,v),rg=(mx-mn)||1,p=3;
-var X=function(i){return 2+i*(w-4)/(v.length-1)},Y=function(n){return h-p-((n-mn)/rg)*(h-p*2)};
-var cs=getComputedStyle(document.documentElement),c=(color||(v[v.length-1]>=v[0]?cs.getPropertyValue('--up'):cs.getPropertyValue('--dn'))).trim();
-var g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,c+'55');g.addColorStop(1,c+'00');
-x.beginPath();x.moveTo(X(0),Y(v[0]));v.forEach(function(n,i){x.lineTo(X(i),Y(n))});x.lineTo(X(v.length-1),h);x.lineTo(X(0),h);x.closePath();x.fillStyle=g;x.fill();
-x.beginPath();x.moveTo(X(0),Y(v[0]));v.forEach(function(n,i){x.lineTo(X(i),Y(n))});x.strokeStyle=c;x.lineWidth=1.7;x.lineJoin='round';x.stroke();
-x.beginPath();x.arc(X(v.length-1),Y(v[v.length-1]),2.4,0,7);x.fillStyle=c;x.fill()}
-function redrawSparks(){$$('canvas[data-spark]').forEach(function(cv){try{spark(cv,JSON.parse(cv.dataset.spark),cv.dataset.color||null)}catch(e){}})}
-function jpost(u,body,opt){opt=opt||{};var c=new AbortController(),t=setTimeout(function(){c.abort()},opt.ms||10000);
-return fetch(u,{method:'POST',signal:c.signal,cache:'no-store',headers:opt.headers||{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json().catch(function(){return{}})}).catch(function(e){clearTimeout(t);throw e})}
-/* ================= AĞ YARDIMCILARI (jget/jpost) ================= */
-function jget(u,ms){var c=new AbortController(),t=setTimeout(function(){c.abort()},ms||9000);
-return fetch(u,{signal:c.signal,cache:'no-store'}).then(function(r){clearTimeout(t);if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).catch(function(e){clearTimeout(t);throw e})}
 function rebuildHist(){HIST={};if(!ARCH)return;
 ARCH.forEach(function(a){var d=a.data,push=function(k,v){if(v==null||!isFinite(v))return;(HIST[k]=HIST[k]||[]).push({t:a.date,v:Number(v)})};
 if(d.market){push('USD/TRY',d.market.usdtry);push('EUR/TRY',d.market.eurtry);push('Gram Altın',d.market.gold_gram_try)}
@@ -160,8 +112,6 @@ L.innerHTML=items.map(function(n,i){return '<button class="lrow" data-li="'+i+'"
 (items.length<asked?'<p class="hint">'+(asked-items.length)+' haber artık akışta ve arşivde yok.</p>':'');
 openM('#mList')}
 var DL_LIST=[];
-// Tarayıcı ağ hataları İngilizce gelir ('Failed to fetch'): kullanıcıya Türkçe göster.
-function errTR(e){var m=String((e&&e.message)||e||'');return /^HTTP \d+/.test(m)?'sunucu hatası ('+m+')':'bağlantı hatası'}
 function loadData(path){var p=path||S.arch||'news.json';
 return jget(p+'?t='+Date.now(),12000).then(function(d){
 NEWS=Array.isArray(d.items)?d.items:[];HORO=d.horoscope||null;HORP=d.horoscope_periods||{};SRCS=Array.isArray(d.sources)?d.sources:[];renderSources();META=d.meta||null;BRIEF=d.briefings||{};
@@ -823,7 +773,9 @@ html+=scRow(r.m)});
 if(curL!==null)html+='</div>';
 box.innerHTML=html}
 // Takım paneli: arama (≥3 harf) veya "Takımlarım" açıkken seçili tarihten bağımsız son sonuç + sıradaki maçlar (worker /team).
-var TEAM_URL=SCORES_URL.replace('/scores','/team');SC.tm={};SC.qT='';
+var TEAM_URL=SCORES_URL.replace('/scores','/team');
+SC.tm={};
+SC.qT='';
 function scTeamGet(n){var k=SC.sport+'|'+n.toLocaleLowerCase('tr');var h=SC.tm[k];if(h&&(h.p||Date.now()-h.ts<600000))return h;h=SC.tm[k]={ts:Date.now(),d:null,p:true};
 jget(TEAM_URL+'?sport='+SC.sport+'&q='+encodeURIComponent(n),15000).then(function(d){h.d=d}).catch(function(){h.d=null}).then(function(){h.p=false;h.ts=Date.now();renderScTeam()});return h}
 function renderScTeam(){var box=$('#scTeam');if(!box)return;var q=(SC.qT||'').trim(),names=[];
@@ -1103,7 +1055,6 @@ var list=tr.length?tr:vs.slice(0,8);
 vv.innerHTML='<option value="">Varsayılan ses</option>'+list.map(function(x){return '<option value="'+esc(x.voiceURI)+'">'+esc(String(x.name).slice(0,22))+'</option>'}).join('');
 vv.style.display=list.length?'':'none'}
 if(window.speechSynthesis&&speechSynthesis.onvoiceschanged!==undefined)speechSynthesis.onvoiceschanged=fillVoices;
-function copyTxt(t){if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Bağlantı kopyalandı')}).catch(function(){prompt('Bağlantı:',t)});else prompt('Bağlantı:',t)}
 /* ================= RADYO ================= */
 function buildStations(){STATIONS.length=0;
 BASE.forEach(function(s){if(!OFF.has(s.n))STATIONS.push(s)});
@@ -1635,7 +1586,8 @@ if(window.MutationObserver){var mo=new MutationObserver(measure);mo.observe($('#
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
 addEventListener('load',measure)}
 /* ================= BAŞLAT ================= */
-var PRES_ID=LS.g('radar_pres_id','');if(!PRES_ID){PRES_ID=Math.random().toString(36).slice(2,10);LS.s('radar_pres_id',PRES_ID)}
+var PRES_ID=LS.g('radar_pres_id','');
+if(!PRES_ID){PRES_ID=Math.random().toString(36).slice(2,10);LS.s('radar_pres_id',PRES_ID)}
 var PRES_LAST=0;
 function presRender(n){if(n==null)n=PRES_LAST;else PRES_LAST=n;$$('.pres').forEach(function(e){if(!(n>0)){e.hidden=true;return}
 e.hidden=false;var h='<span class="pav"></span><b>'+n+'</b><small>çevrimiçi</small>';if(e.innerHTML!==h)e.innerHTML=h;e.title=n>1?(n+' kişi şu an RADAR\'da'):'Şu an yalnız sen'})}
@@ -1698,7 +1650,9 @@ for(var c=0;c<n;c++){as[i]=c;sums[c]+=hs[i];if(Math.max.apply(null,sums)<bm)go(i
 box._items.forEach(function(it,i){cols[best?best[i]:0].appendChild(it)})})}
 function masonryLater(){clearTimeout(masoT);masoT=setTimeout(masonry,120)}
 if(window.ResizeObserver){var mro=new ResizeObserver(masonryLater);$$('#v-menu .wgs>*,#v-menu .mcols>*').forEach(function(e){mro.observe(e)})}
-window.addEventListener('resize',masonryLater);$('#v-menu').addEventListener('click',function(e){if(e.target.closest('summary,#prefsToggle'))masoLock=true},true);masonryLater();
+window.addEventListener('resize',masonryLater);
+$('#v-menu').addEventListener('click',function(e){if(e.target.closest('summary,#prefsToggle'))masoLock=true},true);
+masonryLater();
 /* ===== mobil: Araçlar kartlarının hepsi açılır-kapanır (PC'de yalnız <details> olanlar) ===== */
 (function(){var MQ=window.matchMedia('(max-width:900px)'),S2=LS.g('radar_mfold',{});
 var defs=[['#wgWeather','w','.wgh'],['.wgstack','p','#wgPray>.wgh'],['#wgAir','a','.wgh'],['#v-menu .cp:not(.fold):not(.sitemap)','t','.cph']];
@@ -1712,5 +1666,3 @@ var seen=0;defs.forEach(function(d){$$(d[0]).forEach(function(c){setup(c,d[1]+(s
 (function(){var F=LS.g('radar_fold',{});$$('details.fold').forEach(function(d){var k=d.dataset.fold;if(F[k])d.open=true;d.addEventListener('toggle',function(){masoLock=true;F[k]=d.open?1:0;LS.s('radar_fold',F)})})})();
 bindEvents();
 init();
-})();
-

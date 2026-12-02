@@ -14,15 +14,26 @@ done
 for f in workers/*.js; do
   node --check "$f" 2>/tmp/js.err && ok "$f" || { bad "$f"; cat /tmp/js.err; }
 done
-node -e "new Function(require('fs').readFileSync('app.js','utf8'))" 2>/tmp/app.err && ok "app.js" || { bad "app.js"; cat /tmp/app.err; }
+# Arayüz ES modülleri (app.js + js/*.js): söz dizimi kontrolü .mjs kopyasıyla
+mtmp=$(mktemp -d)
+for f in app.js js/*.js; do
+  [ -e "$f" ] || continue
+  cp "$f" "$mtmp/x.mjs"
+  node --check "$mtmp/x.mjs" 2>/tmp/app.err && ok "$f" || { bad "$f"; cat /tmp/app.err; }
+done
+rm -rf "$mtmp"
 
 # Sürüm tutarlılığı: index.html'deki style/app ?v=N ve sw.js radar-vN aynı olmalı.
 python3 - <<'PY' || fail=1
 import re, sys
 h = open("index.html", encoding="utf-8").read(); s = open("sw.js", encoding="utf-8").read()
+import glob
 v = set(re.findall(r'(?:style\.css|app\.js)\?v=(\d+)', h)); w = re.findall(r"radar-v(\d+)", s)
+v |= set(re.findall(r"\.js\?v=(\d+)", s))
+for f in ["app.js"] + glob.glob("js/*.js"):
+    v |= set(re.findall(r"""from\s+['"][^'"]+\.js\?v=(\d+)""", open(f, encoding="utf-8").read()))
 if len(v) != 1 or not w or w[0] not in v:
-    print(f"HATA sürüm uyuşmuyor: index {sorted(v)} · sw {w[:1]}"); sys.exit(1)
+    print(f"HATA sürüm uyuşmuyor (index/sw/modül importları): {sorted(v)} · sw {w[:1]}"); sys.exit(1)
 print(f"OK   sürüm v{w[0]}")
 # index.html <div> dengesi (kaçan </div> sayfayı boş bırakabiliyor)
 o, c = len(re.findall(r"<div\b", h)), len(re.findall(r"</div>", h))
