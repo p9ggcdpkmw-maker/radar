@@ -27,7 +27,7 @@ det.forEach(d=>{const tl=((d.type||{}).text||"").toLowerCase();
 const side=(d.team&&d.team.id===hid)?"h":(d.team&&d.team.id===aid)?"a":null;if(!side)return;
 const min=(d.clock||{}).displayValue||"";
 const pl=(d.athletesInvolved||[])[0]||{};const nm=pl.displayName||pl.shortName||"";const last=nm?nm.trim().split(" ").pop():"";
-if(d.scoringPlay||tl.indexOf("goal")>=0){ev[side+"g"].push((last||"")+(min?" "+min:""))}
+if(d.scoringPlay||tl.indexOf("goal")>=0){ev[side+"g"].push(((last||"")+(min?" "+min:"")).replace(/[<>"'&]/g,"").slice(0,40))}
 else if(d.redCard||tl.indexOf("red")>=0){ev[side+"r"]++}
 else if(d.yellowCard||tl.indexOf("yellow")>=0){ev[side+"y"]++}});
 return(ev.hg.length||ev.ag.length||ev.hy||ev.ay||ev.hr||ev.ar)?ev:null}
