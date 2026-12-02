@@ -34,10 +34,11 @@ PY
 # Canlı veri dosyası: şema ve analiz doluluğu (bozuk news.json main'e girmesin).
 python3 tools/schema_check.py || fail=1
 
-# Worker güvenlik testi (sahte KV, ağ yok): /fav /pair /scan /tg /presence
-if [ -f tests/worker_security.mjs ]; then
-  node tests/worker_security.mjs >/tmp/wsec.out 2>&1 && ok "tests/worker_security.mjs" || { bad "tests/worker_security.mjs"; tail -n 12 /tmp/wsec.out; }
-fi
+# Worker testleri (sahte KV/fetch, ağ yok): tests/worker_*.mjs
+for f in tests/worker_*.mjs; do
+  [ -e "$f" ] || continue
+  node "$f" >/tmp/wsec.out 2>&1 && ok "$f" || { bad "$f"; tail -n 12 /tmp/wsec.out; }
+done
 
 # Bot testleri (saf fonksiyonlar + referans çıktı). pytest yoksa atla.
 if python3 -c "import pytest, requests, bs4, feedparser" 2>/dev/null; then
