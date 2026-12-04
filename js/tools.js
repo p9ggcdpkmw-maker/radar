@@ -1,9 +1,9 @@
 /* RADAR — js/tools.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=94';
-import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=94';
-import {wx} from './state.js?v=94';
-import {closeM,openM} from './feed.js?v=94';
-import {findFx,gramBase} from './market.js?v=94';
+import {G,H} from './state.js?v=95';
+import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=95';
+import {wx} from './state.js?v=95';
+import {closeM,openM} from './feed.js?v=95';
+import {findFx,gramBase} from './market.js?v=95';
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
@@ -21,7 +21,7 @@ function eqRow(q){return '<div class="eqr'+(q.mag>=4?' big':'')+'"><b>'+q.mag.to
 export function renderDay(){var b=$('#dayStrip');if(!b)return;var p=prayNext(),h='';
 if(p)h+='<button class="dchip" data-gopray>🕌 '+p.n+' '+esc(p.h)+(p.left!=null?' <i>'+(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk')+'</i>':' <i>yarın</i>')+'</button>';
 if(EQS&&EQS.length){var q=EQS[0],big=EQS.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*3600e3})[0];if(big)q=big;
-h+='<button class="dchip'+(big?' warn':'')+'" data-eq>🌍 '+(big?'Deprem ':'Son deprem ')+'M'+q.mag.toFixed(1)+' · '+esc(q.prov||q.place)+' <i>'+agoMin(q.t)+'</i></button>'}
+h+='<button class="dchip'+(big?' warn':'')+'" data-eq><span class="dt">🌍 '+(big?'Deprem ':'Son deprem ')+'M'+q.mag.toFixed(1)+' · '+esc(q.prov||q.place)+'</span> <i>'+agoMin(q.t)+'</i></button>'}
 b.innerHTML=h;b.hidden=!h}
 function renderEqW(){var b=$('#wgEqB');if(!b||!EQS)return;b.className='wgb';b.innerHTML=EQS.length?EQS.slice(0,6).map(eqRow).join('')+'<button class="btn gh w" data-eq style="margin-top:8px">Tümü ›</button><p class="hint">Kaynak: AFAD · son 24 saat, 2.0+</p>':'<p class="hint">Son 24 saatte 2.0+ deprem yok.</p>'}
 function renderEqList(){var a=(EQS||[]).filter(function(q){return !EQ4||q.mag>=4});
