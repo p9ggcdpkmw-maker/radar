@@ -78,6 +78,8 @@ Araçlar & Ayarlar → Günlük Araçlar: hava (7 gün + saatlik), hava kalitesi
 - Tema: koyu / açık / **sepia** / sistem · yoğunluk (rahat-sıkı) · yazı boyutu · görsel/hareket azaltma
 - PWA: ana ekrana kurulum + **offline** (service worker: ağ öncelikli, çevrimdışı fallback, yeni sürüm bandı)
 
+> **Worker güvenliği:** `/tg` webhook'u `TG_WEBHOOK_SECRET` tanımlı değilse kapalıdır (503) ve gizli belirteç eşleşmeyen istekleri reddeder. `/clean` (Groq) yalnız site kaynağından (Origin), IP başına dakikada 6 ve isolate başına günde 400 AI çağrısıyla sınırlıdır. `/presence` aynı IP'den saatte en çok 30 farklı kimlik kabul eder. Telegram'a gönderilemeyen fiyat alarmları işaretlenmez, sonraki taramada tekrar denenir.
+
 ### 📬 Bot, bildirimler & bülten
 - **Kategori bildirimleri:** her turda kategoriler için Telegram + ntfy mesajı; **📈 Piyasa Alarmı** %2 harekette (ntfy + Telegram)
 - **ntfy güvenliği:** `NTFY_TOKEN` ile Bearer auth; token reddedilirse tokensiz dener (bildirim kopmaz)
