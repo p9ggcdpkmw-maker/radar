@@ -1,16 +1,20 @@
-// 16) Yeni Tarama görünümü (önizleme): varsayılan KAPALI (radar kutusu yok); ayar açılınca radar kutusu çıkar, en çok 12 nokta, nokta tıklanınca haber açılır, taşma yok.
-import {withPage, expect} from './lib.mjs';
+// 16) Önizleme (Yeni Tarama görünümü): yalnız yönetici cihazında; varsayılan kapalı; yönetici panelinden açılıp kapanır; normal ziyaretçi anahtar kaydetmiş olsa bile görmez.
+import {withPage, expect, json} from './lib.mjs';
+
+const KEY = 'test-yonetici-anahtari-1';
+const STATS = {day: '20261204', health: {}, hist: [], users: []};
+const mocks = [[/radar-notify[^?]*\/admin\/stats/, json(STATS)], [/radar-notify[^?]*\/admin\/devices/, json({devices: []})]];
 
 export default [{
-  name: 'yeni görünüm: varsayılan kapalı — radar kutusu görünmez, gövde sınıfı yok',
-  run: c => withPage(c, {}, async ({page}) => {
+  name: 'önizleme: normal ziyaretçide kapalı (anahtar kaydedilmiş olsa bile); ⚙️ düğmesi görünmez',
+  run: c => withPage(c, {ls: {radar_pv_tarama: 1}}, async ({page}) => {
     await page.waitForSelector('#newsGrid .nc');
-    const r = await page.evaluate(() => ({hid: document.querySelector('#radBox').hidden, ui2: document.body.classList.contains('ui2')}));
-    expect(r.hid === true && r.ui2 === false, 'varsayılanda görünür: ' + JSON.stringify(r));
+    const r = await page.evaluate(() => ({hid: document.querySelector('#radBox').hidden, ui2: document.body.classList.contains('ui2'), adm: [...document.querySelectorAll('.admtop')].some(b => b.offsetParent !== null)}));
+    expect(r.hid === true && r.ui2 === false && r.adm === false, 'normal ziyaretçi görüyor: ' + JSON.stringify(r));
   }),
 }, {
-  name: 'yeni görünüm: açıkken radar kutusu, ≤12 nokta, sayılar dolu, taşma yok; nokta haberi açar; diğer sekmede gizli',
-  run: c => withPage(c, {ls: {radar_ui2: 1}}, async ({page}) => {
+  name: 'önizleme: yönetici cihazında anahtar açıksa radar kutusu, ≤12 nokta, taşma yok; nokta haberi açar; kategori seçince gizlenir',
+  run: c => withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_tarama: 1}}, async ({page}) => {
     await page.waitForSelector('#radBox:not([hidden]) .rdb', {timeout: 8000});
     const r = await page.evaluate(() => {
       const b = document.querySelector('#radBox'), w = document.documentElement.clientWidth, br = b.getBoundingClientRect();
@@ -21,20 +25,26 @@ export default [{
     expect(/CANLI RADAR/.test(r.txt) && /Toplam sinyal\s*\d+/.test(r.txt), 'istatistik eksik: ' + r.txt);
     expect(r.r <= r.w + 1 && r.sw <= r.w + 1, 'yatay taşma: ' + JSON.stringify(r));
     await page.locator('#radBox .rdb').first().dispatchEvent('click');
-    await page.waitForSelector('#mNews.on, .modal.on', {timeout: 5000});
+    await page.waitForSelector('.modal.on', {timeout: 5000});
     await page.keyboard.press('Escape');
-    // kategori seçilince gizlenir
     await page.evaluate(() => document.querySelectorAll('#cats .cat')[1].click());
     await page.waitForFunction(() => document.querySelector('#radBox').hidden, null, {timeout: 5000});
   }),
 }, {
-  name: 'yeni görünüm: ayar anahtarı açıp kapatınca radar kutusu gelir/gider',
-  run: c => withPage(c, {}, async ({page}) => {
+  name: 'önizleme: ⚙️ düğmesi paneli açar; panelden anahtar açılıp kapanınca radar kutusu gelir/gider',
+  run: c => withPage(c, {mocks, ls: {radar_admin: KEY}}, async ({page}) => {
     await page.waitForSelector('#newsGrid .nc');
-    await page.evaluate(() => document.querySelector('#swUi2').click());
+    expect(await page.evaluate(() => document.querySelector('#radBox').hidden), 'varsayılan açık');
+    await page.locator('.admtop').filter({visible: true}).first().click();
+    await page.waitForSelector('#mAdmin.on [data-pv="tarama"]', {timeout: 8000});
+    await page.locator('[data-pv="tarama"]').click();
+    expect(await page.evaluate(() => localStorage.getItem('radar_pv_tarama')) === '1', 'ayar kaydedilmedi');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { document.querySelector('#mAdmin').classList.remove('on'); document.body.classList.remove('lock'); });
     await page.waitForSelector('#radBox:not([hidden])', {timeout: 5000});
-    expect(await page.evaluate(() => localStorage.getItem('radar_ui2')) === '1', 'ayar kaydedilmedi');
-    await page.evaluate(() => document.querySelector('#swUi2').click());
+    await page.evaluate(() => { document.querySelector('#mAdmin').classList.add('on'); });
+    await page.locator('[data-pv="tarama"]').click();
+    await page.evaluate(() => document.querySelector('#mAdmin').classList.remove('on'));
     await page.waitForFunction(() => document.querySelector('#radBox').hidden, null, {timeout: 5000});
   }),
 }];

@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=103">
+<link rel="stylesheet" href="style.css?v=104">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -46,12 +46,12 @@
 <header class="top" id="topbar">
 <div class="trow t1">
 <div class="tbrand"><span class="mark sm"></span>RADAR</div>
-<div class="mpill"><button class="pib" id="btnPaletteM" title="Ara" aria-label="Ara">🔍</button><span class="pres" hidden></span><span class="pib calw" id="calW" title="Geçmiş günler">📅<select id="archSelM" aria-label="Geçmiş günler"><option value="">Bugün</option></select></span><button class="pib" id="btnRefreshM" title="Yenile" aria-label="Yenile">↻</button><button class="pib" id="btnThemeM" title="Tema" aria-label="Tema değiştir">🌙</button></div>
+<div class="mpill"><button class="pib" id="btnPaletteM" title="Ara" aria-label="Ara">🔍</button><button class="pib admtop" hidden title="Yönetici" aria-label="Yönetici paneli">⚙️</button><span class="pres" hidden></span><span class="pib calw" id="calW" title="Geçmiş günler">📅<select id="archSelM" aria-label="Geçmiş günler"><option value="">Bugün</option></select></span><button class="pib" id="btnRefreshM" title="Yenile" aria-label="Yenile">↻</button><button class="pib" id="btnThemeM" title="Tema" aria-label="Tema değiştir">🌙</button></div>
 </div>
 <div class="trow t2">
 <div class="hello"><h1 id="hello">Günaydın</h1><p id="helloSub">Bugün dünyada neler oluyor?</p></div>
 <div class="tools">
-<button class="ib dsk" id="btnPalette" title="Ara (Ctrl+K)">🔍<kbd>⌘K</kbd></button>
+<button class="ib dsk" id="btnPalette" title="Ara (Ctrl+K)">🔍<kbd>⌘K</kbd></button><button class="ib dsk admtop" hidden title="Yönetici" aria-label="Yönetici paneli">⚙️</button>
 <select class="sel dsk" id="archSel" aria-label="Arşiv günü"><option value="">📅 Bugün</option></select>
 <button class="ib dsk" id="btnRefresh" title="Yenile" aria-label="Yenile">↻</button>
 <span class="pres dsk" hidden></span><button class="ib dsk" id="btnTheme" title="Tema" aria-label="Tema değiştir">🌙</button>
@@ -201,7 +201,6 @@
 <div class="row col"><span>Yazı boyutu <b id="fsVal2">100%</b></span><input type="range" id="fontRange2" min="85" max="130" step="5" aria-label="Yazı boyutu"></div>
 <div class="row"><span>Görselleri gizle</span><button class="sw" id="swImg" aria-label="Görselleri gizle"></button></div>
 <div class="row"><span>Hareketi azalt</span><button class="sw" id="swMotion" aria-label="Hareketi azalt"></button></div>
-<div class="row"><span>🧪 Yeni Tarama görünümü <small style="color:var(--ink3)">önizleme: radar kutusu + yeni kartlar</small></span><button class="sw" id="swUi2" aria-label="Yeni Tarama görünümü (önizleme)"></button></div>
 
 <div class="cph mt">📰 Filtreler</div>
 
@@ -336,6 +335,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script type="module" src="app.js?v=103"></script>
+<script type="module" src="app.js?v=104"></script>
 </body>
 </html>
