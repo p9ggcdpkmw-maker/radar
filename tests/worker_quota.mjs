@@ -16,16 +16,18 @@ globalThis.fetch = async (u, o) => {
   if (u.includes('api.telegram.org')) { sent.push(JSON.parse(o.body)); return new Response('{"ok":true}', {status: 200}); }
   return new Response(JSON.stringify({items: [{link: 'https://x/1', title: 'a'}], leagues: [], updated: new Date().toISOString()}), {status: 200});
 };
-const realNow = Date.now; let t = realNow(); Date.now = () => t;
-const mkKV = () => { const m = new Map(); const kv = {m, lists: 0, failList: false, writes: 0,
-  get: async k => m.get(k) ?? null, put: async (k, v) => { kv.writes++; m.set(k, v) }, delete: async k => m.delete(k),
-  list: async ({prefix}) => { kv.lists++; if (kv.failList) throw new Error('KV list limit exceeded'); return {keys: [...m.keys()].filter(k => k.startsWith(prefix)).map(name => ({name}))}; }}; return kv; };
+const realNow = Date.now; let t = Date.UTC(2026, 11, 4, 9, 0, 0); Date.now = () => t;  // sabit öğle (TR 12:00): gece yarısı sınırına takılmasın
+const mkKV = () => { const m = new Map(), md = new Map(); const kv = {m, md, lists: 0, failList: false, writes: 0,
+  get: async k => m.get(k) ?? null, put: async (k, v, o) => { kv.writes++; m.set(k, v); md.set(k, o && o.metadata) }, delete: async k => m.delete(k),
+  getWithMetadata: async k => ({value: m.get(k) ?? null, metadata: md.get(k) ?? null}),
+  list: async ({prefix}) => { kv.lists++; if (kv.failList) throw new Error('KV list limit exceeded'); return {keys: [...m.keys()].filter(k => k.startsWith(prefix)).map(name => ({name, metadata: md.get(name)})), list_complete: true}; }}; return kv; };
 const run = async (env) => { let p; await W.scheduled(null, env, {waitUntil: x => { p = x }}); await p; };
 const tg = (env, chat, text) => W.fetch(new Request('https://n.example/tg', {method: 'POST', headers: {'x-telegram-bot-api-secret-token': 's'}, body: JSON.stringify({message: {chat: {id: chat}, text}})}), env);
 
 // 1) presence: 15 dk içinde çok sayıda okuma = 1 KV.list; hata olunca çökmez
 let KV = mkKV(); let env = {RADAR_KV: KV, TG_TOKEN: 't'};
-KV.m.set('pres:a', '1'); KV.m.set('pres:b', '1');
+const U = 'u:' + new Date(t + 3 * 3600e3).toISOString().slice(0, 10).replace(/-/g, '') + ':';
+KV.m.set(U + 'a', '1'); KV.md.set(U + 'a', {t}); KV.m.set(U + 'b', '1'); KV.md.set(U + 'b', {t});
 for (let i = 0; i < 50; i++) { await W.fetch(new Request('https://n.example/presence'), env); t += 10000; }
 ok('50 okuma / ~8 dk → en çok 1 KV.list', KV.lists <= 1, 'list=' + KV.lists);
 t += 20 * 60000; KV.failList = true;

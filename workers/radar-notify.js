@@ -14,7 +14,9 @@ const PRES_W=new Map();
 // Ücretsiz KV list kotası günde 1000 ve tarama (5 dk) 288'ini kullanıyor: çevrimiçi sayısı 15 dk'da bir okunur;
 // hata/kota dolunca son bilinen değer döner (başarısız denemede de 15 dk beklenir, kota zorlanmaz).
 async function presN(env){if(Date.now()-PRES.t<900000)return PRES.n;PRES.t=Date.now();
-try{const l=await env.RADAR_KV.list({prefix:"pres:"});PRES.n=(l.keys||[]).length}catch(e){console.log("presN KV.list hata: "+e.message)}return PRES.n}
+try{let n=0,cur,pg=0;const now=Date.now(),pre="u:"+uDay(now)+":";
+do{const l=await env.RADAR_KV.list({prefix:pre,cursor:cur});(l.keys||[]).forEach(k=>{if(k.metadata&&now-k.metadata.t<660000)n++});cur=l.list_complete?undefined:l.cursor}while(cur&&++pg<3);PRES.n=n}
+catch(e){console.log("presN KV.list hata: "+e.message)}return PRES.n}
 // Özet: üst sınır içinde son cümle sonunda kes; cümle sonu yoksa kelimede kes.
 function cutSent(s,n){s=String(s||"").replace(/\s+/g," ").trim();if(s.length<=n)return s;
 const part=s.slice(0,n),re=/[.!?…](\s|$)/g;let end=-1,m;while((m=re.exec(part)))end=m.index+1;
@@ -89,6 +91,7 @@ const firstN=!rawN,firstS=!rawS;
 const news=await gj(SITE+"news.json?t="+Date.now());
 await watchdog(env,news);
 await briefingKick(env);
+try{await dailyReport(env)}catch(e){console.log("günlük rapor hata: "+e.message)}
 const chats=await chatList(KV);
 if(!chats){console.log("chat listesi alınamadı: tarama atlandı, olaylar sonraki turda işlenir");return}
 const today=new Date().toISOString().slice(0,10).replace(/-/g,"");
@@ -191,6 +194,63 @@ const GATED=/^\/(start|ezan|alarm|alarmsil|ozet|sessiz|durdur|devam|deprem|kopar
 const TG_RATE=new Map();
 function tgRateOk(chat){const now=Date.now();const a=(TG_RATE.get(chat)||[]).filter(x=>now-x<60000);if(a.length>=20){TG_RATE.set(chat,a);return false}a.push(now);TG_RATE.set(chat,a);
 if(TG_RATE.size>2000){for(const[k,v]of TG_RATE){if(!v.some(x=>now-x<60000))TG_RATE.delete(k)}}return true}
+// ===== Anonim günlük kullanım ölçümü =====
+// İstemci (rastgele kimlik, kişisel veri yok) bu cihazda toplanan günlük sayaçları presence sinyaliyle gönderir. Anahtar u:<TR günü>:<kimlik>,
+// değer "1", veri KV metadata'sında (≤1 KB): tek KV.list ile hepsi okunur. Yazma sıklığı eski presence ile aynı (kimlik başına ≤8 dk'da bir).
+const U_TABS=["feed","market","radio","scores","saved","menu"],U_CATS=["gundem","ekonomi","teknoloji","bilim","dunya","yasam","oyun","burc"];
+function uDay(ms){return new Date((ms||Date.now())+3*36e5).toISOString().slice(0,10).replace(/-/g,"")}
+function unum(v,max){v=Math.floor(+v);return isFinite(v)&&v>0?Math.min(v,max):0}
+function cleanStat(st){const o={};if(!st||typeof st!=="object")return o;
+o.sec=unum(st.sec,86400);o.ses=unum(st.ses,200);o.op=unum(st.op,5000);o.rd=unum(st.rd,5000);o.sv=unum(st.sv,2000);o.lt=unum(st.lt,2000);o.pd=unum(st.pd,500);o.h=unum(st.h,16777215);
+const tab={};U_TABS.forEach(k=>{const v=unum(st.tab&&st.tab[k],86400);if(v)tab[k]=v});o.tab=tab;
+const cat={};U_CATS.forEach(k=>{const v=unum(st.cat&&st.cat[k],5000);if(v)cat[k]=v});o.cat=cat;
+o.fd=/^\d{8}$/.test(String(st.fd||""))?String(st.fd):"";o.me=st.me===1?1:0;o.dv=st.dv==="m"?"m":"d";return o}
+function mergeStat(a,b){const o={};["sec","ses","op","rd","sv","lt","pd"].forEach(k=>o[k]=Math.max(a[k]||0,b[k]||0));o.h=(a.h||0)|(b.h||0);
+o.tab={};U_TABS.forEach(k=>{const v=Math.max(a.tab&&a.tab[k]||0,b.tab&&b.tab[k]||0);if(v)o.tab[k]=v});
+o.cat={};U_CATS.forEach(k=>{const v=Math.max(a.cat&&a.cat[k]||0,b.cat&&b.cat[k]||0);if(v)o.cat[k]=v});
+o.fd=(a.fd&&b.fd)?(a.fd<b.fd?a.fd:b.fd):(a.fd||b.fd||"");o.me=b.me;o.dv=b.dv||a.dv;return o}
+async function presWrite(env,id,st){const KV=env.RADAR_KV,key="u:"+uDay()+":"+id;let old=null;
+try{const r=await KV.getWithMetadata(key);old=r&&r.metadata}catch(e){}
+const nw=cleanStat(st);const m=old&&old.t?mergeStat(old,nw):nw;m.t=Date.now();
+if(JSON.stringify(m).length>950)m.cat={};
+await KV.put(key,"1",{expirationTtl:259200,metadata:m})}
+async function dayUsers(KV,day){const out=[];let cur,pg=0;
+do{const l=await KV.list({prefix:"u:"+day+":",cursor:cur});(l.keys||[]).forEach(k=>{if(k.metadata)out.push(k.metadata)});cur=l.list_complete?undefined:l.cursor}while(cur&&++pg<3);return out}
+const TAB_N={feed:"Tarama",market:"Nabız",radio:"Dalga",scores:"Saha",saved:"Kasa",menu:"Araçlar"},CAT_N={gundem:"Gündem",ekonomi:"Ekonomi",teknoloji:"Teknoloji",bilim:"Bilim",dunya:"Dünya",yasam:"Yaşam",oyun:"Oyun",burc:"Burç"};
+const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+const dk=s=>Math.round((s||0)/60);
+function hrRange(h){let a=-1,b=-1;for(let i=0;i<24;i++)if(h&(1<<i)){if(a<0)a=i;b=i}return a<0?"—":String(a).padStart(2,"0")+":00–"+String((b+1)%24).padStart(2,"0")+":00"}
+function dlt(a,b){return b==null?"":a>b?" ▲"+(a-b):a<b?" ▼"+(b-a):" ="}
+function topKV(us,key,names,n){const t={};us.forEach(u=>Object.entries(u[key]||{}).forEach(([k,v])=>t[k]=(t[k]||0)+v));return Object.entries(t).sort((x,y)=>y[1]-x[1]).slice(0,n).map(([k,v])=>[names[k]||k,v])}
+// Rapor metni (saf fonksiyon): kimlikler gösterilmez, ziyaretçiler A, B, C… diye anonim etiketlenir; "ben" ayrı satırda.
+function reportText(day,us,prev,partial){const me=us.filter(u=>u.me),vs=us.filter(u=>!u.me).sort((a,b)=>(b.sec||0)-(a.sec||0));const L=[];
+L.push("📊 RADAR günlük rapor · "+(+day.slice(6,8))+" "+AYLAR[+day.slice(4,6)-1]+(partial?" (gün içi)":""));
+if(!us.length){L.push("Bugün kayıtlı ziyaret yok.");return L.join("\n")}
+const sum=k=>vs.reduce((a,u)=>a+(u[k]||0),0),n=vs.length,tsec=sum("sec"),nw=vs.filter(u=>u.fd===day).length,mob=vs.filter(u=>u.dv==="m").length;
+if(n){L.push("👥 Ziyaretçi: "+n+dlt(n,prev&&prev.v)+" (yeni "+nw+" · dönen "+(n-nw)+") · mobil "+mob+" · PC "+(n-mob));
+L.push("⏱ Toplam "+dk(tsec)+" dk"+dlt(dk(tsec),prev&&prev.m)+" · ortalama "+dk(tsec/n)+" dk · en uzun "+dk(Math.max(...vs.map(u=>u.sec||0)))+" dk · oturum "+sum("ses"));
+L.push("📰 Haber açılan "+sum("op")+dlt(sum("op"),prev&&prev.o)+" · okunan "+sum("rd")+" · kaydedilen "+sum("sv")+" · sonra oku "+sum("lt")+" · podcast "+sum("pd"));
+const tb=topKV(vs,"tab",TAB_N,3).map(([k,v])=>k+" "+dk(v)+" dk");if(tb.length)L.push("🧭 En çok bakılan: "+tb.join(" · "));
+const ct=topKV(vs,"cat",CAT_N,3).map(([k,v])=>k+" "+v);if(ct.length)L.push("🏷 Kategoriler: "+ct.join(" · "));
+const hc=Array(24).fill(0);vs.forEach(u=>{for(let i=0;i<24;i++)if((u.h||0)&(1<<i))hc[i]++});const mx=Math.max(...hc);
+if(mx>0){const hh=hc.indexOf(mx);L.push("🕒 En yoğun saat: "+String(hh).padStart(2,"0")+":00 ("+mx+" kişi)")}}
+else L.push("👥 Ziyaretçi yok (yalnız sen)");
+if(me.length){const t=me.reduce((a,u)=>a+(u.sec||0),0),o=me.reduce((a,u)=>a+(u.op||0),0),ss=me.reduce((a,u)=>a+(u.ses||0),0),h=me.reduce((a,u)=>a|(u.h||0),0);
+L.push("👤 Sen: "+dk(t)+" dk · "+o+" haber · "+ss+" oturum · "+hrRange(h))}
+if(n){L.push("");L.push("Ziyaretçiler:");
+vs.slice(0,8).forEach((u,i)=>L.push(String.fromCharCode(65+i)+" · "+(u.dv==="m"?"mobil":"PC")+" · "+dk(u.sec)+" dk · "+(u.op||0)+" haber · "+(u.fd===day?"yeni":"dönen")+" · "+hrRange(u.h)));
+if(n>8)L.push("… +"+(n-8)+" kişi daha")}
+return L.join("\n")}
+// Günlük rapor: TR 23:50'den sonra bir kez (gönderim başarılıysa işaretlenir; başarısızsa sonraki taramada tekrar). Alıcı yalnız OWNER_CHAT.
+async function dailyReport(env,force){if(!env.OWNER_CHAT||!env.TG_TOKEN)return null;
+const now=Date.now(),tr=new Date(now+3*36e5),day=uDay(now);
+if(!force&&!(tr.getUTCHours()===23&&tr.getUTCMinutes()>=50))return null;
+const KV=env.RADAR_KV;if(!force&&await KV.get("rep:"+day))return null;
+const us=await dayUsers(KV,day);let prev=null;try{prev=JSON.parse(await KV.get("rep:"+uDay(now-864e5))||"null")}catch(e){}
+const text=reportText(day,us,prev,!!force);
+const r=await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:String(env.OWNER_CHAT),text:text.slice(0,4000),disable_web_page_preview:true})}).catch(()=>null);
+if(r&&r.ok&&!force){const vs=us.filter(u=>!u.me);await KV.put("rep:"+day,JSON.stringify({v:vs.length,m:dk(vs.reduce((a,u)=>a+(u.sec||0),0)),o:vs.reduce((a,u)=>a+(u.op||0),0)}),{expirationTtl:4*864e5})}
+return text}
 const PRES_IP=new Map();
 function presIpOk(req,id){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let r=PRES_IP.get(ip);
 if(!r||now-r.t>3600e3){r={t:now,ids:new Set()};PRES_IP.set(ip,r)}
@@ -203,13 +263,13 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(scan(env))},async fetch
 const url=new URL(req.url);
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
-if(url.pathname==="/presence"&&req.method==="POST"){const d=await readJson(req,2000);
+if(url.pathname==="/presence"&&req.method==="POST"){const d=await readJson(req,4000);
 if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||"")))return json({error:"id yok"},400);
 if(!presIpOk(req,String(d.id)))return json({error:"cok fazla kimlik"},429);
 // TTL, istemci aralığının (600 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
-const pid=String(d.id).slice(0,40),now=Date.now();
-if(!(now-(PRES_W.get(pid)||0)<480000)){if(PRES_W.size>5000)PRES_W.clear();PRES_W.set(pid,now);
-await env.RADAR_KV.put("pres:"+pid,"1",{expirationTtl:1320})}
+const pid=String(d.id).slice(0,40),now=Date.now(),gap=d.fin?120000:480000;
+if(!(now-(PRES_W.get(pid)||0)<gap)){if(PRES_W.size>5000)PRES_W.clear();PRES_W.set(pid,now);
+try{await presWrite(env,pid,d.st)}catch(e){console.log("presWrite hata: "+e.message)}}
 return json({ok:true,n:await presN(env)})}
 if(url.pathname==="/presence")return json({n:await presN(env)});
 if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()});
@@ -240,6 +300,8 @@ if(!up||!up.message)return new Response("ok");
 const msg=up.message,chat=String(msg.chat.id),text=String(msg.text||"");
 const send=t=>fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:t,disable_web_page_preview:true})});
 if(!tgRateOk(chat))return new Response("ok");
+if(/^\/chatid(@\w+)?$/i.test(text)){await send("🆔 Chat ID'n: "+chat);return new Response("ok")}
+if(/^\/rapor(@\w+)?$/i.test(text)){if(env.OWNER_CHAT&&chat===String(env.OWNER_CHAT)){const t=await dailyReport(env,true);if(!t)await send("Rapor üretilemedi.")}return new Response("ok")}
 if(GATED.test(text)&&!(await regOk(env,KV,chat))){await send("⛔ RADAR şu an yeni kullanıcı kabul etmiyor (kapasite dolu).");return new Response("ok")}
 if(text.indexOf("/start")===0){
 const code=(text.split(" ")[1]||"").trim();

@@ -1,0 +1,116 @@
+// radar-notify anonim kullanım ölçümü + günlük Telegram raporu testi (ağ yok, sahte KV/fetch): node tests/worker_stats.mjs
+// Kurallar: istemci verisi temizlenir/sınırlanır; rapor yalnız OWNER_CHAT'e, günde bir kez, TR 23:50'den sonra; kimlikler gösterilmez; "ben" ayrı satır.
+import fs from 'fs';
+import os from 'os';
+import path from 'path';
+import {fileURLToPath, pathToFileURL} from 'url';
+const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'radar-st-'));
+fs.copyFileSync(path.join(root, 'workers', 'radar-notify.js'), path.join(tmp, 'w.mjs'));
+const W = (await import(pathToFileURL(path.join(tmp, 'w.mjs')).href)).default;
+let pass = 0, fail = 0;
+const ok = (name, cond, extra = '') => { cond ? pass++ : fail++; console.log((cond ? 'OK   ' : 'HATA ') + name + (extra ? '  ' + extra : '')); };
+const sent = []; let tgStatus = 200;
+globalThis.fetch = async (u, o) => {
+  u = String(u);
+  if (u.includes('api.telegram.org')) { sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ok: tgStatus === 200}), {status: tgStatus}); }
+  return new Response(JSON.stringify({items: [], leagues: [], quotes: []}), {status: 200});
+};
+const realNow = Date.now;
+let t = Date.UTC(2026, 11, 4, 9, 0, 0); Date.now = () => t;          // TR 12:00
+const TR2355 = Date.UTC(2026, 11, 4, 20, 55, 0), DAY = '20261204';
+const mkKV = () => { const m = new Map(), md = new Map(); return {m, md, writes: 0,
+  get: async k => m.get(k) ?? null, put: async (k, v, o) => { m.set(k, v); md.set(k, o && o.metadata); }, delete: async k => m.delete(k),
+  getWithMetadata: async k => ({value: m.get(k) ?? null, metadata: md.get(k) ?? null}),
+  list: async ({prefix}) => ({keys: [...m.keys()].filter(k => k.startsWith(prefix)).map(name => ({name, metadata: md.get(name)})), list_complete: true})}; };
+const presence = (env, body, ip = '1.1.1.1') => W.fetch(new Request('https://n.example/presence', {method: 'POST', headers: {'cf-connecting-ip': ip}, body: JSON.stringify(body)}), env);
+const run = async (env) => { let p; await W.scheduled(null, env, {waitUntil: x => { p = x }}); await p; };
+const tg = (env, chat, text) => W.fetch(new Request('https://n.example/tg', {method: 'POST', headers: {'x-telegram-bot-api-secret-token': 's'}, body: JSON.stringify({message: {chat: {id: chat}, text}})}), env);
+
+// ---- 1) istemci verisi temizlenir
+let KV = mkKV(), env = {RADAR_KV: KV, TG_TOKEN: 't'};
+await presence(env, {id: 'user0001', st: {sec: 999999, ses: 3, op: -5, rd: 4.9, sv: 2, lt: 1, pd: 0, h: 0xFFFFFFFFF,
+  tab: {feed: 100, market: 50, evil: 77, menu: -3}, cat: {gundem: 3, xx: 9, ekonomi: 'abc'}, fd: '20261201', me: 1, dv: 'm', extra: 'x'.repeat(600)}});
+let md = KV.md.get('u:' + DAY + ':user0001') || {};
+ok('sayaçlar sınırlanır (sec≤86400, negatif→0, kesirli→tam)', md.sec === 86400 && md.op === 0 && md.rd === 4 && md.ses === 3, JSON.stringify(md).slice(0, 80));
+ok('yalnız bilinen sekme/kategori anahtarları kalır', JSON.stringify(md.tab) === '{"feed":100,"market":50}' && JSON.stringify(md.cat) === '{"gundem":3}', JSON.stringify(md.tab) + JSON.stringify(md.cat));
+ok('fd/me/dv/t alanları; bilinmeyen alan yazılmaz', md.fd === '20261201' && md.me === 1 && md.dv === 'm' && md.t === t && !('extra' in md) && md.h === 16777215);
+ok('metadata 1 KB altında', JSON.stringify(md).length < 1000, String(JSON.stringify(md).length));
+
+// ---- 2) birleştirme: sayaçlar geriye gitmez; saatler birleşir
+t += 9 * 60000;
+await presence(env, {id: 'user0001', st: {sec: 500, ses: 3, op: 2, tab: {feed: 40}, cat: {gundem: 1, bilim: 2}, h: 1, fd: '20261202', dv: 'd'}});
+md = KV.md.get('u:' + DAY + ':user0001');
+ok('geri düşen sayaç (sec 500) eskisini ezmez; yeni artan (op 2) yazılır', md.sec === 86400 && md.op === 2 && md.tab.feed === 100 && md.cat.bilim === 2 && md.cat.gundem === 3);
+ok('ilk görülme günü en eskiyi korur', md.fd === '20261201');
+
+// ---- 3) eski istemci ({id} yalnız) ve son sinyal
+KV = mkKV(); env = {RADAR_KV: KV, TG_TOKEN: 't'};
+await presence(env, {id: 'oldclient1'});
+ok('eski istemci (yalnız id) çevrimiçi sayılır: metadata.t', KV.md.get('u:' + DAY + ':oldclient1').t === t);
+const w0 = [...KV.md.keys()].length; t += 60000;
+await presence(env, {id: 'oldclient1', st: {sec: 60}});
+ok('8 dk içinde ikinci sinyal yazılmaz', KV.md.get('u:' + DAY + ':oldclient1').sec === undefined);
+t += 90000;
+await presence(env, {id: 'oldclient1', fin: 1, st: {sec: 60}});
+ok('sekme kapanırken (fin) 2 dk sonra yazılır', KV.md.get('u:' + DAY + ':oldclient1').sec === 60);
+
+// ---- 4) günlük rapor
+const seed = (id, m) => { KV.m.set('u:' + DAY + ':' + id, '1'); KV.md.set('u:' + DAY + ':' + id, {t: TR2355 - 60000, ...m}); };
+const base = () => { KV = mkKV(); env = {RADAR_KV: KV, TG_TOKEN: 't', OWNER_CHAT: '777', TG_WEBHOOK_SECRET: 's'}; sent.length = 0; tgStatus = 200; };
+base();
+seed('visitorAAA', {sec: 1260, ses: 2, op: 9, rd: 7, sv: 2, lt: 1, pd: 1, tab: {feed: 900, market: 360}, cat: {gundem: 6, ekonomi: 3}, fd: DAY, me: 0, dv: 'm', h: (1 << 20) | (1 << 21)});
+seed('visitorBBB', {sec: 840, ses: 1, op: 5, rd: 3, sv: 0, lt: 0, pd: 0, tab: {feed: 400, scores: 440}, cat: {gundem: 2, teknoloji: 3}, fd: '20261201', me: 0, dv: 'd', h: (1 << 21) | (1 << 22)});
+seed('ownerDevice', {sec: 2040, ses: 2, op: 12, rd: 10, tab: {feed: 1000, menu: 1040}, cat: {gundem: 12}, fd: '20261101', me: 1, dv: 'd', h: (1 << 9) | (1 << 23)});
+KV.m.set('rep:20261203', JSON.stringify({v: 1, m: 10, o: 3}));
+t = TR2355 - 25 * 60000;                                                  // TR 23:30
+await run(env);
+ok('TR 23:50\'den önce rapor gitmez', sent.length === 0, 'mesaj=' + sent.length);
+t = TR2355;
+await run(env);
+const rep = sent.find(x => /günlük rapor/.test(x.text)) || {text: ''};
+ok('rapor yalnız OWNER_CHAT\'e, tek mesaj', sent.length === 1 && rep.chat_id === '777', 'mesaj=' + sent.length + ' alıcı=' + rep.chat_id);
+console.log('\n' + rep.text + '\n');
+ok('ziyaretçi sayısı + yeni/dönen + cihaz', /Ziyaretçi: 2 ▲1 \(yeni 1 · dönen 1\) · mobil 1 · PC 1/.test(rep.text));
+ok('toplam/ortalama/en uzun dakika (ben hariç)', /Toplam 35 dk ▲25 · ortalama 18 dk · en uzun 21 dk · oturum 3/.test(rep.text));
+ok('haber sayıları (açılan/okunan/kaydedilen/sonra oku/podcast)', /Haber açılan 14 ▲11 · okunan 10 · kaydedilen 2 · sonra oku 1 · podcast 1/.test(rep.text));
+ok('en çok bakılan sekmeler ve kategoriler', /Tarama 22 dk · Saha 7 dk · Nabız 6 dk/.test(rep.text) && /Gündem 8/.test(rep.text) && /Teknoloji 3/.test(rep.text) && /Ekonomi 3/.test(rep.text), rep.text.split('\n').filter(l => /bakılan|Kategori/.test(l)).join(' | '));
+ok('en yoğun saat (21:00, 2 kişi)', /En yoğun saat: 21:00 \(2 kişi\)/.test(rep.text));
+ok('"Sen" ayrı satırda ve ziyaretçi toplamına girmez', /Sen: 34 dk · 12 haber · 2 oturum · 09:00–00:00/.test(rep.text));
+ok('ziyaretçiler anonim (A, B), ham kimlik yok, sıra: en uzun süre önce', /\nA · mobil · 21 dk · 9 haber · yeni · 20:00–22:00/.test(rep.text) && /\nB · PC · 14 dk · 5 haber · dönen/.test(rep.text) && !/visitor|ownerDevice/i.test(rep.text));
+ok('gönderim sonrası rep:<gün> özeti saklanır', !!KV.m.get('rep:' + DAY) && JSON.parse(KV.m.get('rep:' + DAY)).v === 2);
+sent.length = 0; t += 3 * 60000;   // 23:58: hâlâ pencere içinde
+await run(env);
+ok('aynı gün ikinci kez gitmez (pencere içinde bile)', sent.length === 0);
+
+base(); seed('visitorAAA', {sec: 600, ses: 1, op: 1, fd: DAY, dv: 'm', h: 1}); t = TR2355; tgStatus = 500;
+await run(env);
+ok('Telegram hata verirse işaret konmaz', sent.length >= 1 && !KV.m.has('rep:' + DAY), 'mesaj=' + sent.length);
+tgStatus = 200; sent.length = 0; t += 3 * 60000;   // 23:58
+await run(env);
+ok('sonraki taramada (5 dk) tekrar denenir ve gider', sent.length === 1 && KV.m.has('rep:' + DAY));
+
+base(); delete env.OWNER_CHAT; seed('visitorAAA', {sec: 600, fd: DAY, dv: 'm'}); t = TR2355;
+await run(env);
+ok('OWNER_CHAT yoksa hiçbir şey gönderilmez', sent.length === 0);
+
+base(); for (let i = 0; i < 12; i++) seed('v' + String(i).padStart(3, '0'), {sec: 600 + i * 60, op: i, fd: DAY, dv: i % 2 ? 'm' : 'd', h: 1 << 12}); t = TR2355;
+await run(env);
+ok('8\'den fazla ziyaretçi: ilk 8 satır + "+4 kişi daha"', sent.length === 1 && /… \+4 kişi daha/.test(sent[0].text) && (sent[0].text.match(/\n[A-H] · /g) || []).length === 8);
+
+base(); t = TR2355;
+await run(env);
+ok('hiç ziyaret yoksa "kayıtlı ziyaret yok"', sent.length === 1 && /Bugün kayıtlı ziyaret yok/.test(sent[0].text));
+
+// ---- 5) /rapor ve /chatid
+base(); seed('visitorAAA', {sec: 600, ses: 1, op: 3, fd: DAY, dv: 'm', h: 1}); t = TR2355 - 6 * 3600e3;   // gün içi
+await tg(env, 777, '/rapor');
+ok('/rapor (sahip): gün içi rapor anında gelir (işaret konmaz)', sent.length === 1 && /gün içi/.test(sent[0].text) && !KV.m.has('rep:' + DAY));
+sent.length = 0;
+await tg(env, 555, '/rapor');
+ok('/rapor (sahip değil): hiçbir şey dönmez', sent.length === 0);
+await tg(env, 555, '/chatid');
+ok('/chatid herkese kendi kimliğini söyler', sent.length === 1 && sent[0].chat_id === '555' && /555/.test(sent[0].text));
+Date.now = realNow;
+console.log(`\n${pass} geçti, ${fail} kaldı`);
+process.exit(fail ? 1 : 0);
