@@ -4,7 +4,7 @@ import {withPage, view, expect, sleep, json} from './lib.mjs';
 const TEST_BEAT = () => { window.__RADAR_TEST_BEAT = 1; };           // localhost'ta da presence/ölçüm gönderilsin
 const MOCKS = [[/radar-notify[^?]*\/presence/, json({ok: true, n: 2})]];
 const ALLOWED = ['id', 'st', 'fin'];
-const ST_KEYS = ['sec', 'ses', 'op', 'rd', 'sv', 'lt', 'pd', 'tab', 'cat', 'h', 'fd', 'me', 'dv'];
+const ST_KEYS = ['sec', 'ses', 'op', 'rd', 'sv', 'lt', 'pd', 'tab', 'cat', 'h', 'fd', 'dv'];
 const bodies = calls => calls.filter(c => /\/presence/.test(c.url) && c.method === 'POST').map(c => { try { return JSON.parse(c.body); } catch (e) { return null; } }).filter(Boolean);
 const stat = page => page.evaluate(() => JSON.parse(localStorage.getItem('radar_stat') || 'null'));
 
@@ -38,14 +38,13 @@ export default [{
     expect(!/title|link|summary|email|mail/i.test(JSON.stringify(bs)), 'gönderimde kişisel/içerik alanı var');
   }),
 }, {
-  name: 'ölçüm: Verilerim anahtarı kapatınca sayaç ve gönderim durur; "bu cihaz benim" işareti gider; Do Not Track saygı görür',
+  name: 'ölçüm: Verilerim anahtarı kapatınca sayaç ve gönderim durur; herkese açık "bu cihaz benim" anahtarı yok; Do Not Track saygı görür',
   run: async c => {
     // kapatma anahtarı
     await withPage(c, {mocks: MOCKS, init: TEST_BEAT}, async ({page, calls}) => {
       await view(page, 'menu');
       await page.locator('details[data-fold="veri"] > summary').click();
-      await page.locator('#swMe').click();
-      expect(await page.evaluate(() => localStorage.getItem('radar_me')) === '1', '"bu cihaz benim" kaydedilmedi');
+      expect(await page.locator('#swMe').count() === 0, 'herkese açık "bu cihaz benim" anahtarı geri gelmiş');
       await page.locator('#swStat').click();
       expect(await page.evaluate(() => localStorage.getItem('radar_stat_off')) === '1', 'ölçüm kapatılmadı');
       const before = await stat(page);
