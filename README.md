@@ -78,6 +78,9 @@ Araçlar & Ayarlar → Günlük Araçlar: hava (7 gün + saatlik), hava kalitesi
 - Tema: koyu / açık / **sepia** / sistem · yoğunluk (rahat-sıkı) · yazı boyutu · görsel/hareket azaltma
 - PWA: ana ekrana kurulum + **offline** (service worker: ağ öncelikli, çevrimdışı fallback, yeni sürüm bandı)
 
+> **CSP:** `index.html` meta Content-Security-Policy taşır (betik yalnız kendi kaynağımız + hls.js için jsdelivr; satır içi betik/işleyici yok; `object-src 'none'`). Yeni bir dış API alan adı eklerken `connect-src` zaten `https:` kapsar; yeni **betik** kaynağı gerekirse politikayı ve `tests/browser/t10_csp.mjs`'i birlikte güncelle. Görsel hata davranışı satır içi `onerror` yerine `data-ef="rm|hide"` + `app.js`'teki delege dinleyiciyle yapılır.
+> **Kota koruması:** `radar-notify` yeni kullanıcı kaydını `MAX_CHATS` (varsayılan 40) ile sınırlar, chat başına dakikada 20 mesaj işler, çevrimiçi sayısını 15 dk'da bir okur ve `KV.list` hatasında olay kaybetmeden turu atlar. `radar-scores` `/scores` tarihini doğrular (−400/+60 gün) ve yeni gün yapısını IP başına dakikada 12 ile sınırlar.
+
 > **Worker güvenliği:** `/tg` webhook'u `TG_WEBHOOK_SECRET` tanımlı değilse kapalıdır (503) ve gizli belirteç eşleşmeyen istekleri reddeder. `/clean` (Groq) yalnız site kaynağından (Origin), IP başına dakikada 6 ve isolate başına günde 400 AI çağrısıyla sınırlıdır. `/presence` aynı IP'den saatte en çok 30 farklı kimlik kabul eder. Telegram'a gönderilemeyen fiyat alarmları işaretlenmez, sonraki taramada tekrar denenir.
 
 ### 📬 Bot, bildirimler & bülten

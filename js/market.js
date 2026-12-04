@@ -1,8 +1,8 @@
 /* RADAR — js/market.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=88';
-import {$,$$,LS,MKT_URL,TZ,arw,clamp,cls,esc,fmtC,jget,nf,normK,pct,price,redrawSparks,spark,toast,vol} from './util.js?v=88';
-import {BIST_SET,GOLD,MT,S,US_SET,VL,VLK} from './state.js?v=88';
-import {loadArch,openM} from './feed.js?v=88';
+import {G,H} from './state.js?v=89';
+import {$,$$,LS,MKT_URL,TZ,arw,clamp,cls,esc,fmtC,jget,nf,normK,pct,price,redrawSparks,spark,toast,vol} from './util.js?v=89';
+import {BIST_SET,GOLD,MT,S,US_SET,VL,VLK} from './state.js?v=89';
+import {loadArch,openM} from './feed.js?v=89';
 function rebuildHist(){G.HIST={};if(!G.ARCH)return;
 G.ARCH.forEach(function(a){var d=a.data,push=function(k,v){if(v==null||!isFinite(v))return;(G.HIST[k]=G.HIST[k]||[]).push({t:a.date,v:Number(v)})};
 if(d.market){push('USD/TRY',d.market.usdtry);push('EUR/TRY',d.market.eurtry);push('Gram Altın',d.market.gold_gram_try)}
@@ -195,8 +195,8 @@ function hoursChip(keys){var ses=sessions(),N={bist:'BIST',us:'ABD',fx:'Döviz',
 return '<div class="mkhrs">'+keys.map(function(k){var x=ses[k];return '<span class="hrc'+(x.open?' open':'')+'">● '+N[k]+' · '+(x.open?'AÇIK':'KAPALI')+' <i>'+esc(x.label)+'</i></span>'}).join('')+'</div>'}
 function chgPill(p){return p!=null&&isFinite(p)?'<span class="pill '+cls(p)+'">'+arw(p)+' '+pct(p)+'</span>':'<span class="pill fl">—</span>'}
 function lrow(attr,icon,name,sub,val,p,extra){return '<div class="lr"'+attr+'>'+icon+'<span class="ln"><b>'+esc(name)+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span><span class="lv">'+val+'</span>'+chgPill(p)+(extra||'')+'</div>'}
-function stIc(r){return /^[a-z0-9._-]+$/i.test(r.logo||'')?'<img class="lic" src="https://s3-symbol-logo.tradingview.com/'+r.logo+'.svg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">':coinIc(r.disp)}
-function coinIc(b){var cg=MT.cgm&&MT.cgm[String(b).toUpperCase()];if(cg&&cg.img&&/^https:\/\//.test(cg.img))return '<img class="lic" src="'+esc(cg.img)+'" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'">';var h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))%360;return '<span class="lic" style="background:hsl('+h+',70%,62%)">'+esc(b.charAt(0))+'</span>'}
+function stIc(r){return /^[a-z0-9._-]+$/i.test(r.logo||'')?'<img class="lic" src="https://s3-symbol-logo.tradingview.com/'+r.logo+'.svg" alt="" loading="lazy" data-ef="hide">':coinIc(r.disp)}
+function coinIc(b){var cg=MT.cgm&&MT.cgm[String(b).toUpperCase()];if(cg&&cg.img&&/^https:\/\//.test(cg.img))return '<img class="lic" src="'+esc(cg.img)+'" alt="" loading="lazy" data-ef="hide">';var h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))%360;return '<span class="lic" style="background:hsl('+h+',70%,62%)">'+esc(b.charAt(0))+'</span>'}
 function fngCard(){if(!MT.fng)return '';var a=+MT.fng.value,col=a<25?'var(--dn)':a<45?'var(--warn)':a<55?'var(--ink3)':a<75?'#84CC16':'var(--up)';
 var tr={'Extreme Fear':'Aşırı korku','Fear':'Korku','Neutral':'Nötr','Greed':'Açgözlülük','Extreme Greed':'Aşırı açgözlülük'}[MT.fng.value_classification]||MT.fng.value_classification||'';
 return '<div class="hero fngc"><div class="hhh">😨 Korku &amp; Açgözlülük</div><div class="hv" style="color:'+col+'">'+esc(MT.fng.value)+'</div><div class="hd"><span style="color:var(--ink3);font:700 12px var(--sans)">'+esc(tr)+'</span></div><div class="fbar"><i style="left:'+Math.max(0,Math.min(100,a))+'%"></i></div></div>'}

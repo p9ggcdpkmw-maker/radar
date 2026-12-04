@@ -19,7 +19,7 @@ async function clean(page, dialogs, where) {
 
 export default [{
   name: 'akış, modal, skorlar, maç detayı, e-posta toast',
-  run: c => withPage(c, {mocks: MOCKS}, async ({page}) => {
+  run: c => withPage(c, {mocks: MOCKS, bypassCSP: true}, async ({page}) => {
     const dialogs = [];
     page.on('dialog', d => { dialogs.push(d.message()); d.dismiss(); });
     await page.waitForSelector('#newsGrid .nc');

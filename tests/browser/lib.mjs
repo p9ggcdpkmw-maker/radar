@@ -66,8 +66,8 @@ export async function routeAll(ctx, base, mocks = [], calls = []) {
 // Bilinen (beklenen) konsol hataları: kesilen istekler, WebSocket, favicon vb.
 const KNOWN = /Failed to load resource|net::ERR_|WebSocket|SW kayıt hatası|ERR_BLOCKED/i;
 
-export async function open(browser, profile, {base, mocks = [], sw = false, ls = {}, path: p = '', wait = '#newsGrid'} = {}) {
-  const ctx = await browser.newContext({...PROFILES[profile], serviceWorkers: sw ? 'allow' : 'block', locale: 'tr-TR', timezoneId: 'Europe/Istanbul'});
+export async function open(browser, profile, {base, mocks = [], sw = false, ls = {}, path: p = '', wait = '#newsGrid', bypassCSP = false} = {}) {
+  const ctx = await browser.newContext({...PROFILES[profile], serviceWorkers: sw ? 'allow' : 'block', locale: 'tr-TR', timezoneId: 'Europe/Istanbul', bypassCSP});
   const calls = [];
   await routeAll(ctx, base, mocks, calls);
   if (Object.keys(ls).length) {
@@ -78,13 +78,13 @@ export async function open(browser, profile, {base, mocks = [], sw = false, ls =
     }, ls);
   }
   const page = await ctx.newPage();
-  const errors = [], consoleErrors = [];
+  const errors = [], consoleErrors = [], cspErrors = [];
   page.on('pageerror', e => errors.push(String(e && e.message || e)));
-  page.on('console', m => { if (m.type() === 'error' && !KNOWN.test(m.text())) consoleErrors.push(m.text()); });
+  page.on('console', m => { const t = m.text(); if (/Content Security Policy|Refused to/i.test(t)) cspErrors.push(t.slice(0, 160)); else if (m.type() === 'error' && !KNOWN.test(t)) consoleErrors.push(t); });
   page.on('popup', pop => pop.close().catch(() => {}));
   await page.goto(base + p);
   if (wait) await page.waitForSelector(wait, {state: 'attached', timeout: 15000});
-  return {ctx, page, errors, consoleErrors, calls, close: () => ctx.close()};
+  return {ctx, page, errors, consoleErrors, cspErrors, calls, close: () => ctx.close()};
 }
 
 export async function view(page, v) {
@@ -100,6 +100,7 @@ export async function withPage(ctx0, opts, fn) {
     await fn(h);
     expect(!h.errors.length, 'sayfa hatası: ' + h.errors.slice(0, 2).join(' | '));
     expect(!h.consoleErrors.length, 'konsol hatası: ' + h.consoleErrors.slice(0, 2).join(' | '));
+    if (!opts.bypassCSP && !opts.allowCspViolations) expect(!h.cspErrors.length, 'CSP ihlali: ' + h.cspErrors.slice(0, 2).join(' | '));
   } finally { await h.close(); }
 }
 

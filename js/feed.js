@@ -1,7 +1,7 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=88';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=88';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=88';
+import {G,H} from './state.js?v=89';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=89';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=89';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -79,7 +79,7 @@ return a.slice().sort(function(x,y){return (S.read.has(x.link)-S.read.has(y.link
 function cardHTML(n,i){var c=CATS[n.catId]||{l:'Haber',c:'#64748B'},sc=n.score||5,scC=sc>=8?'var(--gold)':sc>=6?'var(--cy)':'var(--ink3)';
 var sum=n.summary||'Özet yok — kaynaktan okuyabilirsin.',bad=sum.indexOf('ulaşılamadı')>=0;
 var multi=n.other_sources&&n.other_sources.length?'<span class="multi" title="Bu haberi '+(n.other_sources.length+1)+' kaynak verdi">'+(n.other_sources.length+1)+' kaynak</span>':'';
-var img=n.image?'<img class="nci" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(n.image)+'" alt="" onerror="this.remove()">':'';
+var img=n.image?'<img class="nci" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(n.image)+'" alt="" data-ef="rm">':'';
 return '<article class="nc'+(S.read.has(n.link)?' read':'')+'" style="--cc:'+c.c+';animation-delay:'+Math.min(i,12)*35+'ms" data-link="'+esc(n.link)+'" tabindex="0"><div class="ncb">'+
 '<div class="nct"><span class="dot"></span><span class="src">'+esc(n.source||'Kaynak')+'</span>'+multi+
 '<span class="score" style="color:'+scC+';border-color:'+scC+'">★ '+sc+'</span></div>'+
