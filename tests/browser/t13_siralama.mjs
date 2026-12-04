@@ -33,4 +33,17 @@ export default [{
       expect(!('https://example.com/gone' in seen), 'akıştan kalkan haberin kaydı temizlenmedi');
     });
   },
+}, {
+  name: '"Yeni" etiketi: son ziyaretten sonra çıkan okunmamış haberde görünür; ilk ziyarette ve eski haberde yok',
+  run: async c => {
+    await withPage(c, {...base, ls: {radar_seen_t: Date.now() - 5 * H}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      const nw = await page.evaluate(() => [...document.querySelectorAll('#newsGrid .nc')].filter(e => e.querySelector('.nwk')).map(e => e.dataset.link.split('/').pop()).sort());
+      expect(nw.join() === 'B,C,D', 'Yeni etiketi yanlış haberlerde: ' + nw.join());
+    });
+    await withPage(c, base, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.locator('#newsGrid .nwk').count() === 0, 'ilk ziyarette Yeni etiketi çıktı');
+    });
+  },
 }];

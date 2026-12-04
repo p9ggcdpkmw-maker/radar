@@ -757,3 +757,8 @@ details.fold:not([open]){padding-bottom:12px}
 .adm-out{display:block;margin:6px auto 0;color:var(--ink3)}
 .adm-m{color:var(--ink3);font-size:12.5px;font-weight:600}
 @media(min-width:900px){.adm-k{grid-template-columns:repeat(4,1fr)}}
+.annb{display:flex;align-items:center;gap:10px;margin:0 0 10px;padding:10px 14px;border:1px solid var(--warn);border-radius:var(--r2);background:var(--sf2);font:700 13.5px/1.4 var(--sans)}
+.annb::before{content:"📢"}.annb span{flex:1;min-width:0;overflow-wrap:anywhere}
+.annb button{border:0;background:none;color:var(--ink3);font-size:15px;cursor:pointer;padding:4px 6px}
+.adm-in{width:100%;padding:9px 11px;border:1px solid var(--ln2);border-radius:var(--r1);background:var(--bg);color:var(--ink);font:600 13.5px var(--sans)}
+.nwk{font-weight:800;color:var(--cy);font-size:.92em}

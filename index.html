@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=95">
+<link rel="stylesheet" href="style.css?v=97">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -59,6 +59,7 @@
 </div>
 </header>
 <section class="view on" id="v-feed">
+<div class="annb" id="ann" hidden role="status"><span id="annTx"></span><button id="annX" aria-label="Kapat">✕</button></div>
 <div class="maphint" id="mapHint" hidden><button class="mh1" data-openmap>🗺️ Yeni misin? <b>Site haritasına</b> göz at ›</button><button class="mh2" data-maphide aria-label="Gizle">✕</button></div>
 <div class="note arch" id="archBanner"></div>
 <div class="cw" id="catsWrap"><button class="arr l" id="catsL" aria-label="Sola kaydır">‹</button><div class="cats" id="cats"></div><button class="arr r" id="catsR" aria-label="Sağa kaydır">›</button></div>
@@ -216,6 +217,7 @@
 <button class="btn gh w" id="expCsv">⬇ Piyasa verisini CSV indir (Excel)</button>
 <button class="btn dg w" id="wipe">🗑 Geçmişi sıfırla</button>
 </details>
+<button class="btn gh w" id="admOpen" hidden style="margin-bottom:10px">📊 Yönetici paneli</button>
 <details class="cp fold" data-fold="abt"><summary class="cph">ℹ️ Hakkında</summary><div class="about" id="about"></div><div class="cph mt">📈 Kullanım <em>bu cihazda</em></div><div id="usageBox"></div></details>
 </div>
 </section>
@@ -333,6 +335,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script type="module" src="app.js?v=95"></script>
+<script type="module" src="app.js?v=97"></script>
 </body>
 </html>
