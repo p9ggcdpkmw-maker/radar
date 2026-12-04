@@ -16,7 +16,7 @@ open("index.html", "w", encoding="utf-8").write(h)
 open("sw.js", "w", encoding="utf-8").write(s)
 for f in ["app.js"] + sorted(glob.glob("js/*.js")):
     t = open(f, encoding="utf-8").read()
-    t2 = re.sub(r"""(from\s+['"][^'"]+\.js\?v=)\d+""", rf"\g<1>{new}", t)
+    t2 = re.sub(r"""((?:from\s+|import\(\s*)['"][^'"]+\.js\?v=)\d+""", rf"\g<1>{new}", t)
     if t2 != t:
         open(f, "w", encoding="utf-8").write(t2)
 print(f"v{cur} -> v{new}")
