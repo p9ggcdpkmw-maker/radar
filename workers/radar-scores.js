@@ -1,5 +1,16 @@
 const CAT={football:[["tur.1","🇹🇷","Süper Lig"],["tur.2","🇹🇷","1. Lig"],["tur.cup","🇹🇷","Türkiye Kupası"],["eng.1","🏴","Premier Lig"],["eng.2","🏴","Championship"],["esp.1","🇪🇸","La Liga"],["ita.1","🇮🇹","Serie A"],["ger.1","🇩🇪","Bundesliga"],["fra.1","🇫🇷","Ligue 1"],["ned.1","🇳🇱","Eredivisie"],["por.1","🇵🇹","Primeira Liga"],["sco.1","🏴","İskoçya Premiership"],["bel.1","🇧🇪","Pro League"],["gre.1","🇬🇷","Yunanistan Süper Lig"],["uefa.champions","🏆","Şampiyonlar Ligi"],["uefa.europa","🏆","Avrupa Ligi"],["uefa.europa.conf","🏆","Konferans Ligi"],["usa.1","🇺🇸","MLS"],["bra.1","🇧🇷","Brasileirão"],["arg.1","🇦🇷","Liga Profesional"],["mex.1","🇲🇽","Liga MX"],["jpn.1","🇯🇵","J1 League"],["kor.1","🇰🇷","K League 1"],["ksa.1","🇸🇦","Suudi Pro Lig"]],basketball:[["nba","🇺🇸","NBA"],["wnba","🇺🇸","WNBA"],["mens-college-basketball","🇺🇸","NCAA"],["euroleague","🇪🇺","EuroLeague"],["tur.1","🇹🇷","BSL"]]};
 const CACHE=new Map();
+// Önbellek her yolda en çok 200 anahtar (en eski atılır): rastgele lg/id/tarihle bellek şişirilemesin.
+function csSet(k,v){CACHE.set(k,v);if(CACHE.size>200){CACHE.delete(CACHE.keys().next().value)}}
+// Tarih: YYYYMMDD, gerçek takvim günü, son 400 gün ~ gelecek 60 gün (ESPN'e rastgele sorgu eklenemesin).
+function dateOk(d){if(!/^\d{8}$/.test(d))return false;const t=Date.UTC(+d.slice(0,4),+d.slice(4,6)-1,+d.slice(6,8));if(isNaN(t))return false;
+if(new Date(t).toISOString().slice(0,10).replace(/-/g,"")!==d)return false;const n=Date.now();return t>=n-400*864e5&&t<=n+60*864e5}
+// Yeni (önbelleksiz) gün verisi ~24 ESPN isteği demek: IP başına dakikada 12, isolate başına dakikada 60 yapı. Aşılırsa eski önbellek ya da 429.
+const BUILD={g:[],ip:new Map()};
+function buildOk(ip){const now=Date.now();BUILD.g=BUILD.g.filter(x=>now-x<60000);if(BUILD.g.length>=60)return false;
+if(ip){const a=(BUILD.ip.get(ip)||[]).filter(x=>now-x<60000);if(a.length>=12){BUILD.ip.set(ip,a);return false}a.push(now);BUILD.ip.set(ip,a);
+if(BUILD.ip.size>500){for(const[k,v]of BUILD.ip){if(!v.some(x=>now-x<60000))BUILD.ip.delete(k)}}}
+BUILD.g.push(now);return true}
 // /clean (Groq çağırır): yalnız site kaynağından, IP başına dakikada 6 ve isolate başına günde 400 AI çağrısı. Önbellek isabeti sayılmaz.
 // Not: Origin başlığı tarayıcı dışı istemcilerde taklit edilebilir; asıl koruma hız ve günlük tavan.
 const CLEAN_ORIGINS=/^https:\/\/p9ggcdpkmw-maker\.github\.io$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
@@ -10,12 +21,13 @@ const r=CLEAN_RL.get(ip)||{t:[]};r.t=r.t.filter(x=>now-x<60000);if(r.t.length>=6
 if(CLEAN_RL.size>500){for(const[k,v]of CLEAN_RL){if(!v.t.some(x=>now-x<60000))CLEAN_RL.delete(k)}}
 CLEAN_DAY.n++;return null}
 // Bir sporun bir günlük verisi (45 sn / geçmiş gün 10 dk önbellek). /scores ve /live aynı önbelleği kullanır.
-async function dayBody(sport,date){const key=sport+"|"+date;const now=Date.now();const ttl=date===todayKey()?45000:600000;const hit=CACHE.get(key);
+async function dayBody(sport,date,ip){const key=sport+"|"+date;const now=Date.now();const ttl=date===todayKey()?45000:600000;const hit=CACHE.get(key);
 if(hit&&now-hit.ts<ttl)return hit.body;
+if(!buildOk(ip))return hit?hit.body:null;
 let leagues=[];
 if(sport==="volleyball"){leagues=(await volleyDay(date))||[]}
 else{const res=await Promise.allSettled(CAT[sport].map(l=>league(sport,l[0],l[1],l[2],date)));res.forEach(r=>{if(r.status==="fulfilled"&&r.value)leagues.push(r.value)})}
-const body={as_of:now,sport,date,leagues};CACHE.set(key,{ts:now,body});
+const body={as_of:now,sport,date,leagues};csSet(key,{ts:now,body});
 if(CACHE.size>60){for(const[k,v]of CACHE){if(now-v.ts>600000)CACHE.delete(k)}}
 return body}
 // ESPN Türk takım adlarını ASCII veriyor (Besiktas). Kelime kelime düzelt; listede olmayan aynen kalır.
@@ -153,14 +165,15 @@ const [p,f]=await Promise.all([grab(base,9000),grab(base+"?fixture=true",9000)])
 const seen=new Set(),all=[];[p,f].forEach(d=>((d||{}).events||[]).forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);all.push(schedEv(e,t.lg))}));
 all.sort((x,y)=>new Date(x.start)-new Date(y.start));
 const past=all.filter(x=>x.state==="post").slice(-5),next=all.filter(x=>x.state!=="post").slice(0,5);
-const body={team:t,matches:past.concat(next)};CACHE.set(key,{ts:Date.now(),body});return body}
+const body={team:t,matches:past.concat(next)};csSet(key,{ts:Date.now(),body});return body}
 export default{async fetch(req,env){const url=new URL(req.url);
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:{"access-control-allow-origin":"*","access-control-allow-methods":"GET,OPTIONS","access-control-allow-headers":"*"}});
 if(url.pathname==="/match"){const sport=url.searchParams.get("sport")==="basketball"?"basketball":"football";const lg=url.searchParams.get("lg")||"";const id=url.searchParams.get("id")||"";if(!lg||!id)return json({error:"lg ve id gerekli"},400);
+if(!/^[a-z0-9][a-z0-9._-]{1,30}$/i.test(lg)||lg.indexOf("..")>=0||!/^[0-9a-z-]{1,24}$/i.test(id))return json({error:"geçersiz lg/id"},400);
 const key="m|"+sport+"|"+lg+"|"+id;const now=Date.now();const hit=CACHE.get(key);
 if(hit&&now-hit.ts<30000)return json(hit.body);
 const body=await matchDetail(sport,lg,id);if(!body)return json({error:"detay yok"},404);
-CACHE.set(key,{ts:now,body});return json(body)}
+csSet(key,{ts:now,body});return json(body)}
 if(url.pathname==="/clean"&&req.method==="POST"){
 if(!CLEAN_ORIGINS.test(req.headers.get("origin")||""))return json({error:"izin yok"},403);
 const d=await req.json().catch(()=>null);
@@ -176,9 +189,12 @@ if(url.pathname==="/team"){const sp=url.searchParams.get("sport")==="basketball"
 // Canlı şerit: üç sporun BUGÜN (TR günü) canlı maçları tek istekte; Saha'da hangi spor/tarih seçili olursa olsun.
 if(url.pathname==="/live"){const tr=new Date(Date.now()+3*36e5),d8=tr.getUTCFullYear()+String(tr.getUTCMonth()+1).padStart(2,"0")+String(tr.getUTCDate()).padStart(2,"0");
 const SP=["football","basketball","volleyball"];const res=await Promise.allSettled(SP.map(s=>dayBody(s,d8)));const live=[];let total=0;
-res.forEach((r,i)=>{if(r.status!=="fulfilled")return;(r.value.leagues||[]).forEach(l=>(l.matches||[]).forEach(m=>{total++;if(m.state==="in")live.push({sport:SP[i],lid:l.id,lname:l.name,flag:l.flag,m})}))});
+res.forEach((r,i)=>{if(r.status!=="fulfilled"||!r.value)return;(r.value.leagues||[]).forEach(l=>(l.matches||[]).forEach(m=>{total++;if(m.state==="in")live.push({sport:SP[i],lid:l.id,lname:l.name,flag:l.flag,m})}))});
 return json({as_of:Date.now(),date:d8,total,live})}
 if(url.pathname!=="/scores")return json({error:"use /scores, /live, /match, /team veya /clean"},404);
 let sport=url.searchParams.get("sport")||"football";if(sport!=="basketball"&&sport!=="volleyball")sport="football";
 const date=(url.searchParams.get("date")||todayKey()).replace(/-/g,"");
-return json(await dayBody(sport,date))}};
+if(!dateOk(date))return json({error:"tarih geçersiz"},400);
+const day=await dayBody(sport,date,req.headers.get("cf-connecting-ip")||"?");
+if(!day)return json({error:"çok sık istek, biraz sonra dene"},429);
+return json(day)}};
