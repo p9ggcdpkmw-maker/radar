@@ -1,8 +1,8 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=99';
-import {openM,renderFeed} from './feed.js?v=99';
-import {G} from './state.js?v=99';
+import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=100';
+import {openM,renderFeed} from './feed.js?v=100';
+import {G} from './state.js?v=100';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var DATA=null,PID='',BAR=null,INFO=LS.g('radar_admin_info',0)===1,HOOK=false;
 function dk(s){return Math.round((s||0)/60)}
@@ -29,18 +29,29 @@ us.slice(0,40).forEach(function(u,j){var id=esc(u.id),lbl=u.mark==='me'?'👤 Se
 h+='<div class="adm-r'+(u.mark==='skip'?' off':'')+'"><span class="g">'+lbl+' <small>'+(u.dv==='m'?'📱':'🖥')+' '+id.slice(0,4)+'</small></span><span class="v">'+dk(u.sec)+' dk · '+(u.op||0)+' haber</span>'
 +(u.mark?'<button data-adm="" data-id="'+id+'">Geri al</button>':'<button data-adm="me" data-id="'+id+'">Ben</button><button data-adm="skip" data-id="'+id+'">Yok say</button>')+'</div>'});
 if(us.length>40)h+='<p class="adm-m">… +'+(us.length-40)+' kişi daha</p>';
-h+='</div><div class="adm-c"><h3>📢 Duyuru bandı (sitenin en üstünde)</h3><input id="admAnnTx" maxlength="200" placeholder="Örn. Bazı kaynaklar geç güncelleniyor" class="adm-in"><div class="adm-r" style="border:0"><select id="admAnnHr" class="adm-in" style="width:auto"><option value="6">6 saat</option><option value="24" selected>24 saat</option><option value="72">3 gün</option></select><button data-ann="set">Yayınla</button><button data-ann="clear">Kaldır</button></div></div><button class="adm-out" data-close>Kapat</button><button class="adm-out" data-adm-out>Çıkış (anahtarı bu cihazdan sil)</button>';
-$('#admBody').innerHTML=h}
+h+='</div><div class="adm-c"><h3>🔑 Cihazlar</h3><div id="admDevL"><p class="adm-m">Yükleniyor…</p></div><div class="adm-r" style="border:0"><button data-adm-pair>📲 Başka cihaza ekle</button><button data-adm-revoke="all">Hepsini iptal et</button></div><p class="adm-m" id="admPair"></p></div><div class="adm-c"><h3>📢 Duyuru bandı (sitenin en üstünde)</h3><input id="admAnnTx" maxlength="200" placeholder="Örn. Bazı kaynaklar geç güncelleniyor" class="adm-in"><div class="adm-r" style="border:0"><select id="admAnnHr" class="adm-in" style="width:auto"><option value="6">6 saat</option><option value="24" selected>24 saat</option><option value="72">3 gün</option></select><button data-ann="set">Yayınla</button><button data-ann="clear">Kaldır</button></div></div><button class="adm-out" data-close>Kapat</button><button class="adm-out" data-adm-out>Çıkış (anahtarı bu cihazdan sil)</button>';
+$('#admBody').innerHTML=h;devices()}
+function myId(){var k=LS.raw(KEY)||'';if(!/^[0-9a-f]{48}$/.test(k)||!(window.crypto&&crypto.subtle))return Promise.resolve('');
+return crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function(b){return Array.prototype.map.call(new Uint8Array(b),function(x){return('0'+x.toString(16)).slice(-2)}).join('').slice(0,12)},function(){return ''})}
+function devices(){Promise.all([call('devices'),myId()]).then(function(r){var ds=r[0].devices||[],me=r[1],b=$('#admDevL');if(!b)return;
+b.innerHTML=ds.length?ds.map(function(d){return '<div class="adm-r"><span class="g">'+esc(d.l||'Cihaz')+(d.id===me?' <small>· bu cihaz</small>':'')+'<small> · '+esc(new Date(d.t).toLocaleDateString('tr-TR'))+'</small></span><button data-adm-revoke="'+esc(d.id)+'">İptal</button></div>'}).join(''):'<p class="adm-m">Eşleşmiş cihaz yok (bu cihaz ana anahtarla giriş yaptı).</p>'}).catch(function(){})}
 function load(){return call('stats').then(function(j){DATA=j;render()})}
 function fail(e){if(e&&e.status===401){LS.d(KEY);toast('Yönetici anahtarı yanlış','err')}else if(e&&e.status===429)toast('Çok fazla deneme, bir saat sonra dene','err');else if(e&&e.status===503)toast('Worker\'da ADMIN_KEY tanımlı değil','err');else toast('Yönetici verisi alınamadı','err')}
+function label(){var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone,ua=navigator.userAgent;return (sa?'Uygulama':'Tarayıcı')+' · '+(/iPhone|iPad/.test(ua)?'iOS':/Android/.test(ua)?'Android':'PC')}
+function redeem(code){fetch(NOTIFY_URL+'/admin/redeem',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({code:code,label:label()})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw{status:r.status,msg:j.error};return j})})
+.then(function(j){LS.set(KEY,j.token);toast('Bu cihaz eklendi');adminOpen(PID)}).catch(function(e){toast(e&&e.status===429?'Çok fazla deneme, bir saat sonra dene':'Kod yanlış ya da süresi dolmuş','err')})}
 export function adminOpen(presId){PID=presId;
-if(!LS.raw(KEY)){var k=prompt('Yönetici anahtarı');if(!k)return;LS.set(KEY,k.trim())}
+if(!LS.raw(KEY)){var k=prompt('Yönetici anahtarı ya da eşleşme kodu (XXXX-XXXX)');if(!k)return;k=k.trim();
+if(/^[A-Za-z2-9]{4}[- ]?[A-Za-z2-9]{4}$/.test(k)){redeem(k);return}LS.set(KEY,k)}
 admRow();openM('#mAdmin');$('#admBody').innerHTML='<p class="adm-m">Yükleniyor…</p>';
 load().then(function(){LS.set('radar_admin_on','1');adminInit(PID);if(!LS.raw('radar_admin_me')){LS.set('radar_admin_me','1');call('mark',{id:PID,flag:'me'}).then(load,function(){})}}).catch(function(e){fail(e);$('#mAdmin').classList.remove('on');document.body.classList.remove('lock')})}
 export function admRow(){var b=$('#admOpen');if(b)b.hidden=!LS.raw(KEY)}
 export function adminBind(){admRow();$('#admBody').addEventListener('click',function(e){
 if(e.target.closest('[data-adm-out]')){LS.d(KEY);LS.d('radar_admin_me');adminOff();admRow();$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
 if(e.target.closest('[data-close]')){$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
+if(e.target.closest('[data-adm-pair]')){call('pair').then(function(j){$('#admPair').textContent='Yeni cihazda logoya 5 kez dokun, şu kodu yaz: '+j.code+' (2 dk geçerli, tek kullanımlık)'}).catch(fail);return}
+var rv=e.target.closest('[data-adm-revoke]');if(rv){var all=rv.dataset.admRevoke==='all';if(all&&!confirm('Eşleşmiş tüm cihazların erişimi kapansın mı?'))return;call('revoke',{id:rv.dataset.admRevoke}).then(function(){toast('İptal edildi');devices()}).catch(fail);return}
 var an=e.target.closest('[data-ann]');
 if(an){an.disabled=true;var tx=an.dataset.ann==='set'?$('#admAnnTx').value.trim():'';if(an.dataset.ann==='set'&&!tx){toast('Duyuru metni boş','warn');an.disabled=false;return}
 call('announce',{text:tx,hours:+$('#admAnnHr').value}).then(function(){toast(tx?'Duyuru yayında (birkaç dk içinde herkese)':'Duyuru kaldırıldı');load()}).catch(function(x){fail(x);an.disabled=false});return}

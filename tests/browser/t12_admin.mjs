@@ -107,4 +107,37 @@ more.push({
     });
   },
 });
+
+const TOK = 'ab12'.repeat(12);
+more.push({
+  name: 'eşleşme: kod yazılınca belirteç alınır ve saklanır (ana anahtar sorulmaz); sonraki istekler belirteçle gider; cihazlar kartı ve "başka cihaza ekle" kodu',
+  run: async c => {
+    mk.calls = [];
+    const rd = [];
+    const m = [
+      [/radar-notify[^?]*\/admin\/redeem/, (r, u, q) => { rd.push(q.postData()); return r.fulfill({status: 200, contentType: 'application/json', headers: {'access-control-allow-origin': '*', 'access-control-allow-headers': '*'}, body: JSON.stringify({token: TOK})}); }],
+      [/radar-notify[^?]*\/admin\/devices/, mk(200, {devices: [{id: 'abcdef012345', t: Date.now(), l: 'Uygulama · iOS'}]})],
+      [/radar-notify[^?]*\/admin\/pair/, mk(200, {code: 'QWER-TY23', ttl: 120})],
+      ...opts(true).mocks];
+    await withPage(c, {mocks: m, path: '#admin', init: () => { window.prompt = () => 'qwer-ty23'; }}, async ({page}) => {
+      await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
+      expect(rd.length === 1 && /"code":"qwer-ty23"/.test(rd[0]) && /"label":"[^"]+"/.test(rd[0]), 'kod gönderilmedi: ' + rd[0]);
+      expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === TOK, 'belirteç saklanmadı');
+      expect(mk.calls.length >= 1 && mk.calls.every(x => x.key === TOK), 'sonraki istekler belirteçle gitmedi');
+      await page.waitForSelector('#admDevL .adm-r', {timeout: 5000});
+      expect(/Uygulama · iOS/.test(await page.locator('#admDevL').textContent()), 'cihaz listesi yok');
+      await page.locator('[data-adm-pair]').click();
+      await page.waitForFunction(() => /QWER-TY23/.test(document.querySelector('#admPair').textContent), null, {timeout: 4000});
+    });
+  },
+});
+more.push({
+  name: 'eşleşme: yanlış/süresi dolmuş kod belirteç vermez, panel açılmaz',
+  run: async c => {
+    await withPage(c, {mocks: [[/radar-notify[^?]*\/admin\/redeem/, {status: 401, contentType: 'application/json', headers: {'access-control-allow-origin': '*'}, body: '{"error":"x"}'}], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: '#admin', init: () => { window.prompt = () => 'QWER-TY23'; }}, async ({page}) => {
+      await sleep(1500);
+      expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null && await page.locator('#mAdmin.on').count() === 0, 'yanlış kodla giriş oldu');
+    });
+  },
+});
 export default [...MAIN, ...more];
