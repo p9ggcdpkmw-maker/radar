@@ -1,8 +1,8 @@
 /* RADAR — js/market.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=101';
-import {$,$$,LS,MKT_URL,TZ,arw,clamp,cls,esc,fmtC,jget,nf,normK,pct,price,redrawSparks,spark,toast,vol} from './util.js?v=101';
-import {BIST_SET,GOLD,MT,S,US_SET,VL,VLK} from './state.js?v=101';
-import {loadArch,openM} from './feed.js?v=101';
+import {G,H} from './state.js?v=103';
+import {$,$$,LS,MKT_URL,TZ,arw,clamp,cls,esc,fmtC,jget,nf,normK,pct,price,redrawSparks,spark,toast,vol} from './util.js?v=103';
+import {BIST_SET,GOLD,MT,S,US_SET,VL,VLK} from './state.js?v=103';
+import {loadArch,openM} from './feed.js?v=103';
 function rebuildHist(){G.HIST={};if(!G.ARCH)return;
 G.ARCH.forEach(function(a){var d=a.data,push=function(k,v){if(v==null||!isFinite(v))return;(G.HIST[k]=G.HIST[k]||[]).push({t:a.date,v:Number(v)})};
 if(d.market){push('USD/TRY',d.market.usdtry);push('EUR/TRY',d.market.eurtry);push('Gram Altın',d.market.gold_gram_try)}
