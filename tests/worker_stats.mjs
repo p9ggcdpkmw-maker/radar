@@ -181,6 +181,33 @@ r = await op('rm -rf', 'https://x.example/a'); ok('bilinmeyen işlem reddedilir 
 r = await op('hsrc', 'k'.repeat(100)); ok('çok uzun kaynak adı reddedilir (400)', r.status === 400);
 for (let i = 0; i < 25; i++) await op('pin', 'https://x.example/p' + i);
 ov = await (await op('pin', 'https://x.example/pLast')).json(); ok('sabit listesi 20 ile sınırlı, en yeni kalır', ov.pin.length === 20 && ov.pin[19] === 'https://x.example/pLast');
+// ---- 9) cihaz eşleştirme: kod (2 dk, tek kullanımlık) → belirteç; ana anahtar cihaza geçmez; iptal edilebilir
+const redeem = (code, ip = '5.5.5.5', label = 'Uygulama · iOS') => W.fetch(new Request('https://n.example/admin/redeem', {method: 'POST', headers: {'cf-connecting-ip': ip}, body: JSON.stringify({code, label})}), env);
+r = await adm(env, 'pair', {}, ''); ok('kod üretmek anahtar ister (401)', r.status === 401);
+r = await adm(env, 'pair', {}, KEY); const pr = await r.json();
+ok('kod: XXXX-XXXX biçimi, 2 dk süreli', r.status === 200 && /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/.test(pr.code) && pr.ttl === 120, pr.code);
+ok('kod KV\'de 120 sn TTL ile', [...KV.m.keys()].some(k => k.startsWith('adm:pair:')));
+r = await redeem('AAAA-BBBB', '5.5.5.5'); ok('yanlış kod 401', r.status === 401);
+r = await redeem(pr.code.toLowerCase().replace('-', ' '), '5.5.5.5'); const tk = await r.json();
+ok('doğru kod (küçük harf/boşluk olsa da) belirteç verir', r.status === 200 && /^[0-9a-f]{48}$/.test(tk.token));
+r = await redeem(pr.code, '5.5.5.5'); ok('kod tek kullanımlık (ikinci kez 401)', r.status === 401);
+ok('ana anahtar yanıtta yok', !JSON.stringify(tk).includes(KEY));
+ok('KV\'de belirteç düz metin değil, özeti (sha256) saklanır', [...KV.m.keys()].some(k => /^adm:tok:[0-9a-f]{64}$/.test(k)) && ![...KV.m.keys()].some(k => k.includes(tk.token)));
+r = await adm(env, 'stats', {}, tk.token); ok('belirteç yönetici işlemini açar', r.status === 200 && (await r.json()).day === DAY);
+r = await adm(env, 'mark', {id: 'abcd1234', flag: 'me'}, tk.token); ok('belirteçle işaretleme', r.status === 200);
+r = await adm(env, 'pair', {}, tk.token); ok('belirteçli cihaz da başka cihaz ekleyebilir', r.status === 200);
+r = await adm(env, 'stats', {}, 'f'.repeat(48), '6.6.6.6'); ok('uydurma belirteç 401', r.status === 401);
+let dv = await (await adm(env, 'devices', {}, KEY)).json();
+ok('cihaz listesi: etiket + zaman, tam özet sızmaz', dv.devices.length === 1 && dv.devices[0].l === 'Uygulama · iOS' && /^[0-9a-f]{12}$/.test(dv.devices[0].id) && dv.devices[0].t > 0);
+r = await adm(env, 'revoke', {id: 'zz'}, KEY); ok('geçersiz iptal kimliği 400', r.status === 400);
+r = await adm(env, 'revoke', {id: dv.devices[0].id}, KEY); ok('cihaz iptal edilir', r.status === 200 && (await r.json()).n === 1);
+r = await adm(env, 'stats', {}, tk.token, '6.6.6.6'); ok('iptal edilen belirteç artık geçmez (401)', r.status === 401);
+for (let i = 0; i < 3; i++) { const q = await (await adm(env, 'pair', {}, KEY)).json(); await redeem(q.code, '4.4.4.4'); }
+dv = await (await adm(env, 'devices', {}, KEY)).json(); ok('birden çok cihaz listelenir', dv.devices.length === 3);
+r = await adm(env, 'revoke', {id: 'all'}, KEY); dv = await (await adm(env, 'devices', {}, KEY)).json(); ok('hepsini iptal et', (await r.json()).ok && dv.devices.length === 0);
+for (let i = 0; i < 10; i++) await redeem('ZZZZ-ZZZZ', '3.3.3.3');
+const q2 = await (await adm(env, 'pair', {}, KEY)).json(); r = await redeem(q2.code, '3.3.3.3'); ok('kod denemesi 10 yanlıştan sonra IP engellenir (429)', r.status === 429);
+env.ADMIN_KEY = ''; r = await redeem(q2.code, '2.2.2.2'); ok('ADMIN_KEY yokken eşleştirme kapalı (503)', r.status === 503); env.ADMIN_KEY = KEY;
 // kaba kuvvet: 10 yanlıştan sonra doğru anahtar bile bir saat engelli
 for (let i = 0; i < 10; i++) await adm(env, 'stats', {}, 'deneme-' + i + '-xxxxxxxxx', '8.8.8.8');
 r = await adm(env, 'stats', {}, KEY, '8.8.8.8'); ok('10 yanlış denemeden sonra IP engellenir (429)', r.status === 429);
