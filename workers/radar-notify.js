@@ -7,11 +7,14 @@ const SCURL="https://radar-scores.69sygknn4y.workers.dev/scores";
 async function gj(u,env){try{const b=env&&(u.indexOf("radar-market")>=0?env.MARKET:u.indexOf("radar-scores")>=0?env.SCORES:null);
 const r=await (b?b.fetch(u,{headers:{"user-agent":"RADAR"}}):fetch(u,{headers:{"user-agent":"RADAR"}}));
 if(!r.ok){console.log("gj HTTP",r.status,u.split("?")[0]);return null}return await r.json()}catch(e){console.log("gj hata",u.split("?")[0],String(e));return null}}
-// KV list de günde 1000 ile sınırlı: sayıyı isolate belleğinde 60 sn tut.
+// KV list günde 1000 ile sınırlı: çevrimiçi sayısı isolate belleğinde 15 dk tutulur (presN).
 let PRES={t:0,n:0};
 // Aynı kimlik için son KV yazma zamanı (isolate belleği): <8 dk ise put atlanır (ücretsiz KV yazma kotası).
 const PRES_W=new Map();
-async function presN(env){if(Date.now()-PRES.t<60000)return PRES.n;const l=await env.RADAR_KV.list({prefix:"pres:"});PRES={t:Date.now(),n:(l.keys||[]).length};return PRES.n}
+// Ücretsiz KV list kotası günde 1000 ve tarama (5 dk) 288'ini kullanıyor: çevrimiçi sayısı 15 dk'da bir okunur;
+// hata/kota dolunca son bilinen değer döner (başarısız denemede de 15 dk beklenir, kota zorlanmaz).
+async function presN(env){if(Date.now()-PRES.t<900000)return PRES.n;PRES.t=Date.now();
+try{const l=await env.RADAR_KV.list({prefix:"pres:"});PRES.n=(l.keys||[]).length}catch(e){console.log("presN KV.list hata: "+e.message)}return PRES.n}
 // Özet: üst sınır içinde son cümle sonunda kes; cümle sonu yoksa kelimede kes.
 function cutSent(s,n){s=String(s||"").replace(/\s+/g," ").trim();if(s.length<=n)return s;
 const part=s.slice(0,n),re=/[.!?…](\s|$)/g;let end=-1,m;while((m=re.exec(part)))end=m.index+1;
@@ -86,6 +89,8 @@ const firstN=!rawN,firstS=!rawS;
 const news=await gj(SITE+"news.json?t="+Date.now());
 await watchdog(env,news);
 await briefingKick(env);
+const chats=await chatList(KV);
+if(!chats){console.log("chat listesi alınamadı: tarama atlandı, olaylar sonraki turda işlenir");return}
 const today=new Date().toISOString().slice(0,10).replace(/-/g,"");
 const scF=await gj(SCURL+"?sport=football&date="+today,env);
 const scB=await gj(SCURL+"?sport=basketball&date="+today,env);
@@ -110,8 +115,6 @@ proc(scF,"football");proc(scB,"basketball");proc(scV,"volleyball");
 const eqAll=(await quakes()).filter(q=>q.mag>=4&&Date.now()-q.t<30*60e3);let eqNew=[];
 if(eqAll.length){let seenE=[];const rawE=await KV.get("seen:eq");try{seenE=JSON.parse(rawE||"[]")}catch(e){}
 eqNew=eqAll.filter(q=>seenE.indexOf(q.id)<0);if(eqNew.length)await KV.put("seen:eq",JSON.stringify(seenE.concat(eqNew.map(q=>q.id)).slice(-50)));}
-const list=await KV.list({prefix:"chat:"});
-const chats=(list.keys||[]).map(k=>k.name.slice(5));
 const hour=new Date(Date.now()+3*3600*1000).getUTCHours();
 let Q=null; // piyasa verisi: yalnız bekleyen alarm varsa, turda bir kez çekilir
 for(const chat of chats){
@@ -174,6 +177,20 @@ const ks=Object.keys(seenS);if(ks.length>400){const t={};ks.slice(-400).forEach(
 Object.keys(seenS).forEach(k=>{if(k.indexOf("s:")===0&&Date.now()-seenS[k]>864e5)delete seenS[k]});
 const outS=JSON.stringify(seenS);if(outS!==rawS)await KV.put("seen:sc",outS);}
 // Güvenlik yardımcıları: gövde boyutu sınırı, eşleşme kodu biçimi, favori listesi temizliği.
+// Chat listesi: tarama her turda yeniler; KV.list hata verirse son bilinen liste kullanılır, hiç yoksa null.
+let CHATS={t:0,l:[]};
+async function chatList(KV){try{const l=await KV.list({prefix:"chat:"});CHATS={t:Date.now(),l:(l.keys||[]).map(k=>k.name.slice(5))};return CHATS.l}
+catch(e){console.log("chat KV.list hata: "+e.message);return CHATS.t?CHATS.l:null}}
+// Yeni kullanıcı kaydı üst sınırı (MAX_CHATS değişkeni, varsayılan 40): her chat taramada ~3 KV okuması yer (günlük 100 bin kota).
+// Kayıtlı chat'ler etkilenmez; yazma komutları kayıtsız ve kapasite doluyken reddedilir.
+async function regOk(env,KV,chat){if(await KV.get("chat:"+chat))return true;
+const n=(CHATS.t&&Date.now()-CHATS.t<600000)?CHATS.l.length:(await chatList(KV)||{length:Infinity}).length;
+return n<(+env.MAX_CHATS||40)}
+const GATED=/^\/(start|ezan|alarm|alarmsil|ozet|sessiz|durdur|devam|deprem|kopar|sil)(\s|$|@)/i;
+// Chat başına dakikada en çok 20 mesaj işlenir (KV yazma kotasını komut yağmuruyla tüketmeyi önler).
+const TG_RATE=new Map();
+function tgRateOk(chat){const now=Date.now();const a=(TG_RATE.get(chat)||[]).filter(x=>now-x<60000);if(a.length>=20){TG_RATE.set(chat,a);return false}a.push(now);TG_RATE.set(chat,a);
+if(TG_RATE.size>2000){for(const[k,v]of TG_RATE){if(!v.some(x=>now-x<60000))TG_RATE.delete(k)}}return true}
 const PRES_IP=new Map();
 function presIpOk(req,id){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let r=PRES_IP.get(ip);
 if(!r||now-r.t>3600e3){r={t:now,ids:new Set()};PRES_IP.set(ip,r)}
@@ -222,6 +239,8 @@ const up=await readJson(req,65000);
 if(!up||!up.message)return new Response("ok");
 const msg=up.message,chat=String(msg.chat.id),text=String(msg.text||"");
 const send=t=>fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:t,disable_web_page_preview:true})});
+if(!tgRateOk(chat))return new Response("ok");
+if(GATED.test(text)&&!(await regOk(env,KV,chat))){await send("⛔ RADAR şu an yeni kullanıcı kabul etmiyor (kapasite dolu).");return new Response("ok")}
 if(text.indexOf("/start")===0){
 const code=(text.split(" ")[1]||"").trim();
 const pend=code?await KV.get("pend:"+code):null;
