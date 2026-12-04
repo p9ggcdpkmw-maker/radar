@@ -271,7 +271,7 @@ async function adminCheck(req,env,KV){const k=env.ADMIN_KEY;if(!k||k.length<12)r
 const f=ipFail(req);if(f.n>=10)return 429;
 const g=req.headers.get("x-admin-key")||"";let d=g.length^k.length;for(let i=0;i<k.length;i++)d|=(g.charCodeAt(i)||0)^k.charCodeAt(i);
 if(d===0)return 200;
-if(/^[0-9a-f]{48}$/.test(g)){try{if(await KV.get("adm:tok:"+await sha(g)))return 200}catch(e){}}
+if(/^[0-9a-f]{48}$/.test(g)){try{const fp=await KV.get("adm:tok:"+await sha(g));if(fp&&fp===(await sha(k)).slice(0,16))return 200}catch(e){}}
 f.n++;return 401}
 async function adminStats(KV){const day=uDay(),marks=await getMarks(KV);
 const users=(await dayUsersRaw(KV,day)).map(u=>({...u,mark:marks[u.id]||""})).sort((a,b)=>(b.sec||0)-(a.sec||0));
@@ -316,7 +316,7 @@ const f=ipFail(req);if(f.n>=10)return json({error:"çok fazla deneme"},429);
 const d=await readJson(req,500);const code=String(d&&d.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
 if(!/^[A-Z2-9]{8}$/.test(code)||!await KV.get("adm:pair:"+code)){f.n++;return json({error:"kod yanlış ya da süresi dolmuş"},401)}
 await KV.delete("adm:pair:"+code);const tok=tokNew();
-await KV.put("adm:tok:"+await sha(tok),"1",{expirationTtl:180*86400,metadata:{t:Date.now(),l:String(d.label||"").replace(/[^\p{L}\p{N} ·.-]/gu,"").slice(0,30)}});
+await KV.put("adm:tok:"+await sha(tok),(await sha(env.ADMIN_KEY)).slice(0,16),{expirationTtl:180*86400,metadata:{t:Date.now(),l:String(d.label||"").replace(/[^\p{L}\p{N} ·.-]/gu,"").slice(0,30)}});
 return json({token:tok})}
 if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"||url.pathname==="/admin/announce"||url.pathname==="/admin/ovr"||url.pathname==="/admin/pair"||url.pathname==="/admin/devices"||url.pathname==="/admin/revoke"){
 if(req.method!=="POST")return json({error:"POST"},405);

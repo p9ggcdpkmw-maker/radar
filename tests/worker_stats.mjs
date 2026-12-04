@@ -208,6 +208,19 @@ r = await adm(env, 'revoke', {id: 'all'}, KEY); dv = await (await adm(env, 'devi
 for (let i = 0; i < 10; i++) await redeem('ZZZZ-ZZZZ', '3.3.3.3');
 const q2 = await (await adm(env, 'pair', {}, KEY)).json(); r = await redeem(q2.code, '3.3.3.3'); ok('kod denemesi 10 yanlıştan sonra IP engellenir (429)', r.status === 429);
 env.ADMIN_KEY = ''; r = await redeem(q2.code, '2.2.2.2'); ok('ADMIN_KEY yokken eşleştirme kapalı (503)', r.status === 503); env.ADMIN_KEY = KEY;
+// anahtar değişince eşleşmiş cihazlar kendiliğinden çıkar; yeni anahtarla yeniden eşleşilir
+{
+  const q = await (await adm(env, 'pair', {}, KEY)).json(); const tk2 = await (await redeem(q.code, '1.2.3.4')).json();
+  r = await adm(env, 'stats', {}, tk2.token, '1.2.3.5'); ok('anahtar değişmeden belirteç geçer', r.status === 200);
+  const NEW = 'yeni-yonetici-anahtari-999'; env.ADMIN_KEY = NEW;
+  r = await adm(env, 'stats', {}, tk2.token, '1.2.3.6'); ok('ADMIN_KEY değişince eski belirteç geçersiz (401)', r.status === 401);
+  r = await adm(env, 'stats', {}, KEY, '1.2.3.7'); ok('eski ana anahtar da geçersiz', r.status === 401);
+  r = await adm(env, 'stats', {}, NEW, '1.2.3.8'); ok('yeni ana anahtar geçer', r.status === 200);
+  const q2n = await (await adm(env, 'pair', {}, NEW)).json(); const tk3 = await (await redeem(q2n.code, '1.2.3.9')).json();
+  r = await adm(env, 'stats', {}, tk3.token, '1.2.3.10'); ok('yeni anahtarla eşleşen cihaz çalışır', r.status === 200);
+  r = await adm(env, 'stats', {}, tk2.token, '1.2.3.11'); ok('eski belirteç hâlâ geçersiz', r.status === 401);
+  env.ADMIN_KEY = KEY; await adm(env, 'revoke', {id: 'all'}, KEY);
+}
 // kaba kuvvet: 10 yanlıştan sonra doğru anahtar bile bir saat engelli
 for (let i = 0; i < 10; i++) await adm(env, 'stats', {}, 'deneme-' + i + '-xxxxxxxxx', '8.8.8.8');
 r = await adm(env, 'stats', {}, KEY, '8.8.8.8'); ok('10 yanlış denemeden sonra IP engellenir (429)', r.status === 429);
