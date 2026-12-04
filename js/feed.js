@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=93';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=93';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=93';
-import {statAdd} from './stats.js?v=93';
+import {G,H} from './state.js?v=94';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=94';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=94';
+import {statAdd} from './stats.js?v=94';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -49,7 +49,7 @@ return jget(p+'?t='+Date.now(),12000).then(function(d){
 G.NEWS=Array.isArray(d.items)?d.items:[];G.HORO=d.horoscope||null;G.HORP=d.horoscope_periods||{};G.SRCS=Array.isArray(d.sources)?d.sources:[];H.renderSources();G.META=d.meta||null;G.BRIEF=d.briefings||{};
 G.MK=d.market||null;G.CR=Array.isArray(d.crypto)?d.crypto:[];G.ST=Array.isArray(d.stocks)?d.stocks:[];
 H.rebuildHist();G.booting=false;S.limit=24;
-renderCats();renderFeed();renderBrief();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
+renderCats();renderFeed();seenTouch();renderBrief();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
 $('#sideMeta').textContent=(G.META&&G.META.model?String(G.META.model).split('/').pop():'—')+' · '+G.NEWS.length+' haber';
 deepLink();
 }).catch(function(e){G.booting=false;
@@ -76,7 +76,12 @@ if(S.calm)a=a.filter(function(n){return n.tone!=='negatif'});
 if(S.hideSrc.length)a=a.filter(function(n){return S.hideSrc.indexOf(n.source)<0});
 if(S.h12){var t=Date.now()-432e5;a=a.filter(function(n){return new Date(n.pubDate).getTime()>t})}
 if(S.q){var q=S.q.toLocaleLowerCase('tr');a=a.filter(function(n){return [n.title,n.summary,n.source,n.cat].some(function(x){return x&&String(x).toLocaleLowerCase('tr').indexOf(q)>=0})})}
-return a.slice().sort(function(x,y){return (S.read.has(x.link)-S.read.has(y.link))||(y.score||0)-(x.score||0)||new Date(y.pubDate)-new Date(x.pubDate)})}
+var now=Date.now(),seen=LS.g('radar_seen',{}),rk=function(n){return (n.score||0)-Math.min(Math.max(0,now-new Date(n.pubDate))/288e5,6)-Math.min(seen[n.link]||0,3)};
+return a.slice().sort(function(x,y){return (S.read.has(x.link)-S.read.has(y.link))||rk(y)-rk(x)||new Date(y.pubDate)-new Date(x.pubDate)})}
+/* Aynı haberler saatlerce tepede kalmasın: yeni oturumda (30 dk boşluk) tepedeki 15 okunmamış haberin "görüldü" sayısı artar, sıralamada puanı 1'er düşer (en çok 3). */
+export function seenTouch(){var t=LS.g('radar_seen_t',0);if(Date.now()-t<18e5)return;LS.s('radar_seen_t',Date.now());
+var seen=LS.g('radar_seen',{}),live={};G.NEWS.forEach(function(n){live[n.link]=1});Object.keys(seen).forEach(function(k){if(!live[k])delete seen[k]});
+filtered().filter(function(n){return!S.read.has(n.link)}).slice(0,15).forEach(function(n){seen[n.link]=(seen[n.link]||0)+1});LS.s('radar_seen',seen)}
 function cardHTML(n,i){var c=CATS[n.catId]||{l:'Haber',c:'#64748B'},sc=n.score||5,scC=sc>=8?'var(--gold)':sc>=6?'var(--cy)':'var(--ink3)';
 var sum=n.summary||'Özet yok — kaynaktan okuyabilirsin.',bad=sum.indexOf('ulaşılamadı')>=0;
 var multi=n.other_sources&&n.other_sources.length?'<span class="multi" title="Bu haberi '+(n.other_sources.length+1)+' kaynak verdi">'+(n.other_sources.length+1)+' kaynak</span>':'';
@@ -204,7 +209,7 @@ if(!a.length)h+='<p class="hint">Henüz takip yok. Haber modalında "★ Kaynağ
 else h+=a.map(function(x){return '<div class="kv"><span>'+(T[x.t]||x.t)+' · '+esc(x.label)+'</span><b><span data-fvdel="'+esc(x.t)+'|'+esc(x.id)+'" role="button" tabindex="0" style="color:var(--dn);cursor:pointer">✕</span></b></div>'}).join('');
 h+='<div class="cvr" style="margin-top:10px"><input id="fvKw" placeholder="Kelime ekle (ör. faiz)"><button class="btn gh" id="fvKwAdd">🔑 Ekle</button></div>';
 h+='<div class="cvr" style="margin-top:8px"><button class="btn pri" id="fvTgBind">📲 Telegram\'a bağla</button><button class="btn gh" id="fvTgSync">🔄 Favorileri senkronla</button></div>';
-h+='<p class="hint" id="fvTgState">'+(LS.g('radar_tg_code','')?'Kod: <b>'+esc(LS.g('radar_tg_code',''))+'</b> · Telegram\'da /start\'a bastıysan bağlısın. Favori değişince 🔄 ile it (4 sn içinde otomatik da gider).':'Bağlı değil. Butona bas → Telegram açılır → /start ile onayla.')+'</p>';
+h+='<p class="hint" id="fvTgState">'+(LS.g('radar_tg_code','')?'🔗 Eşleşme kodu: <b>'+esc(LS.g('radar_tg_code',''))+'</b> — bu cihazı Telegram hesabına bağlar; kodu yazman gerekmez, Telegram\'da botta /start\'a basman yeter. Bağlıyken takip ettiklerin (kaynak, takım, kelime) Telegram\'a bildirim olarak gider. Favori değişince 4 sn içinde kendiliğinden yollanır, 🔄 ile elle de yollarsın.':'Bağlı değil. Butona bas → Telegram açılır → /start ile onayla.')+'</p>';
 box.innerHTML=h}
 /* ================= HABER MODAL / SES ================= */
 export function updateNSave(){if(!G.cur)return;var on=S.savedSet.has(G.cur.link),b=$('#nSave');

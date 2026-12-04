@@ -6,7 +6,7 @@ export default [{
   run: c => withPage(c, {mocks: [['radar-notify', json({ok: true})], ['t.me', {status: 200, body: 'tg'}]]}, async ({page, calls}) => {
     await view(page, 'saved');
     await page.click('#fvTgBind');
-    await page.waitForFunction(() => /Kod:/.test(document.querySelector('#fvTgState').innerText), null, {timeout: 5000});
+    await page.waitForFunction(() => /Eşleşme kodu:/.test(document.querySelector('#fvTgState').innerText), null, {timeout: 5000});
     const code = (await page.locator('#fvTgState b').innerText()).trim();
     expect(/^[0-9A-ZÇĞİÖŞÜ]{6}$/.test(code), 'kod 6 haneli değil: ' + code);
     const pair = calls.find(x => x.url.includes('/pair'));
