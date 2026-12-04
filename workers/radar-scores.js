@@ -1,5 +1,14 @@
 const CAT={football:[["tur.1","🇹🇷","Süper Lig"],["tur.2","🇹🇷","1. Lig"],["tur.cup","🇹🇷","Türkiye Kupası"],["eng.1","🏴","Premier Lig"],["eng.2","🏴","Championship"],["esp.1","🇪🇸","La Liga"],["ita.1","🇮🇹","Serie A"],["ger.1","🇩🇪","Bundesliga"],["fra.1","🇫🇷","Ligue 1"],["ned.1","🇳🇱","Eredivisie"],["por.1","🇵🇹","Primeira Liga"],["sco.1","🏴","İskoçya Premiership"],["bel.1","🇧🇪","Pro League"],["gre.1","🇬🇷","Yunanistan Süper Lig"],["uefa.champions","🏆","Şampiyonlar Ligi"],["uefa.europa","🏆","Avrupa Ligi"],["uefa.europa.conf","🏆","Konferans Ligi"],["usa.1","🇺🇸","MLS"],["bra.1","🇧🇷","Brasileirão"],["arg.1","🇦🇷","Liga Profesional"],["mex.1","🇲🇽","Liga MX"],["jpn.1","🇯🇵","J1 League"],["kor.1","🇰🇷","K League 1"],["ksa.1","🇸🇦","Suudi Pro Lig"]],basketball:[["nba","🇺🇸","NBA"],["wnba","🇺🇸","WNBA"],["mens-college-basketball","🇺🇸","NCAA"],["euroleague","🇪🇺","EuroLeague"],["tur.1","🇹🇷","BSL"]]};
 const CACHE=new Map();
+// /clean (Groq çağırır): yalnız site kaynağından, IP başına dakikada 6 ve isolate başına günde 400 AI çağrısı. Önbellek isabeti sayılmaz.
+// Not: Origin başlığı tarayıcı dışı istemcilerde taklit edilebilir; asıl koruma hız ve günlük tavan.
+const CLEAN_ORIGINS=/^https:\/\/p9ggcdpkmw-maker\.github\.io$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+const CLEAN_RL=new Map();let CLEAN_DAY={d:"",n:0};
+function cleanLimit(req){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now(),day=new Date().toISOString().slice(0,10);
+if(CLEAN_DAY.d!==day)CLEAN_DAY={d:day,n:0};if(CLEAN_DAY.n>=400)return"günlük sınır doldu";
+const r=CLEAN_RL.get(ip)||{t:[]};r.t=r.t.filter(x=>now-x<60000);if(r.t.length>=6)return"çok sık istek";r.t.push(now);CLEAN_RL.set(ip,r);
+if(CLEAN_RL.size>500){for(const[k,v]of CLEAN_RL){if(!v.t.some(x=>now-x<60000))CLEAN_RL.delete(k)}}
+CLEAN_DAY.n++;return null}
 // Bir sporun bir günlük verisi (45 sn / geçmiş gün 10 dk önbellek). /scores ve /live aynı önbelleği kullanır.
 async function dayBody(sport,date){const key=sport+"|"+date;const now=Date.now();const ttl=date===todayKey()?45000:600000;const hit=CACHE.get(key);
 if(hit&&now-hit.ts<ttl)return hit.body;
@@ -153,11 +162,13 @@ if(hit&&now-hit.ts<30000)return json(hit.body);
 const body=await matchDetail(sport,lg,id);if(!body)return json({error:"detay yok"},404);
 CACHE.set(key,{ts:now,body});return json(body)}
 if(url.pathname==="/clean"&&req.method==="POST"){
+if(!CLEAN_ORIGINS.test(req.headers.get("origin")||""))return json({error:"izin yok"},403);
 const d=await req.json().catch(()=>null);
 const text=d&&String(d.text||"").slice(0,14000);
 if(!text||text.length<80)return json({error:"metin çok kısa"},400);
 const k=text.length+"|"+text.slice(0,80)+"|"+text.slice(-80);
 const hit=CLEAN.get(k);if(hit&&Date.now()-hit.ts<7*864e5)return json({clean:hit.text,cached:true});
+const lim=cleanLimit(req);if(lim)return json({error:lim},429);
 const c=await aiClean(text,env);if(!c)return json({error:"AI yanıt vermedi"},502);
 CLEAN.set(k,{ts:Date.now(),text:c});if(CLEAN.size>60){for(const[k2,v]of CLEAN){if(Date.now()-v.ts>7*864e5)CLEAN.delete(k2)}}
 return json({clean:c})}
