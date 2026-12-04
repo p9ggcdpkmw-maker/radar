@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-04T18:10:13.572166+00:00",
+  "updated": "2026-12-04T18:11:45.711726+00:00",
   "meta": {
-    "generated_at": "2026-12-04T18:10:10+00:00",
+    "generated_at": "2026-12-04T18:11:42+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
@@ -9,24 +9,24 @@
     "bd_sent_date": "2026-11-25",
     "hl_slot": "2026-12-04-aksam",
     "groq_warned": "",
-    "groq_calls": 16,
+    "groq_calls": 3,
     "gemini_calls": 0,
     "cf_calls": 0
   },
   "briefings": {
-    "genel": "Küresel ısınma, seçim hazırlıkları, suç operasyonları ve sağlık haberleri gibi çeşitli konular gündemde yer alıyor.",
-    "teknoloji": "Çinli bellek üreticisi YMTC, wafer işleme kapasitesini iki katına çıkararak NAND pazarında SK Hynix'i geride bırakma planını duyurdu.",
-    "ekonomi": "Bu hafta yatırım araçları arasında altın ve dolar değer kazanırken, euro ve borsa hafif kayıpla sonuçlandı.",
-    "gundem": "Yüksek Seçim Kurulu, vatandaşların kimlik numarasıyla oy kullanacakları sandığı öğrenebilecekleri çevrimiçi hizmeti hatırlattı.",
+    "genel": "BM'nin iklim kuruluşu, bu yılki El Niño'nun kayıtlara geçen en güçlü olduğunu ve küresel sıcaklıklarda yeni zirvelere yol açtığını rapor etti; aynı zamanda ABD kızamık vakaları 35 yılın en yüksek seviyesine ulaştı.",
+    "teknoloji": "Çinli bellek üreticisi YMTC, wafer işleme kapasitesini 2027'ye kadar iki katına çıkararak NAND üretiminde SK Hynix'i geride bırakmayı hedefliyor, ancak fiyat odaklı portföyü gelir artışını sınırlıyor.",
+    "ekonomi": "Haftanın yatırım performansında altın ve dolar kazanç sağlarken, euro ve borsa benzer seviyelerde kayıpla sonuçlandı; döviz ve emtia hareketleri yatırımcıları yönlendirmeye devam ediyor.",
+    "gundem": "Yüksek Seçim Kurulu, vatandaşların kimlik numarasıyla oy kullanacakları sandığı öğrenebilecekleri çevrimiçi sorgulama hizmetini hatırlattı; 6 Aralık seçimleri öncesi bu bilgi kritik önem taşıyor.",
     "maddeler": [
-      "El Niño, BM'nin raporuna göre bu yıl kayıtlara geçen en güçlü olay oldu.",
-      "Yüksek Seçim Kurulu, kimlik numarasıyla oy sandığını sorgulama hatırlatması yaptı.",
-      "9 ilde eş zamanlı operasyonla silahlı suç örgütü lideri Cengiz Cansevgili'nin 75 şüphelisi yakalandı.",
-      "Bu hafta euro ve borsa benzer seviyelerde kayıpla sonuçlandı, altın ve dolar yükseldi.",
-      "YMTC, 2027'ye kadar NAND üretim kapasitesini iki katına çıkararak SK Hynix'i geçmeyi hedefliyor."
+      "El Niño küresel sıcaklıklarda yeni zirvelere yol açtı.",
+      "Yüksek Seçim Kurulu, kimlik numarasıyla oy sandığını sorgulama hatırlattı.",
+      "9 ilde eş zamanlı operasyonla 75 suç örgütü üyesi yakalandı.",
+      "Bu hafta euro ve borsa kayıpla sonuçlandı, altın ve dolar yükseldi.",
+      "YMTC, 2027'ye kadar NAND üretim kapasitesini iki katına çıkaracak."
     ]
   },
-  "briefings_generated_at": "2026-12-04T18:10:10+00:00",
+  "briefings_generated_at": "2026-12-04T18:11:42+00:00",
   "horoscope": {
     "v": 3,
     "date": "2026-12-04",
@@ -172,9 +172,6 @@
       "owner": "Özel",
       "summary": "Yüksek Seçim Kurulu, vatandaşların kimlik numaralarıyla oy kullanacakları sandığı öğrenebilecekleri çevrimiçi sorgulama hizmeti hakkında hatırlatma yaptı; 10 haneli kimlik numarasıyla sonuç alamayanlar eski 6 haneli numarayla tekrar denemeli.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Seçmenlerin oy kullanacakları sandığı doğru bilmesi seçim sürecinin şeffaflığı için kritik.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -184,7 +181,10 @@
         "source_urls": [
           "https://www.mhahaber.com/6-aralik-secimleri-nerede-oy-kullanacaginizi-nasil-ogrenebilirsiniz"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Seçmenlerin oy kullanacakları sandığı doğru bilmesi seçim sürecinin şeffaflığı için kritik.",
+      "bias_score": 1
     },
     {
       "id": "dunya_6",
@@ -199,9 +199,6 @@
       "owner": "Kamu",
       "summary": "Antalya Cumhuriyet Başsavcılığı koordinasyonunda 9 ilde eş zamanlı operasyonla silahlı suç örgütü lideri Cengiz Cansevgili'nin 75 şüphelisi yakalandı, bazıları tutuklandı ve kırmızı bülten çıkarıldı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Büyük çaplı suç örgütü operasyonları kamu güvenliğini artırır.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -211,7 +208,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/9-ilde-yeni-nesil-suc-orgutu-operasyonu-75-supheli-yakalandi-965487.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Büyük çaplı suç örgütü operasyonları kamu güvenliğini artırır.",
+      "bias_score": 1
     },
     {
       "id": "dunya_7",
@@ -226,9 +226,6 @@
       "owner": "Kamu",
       "summary": "ÖSYM, hafta sonu Ankara'da 24 bina ve 498 salonda icra sınavı, İstanbul'da ise e-YDS 2026/11 sınavını belirlenen saatlerde ve koşullarda gerçekleştirecek, sonuçlar 25 Aralık'ta açıklanacak.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Sınav takvimi ve koşulları milyonlarca aday için kritik.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -238,7 +235,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/egitim/osym-hafta-sonu-3-sinav-duzenleyecek-965486.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Sınav takvimi ve koşulları milyonlarca aday için kritik.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_54",
@@ -253,9 +253,6 @@
       "owner": "Özel",
       "summary": "Bu hafta altın, dolar, euro ve borsa gibi yatırım araçlarının kazanç ve kayıp oranları açıklandı; euro ve borsa benzer seviyelerde kayıpla sonuçlandı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Yatırımcıların haftalık performans değerlendirmesi yapabilmesi için önemli veriler sunuluyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -265,10 +262,13 @@
         "source_urls": [
           "https://www.ekonomim.com/foto-galeri/ekonomi/dolar-euro-altin-borsa-bu-hafta-hangi-yatirim-aracini-secen-kazandi-kimler-kaybetti-galeri-935475"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yatırımcıların haftalık performans değerlendirmesi yapabilmesi için önemli veriler sunuluyor.",
+      "bias_score": 1
     },
     {
-      "id": "yasam_20",
+      "id": "yasam_18",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Öğrencisini Heimlich manevrasıyla kurtardı",
@@ -295,7 +295,7 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_21",
+      "id": "yasam_19",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Enfeksiyon için gitti, karaciğerini kaplayan tümörü öğrendi",
@@ -322,7 +322,7 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_22",
+      "id": "yasam_20",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "İş kazası sonrası beyin ölümü gerçekleşen genç 6 kişiye umut oldu",
@@ -349,6 +349,33 @@
       "bias_score": 1
     },
     {
+      "id": "yasam_22",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "ABD'de kızamık vakaları hızla artıyor",
+      "source": "Habertürk",
+      "link": "https://www.haberturk.com/saglik/abd-de-kizamik-vakalari-hizla-artiyor-3932275",
+      "nid": "8e8ef4985d",
+      "pubDate": "2026-12-04T07:08:56+00:00",
+      "image": "https://im.haberturk.com/l/2026/12/04/ver1796368041/3932275/jpg/1920x1080",
+      "owner": "Özel",
+      "summary": "ABD, kızamık vakalarının son 35 yıldaki en yüksek seviyeye ulaşması nedeniyle hastalığın ortadan kaldırıldığı ülke statüsünü kaybetti. Son iki yılda Texas, Utah, South Carolina ve Pensilvanya gibi eyaletlerde yerel bulaş kaynaklı salgınlar görüldü.",
+      "score": 8,
+      "tone": "nötr",
+      "why_important": "Kızamık gibi bulaşıcı bir hastalığın yayılması halk sağlığını tehdit ediyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-04T18:11:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.haberturk.com/saglik/abd-de-kizamik-vakalari-hizla-artiyor-3932275"
+        ]
+      }
+    },
+    {
       "id": "teknoloji_0",
       "cat": "Teknoloji",
       "catId": "teknoloji",
@@ -361,9 +388,6 @@
       "owner": "Özel",
       "summary": "Çinli bellek üreticisi YMTC, wafer işleme kapasitesini 2027’ye kadar iki katına çıkararak NAND üretiminde SK hynix’i geride bırakmayı hedefliyor, ancak fiyat odaklı portföyü nedeniyle gelirde aynı artışı yakalayamıyor.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "YMTC’nin kapasite artışı, global bellek pazarının rekabet dinamiklerini değiştirebilir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -373,7 +397,10 @@
         "source_urls": [
           "https://www.donanimhaber.com/ymtc-nand-uretiminde-sk-hynix-i-geride-birakmaya-hazirlaniyor--213761"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "YMTC’nin kapasite artışı, global bellek pazarının rekabet dinamiklerini değiştirebilir.",
+      "bias_score": 3
     },
     {
       "id": "oyun_19",
@@ -388,11 +415,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Rockstar Games, GTA 6'yı Kasım 2026'da konsollara çıkardı, ancak PC sürümü henüz resmi olarak duyurulmadı ve çıkış tarihi belirsiz.",
-      "title_en": "GTA 6 PC Release Date: Everything We Know So Far",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "PC oyuncularının bekleyişi ve yatırım kararları etkilenebilir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -402,7 +425,11 @@
         "source_urls": [
           "https://www.ign.com/articles/gta-6-pc-release-date"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "PC oyuncularının bekleyişi ve yatırım kararları etkilenebilir.",
+      "bias_score": 3,
+      "title_en": "GTA 6 PC Release Date: Everything We Know So Far"
     },
     {
       "id": "oyun_48",
@@ -417,11 +444,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "PUBG'in yaratıcısı Brendan Greene'in stüdyosu PlayerUnknown Productions, birkaç ay önce iflas başvurusunda bulundu ve bu konuda resmi bir açıklama yapılmadı. Şirket, daha önce küçülme sürecine girdiğini duyurmuştu.",
-      "title_en": "PUBG creator Brendan Greene's studio PlayerUnknown Productions has filed for bankruptcy",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "Popüler bir oyunun arkasındaki şirketin finansal çöküşü sektörel dalgalanmalara işaret ediyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -431,7 +454,11 @@
         "source_urls": [
           "https://www.eurogamer.net/brendan-greene-playerunknown-productions-brankruptcy"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Popüler bir oyunun arkasındaki şirketin finansal çöküşü sektörel dalgalanmalara işaret ediyor.",
+      "bias_score": 3,
+      "title_en": "PUBG creator Brendan Greene's studio PlayerUnknown Productions has filed for bankruptcy"
     },
     {
       "id": "dunya_18",
@@ -510,9 +537,6 @@
       "owner": "Kamu",
       "summary": "CAIR, 2025'te ABD'de camileri hedef alan 33 olayın 2026'da 70'e yükseldiğini ve bu vakaların geçen yıla göre %112 artış gösterdiğini bildirdi; saldırılar arasında silahlı saldırı, kundaklama ve ölüm tehditleri yer alıyor.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "İslamofobinin artışı toplumsal güvenliği tehdit ediyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -522,7 +546,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/abdde-camileri-hedef-alan-nefret-eylemleri-gecen-yila-kiyasla-yuzde-112-artti-965489.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "İslamofobinin artışı toplumsal güvenliği tehdit ediyor.",
+      "bias_score": 4
     },
     {
       "id": "oyun_0",
@@ -641,9 +668,6 @@
       "owner": "Özel",
       "summary": "İçişleri Bakanlığı, mültecilerin ikamet izinleri ve temel haklara erişimi konusundaki çalışmaları BM temsilcisiyle görüşerek ortak toplantılar düzenleme kararı aldı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Mültecilerin yasal ikamet ve hakları uluslararası iş birliğiyle güçleniyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -653,7 +677,10 @@
         "source_urls": [
           "https://www.mhahaber.com/icisleri-bakanligindan-multecilerin-ikamet-izinlerine-iliskin-aciklama"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Mültecilerin yasal ikamet ve hakları uluslararası iş birliğiyle güçleniyor.",
+      "bias_score": 2
     },
     {
       "id": "gundem_56",
@@ -668,9 +695,6 @@
       "owner": "Kamu",
       "summary": "Cumhurbaşkanlığı Yatırım ve Finans Ofisi Başkanı Ahmet Burak Dağlıoğlu, Türkiye'de girişim sermayesi için 2,6 milyar dolar tutarında fonun bulunduğunu belirtti.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Girişimcilik ekosistemi için yatırım potansiyeli gösteriliyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -680,7 +704,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/ekonomi/cumhurbaskanligi-yatirim-ve-finans-ofisi-baskani-daglioglu-turkiyede-girisim-sermayesi-icin-2-6-milyar-dolar-fon-var/4148279"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Girişimcilik ekosistemi için yatırım potansiyeli gösteriliyor.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_1",
@@ -695,9 +722,6 @@
       "owner": "Özel",
       "summary": "Sony, kablolu kulaklıklar için 384 kHz/32‑bit çözünürlük ve altın kaplama konnektör sunan UAB‑C200 USB‑C adaptörünü Avrupa’da 35 euro fiyatla Ocak ayında satışa sunacak.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Yüksek çözünürlüklü ses deneyimi, müzik ve ses tutkunları için yeni bir seçenek oluşturuyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -707,7 +731,10 @@
         "source_urls": [
           "https://www.donanimhaber.com/sony-yuksek-kaliteli-ses-deneyimi-sunan-dac-adaptorunu-tanitti--213755"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yüksek çözünürlüklü ses deneyimi, müzik ve ses tutkunları için yeni bir seçenek oluşturuyor.",
+      "bias_score": 2
     },
     {
       "id": "dunya_5",
@@ -722,9 +749,6 @@
       "owner": "Kamu",
       "summary": "İletişim Başkanı Duran, İzleme Komisyonu'nun ilk toplantısında usul ve esasları belirleyerek terörle mücadele sürecinin demokratik zeminde ilerlemesinin önemli olduğunu vurguladı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Terörle mücadele politikalarının şeffaflığı ve denetimi vatandaşları ilgilendirir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -734,7 +758,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/iletisim-baskani-durandan-izleme-komisyonuna-iliskin-aciklama-965488.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Terörle mücadele politikalarının şeffaflığı ve denetimi vatandaşları ilgilendirir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_3",
@@ -749,9 +776,6 @@
       "owner": "Özel",
       "summary": "FromSoftware, Elden Ring ve Dark Souls sonrası Ghostlights adlı tek oyunculu bir aksiyon oyunu geliştirdiğini ve The Game Awards 2026'da duyurulabileceğini söylüyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Stüdyo yeni bir projeyle oyun piyasasını etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -761,7 +785,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/elden-ring-in-gelistiricisi-fromsoftware-buyuk-bir-surprize-hazirlaniyor-haber-264828"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Stüdyo yeni bir projeyle oyun piyasasını etkileyebilir.",
+      "bias_score": 2
     },
     {
       "id": "dunya_8",
@@ -776,9 +803,6 @@
       "owner": "Kamu",
       "summary": "Dışişleri Bakanı Hakan Fidan, 5-6 Aralık tarihlerinde \"Küresel Güveni Yeniden Tanımlamak\" temalı 24. Doha Forumu'na katılacak ve açılış paneli, Newsmaker oturumu ve ikili görüşmelerde yer alacak.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Küresel güvenlik ve işbirliği konularında uluslararası politika gelişmelerini etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -788,7 +812,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/disisleri-bakani-fidan-yarin-24-doha-forumuna-katilacak-965485.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Küresel güvenlik ve işbirliği konularında uluslararası politika gelişmelerini etkileyebilir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_46",
@@ -803,11 +830,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "BrickStation adlı cihaz, Lego PlayStation setine küçük bir bilgisayar ekleyerek gerçek PlayStation oyunlarını oynatabiliyor ve Kickstarter kampanyasında hedefini topladı.",
-      "title_en": "Invention that makes Lego PlayStation sets play actual PlayStation games reaches goal on Kickstarter",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Kitle fonlamasıyla yeni bir oyun deneyimi sunuluyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -817,7 +840,11 @@
         "source_urls": [
           "https://www.eurogamer.net/play-games-on-lego-playstation-brickstation-kickstarter"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kitle fonlamasıyla yeni bir oyun deneyimi sunuluyor.",
+      "bias_score": 2,
+      "title_en": "Invention that makes Lego PlayStation sets play actual PlayStation games reaches goal on Kickstarter"
     },
     {
       "id": "bilim_7",
@@ -870,11 +897,7 @@
       "event_title": "GTA 6 music at Game Awards",
       "owner": "Özel",
       "summary": "The Game Awards 2026 will feature a live performance of music from Grand Theft Auto VI, though the exact artists have not been confirmed. The GTA VI soundtrack recently topped the Billboard 200, marking a first for a video‑game album.",
-      "title_en": "The Game Awards 2026 to Feature Live Musical Set From GTA 6",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Video‑oyun müziklerinin popüler kültürdeki artan etkisini gösteriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -884,7 +907,11 @@
         "source_urls": [
           "https://www.ign.com/articles/the-game-awards-live-music-gta-6"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Video‑oyun müziklerinin popüler kültürdeki artan etkisini gösteriyor.",
+      "bias_score": 2,
+      "title_en": "The Game Awards 2026 to Feature Live Musical Set From GTA 6"
     },
     {
       "id": "bilim_8",
@@ -899,9 +926,6 @@
       "owner": "Uluslararası",
       "summary": "19 yaşındaki adli tıp öğrencisi Benjamin Day, idolü olan kurgu seri katil karakteri Dexter'ı taklit ederek birden fazla cinayet işledi ve 25 yıl hapis cezasına çarptırıldı. Mahkeme, suçun ağırlığını ve genç yaşta işlenen bu şiddetli eylemleri göz önünde bulundurarak uzun bir ceza verdi.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Genç bir öğrencinin gerçek hayatta kurgu bir seri katili taklit etmesi toplumsal güvenliği etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -911,7 +935,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/c5y4jgzv82jjo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Genç bir öğrencinin gerçek hayatta kurgu bir seri katili taklit etmesi toplumsal güvenliği etkileyebilir.",
+      "bias_score": 2
     },
     {
       "id": "bilim_6",
@@ -1054,11 +1081,7 @@
       "event_title": "Marvel Wolverine update",
       "owner": "Özel",
       "summary": "Insomniac Games, Marvel's Wolverine oyununa yeni bir güncelleme ile komboları çeşitlendiren hareketler, kalıcı ölüm modu ve zorlu bir boss rush denemesi ekledi.",
-      "title_en": "A Marvel's Wolverine update expands the game's combat, adds permadeath, introduces a beefy boss rush trial, and much more",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Oyunculara daha derin ve zorlayıcı bir deneyim sağlıyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1068,7 +1091,11 @@
         "source_urls": [
           "https://www.eurogamer.net/marvels-wolverine-update-combat-permadeath-boss-rush"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyunculara daha derin ve zorlayıcı bir deneyim sağlıyor.",
+      "bias_score": 3,
+      "title_en": "A Marvel's Wolverine update expands the game's combat, adds permadeath, introduces a beefy boss rush trial, and much more"
     },
     {
       "id": "dunya_9",
@@ -1083,9 +1110,6 @@
       "owner": "Kamu",
       "summary": "Fransa'nın Yvelines bölgesinde 23 Ekim'de gerçekleşen terör saldırısında Wangi hayatını kaybetti, 7 kişi yaralandı; Paris'teki resmi törenle aile ve yakınları anıldı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Irk temelli şiddetin toplumsal etkileri görülüyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1095,7 +1119,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/fransadaki-saldirida-oldurulen-wanginin-annesi-siyahi-oldugu-icin-hedef-alindi-965484.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Irk temelli şiddetin toplumsal etkileri görülüyor.",
+      "bias_score": 4
     },
     {
       "id": "bilim_12",
@@ -1137,9 +1164,6 @@
       "owner": "Özel",
       "summary": "Netflix, WIT Studio’nun hazırladığı The One Piece animesinin fragmanını yayınladı; 7 bölümlük ilk sezon 4 Şubat 2027’de tek seferde izleyiciyle buluşacak.",
       "score": 6,
-      "tone": "pozitif",
-      "why_important": "Popüler bir manga serisinin resmi adaptasyonu, anime izleyicileri için yeni bir içerik sunuyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1149,7 +1173,10 @@
         "source_urls": [
           "https://shiftdelete.net/the-one-piece-fragmani-yayin-tarihi"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Popüler bir manga serisinin resmi adaptasyonu, anime izleyicileri için yeni bir içerik sunuyor.",
+      "bias_score": 1
     },
     {
       "id": "teknoloji_2",
@@ -1164,9 +1191,6 @@
       "owner": "Özel",
       "summary": "Microsoft, eski CD/DVD sürücüsü PxHlpa64.sys'in Windows 11'de açılış döngüsüne neden olduğunu doğruladı ve sürücünün güncellenmesini önerdi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Kullanıcılar sistemlerini güncelleyerek ciddi bir boot hatasından kaçınabilir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1176,7 +1200,10 @@
         "source_urls": [
           "https://www.donanimhaber.com/microsoft-dogruladi-eski-surucu-windows-11-i-bozuyor--213767"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kullanıcılar sistemlerini güncelleyerek ciddi bir boot hatasından kaçınabilir.",
+      "bias_score": 1
     },
     {
       "id": "bilim_5",
@@ -1233,33 +1260,6 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_14",
-      "cat": "Yaşam",
-      "catId": "yasam",
-      "title": "Kışın Cildinize İyi Gelen Küçük Değişiklikler",
-      "source": "Elle",
-      "link": "https://www.elle.com.tr/guzellik/cilt-bakimi/kisin-cildinize-iyi-gelen-kucuk-degisiklikler",
-      "nid": "2b2317af93",
-      "pubDate": "2026-12-04T18:06:08.579659+00:00",
-      "image": "https://i.elle.com.tr/elle/ab9d1320-b649-42d6-b8de-62bc99950488-kapak-1.png",
-      "owner": "Özel",
-      "summary": "Kış aylarında cilt kuruluğu ve yağlanması farklı bölgelerde değişkenlik gösterdiği için bakım ürünleri ve rutinleri bölgeye göre ayarlanmalı.",
-      "score": 6,
-      "tone": "nötr",
-      "why_important": "Kışın cilt sağlığı günlük konforu etkiler.",
-      "bias_score": 2,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-04T18:07:20+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.elle.com.tr/guzellik/cilt-bakimi/kisin-cildinize-iyi-gelen-kucuk-degisiklikler"
-        ]
-      }
-    },
-    {
       "id": "gundem_138",
       "cat": "Gündem",
       "catId": "gundem",
@@ -1272,9 +1272,6 @@
       "owner": "Özel",
       "summary": "Cumhuriyetçi Türk Partisi Genel Başkanı Sıla Usar İncirli, genç girişimcilerle bir araya gelerek parti politikaları kapsamında genç istihdam ofisi, dijital istihdam platformu ve liyakat odaklı istihdam projelerini tanıttı.",
       "score": 6,
-      "tone": "pozitif",
-      "why_important": "Genç işsizliğine yönelik yeni çözümler sunuluyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1284,7 +1281,10 @@
         "source_urls": [
           "https://www.mhahaber.com/incirli-genclere-yonelik-istihdam-ve-konut-projelerini-anlatti"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Genç işsizliğine yönelik yeni çözümler sunuluyor.",
+      "bias_score": 2
     },
     {
       "id": "oyun_0",
@@ -1299,9 +1299,6 @@
       "owner": "Özel",
       "summary": "Bandai Namco, bağımsız geliştiricilerin Tekken 6 Native Online projesini telif hakkı gerekçesiyle erişimden kaldırdı; geliştiriciler orijinal dosyaları dağıtmadıklarını belirtiyor.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Oyuncuların PC platformunda klasik bir oyuna erişim hakkı tartışılıyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1311,7 +1308,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/tekken-6-nin-pc-surumune-bandai-namco-engeli-haber-264831"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyuncuların PC platformunda klasik bir oyuna erişim hakkı tartışılıyor.",
+      "bias_score": 2
     },
     {
       "id": "gundem_58",
@@ -1326,9 +1326,6 @@
       "owner": "Kamu",
       "summary": "Aile ve Sosyal Hizmetler Bakanı Mahinur Özdemir Göktaş, gençlere memleketlerine hizmet etmelerini ve ülkenin gençliğe ihtiyacı olduğunu vurguladı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Gençlerin toplumsal sorumluluk bilinci artırılmalı.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1338,7 +1335,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/aile-ve-sosyal-hizmetler-bakani-goktas-bu-memleketin-bu-genclige-ihtiyaci-var/4148280"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Gençlerin toplumsal sorumluluk bilinci artırılmalı.",
+      "bias_score": 2
     },
     {
       "id": "ekonomi_0",
@@ -1353,9 +1353,6 @@
       "owner": "Özel",
       "summary": "VFS Global, Rekabet Kurumu'nun başlattığı soruşturma kapsamında yetkili kurumlarla tam işbirliği yapacağını ve talep edilen bilgi ve desteği sağlamaya hazır olduğunu belirtti.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Şirketin yasal uyum ve şeffaflık süreçleri kamuoyu için önemlidir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1365,7 +1362,10 @@
         "source_urls": [
           "https://www.bloomberght.com/vfs-den-rekabet-kurumu-sorusturmasina-iliskin-aciklama-3796680"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Şirketin yasal uyum ve şeffaflık süreçleri kamuoyu için önemlidir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_20",
@@ -1380,11 +1380,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Blizzard, WoW Forever için 10 kişilik bir pirat temalı baskının geliştirildiğini bir podcastte duyurdu ve kısa bir ön izleme gösterdi.",
-      "title_en": "WoW Forever Gets Pirate Raid Teaser — Check Out a First Look",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Oyunculara yeni içerik ve oyun içi etkinlikler hakkında bilgi veriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1394,7 +1390,11 @@
         "source_urls": [
           "https://www.ign.com/articles/wow-forever-gets-pirate-raid-teaser-check-out-a-first-look"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyunculara yeni içerik ve oyun içi etkinlikler hakkında bilgi veriyor.",
+      "bias_score": 2,
+      "title_en": "WoW Forever Gets Pirate Raid Teaser — Check Out a First Look"
     },
     {
       "id": "oyun_23",
@@ -1409,11 +1409,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Hello Games kurucu ortağı Sean Murray, Light No Fire projesinin hâlâ geliştirilmekte olduğunu ve henüz yeni bir duyuru yapılmadığını belirtti. Geliştiriciler, oyuncuların sabırlı olmalarını istiyor.",
-      "title_en": "Sean Murray Reassures Fans He's Been Working on Light No Fire 'Every Day for Like 7 Years Now,' and There Will Be More To See Soon",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Merak edilen yeni bir oyun projesinin ilerleyişi hakkında bilgi veriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1423,7 +1419,11 @@
         "source_urls": [
           "https://www.ign.com/articles/sean-murray-working-on-light-no-fire-every-day"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Merak edilen yeni bir oyun projesinin ilerleyişi hakkında bilgi veriyor.",
+      "bias_score": 2,
+      "title_en": "Sean Murray Reassures Fans He's Been Working on Light No Fire 'Every Day for Like 7 Years Now,' and There Will Be More To See Soon"
     },
     {
       "id": "yasam_3",
@@ -1480,7 +1480,7 @@
       "bias_score": 2
     },
     {
-      "id": "yasam_18",
+      "id": "yasam_16",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Dune: Part 3 Los Angeles Galasında Kırmızı Halının Öne Çıkan Görünümleri",
@@ -1573,9 +1573,6 @@
       "owner": "Özel",
       "summary": "iPhone 20 Pro’nun titanyum çerçeveye geçmesi beklenirken, sızıntılar büyük Android üreticilerinin de 2027’de titanyum kullanmayı planladığını gösteriyor.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Titanyum, akıllı telefonlarda dayanıklılık ve hafiflik açısından önemli bir malzeme trendi oluşturuyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1585,7 +1582,10 @@
         "source_urls": [
           "https://shiftdelete.net/iphone-20-pro-titanyum-2027-diger-markalar"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Titanyum, akıllı telefonlarda dayanıklılık ve hafiflik açısından önemli bir malzeme trendi oluşturuyor.",
+      "bias_score": 3
     },
     {
       "id": "ekonomi_52",
@@ -1600,9 +1600,6 @@
       "owner": "Özel",
       "summary": "Merkezi Kayıt Kuruluşu (MKK), Kontrolmatik Teknoloji Enerji ve Mühendislik A.Ş. ile Sümer Faktoring A.Ş.'nin borçlanma araçlarına ilişkin ödeme yükümlülüklerini yerine getiremediğini duyurdu.",
       "score": 6,
-      "tone": "negatif",
-      "why_important": "Borç temerrütleri finansal piyasalarda risk algısını artırabilir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1612,7 +1609,10 @@
         "source_urls": [
           "https://www.ekonomim.com/finans/haberler/borsa/mkkdan-temerrut-aciklamasi-kontrolmatik-ve-sumer-faktoring-borc-odemelerini-yapamadi-haberi-935477"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Borç temerrütleri finansal piyasalarda risk algısını artırabilir.",
+      "bias_score": 3
     },
     {
       "id": "bilim_4",
@@ -1627,9 +1627,6 @@
       "owner": "Uluslararası",
       "summary": "İsrail'de eski Genelkurmay Başkanı Gadi Eisenkot, hükümet kurma sürecinde önümüzdeki günlerde \"iyi haberler\" getireceklerini söyledi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Siyasi istikrar ve yeni koalisyonun ülke politikalarını şekillendirmesi bekleniyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1639,34 +1636,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/cmd91el2vl73o?at_medium=RSS&at_campaign=rss"
         ]
-      }
-    },
-    {
-      "id": "yasam_15",
-      "cat": "Yaşam",
-      "catId": "yasam",
-      "title": "Türkiye’de Soyut Resmin İzinde: Hikayenin En Güzel Yeri",
-      "source": "Elle",
-      "link": "https://www.elle.com.tr/extra/kultur-sanat/turkiyede-soyut-resmin-izinde-hikayenin-en-guzel-yeri",
-      "nid": "cb3c441bbc",
-      "pubDate": "2026-12-04T18:00:55+00:00",
-      "image": "https://i.elle.com.tr/elle/58d7d58d-a9b1-4449-9bb7-2808f399557d-K%C3%9CRA%20KOLEKT%C4%B0F.jpg",
-      "owner": "Özel",
-      "summary": "Karaköy'deki The Muradiye'de düzenlenen sergide, 1950-1970 yılları arasında Türkiye'de üretilen soyut resimler farklı akımlar ve yaklaşımlarla yeniden gözden geçiriliyor.",
-      "score": 5,
+      },
       "tone": "nötr",
-      "why_important": "Türk soyut resim tarihine yeni bir bakış sunuyor.",
-      "bias_score": 1,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-04T18:07:20+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.elle.com.tr/extra/kultur-sanat/turkiyede-soyut-resmin-izinde-hikayenin-en-guzel-yeri"
-        ]
-      }
+      "why_important": "Siyasi istikrar ve yeni koalisyonun ülke politikalarını şekillendirmesi bekleniyor.",
+      "bias_score": 3
     },
     {
       "id": "gundem_57",
@@ -1681,9 +1654,6 @@
       "owner": "Kamu",
       "summary": "Cumhurbaşkanlığı İletişim Başkanı Burhanettin Duran, TBMM İzleme Komisyonu'nun ilk toplantısında siyasi partilerin sağduyu ve sorumluluk bilinciyle hareket etmelerinin önemine vurgu yaptı.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Komisyonun çalışmaları Terörsüz Türkiye sürecine etkili olabilir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1693,7 +1663,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/iletisim-baskani-duran-tum-siyasi-partilerin-sagduyu-ve-sorumluluk-bilinciyle-hareket-etmeleri-buyuk-onem-tasimaktadir/4148286"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Komisyonun çalışmaları Terörsüz Türkiye sürecine etkili olabilir.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_53",
@@ -1718,9 +1691,6 @@
       "owner": "Özel",
       "summary": "Tarım ve Orman Bakanı İbrahim Yumaklı, 781 milyon liralık tarımsal destek ödemesinin bugün yapılacağını açıkladı.",
       "score": 5,
-      "tone": "pozitif",
-      "why_important": "Tarım sektörüne yönelik büyük bir mali destek, üreticilerin likiditesini güçlendirecek.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1730,10 +1700,13 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/bakan-yumakli-781-milyon-lira-tarimsal-destek-odemesi-bugun-yapilacak-haberi-935476"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Tarım sektörüne yönelik büyük bir mali destek, üreticilerin likiditesini güçlendirecek.",
+      "bias_score": 1
     },
     {
-      "id": "yasam_16",
+      "id": "yasam_14",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Akm’de Aralık Sabahları Kahve ve Müzikle Buluşuyor",
@@ -1826,9 +1799,6 @@
       "owner": "Özel",
       "summary": "İzmir'deki kooperatif davasında, eski İzmir Büyükşehir Belediye Başkanı Tunç Soyer de dahil olmak üzere 14 sanık tutuklu durumundan tahliye edildi.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Mahkeme kararının yerel politikaya etkisi olabilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1838,7 +1808,10 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/tunc-soyer-kooperatif-davasinda-tahliye-edildi-haberi-935479"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Mahkeme kararının yerel politikaya etkisi olabilir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_1",
@@ -1853,9 +1826,6 @@
       "owner": "Özel",
       "summary": "Yeni bir rapor, PlayStation ve Xbox oyunlarının fiziksel disk maliyetinin yaklaşık 9 dolar olduğunu ve bu maliyetin Nintendo kartuşlarıyla karşılaştırıldığında farklılık gösterdiğini ortaya koydu.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Fiziksel medya maliyetleri, dijital oyun geçişi ve fiyat politikalarını etkileyen kritik bir faktördür.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1865,7 +1835,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/playstation-ve-xbox-oyunlarinin-fiziksel-disk-maliyeti-ne-kadar-haber-264830"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Fiziksel medya maliyetleri, dijital oyun geçişi ve fiyat politikalarını etkileyen kritik bir faktördür.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_47",
@@ -1880,9 +1853,6 @@
       "owner": "Özel",
       "summary": "Google Telefon uygulaması, Calling Cards fotoğraflarını Nano Banana ile düzenleyen Remix aracını alabilir, ancak bu özellik henüz kullanıma açılmadı.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Yeni özellikler uygulamanın işlevselliğini artırabilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1892,7 +1862,10 @@
         "source_urls": [
           "https://shiftdelete.net/google-telefon-calling-cards-nano-banana-remix"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yeni özellikler uygulamanın işlevselliğini artırabilir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_47",
@@ -1907,11 +1880,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Paradox Interactive, iki yıl gecikmeli olan Prison Architect 2'nin 2027 baharında çıkacağını ve projenin üçüncü kez geliştirici değiştirildiğini duyurdu.",
-      "title_en": "Two years after losing its developer and being indefinitely delayed, Prison Architect 2 resurfaces with a new release window - and yet another developer",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Geliştirici değişiklikleri oyun endüstrisindeki proje risklerini gösteriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1921,7 +1890,11 @@
         "source_urls": [
           "https://www.eurogamer.net/prison-architect-2-indefinite-delay-finally-release-date"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Geliştirici değişiklikleri oyun endüstrisindeki proje risklerini gösteriyor.",
+      "bias_score": 2,
+      "title_en": "Two years after losing its developer and being indefinitely delayed, Prison Architect 2 resurfaces with a new release window - and yet another developer"
     },
     {
       "id": "oyun_24",
@@ -1965,9 +1938,6 @@
       "owner": "Özel",
       "summary": "HAK‑İŞ Genel Başkanı Mahmut Arslan, mevcut Asgari Ücret Tespit Komisyonunun sağlıklı bir asgari ücret belirleyemeyeceğini söyledi.",
       "score": 5,
-      "tone": "negatif",
-      "why_important": "Asgari ücret politikası çalışanların gelir düzeyini doğrudan etkiler.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1977,7 +1947,10 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/hak-is-baskani-arslandan-asgari-ucret-cikisi-mevcut-komisyondan-saglikli-ucret-cikmiyor-haberi-935478"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Asgari ücret politikası çalışanların gelir düzeyini doğrudan etkiler.",
+      "bias_score": 3
     },
     {
       "id": "oyun_2",
@@ -1992,9 +1965,6 @@
       "owner": "Özel",
       "summary": "Valve'ın oyun dosyalarındaki yeni kodlar, Half-Life 3'te zaman durdurma, gelişmiş hava durumu ve fizik sistemleri gibi mekaniklerin bulunabileceğini gösteriyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Popüler bir serinin olası yenilikleri oyuncu beklentilerini etkiler.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2004,7 +1974,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/half-life-3-te-zamani-durdurabilecegiz-haber-264829"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Popüler bir serinin olası yenilikleri oyuncu beklentilerini etkiler.",
+      "bias_score": 3
     },
     {
       "id": "oyun_49",
@@ -2133,9 +2106,6 @@
       "owner": "Özel",
       "summary": "Gazimağusa Belediye Başkan adayı Koral Bozkurt, 6 Aralık Pazar günü yapılacak seçim öncesinde yaptığı açıklamada, mahalle buluşmalarında gördüğü desteğin sandığa yansıyacağına inandığını söyledi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2145,7 +2115,8 @@
         "source_urls": [
           "https://www.mhahaber.com/koral-bozkurt-pazar-gunu-sandiga-gonlum-rahat-basim-dik-gidiyorum"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "gundem_141",
@@ -2160,9 +2131,6 @@
       "owner": "Özel",
       "summary": "Değirmenlik-Girne Dağyolu’nda meydana gelen ölümlü trafik kazasına ilişkin tutuklanan 38 yaşındaki İ.C.F., bugün yeniden Girne Kaza Mahkemesi’ne çıkarıldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2172,7 +2140,8 @@
         "source_urls": [
           "https://www.mhahaber.com/husnu-tatarlarin-olumuyle-ilgili-davada-zanli-cezaevine-gonderildi"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "gundem_85",
@@ -2187,9 +2156,6 @@
       "owner": "Özel",
       "summary": "Güncelleme Tarihi: Trendyol Süper Lig'in 14. haftasında Çaykur Rizespor'u konuk eden Galatasaray'da Uruguaylı orta saha Lucas Torreira, sarı-kırmızılı kulübün tarihine geçti.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2199,7 +2165,8 @@
         "source_urls": [
           "https://www.hurriyet.com.tr/sporarena/lucas-torreira-hagiyi-gecti-galatasaray-tarihine-adini-yazdirdi-43401983"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "gundem_55",
@@ -2214,9 +2181,6 @@
       "owner": "Kamu",
       "summary": "Balkan Halter Şampiyonası'nda milli sporcular, 24'ü altın, 48 madalya kazanarak takım halinde şampiyonluğa ulaştı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2226,7 +2190,8 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/spor/milli-halterciler-balkan-sampiyonu-oldu/4148261"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "gundem_84",
@@ -2241,9 +2206,6 @@
       "owner": "Özel",
       "summary": "Güncelleme Tarihi: ABD’nin Teksas eyaletinde 1 Aralık’ta iki caminin peş peşe kundaklanmasıyla ilgili soruşturma devam ediyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2253,7 +2215,8 @@
         "source_urls": [
           "https://www.hurriyet.com.tr/gundem/teksasta-yakilan-caminin-sozcusu-cnn-turkte-teksasa-seriat-geliyor-tartismasi-vardi-iki-cami-yakildi-43401976"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "gundem_142",
@@ -2268,9 +2231,6 @@
       "owner": "Özel",
       "summary": "Yılmazköy-Çamlıbel Anayolu’nda 2 Aralık 2026 tarihinde meydana gelen ve aynı aileden üç kişinin hayatını kaybettiği trafik kazasıyla ilgili soruşturma devam ediyor. Kazaya ilişkin tutuklanan 63 yaşındaki D.E., bugün yeniden mahkeme huzuruna çıkarıldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2280,7 +2240,8 @@
         "source_urls": [
           "https://www.mhahaber.com/camlibeldeki-olumlu-kazada-zanliya-7-gun-ek-tutukluluk"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_95",
@@ -2312,9 +2273,6 @@
       "owner": "Özel",
       "summary": "Chery, Aralık 2026 dönemi için geçerli olacak güncel otomobil fiyatlarını paylaştı. Açıklanan listede markanın SUV ürün gamında yer alan TIGGO7 ve TIGGO8 bulunuyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2324,7 +2282,8 @@
         "source_urls": [
           "https://www.webtekno.com/chery-aralik-2026-fiyat-listesi-h229960.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_97",
@@ -2339,9 +2298,6 @@
       "owner": "Özel",
       "summary": "MINI, Aralık 2026 dönemi için geçerli güncel fiyat listesini paylaştı. Markanın modellerinde farklı tasarım paketleri ve performans seçenekleri bulunurken Countryman ailesinde hem benzinli hem elektrikli versiyonlar sunuluyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2351,7 +2307,8 @@
         "source_urls": [
           "https://www.webtekno.com/mini-aralik-2026-fiyat-listesi-h229861.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_48",
@@ -2366,9 +2323,6 @@
       "owner": "Özel",
       "summary": "Standart iPhone 18'in seri üretimindeki gecikmenin arkasında yükselen bellek fiyatları ve Apple CEO'su John Ternus'un kararları olabilir. Telefonun bahar 2027'de tanıtılması bekleniyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2378,7 +2332,8 @@
         "source_urls": [
           "https://shiftdelete.net/iphone-18-gecikmesi-john-ternus"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_3",
@@ -2393,9 +2348,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Yerli SİHA Bayraktar TB3, gökyüzünde 10 bin uçuş saatini aşarak tarihi bir başarıya imza attı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2405,7 +2357,8 @@
         "source_urls": [
           "https://www.donanimhaber.com/bayraktar-tb3-ten-yeni-basari-10-bin-ucus-saatini--213780"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_1",
@@ -2430,9 +2383,6 @@
       "owner": "Özel",
       "summary": "Avrupa Birliği (AB), üreticilerini haksız rekabetten korumak için Çin'den ithal edilen bazı araç lastikleri ve hafif termal kâğıtlara ilave gümrük vergisi uygulama kararı aldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2442,7 +2392,8 @@
         "source_urls": [
           "https://www.bloomberght.com/ab-den-cin-menseli-lastik-ve-termal-kagida-ek-gumruk-vergisi-3796679"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_55",
@@ -2457,9 +2408,6 @@
       "owner": "Özel",
       "summary": "Çevre, Şehircilik ve İklim Değişikliği Bakanı Murat Kurum, Fenerbahçe Spor Kulübü Başkanı Aziz Yıldırım ile görüştü.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2469,7 +2417,8 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/murat-kurum-aziz-yildirim-ile-gorustu-haberi-935474"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_2",
@@ -2484,9 +2433,6 @@
       "owner": "Özel",
       "summary": "ABD Başkanı Donald Trump, casusluk skandalıyla gündeme gelen Nvidia'nın Üst Yöneticisi (CEO) Jensen Huang'a destek verdi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2496,7 +2442,8 @@
         "source_urls": [
           "https://www.bloomberght.com/trump-huang-olmadan-nvidia-olmazdi-3796678"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_49",
@@ -2511,9 +2458,6 @@
       "owner": "Özel",
       "summary": "Bir Reddit kullanıcısı, aracından gelen tuhaf sesin kaynağını 2 dakikalık bir ses kaydı ve Claude yardımıyla buldu. Claude'un işaret ettiği arka tekerlek rulmanı arızasını servis de doğruladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2523,7 +2467,8 @@
         "source_urls": [
           "https://shiftdelete.net/yapay-zeka-araba-arizasi-claude-ses-kaydi"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_4",
@@ -2538,9 +2483,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Sony, artan talep üzerine ABD'de yenilenmiş PlayStation 5 Slim modellerini avantajlı fiyatlarla ön siparişe açtı. - Resmi garantili satılan bu cihazlar, sıfır modellerine kıyasla 100 dolar daha ucuz.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2550,7 +2492,8 @@
         "source_urls": [
           "https://www.donanimhaber.com/sony-yenilenmis-playstation-5-satisina-basladi-iste-fiyatlar--213779"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "dunya_10",
@@ -2565,9 +2508,6 @@
       "owner": "Kamu",
       "summary": "Vişnezade Mahallesi Maçka Meydanı Sokağı'nda bulunan yaklaşık 15 metre yükseklikteki çınar ağacı kökünden sökülerek devrildi. Ağaç, bir taksi durağı ile biri hareket halinde olan 2 taksinin üzerine devrildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2577,7 +2517,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/besiktasta-15-metre-yuksekligindeki-agac-devrildi-3-yarali-965483.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_56",
@@ -2592,9 +2533,6 @@
       "owner": "Özel",
       "summary": "Birleşmiş Milletler Ticaret ve Kalkınma Kuruluşu (UNCTAD), küresel ticarete ilişkin Aralık 2026 güncellemesini yayımladı. Rapora göre dünya genelindeki mal ve hizmet ticaretinin bu yıl geçen yıla kıyasla 5 trilyon dolar artarak toplam 41 trilyon dolara ulaşması bekleniyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2604,7 +2542,8 @@
         "source_urls": [
           "https://www.ekonomim.com/kuresel-ekonomi/kuresel-ticaretin-41-trilyon-dolara-ulasmasi-bekleniyor-tarihi-rekor-kapida-haberi-935473"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_50",
@@ -2619,9 +2558,6 @@
       "owner": "Özel",
       "summary": "Kia EV2'yi İstanbul'da test ettik ve sürüş, menzil, şarj ile iç mekan izlenimlerimizi derledik. Türkiye'de fiyatlar 1.819.000 TL'den başlıyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2631,7 +2567,8 @@
         "source_urls": [
           "https://shiftdelete.net/kia-ev2-inceleme"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "dunya_11",
@@ -2646,9 +2583,6 @@
       "owner": "Kamu",
       "summary": "Genelkurmay Başkanlığından yapılan açıklamaya göre, Genelkurmay Başkanı Orgeneral Selçuk Bayraktaroğlu, Türkiye-Bulgaristan-Romanya Genelkurmay Başkanları Toplantısına katıldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2658,7 +2592,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/turkiye-bulgaristan-ve-romanya-genelkurmay-baskanlari-ankarada-bir-araya-geldi-965482.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_5",
@@ -2673,9 +2608,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Rekabet Kurumu, vize şirketi VFS hakkında soruşturma başlattı. - Şirketin alt yüklenicilerinin başka firmalarla çalışmasını engelleyen sözleşme hükümleri geçici olarak durduruldu.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2685,7 +2617,8 @@
         "source_urls": [
           "https://www.donanimhaber.com/rekabet-kurumu-ndan-vize-sirketine-sorusturma-rekabetin-onu-acil--213782"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_51",
@@ -2700,9 +2633,6 @@
       "owner": "Özel",
       "summary": "Rovio, Angry Birds serisinin yeni mobil oyunu Angry Birds Smash'i İstanbul merkezli Cypher Games'e emanet etti. Türk stüdyo, oyunu lisans anlaşmasıyla geliştirip yayınlayacak.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2712,7 +2642,8 @@
         "source_urls": [
           "https://shiftdelete.net/angry-birds-smash-cypher-games"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_6",
@@ -2727,9 +2658,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - GTA 6'da keşfedilen gizli bir şehir bölgesi, oyuncular arasında heyecan yarattı. - Bir mini oyunda yer alan harita, mod yapımcıları tarafından detaylıca incelendi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2739,7 +2667,8 @@
         "source_urls": [
           "https://www.donanimhaber.com/gta-6-da-gizli-bolge-kesfedildi-dlc-geliyor-olabilir--213777"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_3",
@@ -2764,9 +2693,6 @@
       "owner": "Özel",
       "summary": "Cumhurbaşkanı Recep Tayyip Erdoğan, Azerbaycan Cumhurbaşkanı İlham Aliyev ile telefon görüşmesi yaptı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2776,7 +2702,8 @@
         "source_urls": [
           "https://www.bloomberght.com/cumhurbaskani-erdogan-aliyev-ile-telefonda-gorustu-3796677"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_4",
@@ -2791,9 +2718,6 @@
       "owner": "Özel",
       "summary": "ABD'de Michigan Üniversitesi'nin ölçtüğü tüketici güven endeksi, Aralık'ta 55,7'ye yükselerek piyasa beklentilerini aştı. Michigan Üniversitesi, tüketici eğilimlerini yansıtan endeksin Aralık ayına ilişkin öncü verilerini yayımladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2803,7 +2727,8 @@
         "source_urls": [
           "https://www.bloomberght.com/abd-de-tuketici-guveni-beklentileri-asti-3796676"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_57",
@@ -2818,9 +2743,6 @@
       "owner": "Özel",
       "summary": "Kayyum atanan Halk TV’nin eski patronu Cafer Mahiroğlu&#039;na yönelik yürütülen soruşturma kapsamında gözaltına alınan eski Halk TV Haber Koordinatörü gazeteci Kürşad Oğuz, ev hapsi ve yurt dışına çıkış yasağı şeklinde adli kontrol uygulanması talebiyle Sulh Ceza…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2830,7 +2752,8 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/cafer-mahiroglu-sorusturmasi-kursad-oguza-adli-kontrol-talep-edildi-haberi-935472"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_52",
@@ -2845,9 +2768,6 @@
       "owner": "Özel",
       "summary": "HBO Max Türkiye'nin Aralık takviminde Harry Potter dizisi, Berlin'den ödüllerle dönen Sarı Zarflar ile Kurtuluş ve C.B. Strike'ın yeni sezonu öne çıkıyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2857,7 +2777,8 @@
         "source_urls": [
           "https://shiftdelete.net/hbo-max-aralik-2026-yeni-dizi-ve-filmler"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_7",
@@ -2872,9 +2793,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Nvidia çiplerinin, İran'ın ABD üslerini hedef alan uydu sisteminde kullanıldığı ortaya çıktı. - Çinli bir firmanın geliştirdiği uydu yapay zeka modelinin 16 adet Nvidia A800 çipiyle eğitildiği belirlendi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2884,7 +2802,8 @@
         "source_urls": [
           "https://www.donanimhaber.com/nvidia-cipleri-iran-in-abd-ye-yonelik-saldirilarinda-rol-aldi--213773"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_59",
@@ -2899,9 +2818,6 @@
       "owner": "Özel",
       "summary": "New York borsası, ABD&#039;de tarım dışı istihdamın kasım ayında beklenmedik şekilde azaldığını gösteren verilerin ardından haftanın son işlem gününe düşüşle başladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2911,7 +2827,8 @@
         "source_urls": [
           "https://www.ekonomim.com/finans/haberler/borsa/new-york-borsasi-abdnin-istihdam-verilerinin-ardindan-dususle-acildi-haberi-935470"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_60",
@@ -2926,9 +2843,6 @@
       "owner": "Özel",
       "summary": "ABD&#039;de Michigan Üniversitesi tarafından ölçülen tüketici güven endeksi, aralıkta 55,7&#039;ye çıkarak piyasa beklentilerinin üzerinde gerçekleşti.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2938,7 +2852,8 @@
         "source_urls": [
           "https://www.ekonomim.com/kuresel-ekonomi/abdde-tuketici-guveni-aralikta-yukseldi-haberi-935469"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_61",
@@ -2963,9 +2878,6 @@
       "owner": "Özel",
       "summary": "Borsa İstanbul&#039;da BIST 100 endeksi, günü yüzde 0,31 değer kazanarak 10.922,46 puandan tamamladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2975,7 +2887,8 @@
         "source_urls": [
           "https://www.ekonomim.com/finans/haberler/borsa/viop-endeks-kontrati-gune-dususle-basladi-haberi-935322"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_62",
@@ -2990,9 +2903,6 @@
       "owner": "Özel",
       "summary": "Türkiye Cumhuriyet Merkez Bankası (TCMB), kasım ayına ilişkin Fiyat Gelişmeleri Raporu&#039;nu yayımladı. Raporda, enflasyonun ana eğiliminin kasım ayında hem aylık hem de üç aylık ortalamalar üzerinden gerilediği bildirildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3002,7 +2912,8 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/tcmbden-enflasyon-degerlendirmesi-kasimda-ana-egilim-aylik-ve-uc-aylik-ortalamalarda-geriledi-haberi-935468"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_5",
@@ -3017,9 +2928,6 @@
       "owner": "Özel",
       "summary": "Türkiye Cumhuriyet Merkez Bankası (TCMB), Kasım'da gıda dışı gruplardaki olumlu seyrin desteğiyle tüketici enflasyonunun ana eğiliminin hem aylık hem de üç aylık ortalamalar bazında gerilediğini bildirdi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3029,7 +2937,8 @@
         "source_urls": [
           "https://www.bloomberght.com/tcmb-enflasyonun-ana-egilimi-kasim-da-geriledi-3796674"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_44",
@@ -3044,9 +2953,6 @@
       "owner": "Özel",
       "summary": "Piyasalarda günün özeti: 4 Aralık 2026 BIST 100'de değişimler ve döviz fiyatları - Borsa İstanbul günü (4 Aralık 2026 Cuma) yükselişle tamamladı. BIST 100 endeksi, yüzde 0.31 değer kazanarak 10.922.46 puanla günü kapattı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3056,7 +2962,8 @@
         "source_urls": [
           "https://www.bloomberght.com/piyasalarda-gunun-ozeti-4-aralik-2026-bist-100-de-degisimler-ve-doviz-fiyatlari-pkh-3796673"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "dunya_12",
@@ -3071,9 +2978,6 @@
       "owner": "Kamu",
       "summary": "Başsavcılıktan yapılan açıklamaya göre, botoks ve benzeri estetik amaçlı uygulamalarda kullanılan \"botoks ilacı, yüz serumu ve sıvı çözelti\" gibi ürünlerin kaçak yollarla ülkeye sokularak satıldığı şüphesi üzerine \"5607 sayılı Kaçakçılıkla Mücadele Kanunu'na muhalefet\" suçundan…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3083,7 +2987,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/ankarada-kacak-botoks-urunu-sorusturmasi-3-supheli-tutuklandi-965481.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "dunya_14",
@@ -3098,9 +3003,6 @@
       "owner": "Kamu",
       "summary": "İletişim Başkanlığından yapılan açıklamaya göre; görüşmede, Türkiye-Azerbaycan ikili ilişkileri ile bölgesel ve küresel gelişmeler ele alındı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3110,7 +3012,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-azerbaycan-cumhurbaskani-aliyev-ile-gorustu-965479.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "dunya_15",
@@ -3125,9 +3028,6 @@
       "owner": "Kamu",
       "summary": "Gündem AA 04.12.2026 18:06 Cumhurbaşkanı Erdoğan, AYM Başkanı Özkaya ve Cezayir Anayasa Mahkemesi başkanı ile görüştü Cumhurbaşkanı Recep Tayyip Erdoğan, Anayasa Mahkemesi (AYM) Başkanı Kadir Özkaya ve Cezayir Anayasa Mahkemesi Başkanı Leila Aslaoui ile görüştü.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3137,7 +3037,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/cumhurbaskani-erdogan-aym-baskani-ozkaya-ve-cezayir-anayasa-mahkemesi-baskani-ile-gorustu-965478.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "dunya_17",
@@ -3152,9 +3053,6 @@
       "owner": "Kamu",
       "summary": "Trump, ABD Kongresinde kabul edilen Epstein hakkındaki soruşturma dosyalarının daha kapsamlı şekilde açıklanmasını sağlamayı amaçlayan yasa tasarısı hakkında konuştu.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3164,10 +3062,11 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/trump-epsteinle-baglantisini-reddetti-sucu-demokratlara-atti-965476.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "yasam_17",
+      "id": "yasam_15",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Kırmızı Halı Stilinde Yeni Bir Soluk: Hunter Schafer",
@@ -3217,7 +3116,7 @@
       "tone": "nötr"
     },
     {
-      "id": "yasam_23",
+      "id": "yasam_21",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Özel gereksinimli bireylere yönelik proje",
@@ -3290,6 +3189,33 @@
         ]
       },
       "tone": "nötr"
+    },
+    {
+      "id": "yasam_9",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Gece Gündüz 3 Aralık 2026",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/gece-gunduz-3-aralik-2026-1753871",
+      "nid": "f7cbab5253",
+      "pubDate": "2026-12-04T06:47:05+00:00",
+      "image": "https://images.ntv.com.tr/images/gece-gündüz-291831.jpg",
+      "owner": "Özel",
+      "summary": "NTV'nin 'Gece Gündüz' programının 3 Aralık 2026 tarihli bölümü yayınlandı ve kültür‑sanat gündemini ele aldı. Ömer Vatanartıran sunumuyla müzik, sinema, tiyatro ve tasarım gibi konulara değinildi.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "Kültür‑sanat etkinlikleri ve tartışmaları izleyicilere bilgi sunar.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-04T18:11:30+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ntv.com.tr/yasam/gece-gunduz-3-aralik-2026-1753871"
+        ]
+      }
     },
     {
       "id": "yasam_13",
@@ -3369,7 +3295,7 @@
       "flag": false
     },
     {
-      "source": "Elle",
+      "source": "Habertürk",
       "owner": "Özel",
       "n": 23,
       "bait": 0,
@@ -3377,9 +3303,9 @@
       "flag": false
     },
     {
-      "source": "Habertürk",
+      "source": "Elle",
       "owner": "Özel",
-      "n": 22,
+      "n": 21,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3467,9 +3393,9 @@
     {
       "source": "NTV",
       "owner": "Özel",
-      "n": 93,
+      "n": 94,
       "bait": 20,
-      "rate": 0.215,
+      "rate": 0.213,
       "flag": true
     }
   ],
@@ -3844,7 +3770,7 @@
         0
       ],
       "NTV": [
-        13,
+        14,
         4
       ],
       "BBC Türkçe": [
@@ -3864,11 +3790,11 @@
         0
       ],
       "Elle": [
-        5,
+        3,
         0
       ],
       "Habertürk": [
-        4,
+        5,
         0
       ],
       "Hamileyim": [
@@ -3897,65 +3823,65 @@
   "market": {
     "usdtry": 50.97,
     "eurtry": 55.16,
-    "gold_gram_try": 6167.15,
+    "gold_gram_try": 6168.11,
     "gram_altin": {
-      "alis": 6166.34,
-      "satis": 6167.15,
-      "change_pct": 0.73
+      "alis": 6167.16,
+      "satis": 6168.11,
+      "change_pct": 0.74
     },
     "ceyrek_altin": {
-      "alis": 10166,
-      "satis": 10349,
-      "change_pct": 1.76
+      "alis": 10167,
+      "satis": 10350,
+      "change_pct": 1.77
     },
     "yarim_altin": {
-      "alis": 20332,
-      "satis": 20572,
-      "change_pct": 1.45
+      "alis": 20334,
+      "satis": 20574,
+      "change_pct": 1.46
     },
     "tam_altin": {
-      "alis": 40539,
-      "satis": 41081,
-      "change_pct": 1.68
+      "alis": 40543,
+      "satis": 41085,
+      "change_pct": 1.69
     },
     "cumhuriyet_altin": {
-      "alis": 41599,
-      "satis": 42056,
-      "change_pct": 1.45
+      "alis": 41604,
+      "satis": 42060,
+      "change_pct": 1.46
     },
     "ons_altin": {
-      "alis": 3761.540039,
-      "satis": 3761.540039,
+      "alis": 3759.610107,
+      "satis": 3759.610107,
       "change_pct": 0.0
     },
     "gram_gumus": {
-      "alis": 75.48,
-      "satis": 75.56,
-      "change_pct": 0.29
+      "alis": 75.53,
+      "satis": 75.61,
+      "change_pct": 0.36
     },
     "has_altin": {
-      "alis": 6135.51,
-      "satis": 6136.31,
-      "change_pct": 0.73
+      "alis": 6136.32,
+      "satis": 6137.27,
+      "change_pct": 0.74
     },
     "y22_altin": {
-      "alis": 5673.16,
-      "satis": 5890.46,
-      "change_pct": 1.43
+      "alis": 5673.91,
+      "satis": 5891.24,
+      "change_pct": 1.44
     },
     "market_open": false,
-    "updated_at": "21:10"
+    "updated_at": "21:11"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 2537140,
-      "change_pct": -4.998416851721147
+      "price": 2540980,
+      "change_pct": -4.8636797738635975
     },
     {
       "label": "Ethereum",
-      "price": 78701,
-      "change_pct": -2.9411968828420854
+      "price": 78758,
+      "change_pct": -2.961474053702344
     }
   ],
   "stocks": [
@@ -3966,13 +3892,13 @@
     },
     {
       "label": "S&P 500",
-      "price": 7293.58,
-      "change_pct": -1.52
+      "price": 7297.24,
+      "change_pct": -1.47
     },
     {
       "label": "Nasdaq",
-      "price": 24144.97,
-      "change_pct": -2.54
+      "price": 24168.5,
+      "change_pct": -2.44
     },
     {
       "label": "THY",
@@ -3996,18 +3922,18 @@
     },
     {
       "label": "Apple",
-      "price": 346.42,
-      "change_pct": -0.12
+      "price": 346.6,
+      "change_pct": -0.07
     },
     {
       "label": "Microsoft",
-      "price": 449.4,
-      "change_pct": -3.79
+      "price": 449.75,
+      "change_pct": -3.72
     },
     {
       "label": "Nvidia",
-      "price": 138.19,
-      "change_pct": -8.22
+      "price": 138.31,
+      "change_pct": -8.14
     }
   ],
   "alerts_sent": {
