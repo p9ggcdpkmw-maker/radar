@@ -1,9 +1,9 @@
 /* RADAR — js/tools.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=93';
-import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=93';
-import {wx} from './state.js?v=93';
-import {closeM,openM} from './feed.js?v=93';
-import {findFx,gramBase} from './market.js?v=93';
+import {G,H} from './state.js?v=94';
+import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=94';
+import {wx} from './state.js?v=94';
+import {closeM,openM} from './feed.js?v=94';
+import {findFx,gramBase} from './market.js?v=94';
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
@@ -107,7 +107,7 @@ box._items.forEach(function(it,i){cols[best?best[i]:0].appendChild(it)})})}
 function masonryLater(){clearTimeout(masoT);masoT=setTimeout(masonry,120)}
 if(window.ResizeObserver){var mro=new ResizeObserver(masonryLater);$$('#v-menu .wgs>*,#v-menu .mcols>*').forEach(function(e){mro.observe(e)})}
 window.addEventListener('resize',masonryLater);
-$('#v-menu').addEventListener('click',function(e){if(e.target.closest('summary,#prefsToggle'))masoLock=true},true);
+$('#v-menu').addEventListener('click',function(e){if(e.target.closest('summary'))masoLock=true},true);
 masonryLater();
 /* ===== mobil: Araçlar kartlarının hepsi açılır-kapanır (PC'de yalnız <details> olanlar) ===== */
 (function(){var MQ=window.matchMedia('(max-width:900px)'),S2=LS.g('radar_mfold',{});

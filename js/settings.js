@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=93';
-import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=93';
-import {CATS,MT,ORDER,S} from './state.js?v=93';
-import {renderFeed} from './feed.js?v=93';
-import {wkAll} from './market.js?v=93';
+import {G,H} from './state.js?v=94';
+import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=94';
+import {CATS,MT,ORDER,S} from './state.js?v=94';
+import {renderFeed} from './feed.js?v=94';
+import {wkAll} from './market.js?v=94';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
@@ -24,10 +24,9 @@ Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on'
 $('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
 export function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
 /* ================= MENÜ ================= */
-G.PREFS_OPEN=LS.g('radar_prefs_open',false);
 export function renderPrefs(){var box=$('#prefs');box.innerHTML=ORDER.filter(function(k){return k!=='all'}).map(function(k){var on=!S.prefs||S.prefs.indexOf(k)>=0;
 return '<div class="pref'+(on?' on':'')+'" role="button" tabindex="0" data-k="'+k+'"><i style="background:'+CATS[k].c+'"></i>'+CATS[k].l+'<span class="bx">✓</span></div>'}).join('');
-box.hidden=!G.PREFS_OPEN;var st=$('#prefsState');if(st)st.textContent=G.PREFS_OPEN?'açık':'kapalı'}
+var st=$('#prefsState');if(st)st.textContent=S.prefs?S.prefs.length+' seçili':'hepsi'}
 export function togglePref(k){var base=ORDER.filter(function(x){return x!=='all'});var c=S.prefs?S.prefs.slice():base.slice();
 c.indexOf(k)>=0?c=c.filter(function(x){return x!==k}):c.push(k);
 if(!c.length){toast('En az bir kategori seçili olmalı','warn');return}
