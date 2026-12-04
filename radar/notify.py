@@ -55,7 +55,7 @@ def tg_send(text, retry=2, silent=False, markup=None):
                     time.sleep(wait)
                     continue
                 note_error("notify.tg_send", f"HTTP {r.status_code}", log=False)
-                return
+                return False
             try:
                 ok = r.ok and r.json().get("ok", True) is not False
             except ValueError:
@@ -63,8 +63,9 @@ def tg_send(text, retry=2, silent=False, markup=None):
             if not ok:
                 print(f"  ! Telegram HTTP {r.status_code}: mesaj gönderilemedi", file=sys.stderr)
                 note_error("notify.tg_send", f"HTTP {r.status_code}", log=False)
-            return
+            return bool(ok)  # True: Telegram kabul etti · False: gönderilemedi · None: Telegram ayarlı değil
         except Exception as e:
             err_msg = str(e).replace(TG_TOKEN, "***TOKEN***") if TG_TOKEN else str(e)
             print(f"  ! Telegram hatası ({attempt+1}/{retry}): {err_msg}", file=sys.stderr)
             if attempt < retry-1: time.sleep(3)
+    return False  # tüm denemeler istisnayla bitti

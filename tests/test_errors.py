@@ -122,3 +122,52 @@ def test_extractive_new_items_notify(tmp_path, monkeypatch):
     out = ref_harness.run(tmp_path, monkeypatch)
     assert any(i["ai"]["model"] == "extractive" for i in out["news"]["items"])
     assert "radar-teknoloji-x8f2" in topics
+
+
+def _tg_post(status, body="{}"):
+    return lambda url, *a, **k: ref_harness.Resp(body, status=status)
+
+
+def test_tg_send_return_values(monkeypatch):
+    """tg_send: True = Telegram kabul etti, False = gönderilemedi, None = Telegram ayarlı değil."""
+    import requests
+    notify = importlib.import_module("radar.notify")
+    monkeypatch.setattr(notify.time, "sleep", lambda s: None)
+    monkeypatch.setattr(notify, "TG_TOKEN", "")
+    monkeypatch.setattr(notify, "TG_CHAT", "")
+    assert notify.tg_send("x") is None
+    monkeypatch.setattr(notify, "TG_TOKEN", "GIZLI")
+    monkeypatch.setattr(notify, "TG_CHAT", "42")
+    bot.ERRORS.clear()
+    monkeypatch.setattr(requests, "post", _tg_post(200, '{"ok": true}'))
+    assert notify.tg_send("x") is True
+    monkeypatch.setattr(requests, "post", _tg_post(400, '{"ok": false}'))
+    assert notify.tg_send("x") is False
+    monkeypatch.setattr(requests, "post", _tg_post(429, '{"ok": false, "parameters": {"retry_after": 1}}'))
+    assert notify.tg_send("x") is False
+    def boom(*a, **k):
+        raise requests.ConnectionError("GIZLI ağ hatası")
+    monkeypatch.setattr(requests, "post", boom)
+    assert notify.tg_send("x") is False
+
+
+def test_market_alarm_marked_only_after_telegram_accepts(tmp_path, monkeypatch):
+    """Piyasa alarmı 'bugün gönderildi' işareti Telegram kabul ettikten sonra konur; gönderilemezse sonraki turda tekrar denenir."""
+    notify = importlib.import_module("radar.notify")
+    monkeypatch.setattr(notify, "TG_TOKEN", "T")
+    monkeypatch.setattr(notify, "TG_CHAT", "42")
+    state = {"code": 500}
+    orig = ref_harness.fake_post
+
+    def post(url, *a, json=None, **k):
+        if "telegram" in url:
+            return ref_harness.Resp("{}", status=state["code"])
+        return orig(url, *a, json=json, **k)
+    monkeypatch.setattr(ref_harness, "fake_post", post)
+    out = ref_harness.run(tmp_path, monkeypatch)
+    assert "Bitcoin" not in (out["news"].get("alerts_sent") or {}), "Telegram 500 iken alarm 'gönderildi' sayıldı"
+    state["code"] = 200
+    ikinci = tmp_path / "ikinci"
+    ikinci.mkdir()
+    out = ref_harness.run(ikinci, monkeypatch)
+    assert "Bitcoin" in out["news"]["alerts_sent"], "Telegram kabul edince alarm işaretlenmedi"
