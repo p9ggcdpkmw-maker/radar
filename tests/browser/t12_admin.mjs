@@ -43,6 +43,14 @@ const MAIN = [{
       mk.calls.length = 0;
       await page.locator('[data-ann="clear"]').click(); await sleep(300);
       expect(mk.calls.some(x => /admin\/announce/.test(x.u) && /"text":""/.test(x.body || '')), 'duyuru kaldırma isteği gitmedi');
+      // kapat düğmesi içerik kaydırılınca da görünür; alttaki "Kapat" paneli kapatır
+      await page.evaluate(() => { const b = document.querySelector('#admBody'); b.scrollTop = b.scrollHeight; });
+      const vis = await page.evaluate(() => { const r = document.querySelector('#mAdmin .adm-hd .mx').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 30; });
+      expect(vis, 'kaydırınca kapat düğmesi ekrandan çıktı');
+      await page.locator('#admBody [data-close]').click();
+      expect(await page.locator('#mAdmin.on').count() === 0, 'alttaki Kapat paneli kapatmadı');
+      await page.locator('.brand:visible, .tbrand:visible').first().click({clickCount: 5});
+      await page.waitForSelector('#mAdmin.on #admBody .adm-k');
       // çıkış anahtarı siler
       await page.locator('#admBody [data-adm-out]').click();
       expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null, 'çıkışta anahtar silinmedi');

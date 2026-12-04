@@ -762,3 +762,9 @@ details.fold:not([open]){padding-bottom:12px}
 .annb button{border:0;background:none;color:var(--ink3);font-size:15px;cursor:pointer;padding:4px 6px}
 .adm-in{width:100%;padding:9px 11px;border:1px solid var(--ln2);border-radius:var(--r1);background:var(--bg);color:var(--ink);font:600 13.5px var(--sans)}
 .nwk{font-weight:800;color:var(--cy);font-size:.92em}
+
+.moc.adm{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:92vh}
+.adm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--ln);flex:0 0 auto}
+.adm-hd .mt{margin:0}.adm-hd .mx{position:static;flex:0 0 auto;width:40px;height:40px;font-size:16px}
+.moc.adm #admBody{overflow-y:auto;padding:14px 18px 18px;flex:1;-webkit-overflow-scrolling:touch}
+.brand,.tbrand{touch-action:manipulation;-webkit-user-select:none;user-select:none}
