@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=95';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=95';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=95';
-import {statAdd} from './stats.js?v=95';
+import {G,H} from './state.js?v=97';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=97';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=97';
+import {statAdd} from './stats.js?v=97';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -49,7 +49,7 @@ return jget(p+'?t='+Date.now(),12000).then(function(d){
 G.NEWS=Array.isArray(d.items)?d.items:[];G.HORO=d.horoscope||null;G.HORP=d.horoscope_periods||{};G.SRCS=Array.isArray(d.sources)?d.sources:[];H.renderSources();G.META=d.meta||null;G.BRIEF=d.briefings||{};
 G.MK=d.market||null;G.CR=Array.isArray(d.crypto)?d.crypto:[];G.ST=Array.isArray(d.stocks)?d.stocks:[];
 H.rebuildHist();G.booting=false;S.limit=24;
-renderCats();renderFeed();seenTouch();renderBrief();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
+seenTouch();renderCats();renderFeed();renderBrief();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
 $('#sideMeta').textContent=(G.META&&G.META.model?String(G.META.model).split('/').pop():'—')+' · '+G.NEWS.length+' haber';
 deepLink();
 }).catch(function(e){G.booting=false;
@@ -79,7 +79,8 @@ if(S.q){var q=S.q.toLocaleLowerCase('tr');a=a.filter(function(n){return [n.title
 var now=Date.now(),seen=LS.g('radar_seen',{}),rk=function(n){return (n.score||0)-Math.min(Math.max(0,now-new Date(n.pubDate))/288e5,6)-Math.min(seen[n.link]||0,3)};
 return a.slice().sort(function(x,y){return (S.read.has(x.link)-S.read.has(y.link))||rk(y)-rk(x)||new Date(y.pubDate)-new Date(x.pubDate)})}
 /* Aynı haberler saatlerce tepede kalmasın: yeni oturumda (30 dk boşluk) tepedeki 15 okunmamış haberin "görüldü" sayısı artar, sıralamada puanı 1'er düşer (en çok 3). */
-export function seenTouch(){var t=LS.g('radar_seen_t',0);if(Date.now()-t<18e5)return;LS.s('radar_seen_t',Date.now());
+var NEW_SINCE=LS.g('radar_new_since',0);
+export function seenTouch(){var t=LS.g('radar_seen_t',0);if(Date.now()-t<18e5)return;NEW_SINCE=t;LS.s('radar_new_since',t);LS.s('radar_seen_t',Date.now());
 var seen=LS.g('radar_seen',{}),live={};G.NEWS.forEach(function(n){live[n.link]=1});Object.keys(seen).forEach(function(k){if(!live[k])delete seen[k]});
 filtered().filter(function(n){return!S.read.has(n.link)}).slice(0,15).forEach(function(n){seen[n.link]=(seen[n.link]||0)+1});LS.s('radar_seen',seen)}
 function cardHTML(n,i){var c=CATS[n.catId]||{l:'Haber',c:'#64748B'},sc=n.score||5,scC=sc>=8?'var(--gold)':sc>=6?'var(--cy)':'var(--ink3)';
@@ -91,7 +92,7 @@ return '<article class="nc'+(S.read.has(n.link)?' read':'')+'" style="--cc:'+c.c
 '<span class="score" style="color:'+scC+';border-color:'+scC+'">★ '+sc+'</span></div>'+
 '<h3 class="nch">'+esc(n.title||'')+'</h3><p class="ncs'+(bad?' bad':'')+'">'+esc(sum)+'</p>'+
 (n.why_important?'<div class="ncw">💡 '+esc(n.why_important)+'</div>':'')+
-'<div class="ncf"><span>'+ago(n.pubDate)+'</span>'+(S.read.has(n.link)?'<span class="rdk" title="Okundu">✓<i> Okundu</i></span>':'')+(n.ai&&n.ai.model?'<span class="badge bai" data-ai role="button" tabindex="0">✦ AI</span>':'')+biasBadge(n)+
+'<div class="ncf"><span>'+ago(n.pubDate)+'</span>'+(NEW_SINCE&&!S.read.has(n.link)&&new Date(n.pubDate).getTime()>NEW_SINCE?'<span class="nwk">🆕 Yeni</span>':'')+(S.read.has(n.link)?'<span class="rdk" title="Okundu">✓<i> Okundu</i></span>':'')+(n.ai&&n.ai.model?'<span class="badge bai" data-ai role="button" tabindex="0">✦ AI</span>':'')+biasBadge(n)+
 '<span class="acts"><span class="act lt'+(S.later.has(n.link)?' on':'')+'" role="button" tabindex="0" aria-label="Sonra oku">🕑</span><span class="act sv'+(S.savedSet.has(n.link)?' on':'')+'" role="button" tabindex="0" aria-label="Kaydet">📌</span><span class="act lk'+(S.liked.has(n.link)?' liked':'')+'" role="button" tabindex="0" aria-label="Beğen">'+(S.liked.has(n.link)?'♥':'♡')+'</span></span></div>'+
 '</div>'+img+'</article>'}
 function paintGrid(host,arr,limit){

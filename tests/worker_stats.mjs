@@ -14,6 +14,7 @@ const sent = []; let tgStatus = 200;
 globalThis.fetch = async (u, o) => {
   u = String(u);
   if (u.includes('api.telegram.org')) { sent.push(JSON.parse(o.body)); return new Response(JSON.stringify({ok: tgStatus === 200}), {status: tgStatus}); }
+  if (u.endsWith('/news.json')) return new Response(JSON.stringify({updated: new Date(Date.now() - 20 * 60000).toISOString(), meta: {item_count: 114, groq_calls: 3, gemini_calls: 1, cf_calls: 0}, sources: [{source: 'A', flag: false}, {source: 'B', flag: true}]}), {status: 200});
   return new Response(JSON.stringify({items: [], leagues: [], quotes: []}), {status: 200});
 };
 const realNow = Date.now;
@@ -144,6 +145,23 @@ ok('işaret geri alınır', !JSON.parse(KV.m.get('adm:marks')).visitorAAA);
 KV.m.set('agg:20261203', '1'); KV.md.set('agg:20261203', {v: 5, sec: 600, op: 9});
 st = await (await adm(env, 'stats', {}, KEY)).json();
 ok('stats: geçmiş günlük özetler (hist) gelir, tarihe göre sıralı', st.hist.length === 2 && st.hist[0].d === '20261203' && st.hist[0].v === 5 && st.hist[1].d === DAY);
+// ---- 7) sağlık kartı ve duyuru bandı
+KV.m.set('chat:1', '1'); KV.m.set('chat:2', '1'); KV.m.set('wd:last', String(Date.now() - 4 * 60000));
+st = await (await adm(env, 'stats', {}, KEY)).json();
+ok('sağlık: haber yaşı/sayaçlar/kaynak, bekçi, kayıtlı sohbet sayısı', st.health && st.health.news.age === 20 && st.health.news.items === 114 && st.health.news.groq === 3 && st.health.news.src === 2 && st.health.news.flagged === 1 && st.health.wd === 4 && st.health.chats === 2, JSON.stringify(st.health));
+const ann = async () => (await (await W.fetch(new Request('https://n.example/ann'), env)).json());
+ok('duyuru yokken herkese boş döner', Object.keys(await ann()).length === 0);
+r = await adm(env, 'announce', {text: 'x'}, 'yanlis-anahtar-123456'); ok('duyuru yazmak anahtar ister (401)', r.status === 401);
+r = await adm(env, 'announce', {text: '  Kaynak X bozuk  ' + 'y'.repeat(300), hours: 2}, KEY); ok('duyuru yayınlanır', r.status === 200);
+let an = await ann(); ok('duyuru herkese okunur, 200 karakterle sınırlı, kırpılmış', an.text && an.text.startsWith('Kaynak X bozuk') && an.text.length === 200 && an.id > 0);
+const rr = await W.fetch(new Request('https://n.example/ann'), env); ok('/ann önbellek başlığı var', /max-age/.test(rr.headers.get('cache-control')));
+const stored = JSON.parse(KV.m.get('adm:ann')); ok('süre: 2 saat', Math.abs(stored.exp - (Date.now() + 2 * 36e5)) < 5000);
+r = await adm(env, 'announce', {text: 5}, KEY); ok('metin dize değilse 400', r.status === 400);
+t += 61000; KV.m.set('adm:ann', JSON.stringify({text: 'eski', id: 1, exp: Date.now() - 1000}));
+ok('süresi geçen duyuru gösterilmez (önbellek 60 sn sonra yenilenir)', Object.keys(await ann()).length === 0);
+KV.m.set('adm:ann', JSON.stringify({text: 'taze', id: 2, exp: Date.now() + 200000})); t += 61000;
+ok('süresi dolmamış duyuru gösterilir', (await ann()).text === 'taze');
+r = await adm(env, 'announce', {text: ''}, KEY); an = await ann(); ok('boş metin duyuruyu kaldırır', r.status === 200 && Object.keys(an).length === 0 && !KV.m.has('adm:ann'));
 // kaba kuvvet: 10 yanlıştan sonra doğru anahtar bile bir saat engelli
 for (let i = 0; i < 10; i++) await adm(env, 'stats', {}, 'deneme-' + i + '-xxxxxxxxx', '8.8.8.8');
 r = await adm(env, 'stats', {}, KEY, '8.8.8.8'); ok('10 yanlış denemeden sonra IP engellenir (429)', r.status === 429);

@@ -269,7 +269,17 @@ if(d!==0){f.n++;return 401}return 200}
 async function adminStats(KV){const day=uDay(),marks=await getMarks(KV);
 const users=(await dayUsersRaw(KV,day)).map(u=>({...u,mark:marks[u.id]||""})).sort((a,b)=>(b.sec||0)-(a.sec||0));
 const hist=[];try{const l=await KV.list({prefix:"agg:"});(l.keys||[]).forEach(k=>{if(k.metadata)hist.push({d:k.name.slice(4),...k.metadata})});hist.sort((a,b)=>a.d<b.d?-1:1)}catch(e){}
-return{day,users,hist:hist.slice(-30)}}
+return{day,users,hist:hist.slice(-30),health:await adminHealth(KV)}}
+// Sağlık kartı: yayındaki news.json'un yaşı + bot sayaçları, bekçi (wd:last) ve kayıtlı sohbet sayısı. Her parça ayrı try: biri düşse kalanı gelir.
+async function adminHealth(KV){const h={};
+try{const r=await fetch(SITE+"news.json",{cf:{cacheTtl:300}});const d=await r.json();const m=d.meta||{};
+h.news={updated:d.updated||"",age:Math.round((Date.now()-Date.parse(d.updated||0))/60000),items:m.item_count||0,groq:m.groq_calls||0,gemini:m.gemini_calls||0,cf:m.cf_calls||0,src:(d.sources||[]).length,flagged:(d.sources||[]).filter(x=>x.flag).length}}catch(e){h.news=null}
+try{const w=+(await KV.get("wd:last")||0);h.wd=w?Math.round((Date.now()-w)/60000):null}catch(e){h.wd=null}
+try{const l=await KV.list({prefix:"chat:"});h.chats=(l.keys||[]).length}catch(e){h.chats=null}
+return h}
+// Duyuru bandı: yönetici yazar (adm:ann, süreli), herkes okur (GET /ann; isolate'ta 60 sn önbellek: KV okuması kotayı yemesin).
+let ANN={t:0,v:{}};
+async function annGet(KV){if(Date.now()-ANN.t<60000)return ANN.v;let v={};try{const r=JSON.parse(await KV.get("adm:ann")||"null");if(r&&r.text&&(!r.exp||r.exp>Date.now()))v={text:String(r.text),id:r.id}}catch(e){}ANN={t:Date.now(),v};return v}
 const PRES_IP=new Map();
 function presIpOk(req,id){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let r=PRES_IP.get(ip);
 if(!r||now-r.t>3600e3){r={t:now,ids:new Set()};PRES_IP.set(ip,r)}
@@ -282,10 +292,14 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(scan(env))},async fetch
 const url=new URL(req.url);
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
-if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"){
+if(url.pathname==="/ann"&&req.method==="GET"){const r=json(await annGet(KV));r.headers.set("cache-control","public, max-age=120");return r}
+if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"||url.pathname==="/admin/announce"){
 if(req.method!=="POST")return json({error:"POST"},405);
 const a=adminCheck(req,env);if(a!==200)return json({error:a===401?"anahtar yanlış":a===429?"çok fazla deneme":"yönetici anahtarı tanımlı değil"},a);
 if(url.pathname==="/admin/stats")return json(await adminStats(KV));
+if(url.pathname==="/admin/announce"){const d=await readJson(req,1000);const tx=d&&typeof d.text==="string"?d.text.trim().slice(0,200):null;if(tx===null)return json({error:"geçersiz"},400);
+if(!tx){await KV.delete("adm:ann");ANN={t:0,v:{}};return json({ok:true})}
+const hr=Math.min(Math.max(Math.floor(+d.hours)||24,1),168);await KV.put("adm:ann",JSON.stringify({text:tx,id:Date.now(),exp:Date.now()+hr*36e5}),{expirationTtl:hr*3600});ANN={t:0,v:{}};return json({ok:true})}
 const d=await readJson(req,1000);
 if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||""))||!["me","skip",""].includes(d.flag))return json({error:"geçersiz"},400);
 const mk=await getMarks(KV);if(d.flag)mk[d.id]=d.flag;else delete mk[d.id];
