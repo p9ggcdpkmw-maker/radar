@@ -90,6 +90,12 @@ export default {
             }
             return url.origin + "/?url=" + encodeURIComponent(absoluteUrl);
           }
+          if (line.startsWith('#EXT') && line.includes('URI="')) {
+            return line.replace(/URI="([^"]*)"/g, (m, u) => {
+              if (!u || u.startsWith('data:')) return m;
+              try { return 'URI="' + url.origin + "/?url=" + encodeURIComponent(new URL(u, baseUrl).toString()) + '"'; } catch (e) { return m; }
+            });
+          }
           return line;
         });
 

@@ -22,6 +22,10 @@ globalThis.fetch = async (u, opt = {}) => {
   calls.push(u);
   if (opt.redirect !== 'manual') throw new Error('redirect manual değil');
   if (REDIR[u]) return new Response(null, {status: 302, headers: {location: REDIR[u]}});
+  if (u.includes('keyed.m3u8')) {
+    const kb = '#EXTM3U\n#EXT-X-KEY:METHOD=AES-128,URI="key.bin",IV=0x1\n#EXT-X-MAP:URI="https://moondigitalmaster.radyotvonline.net/k/init.mp4"\n#EXT-X-KEY:METHOD=NONE\n#EXT-X-MEDIA:TYPE=AUDIO,URI="data:text/plain;base64,QQ=="\n#EXTINF:10,\nseg1.aac\n';
+    return new Response(kb, {status: 200, headers: {'content-type': 'application/vnd.apple.mpegurl'}});
+  }
   if (u.includes('.m3u8')) {
     const body = u.includes('dev') ? '#EXTM3U\n' + 'x'.repeat(2 * 1024 * 1024 + 10) : '#EXTM3U\n#EXTINF:10,\nseg1.aac\nhttps://moondigitalmaster.radyotvonline.net/a/seg2.aac\n';
     return new Response(body, {status: 200, headers: {'content-type': 'application/vnd.apple.mpegurl'}});
@@ -65,6 +69,11 @@ ok('3ten fazla yönlendirme 502', r.status === 502, 'HTTP ' + r.status);
 r = await call('https://moondigitalmaster.radyotvonline.net/kafaradyo/playlist.m3u8');
 const txt = await r.text();
 ok('m3u8 segmentleri proxy üzerinden yazılır', r.status === 200 && txt.includes(P + encodeURIComponent('https://moondigitalmaster.radyotvonline.net/kafaradyo/seg1.aac')) && txt.includes(encodeURIComponent('https://moondigitalmaster.radyotvonline.net/a/seg2.aac')));
+r = await call('https://moondigitalmaster.radyotvonline.net/k/keyed.m3u8');
+const kt = await r.text();
+ok('EXT-X-KEY URI proxy üzerinden yazılır (göreli → mutlak)', kt.includes('URI="' + P + encodeURIComponent('https://moondigitalmaster.radyotvonline.net/k/key.bin') + '",IV=0x1'), kt.split('\n')[1]);
+ok('EXT-X-MAP URI proxy üzerinden yazılır (mutlak)', kt.includes('URI="' + P + encodeURIComponent('https://moondigitalmaster.radyotvonline.net/k/init.mp4') + '"'));
+ok('URI içermeyen EXT-X satırı ve data: URI olduğu gibi kalır', kt.includes('#EXT-X-KEY:METHOD=NONE') && kt.includes('URI="data:text/plain;base64,QQ=="'));
 r = await call('https://moondigitalmaster.radyotvonline.net/dev/playlist.m3u8');
 ok('2 MB üstü m3u8 413', r.status === 413, 'HTTP ' + r.status);
 r = await call('https://www.ntv.com.tr/x', 'POST');
