@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=91';
-import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=91';
-import {CATS,MT,ORDER,S} from './state.js?v=91';
-import {renderFeed} from './feed.js?v=91';
-import {wkAll} from './market.js?v=91';
+import {G,H} from './state.js?v=93';
+import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=93';
+import {CATS,MT,ORDER,S} from './state.js?v=93';
+import {renderFeed} from './feed.js?v=93';
+import {wkAll} from './market.js?v=93';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
@@ -19,7 +19,7 @@ $$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.togg
 $$('#densSeg button,#densSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.d===S.dens)});
 ['fontRange','fontRange2'].forEach(function(id){var e=$('#'+id);if(e)e.value=S.fs});
 $('#fsVal').textContent=S.fs+'%';$('#fsVal2').textContent=S.fs+'%';
-var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert,swStat:LS.g('radar_stat_off',0)!==1,swMe:LS.g('radar_me',0)===1};
+var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert,swStat:LS.g('radar_stat_off',0)!==1};
 Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on',!!m[id])});
 $('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
 export function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
