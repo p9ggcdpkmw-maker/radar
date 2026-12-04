@@ -6,6 +6,7 @@ from datetime import datetime, timezone, timedelta
 import requests
 
 SITE = "https://p9ggcdpkmw-maker.github.io/radar/"
+HEALTH_RETRY_S = 4
 
 
 def problems(d):
@@ -44,10 +45,18 @@ def menu_problems(tok):
     """BotFather menüsü (getMyCommands) beklenen komutlarla aynı mı?"""
     if not tok:
         return []
-    try:
-        got = {c["command"] for c in requests.get(f"https://api.telegram.org/bot{tok}/getMyCommands", timeout=15).json().get("result", [])}
-    except Exception as e:
-        return [f"Telegram menüsü okunamadı: {type(e).__name__}"]
+    got, err = None, None
+    for attempt in range(3):  # geçici ağ hatası (zaman aşımı/bağlantı kopması) alarm olmasın: 3 deneme, aralarında 4 sn
+        try:
+            got = {c["command"] for c in requests.get(f"https://api.telegram.org/bot{tok}/getMyCommands", timeout=15).json().get("result", [])}
+            break
+        except (requests.Timeout, requests.ConnectionError) as e:
+            err = e
+            time.sleep(HEALTH_RETRY_S)
+        except Exception as e:
+            return [f"Telegram menüsü okunamadı: {type(e).__name__}"]
+    if got is None:
+        return [f"Telegram menüsü okunamadı: {type(err).__name__} (3 deneme)"]
     print("Telegram menüsü:", " ".join(sorted(got)) or "(boş)")
     out = []
     if MENU - got:

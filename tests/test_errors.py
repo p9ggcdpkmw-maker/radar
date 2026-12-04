@@ -171,3 +171,32 @@ def test_market_alarm_marked_only_after_telegram_accepts(tmp_path, monkeypatch):
     ikinci.mkdir()
     out = ref_harness.run(ikinci, monkeypatch)
     assert "Bitcoin" in out["news"]["alerts_sent"], "Telegram kabul edince alarm işaretlenmedi"
+
+
+def test_health_menu_retries_transient_network_errors(monkeypatch):
+    """Sağlık kontrolü: geçici ConnectionError alarm olmaz (yeniden denenir); 3 denemede de düşerse mesaj verir."""
+    import os, sys
+    import requests
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "tools"))
+    import health
+    monkeypatch.setattr(health, "HEALTH_RETRY_S", 0)
+    menu = [{"command": c} for c in sorted(health.MENU)]
+
+    class R:
+        def json(self):
+            return {"result": menu}
+    n = {"c": 0}
+
+    def flaky(url, **k):
+        n["c"] += 1
+        if n["c"] == 1:
+            raise requests.ConnectionError("bir kez")
+        return R()
+    monkeypatch.setattr(requests, "get", flaky)
+    assert health.menu_problems("TOKEN") == [] and n["c"] == 2
+
+    def down(url, **k):
+        raise requests.ConnectionError("hep")
+    monkeypatch.setattr(requests, "get", down)
+    msg = health.menu_problems("TOKEN")
+    assert len(msg) == 1 and "ConnectionError" in msg[0] and "3 deneme" in msg[0] and "TOKEN" not in msg[0]
