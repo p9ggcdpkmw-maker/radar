@@ -1,8 +1,8 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=100';
-import {openM,renderFeed} from './feed.js?v=100';
-import {G} from './state.js?v=100';
+import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=101';
+import {openM,renderFeed} from './feed.js?v=101';
+import {G} from './state.js?v=101';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var DATA=null,PID='',BAR=null,INFO=LS.g('radar_admin_info',0)===1,HOOK=false;
 function dk(s){return Math.round((s||0)/60)}
@@ -36,7 +36,7 @@ return crypto.subtle.digest('SHA-256',new TextEncoder().encode(k)).then(function
 function devices(){Promise.all([call('devices'),myId()]).then(function(r){var ds=r[0].devices||[],me=r[1],b=$('#admDevL');if(!b)return;
 b.innerHTML=ds.length?ds.map(function(d){return '<div class="adm-r"><span class="g">'+esc(d.l||'Cihaz')+(d.id===me?' <small>· bu cihaz</small>':'')+'<small> · '+esc(new Date(d.t).toLocaleDateString('tr-TR'))+'</small></span><button data-adm-revoke="'+esc(d.id)+'">İptal</button></div>'}).join(''):'<p class="adm-m">Eşleşmiş cihaz yok (bu cihaz ana anahtarla giriş yaptı).</p>'}).catch(function(){})}
 function load(){return call('stats').then(function(j){DATA=j;render()})}
-function fail(e){if(e&&e.status===401){LS.d(KEY);toast('Yönetici anahtarı yanlış','err')}else if(e&&e.status===429)toast('Çok fazla deneme, bir saat sonra dene','err');else if(e&&e.status===503)toast('Worker\'da ADMIN_KEY tanımlı değil','err');else toast('Yönetici verisi alınamadı','err')}
+function fail(e){if(e&&e.status===401){LS.d(KEY);LS.d('radar_admin_me');adminOff();toast('Yönetici girişi geçersiz (anahtar değişmiş ya da iptal edilmiş). Yeniden gir.','err')}else if(e&&e.status===429)toast('Çok fazla deneme, bir saat sonra dene','err');else if(e&&e.status===503)toast('Worker\'da ADMIN_KEY tanımlı değil','err');else toast('Yönetici verisi alınamadı','err')}
 function label(){var sa=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone,ua=navigator.userAgent;return (sa?'Uygulama':'Tarayıcı')+' · '+(/iPhone|iPad/.test(ua)?'iOS':/Android/.test(ua)?'Android':'PC')}
 function redeem(code){fetch(NOTIFY_URL+'/admin/redeem',{method:'POST',headers:{'content-type':'text/plain'},body:JSON.stringify({code:code,label:label()})})
 .then(function(r){return r.json().then(function(j){if(!r.ok)throw{status:r.status,msg:j.error};return j})})
