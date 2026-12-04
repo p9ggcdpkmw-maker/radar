@@ -1,16 +1,16 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=101';
-import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=101';
-import {CATS,MT,ORDER,S} from './state.js?v=101';
-import {renderFeed} from './feed.js?v=101';
-import {wkAll} from './market.js?v=101';
+import {G,H} from './state.js?v=103';
+import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=103';
+import {CATS,MT,ORDER,S} from './state.js?v=103';
+import {renderFeed} from './feed.js?v=103';
+import {wkAll} from './market.js?v=103';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
 document.documentElement.setAttribute('data-theme',mode);
 var mt=$('meta[name=theme-color]');if(mt)mt.content=mode==='dark'?'#0B1020':mode==='sepia'?'#F3EAD3':'#FAF7F2';
 document.body.classList.toggle('noimg',S.noimg);document.body.classList.toggle('compact',S.dens==='comp');
-document.body.classList.toggle('nomotion',S.nomotion);
+document.body.classList.toggle('nomotion',S.nomotion);document.body.classList.toggle('ui2',LS.g('radar_ui2',0)===1);
 document.documentElement.style.setProperty('--fs',String(S.fs/100));
 var g=mode==='dark'?'☀️':mode==='sepia'?'🌙':'📜';$('#btnTheme').textContent=g;$('#btnThemeM').textContent=g;
 $('#audio').muted=S.muted;syncCtl();redrawSparks()}
@@ -19,7 +19,7 @@ $$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.togg
 $$('#densSeg button,#densSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.d===S.dens)});
 ['fontRange','fontRange2'].forEach(function(id){var e=$('#'+id);if(e)e.value=S.fs});
 $('#fsVal').textContent=S.fs+'%';$('#fsVal2').textContent=S.fs+'%';
-var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert,swStat:LS.g('radar_stat_off',0)!==1};
+var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert,swStat:LS.g('radar_stat_off',0)!==1,swUi2:LS.g('radar_ui2',0)===1};
 Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on',!!m[id])});
 $('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
 export function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
