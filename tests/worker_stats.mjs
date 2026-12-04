@@ -162,6 +162,25 @@ ok('süresi geçen duyuru gösterilmez (önbellek 60 sn sonra yenilenir)', Objec
 KV.m.set('adm:ann', JSON.stringify({text: 'taze', id: 2, exp: Date.now() + 200000})); t += 61000;
 ok('süresi dolmamış duyuru gösterilir', (await ann()).text === 'taze');
 r = await adm(env, 'announce', {text: ''}, KEY); an = await ann(); ok('boş metin duyuruyu kaldırır', r.status === 200 && Object.keys(an).length === 0 && !KV.m.has('adm:ann'));
+// ---- 8) müdahaleler: gizle / sabitle / kaynak gizle
+const ovr = async () => (await (await W.fetch(new Request('https://n.example/ovr'), env)).json());
+const op = (o, v, key = KEY) => adm(env, 'ovr', {op: o, v}, key);
+let ov = await ovr(); ok('müdahale yokken boş listeler', ov.hide.length === 0 && ov.pin.length === 0 && ov.src.length === 0);
+r = await op('hide', 'https://x.example/a', 'yanlis-anahtar-123456'); ok('müdahale anahtar ister (401)', r.status === 401);
+r = await op('hide', 'https://x.example/a'); ok('haber gizlenir', r.status === 200 && (await r.json()).hide.includes('https://x.example/a'));
+await op('pin', 'https://x.example/b'); await op('hsrc', 'Kaynak Z');
+t += 61000; ov = await ovr(); ok('herkes okur: gizli, sabit, gizli kaynak', ov.hide[0] === 'https://x.example/a' && ov.pin[0] === 'https://x.example/b' && ov.src[0] === 'Kaynak Z');
+const rr2 = await W.fetch(new Request('https://n.example/ovr'), env); ok('/ovr önbellek başlığı var', /max-age/.test(rr2.headers.get('cache-control')));
+await op('hide', 'https://x.example/a'); ov = await (await op('hide', 'https://x.example/a')).json(); ok('aynı haber iki kez gizlenirse tek kayıt', ov.hide.filter(x => x === 'https://x.example/a').length === 1);
+ov = await (await op('unhide', 'https://x.example/a')).json(); ok('gizleme geri alınır', !ov.hide.includes('https://x.example/a'));
+ov = await (await op('unpin', 'https://x.example/b')).json(); ok('sabitleme geri alınır', ov.pin.length === 0);
+ov = await (await op('ushsrc', 'Kaynak Z')).json(); ok('kaynak gizleme geri alınır', ov.src.length === 0);
+r = await op('hide', 'javascript:alert(1)'); ok('http(s) olmayan adres reddedilir (400)', r.status === 400);
+r = await op('hide', 'https://x.example/' + 'a'.repeat(500)); ok('çok uzun adres reddedilir (400)', r.status === 400);
+r = await op('rm -rf', 'https://x.example/a'); ok('bilinmeyen işlem reddedilir (400)', r.status === 400);
+r = await op('hsrc', 'k'.repeat(100)); ok('çok uzun kaynak adı reddedilir (400)', r.status === 400);
+for (let i = 0; i < 25; i++) await op('pin', 'https://x.example/p' + i);
+ov = await (await op('pin', 'https://x.example/pLast')).json(); ok('sabit listesi 20 ile sınırlı, en yeni kalır', ov.pin.length === 20 && ov.pin[19] === 'https://x.example/pLast');
 // kaba kuvvet: 10 yanlıştan sonra doğru anahtar bile bir saat engelli
 for (let i = 0; i < 10; i++) await adm(env, 'stats', {}, 'deneme-' + i + '-xxxxxxxxx', '8.8.8.8');
 r = await adm(env, 'stats', {}, KEY, '8.8.8.8'); ok('10 yanlış denemeden sonra IP engellenir (429)', r.status === 429);
