@@ -259,13 +259,20 @@ await KV.put("rep:"+day,JSON.stringify({v:vs.length,m:dk(vs.reduce((a,u)=>a+(u.s
 return text}
 // ===== Yönetici (ADMIN_KEY gizli anahtar; başlıkta x-admin-key). Yanlış anahtar: IP başına saatte 10 deneme. =====
 const ADM_FAIL=new Map();
-function adminCheck(req,env){const k=env.ADMIN_KEY;if(!k||k.length<12)return 503;
-const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let f=ADM_FAIL.get(ip);
+// Cihaz belirteci: eşleşme koduyla (2 dk, tek kullanımlık) verilir; ana anahtar cihaza hiç geçmez, belirteç tek tek iptal edilebilir (adm:tok:<sha256>, 180 gün).
+async function sha(s){const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")}
+const PAIR_AB="ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+function pairCode(){const a=crypto.getRandomValues(new Uint8Array(8));return[...a].map(x=>PAIR_AB[x%PAIR_AB.length]).join("")}
+function tokNew(){return[...crypto.getRandomValues(new Uint8Array(24))].map(x=>x.toString(16).padStart(2,"0")).join("")}
+function ipFail(req){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let f=ADM_FAIL.get(ip);
 if(!f||now-f.t>3600e3){f={t:now,n:0};ADM_FAIL.set(ip,f)}
-if(ADM_FAIL.size>1000){for(const[a,v]of ADM_FAIL){if(now-v.t>3600e3)ADM_FAIL.delete(a)}}
-if(f.n>=10)return 429;
+if(ADM_FAIL.size>1000){for(const[a,v]of ADM_FAIL){if(now-v.t>3600e3)ADM_FAIL.delete(a)}}return f}
+async function adminCheck(req,env,KV){const k=env.ADMIN_KEY;if(!k||k.length<12)return 503;
+const f=ipFail(req);if(f.n>=10)return 429;
 const g=req.headers.get("x-admin-key")||"";let d=g.length^k.length;for(let i=0;i<k.length;i++)d|=(g.charCodeAt(i)||0)^k.charCodeAt(i);
-if(d!==0){f.n++;return 401}return 200}
+if(d===0)return 200;
+if(/^[0-9a-f]{48}$/.test(g)){try{if(await KV.get("adm:tok:"+await sha(g)))return 200}catch(e){}}
+f.n++;return 401}
 async function adminStats(KV){const day=uDay(),marks=await getMarks(KV);
 const users=(await dayUsersRaw(KV,day)).map(u=>({...u,mark:marks[u.id]||""})).sort((a,b)=>(b.sec||0)-(a.sec||0));
 const hist=[];try{const l=await KV.list({prefix:"agg:"});(l.keys||[]).forEach(k=>{if(k.metadata)hist.push({d:k.name.slice(4),...k.metadata})});hist.sort((a,b)=>a.d<b.d?-1:1)}catch(e){}
@@ -303,10 +310,22 @@ if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
 if(url.pathname==="/ovr"&&req.method==="GET"){const r=json(await ovrGet(KV));r.headers.set("cache-control","public, max-age=120");return r}
 if(url.pathname==="/ann"&&req.method==="GET"){const r=json(await annGet(KV));r.headers.set("cache-control","public, max-age=120");return r}
-if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"||url.pathname==="/admin/announce"||url.pathname==="/admin/ovr"){
+if(url.pathname==="/admin/redeem"&&req.method==="POST"){
+if(!env.ADMIN_KEY||env.ADMIN_KEY.length<12)return json({error:"yönetici anahtarı tanımlı değil"},503);
+const f=ipFail(req);if(f.n>=10)return json({error:"çok fazla deneme"},429);
+const d=await readJson(req,500);const code=String(d&&d.code||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+if(!/^[A-Z2-9]{8}$/.test(code)||!await KV.get("adm:pair:"+code)){f.n++;return json({error:"kod yanlış ya da süresi dolmuş"},401)}
+await KV.delete("adm:pair:"+code);const tok=tokNew();
+await KV.put("adm:tok:"+await sha(tok),"1",{expirationTtl:180*86400,metadata:{t:Date.now(),l:String(d.label||"").replace(/[^\p{L}\p{N} ·.-]/gu,"").slice(0,30)}});
+return json({token:tok})}
+if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"||url.pathname==="/admin/announce"||url.pathname==="/admin/ovr"||url.pathname==="/admin/pair"||url.pathname==="/admin/devices"||url.pathname==="/admin/revoke"){
 if(req.method!=="POST")return json({error:"POST"},405);
-const a=adminCheck(req,env);if(a!==200)return json({error:a===401?"anahtar yanlış":a===429?"çok fazla deneme":"yönetici anahtarı tanımlı değil"},a);
+const a=await adminCheck(req,env,KV);if(a!==200)return json({error:a===401?"anahtar yanlış":a===429?"çok fazla deneme":"yönetici anahtarı tanımlı değil"},a);
 if(url.pathname==="/admin/stats")return json(await adminStats(KV));
+if(url.pathname==="/admin/pair"){const code=pairCode();await KV.put("adm:pair:"+code,"1",{expirationTtl:120});return json({code:code.slice(0,4)+"-"+code.slice(4),ttl:120})}
+if(url.pathname==="/admin/devices"){let ds=[];try{const l=await KV.list({prefix:"adm:tok:"});ds=(l.keys||[]).map(k=>({id:k.name.slice(8,20),t:k.metadata&&k.metadata.t||0,l:k.metadata&&k.metadata.l||""})).sort((a,b)=>b.t-a.t)}catch(e){}return json({devices:ds})}
+if(url.pathname==="/admin/revoke"){const d=await readJson(req,300);const id=String(d&&d.id||"");if(!/^([0-9a-f]{12}|all)$/.test(id))return json({error:"geçersiz"},400);
+const l=await KV.list({prefix:"adm:tok:"+(id==="all"?"":id)});let n=0;for(const k of(l.keys||[])){await KV.delete(k.name);n++}return json({ok:true,n})}
 if(url.pathname==="/admin/ovr"){const d=await readJson(req,1500);OVR={t:0,v:null};const o=await ovrGet(KV);
 if(!d||!ovrApply(o,String(d.op||""),d.v))return json({error:"geçersiz"},400);
 await KV.put("adm:ovr",JSON.stringify(o));OVR={t:Date.now(),v:o};return json(o)}
