@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=89';
-import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=89';
-import {CATS,MT,ORDER,S} from './state.js?v=89';
-import {renderFeed} from './feed.js?v=89';
-import {wkAll} from './market.js?v=89';
+import {G,H} from './state.js?v=91';
+import {$,$$,LS,esc,jget,redrawSparks,toast} from './util.js?v=91';
+import {CATS,MT,ORDER,S} from './state.js?v=91';
+import {renderFeed} from './feed.js?v=91';
+import {wkAll} from './market.js?v=91';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
@@ -19,7 +19,7 @@ $$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.togg
 $$('#densSeg button,#densSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.d===S.dens)});
 ['fontRange','fontRange2'].forEach(function(id){var e=$('#'+id);if(e)e.value=S.fs});
 $('#fsVal').textContent=S.fs+'%';$('#fsVal2').textContent=S.fs+'%';
-var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert};
+var m={swImg:S.noimg,swImgSide:!S.noimg,swMotion:S.nomotion,swMotionSide:!S.nomotion,sw12:S.h12,swBias:S.biasOff,swCalm:S.calm,swAlert:S.alert,swStat:LS.g('radar_stat_off',0)!==1,swMe:LS.g('radar_me',0)===1};
 Object.keys(m).forEach(function(id){var e=$('#'+id);if(e)e.classList.toggle('on',!!m[id])});
 $('#thRange').value=S.th;$('#thVal').textContent='%'+S.th}
 export function setTheme(t){S.theme=t;LS.s('radar_theme_mode',t);applyTheme()}
@@ -41,6 +41,7 @@ box.innerHTML='<p class="hint" style="margin:0 0 8px">RADAR yalnız tıklama tuz
 '<div class="srct">'+G.SRCS.map(function(r){var pc=Math.round((r.rate||0)*100);return '<div class="srcr'+(r.flag?' bad':'')+'"><b>'+esc(r.source)+'</b><span class="own o-'+esc(r.owner)+'">'+esc(r.owner)+'</span><span>'+r.n+' haber</span><span class="'+(pc?'w':'g')+'">'+(pc?'%'+pc+' tuzak'+(r.flag?' ⚠️':''):'✓ temiz')+'</span><button class="mini hsb" data-hsrc="'+esc(r.source)+'" title="Bu kaynağı akışta gizle/göster">'+(S.hideSrc.indexOf(r.source)>=0?'👁':'🚫')+'</button></div>'}).join('')+'</div><p class="hint" style="margin:8px 0 0">Son 7 gün · oran = kaynağın akıştan çıkarılan başlıkları. ⚠️ = %15 üstü, kaynak gözden geçirilir.</p>'}
 export function renderAbout(){$('#about').innerHTML='<p><b>RADAR</b> · sunucusuz haber &amp; piyasa terminali.</p>'+
 '<p style="margin-top:8px">Model: <code>'+esc(G.META&&G.META.model||'—')+'</code><br>Haber: <code>'+G.NEWS.length+'</code> · Kripto çifti: <code>'+MT.bin.length+'</code><br>Üretim: <code>'+(G.META&&G.META.generated_at?new Date(G.META.generated_at).toLocaleString('tr-TR'):'—')+'</code></p>'+
+'<p style="margin-top:8px">📊 <b>Gizlilik:</b> RADAR kullanımı <b>anonim</b> ölçer: rastgele cihaz kimliği, ne kadar süre kaldığın, kaç haber açtığın, hangi sekme ve kategoriye baktığın. Ad, e-posta, IP, konum ya da okuduğun başlıklar toplanmaz. Araçlar → Verilerim\'den kapatabilirsin.</p>'+
 '<p style="margin-top:8px">Özetler AI ürünüdür, hata içerebilir; kaynak bağlantısı her zaman verilir. Kripto verisi Binance\'ten canlıdır. Hisseler ücretsiz kaynaklardan ~15 dk gecikmelidir. Altın fiyatları <b>truncgil</b>\'den gelir (alış/satış); has/gram altın uluslararası spot bazlıdır, Kapalıçarşı primi dahil değildir. Kuyumcu tahmini işçilik primiyle hesaplanır, gerçek kuyumcu fiyatı değildir. Piyasa saatleri resmî tatilleri içermez.</p>'}
 export function exportSaved(){var items=G.NEWS.filter(function(n){return S.savedSet.has(n.link)});
 var missing=Array.from(S.savedSet).filter(function(l){return !G.NEWS.some(function(n){return n.link===l})});

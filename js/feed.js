@@ -1,7 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=89';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=89';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=89';
+import {G,H} from './state.js?v=91';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=91';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=91';
+import {statAdd} from './stats.js?v=91';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -162,7 +163,8 @@ $$('#toneSeg button').forEach(function(x){x.classList.toggle('on',x.dataset.tone
 H.syncCtl();S.limit=24;renderFeed()}
 export function toggleSave(l){trackUsage('Kaydet');S.savedSet.has(l)?S.savedSet.delete(l):S.savedSet.add(l);LS.s('radar_saved',Array.from(S.savedSet));renderSaved();renderUsage()}
 export function toggleLater(l){trackUsage('Sonra oku');S.later.has(l)?S.later.delete(l):S.later.add(l);LS.s('radar_later',Array.from(S.later));renderLater();renderUsage()}
-export function trackUsage(action){var u=LS.g('radar_usage',{});u[action]=(u[action]||0)+1;LS.s('radar_usage',u)}
+export function trackUsage(action){var u=LS.g('radar_usage',{});u[action]=(u[action]||0)+1;LS.s('radar_usage',u);
+var f={'Haber açıldı':'op','Kaydet':'sv','Sonra oku':'lt','Podcast':'pd'}[action];if(f)statAdd(f)}
 export function renderUsage(){var u=LS.g('radar_usage',{}),box=$('#usageBox');if(!box)return;
 if(!Object.keys(u).length){box.innerHTML='<p class="hint">Kullanım verisi yok.</p>';return}
 box.innerHTML=Object.entries(u).sort(function(a,b){return b[1]-a[1]}).map(function(e){
@@ -208,9 +210,9 @@ box.innerHTML=h}
 export function updateNSave(){if(!G.cur)return;var on=S.savedSet.has(G.cur.link),b=$('#nSave');
 b.className='btn '+(on?'pri':'gh');b.textContent=on?'📌 Kaydedildi':'📌 Kaydet'}
 export function openNews(n){G.cur=n;
-trackUsage('Haber açıldı')                     
+trackUsage('Haber açıldı');statAdd('cat',n.catId)                     
 // Haber penceresinde 3 sn kalınca okundu say; kart pencere kapanınca akışın sonuna iner.
-clearTimeout(window._rdT);window._rdT=setTimeout(function(){if(G.cur===n&&$('#mNews').classList.contains('on')&&!S.read.has(n.link)){S.read.add(n.link);LS.s('radar_read',Array.from(S.read));window._rdDirty=true}},3000);
+clearTimeout(window._rdT);window._rdT=setTimeout(function(){if(G.cur===n&&$('#mNews').classList.contains('on')&&!S.read.has(n.link)){S.read.add(n.link);statAdd('rd');LS.s('radar_read',Array.from(S.read));window._rdDirty=true}},3000);
 if(S.later.has(n.link)){S.later.delete(n.link);LS.s('radar_later',Array.from(S.later));renderLater()}
 var c=CATS[n.catId]||{l:'Haber',c:'var(--pri)'};
 $('#nKicker').textContent=c.l;$('#nKicker').style.color=c.c;$('#nTitle').textContent=n.title||'';

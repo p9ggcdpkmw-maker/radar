@@ -66,10 +66,11 @@ export async function routeAll(ctx, base, mocks = [], calls = []) {
 // Bilinen (beklenen) konsol hataları: kesilen istekler, WebSocket, favicon vb.
 const KNOWN = /Failed to load resource|net::ERR_|WebSocket|SW kayıt hatası|ERR_BLOCKED/i;
 
-export async function open(browser, profile, {base, mocks = [], sw = false, ls = {}, path: p = '', wait = '#newsGrid', bypassCSP = false} = {}) {
+export async function open(browser, profile, {base, mocks = [], sw = false, ls = {}, path: p = '', wait = '#newsGrid', bypassCSP = false, init = null} = {}) {
   const ctx = await browser.newContext({...PROFILES[profile], serviceWorkers: sw ? 'allow' : 'block', locale: 'tr-TR', timezoneId: 'Europe/Istanbul', bypassCSP});
   const calls = [];
   await routeAll(ctx, base, mocks, calls);
+  if (init) await ctx.addInitScript(init);
   if (Object.keys(ls).length) {
     await ctx.addInitScript(seed => {
       if (sessionStorage.getItem('__seed')) return;

@@ -83,6 +83,8 @@ Araçlar & Ayarlar → Günlük Araçlar: hava (7 gün + saatlik), hava kalitesi
 
 > **Worker güvenliği:** `/tg` webhook'u `TG_WEBHOOK_SECRET` tanımlı değilse kapalıdır (503) ve gizli belirteç eşleşmeyen istekleri reddeder. `/clean` (Groq) yalnız site kaynağından (Origin), IP başına dakikada 6 ve isolate başına günde 400 AI çağrısıyla sınırlıdır. `/presence` aynı IP'den saatte en çok 30 farklı kimlik kabul eder. Telegram'a gönderilemeyen fiyat alarmları işaretlenmez, sonraki taramada tekrar denenir.
 
+> **Anonim kullanım ölçümü:** her cihaz rastgele bir kimlikle günlük sayaç (etkin dakika, açılan/okunan haber, sekme, kategori, saat) gönderir; ad, e-posta, IP, konum, başlık toplanmaz. Araçlar → Verilerim'den ya da tarayıcının Do Not Track ayarıyla kapanır. Sayaçlar KV anahtar metadata'sında tutulur (`u:<gün>:<kimlik>`, 3 gün), ek yazma yok. Gün sonu (TR 23:50–23:59) sahibine Telegram raporu gider: Worker değişkeni `OWNER_CHAT` (bota `/chatid` yaz, çıkan sayıyı Cloudflare → radar-notify → Settings → Variables'a ekle). `/rapor` (yalnız sahip) raporu hemen gönderir. Kendi cihazın "Bu cihaz benim" anahtarıyla ayrı görünür.
+
 ### 📬 Bot, bildirimler & bülten
 - **Kategori bildirimleri:** her turda kategoriler için Telegram + ntfy mesajı; **📈 Piyasa Alarmı** %2 harekette (ntfy + Telegram)
 - **ntfy güvenliği:** `NTFY_TOKEN` ile Bearer auth; token reddedilirse tokensiz dener (bildirim kopmaz)
