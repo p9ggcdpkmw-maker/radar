@@ -18,7 +18,7 @@ Bu dosya yeni bir oturumun görev tanımıdır. Önce `CLAUDE.md`'yi oku. Soru s
 - **radar-notify güvenliği (1. madde, commit'li, main'de):** `/fav` yalnız eşleşme koduyla; `/scan` `SCAN_KEY` secret'ı yoksa kapalı; `/tg` `TG_WEBHOOK_SECRET` tanımlıysa `X-Telegram-Bot-Api-Secret-Token` zorunlu (tanımsızsa eski davranış = geçiş); `/pair` ve `/presence` girdi doğrulama/boyut sınırı; favori listesi temizliği. Test: `tests/worker_security.mjs` (check.sh'te).
 - SW artık `skipWaiting` yapmıyor (bant "Yenile" ile devralır). Canlı şerit `/live` ucu. Bot uyarıları yalnız Telegram (`TELEGRAM_CHAT`).
 
-## Kullanıcının yapacağı (sen YAPMA, rapora yaz)
+## Kullanıcının yapacağı (TAMAMLANDI — 4 Aralık 2026: `TG_WEBHOOK_SECRET` kuruldu, webhook secret'la yeniden kuruldu, `/tg` sahte istekte 403; `GH_TOKEN` tanımlı ve GitHub kabul ediyor: `/wd` ok). Aşağısı tarihçe olarak kalıyor.
 Cloudflare → Workers → `radar-notify` → Settings → Variables → **Secret** `TG_WEBHOOK_SECRET` (harf/rakam/_/-, 1-256 karakter) ekle; ardından webhook'u secret'la yeniden kur (token'ı sohbete yazmadan, kendi terminalinde):
 ```bash
 curl -s "https://api.telegram.org/bot<TG_TOKEN>/setWebhook" -d "url=https://radar-notify.69sygknn4y.workers.dev/tg" -d "secret_token=<TG_WEBHOOK_SECRET>"
