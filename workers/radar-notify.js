@@ -204,18 +204,22 @@ function cleanStat(st){const o={};if(!st||typeof st!=="object")return o;
 o.sec=unum(st.sec,86400);o.ses=unum(st.ses,200);o.op=unum(st.op,5000);o.rd=unum(st.rd,5000);o.sv=unum(st.sv,2000);o.lt=unum(st.lt,2000);o.pd=unum(st.pd,500);o.h=unum(st.h,16777215);
 const tab={};U_TABS.forEach(k=>{const v=unum(st.tab&&st.tab[k],86400);if(v)tab[k]=v});o.tab=tab;
 const cat={};U_CATS.forEach(k=>{const v=unum(st.cat&&st.cat[k],5000);if(v)cat[k]=v});o.cat=cat;
-o.fd=/^\d{8}$/.test(String(st.fd||""))?String(st.fd):"";o.me=st.me===1?1:0;o.dv=st.dv==="m"?"m":"d";return o}
+o.fd=/^\d{8}$/.test(String(st.fd||""))?String(st.fd):"";o.dv=st.dv==="m"?"m":"d";return o}
 function mergeStat(a,b){const o={};["sec","ses","op","rd","sv","lt","pd"].forEach(k=>o[k]=Math.max(a[k]||0,b[k]||0));o.h=(a.h||0)|(b.h||0);
 o.tab={};U_TABS.forEach(k=>{const v=Math.max(a.tab&&a.tab[k]||0,b.tab&&b.tab[k]||0);if(v)o.tab[k]=v});
 o.cat={};U_CATS.forEach(k=>{const v=Math.max(a.cat&&a.cat[k]||0,b.cat&&b.cat[k]||0);if(v)o.cat[k]=v});
-o.fd=(a.fd&&b.fd)?(a.fd<b.fd?a.fd:b.fd):(a.fd||b.fd||"");o.me=b.me;o.dv=b.dv||a.dv;return o}
+o.fd=(a.fd&&b.fd)?(a.fd<b.fd?a.fd:b.fd):(a.fd||b.fd||"");o.dv=b.dv||a.dv;return o}
 async function presWrite(env,id,st){const KV=env.RADAR_KV,key="u:"+uDay()+":"+id;let old=null;
 try{const r=await KV.getWithMetadata(key);old=r&&r.metadata}catch(e){}
 const nw=cleanStat(st);const m=old&&old.t?mergeStat(old,nw):nw;m.t=Date.now();
 if(JSON.stringify(m).length>950)m.cat={};
 await KV.put(key,"1",{expirationTtl:259200,metadata:m})}
-async function dayUsers(KV,day){const out=[];let cur,pg=0;
-do{const l=await KV.list({prefix:"u:"+day+":",cursor:cur});(l.keys||[]).forEach(k=>{if(k.metadata)out.push(k.metadata)});cur=l.list_complete?undefined:l.cursor}while(cur&&++pg<3);return out}
+async function getMarks(KV){try{const m=JSON.parse(await KV.get("adm:marks")||"{}");return m&&typeof m==="object"?m:{}}catch(e){return{}}}
+async function dayUsersRaw(KV,day){const out=[];let cur,pg=0;
+do{const l=await KV.list({prefix:"u:"+day+":",cursor:cur});(l.keys||[]).forEach(k=>{if(k.metadata)out.push({...k.metadata,id:k.name.split(":")[2]})});cur=l.list_complete?undefined:l.cursor}while(cur&&++pg<3);return out}
+// Yönetici işaretleri: "me" = benim cihazım (raporda "Sen"), "skip" = yok say (test/bot). İstemci kendini işaretleyemez.
+function applyMarks(us,marks){return us.filter(u=>marks[u.id]!=="skip").map(u=>({...u,me:marks[u.id]==="me"?1:0}))}
+async function dayUsers(KV,day){return applyMarks(await dayUsersRaw(KV,day),await getMarks(KV))}
 const TAB_N={feed:"Tarama",market:"Nabız",radio:"Dalga",scores:"Saha",saved:"Kasa",menu:"Araçlar"},CAT_N={gundem:"Gündem",ekonomi:"Ekonomi",teknoloji:"Teknoloji",bilim:"Bilim",dunya:"Dünya",yasam:"Yaşam",oyun:"Oyun",burc:"Burç"};
 const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const dk=s=>Math.round((s||0)/60);
@@ -249,8 +253,23 @@ const KV=env.RADAR_KV;if(!force&&await KV.get("rep:"+day))return null;
 const us=await dayUsers(KV,day);let prev=null;try{prev=JSON.parse(await KV.get("rep:"+uDay(now-864e5))||"null")}catch(e){}
 const text=reportText(day,us,prev,!!force);
 const r=await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:String(env.OWNER_CHAT),text:text.slice(0,4000),disable_web_page_preview:true})}).catch(()=>null);
-if(r&&r.ok&&!force){const vs=us.filter(u=>!u.me);await KV.put("rep:"+day,JSON.stringify({v:vs.length,m:dk(vs.reduce((a,u)=>a+(u.sec||0),0)),o:vs.reduce((a,u)=>a+(u.op||0),0)}),{expirationTtl:4*864e5})}
+if(r&&r.ok&&!force){const vs=us.filter(u=>!u.me);
+try{await KV.put("agg:"+day,"1",{expirationTtl:60*864e5,metadata:{v:vs.length,sec:vs.reduce((a,u)=>a+(u.sec||0),0),op:vs.reduce((a,u)=>a+(u.op||0),0),rd:vs.reduce((a,u)=>a+(u.rd||0),0),ses:vs.reduce((a,u)=>a+(u.ses||0),0),mob:vs.filter(u=>u.dv==="m").length,nw:vs.filter(u=>u.fd===day).length}})}catch(e){}
+await KV.put("rep:"+day,JSON.stringify({v:vs.length,m:dk(vs.reduce((a,u)=>a+(u.sec||0),0)),o:vs.reduce((a,u)=>a+(u.op||0),0)}),{expirationTtl:4*864e5})}
 return text}
+// ===== Yönetici (ADMIN_KEY gizli anahtar; başlıkta x-admin-key). Yanlış anahtar: IP başına saatte 10 deneme. =====
+const ADM_FAIL=new Map();
+function adminCheck(req,env){const k=env.ADMIN_KEY;if(!k||k.length<12)return 503;
+const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let f=ADM_FAIL.get(ip);
+if(!f||now-f.t>3600e3){f={t:now,n:0};ADM_FAIL.set(ip,f)}
+if(ADM_FAIL.size>1000){for(const[a,v]of ADM_FAIL){if(now-v.t>3600e3)ADM_FAIL.delete(a)}}
+if(f.n>=10)return 429;
+const g=req.headers.get("x-admin-key")||"";let d=g.length^k.length;for(let i=0;i<k.length;i++)d|=(g.charCodeAt(i)||0)^k.charCodeAt(i);
+if(d!==0){f.n++;return 401}return 200}
+async function adminStats(KV){const day=uDay(),marks=await getMarks(KV);
+const users=(await dayUsersRaw(KV,day)).map(u=>({...u,mark:marks[u.id]||""})).sort((a,b)=>(b.sec||0)-(a.sec||0));
+const hist=[];try{const l=await KV.list({prefix:"agg:"});(l.keys||[]).forEach(k=>{if(k.metadata)hist.push({d:k.name.slice(4),...k.metadata})});hist.sort((a,b)=>a.d<b.d?-1:1)}catch(e){}
+return{day,users,hist:hist.slice(-30)}}
 const PRES_IP=new Map();
 function presIpOk(req,id){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let r=PRES_IP.get(ip);
 if(!r||now-r.t>3600e3){r={t:now,ids:new Set()};PRES_IP.set(ip,r)}
@@ -263,6 +282,15 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(scan(env))},async fetch
 const url=new URL(req.url);
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
+if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"){
+if(req.method!=="POST")return json({error:"POST"},405);
+const a=adminCheck(req,env);if(a!==200)return json({error:a===401?"anahtar yanlış":a===429?"çok fazla deneme":"yönetici anahtarı tanımlı değil"},a);
+if(url.pathname==="/admin/stats")return json(await adminStats(KV));
+const d=await readJson(req,1000);
+if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||""))||!["me","skip",""].includes(d.flag))return json({error:"geçersiz"},400);
+const mk=await getMarks(KV);if(d.flag)mk[d.id]=d.flag;else delete mk[d.id];
+if(Object.keys(mk).length>200)return json({error:"en çok 200 işaret"},400);
+await KV.put("adm:marks",JSON.stringify(mk));return json({ok:true})}
 if(url.pathname==="/presence"&&req.method==="POST"){const d=await readJson(req,4000);
 if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||"")))return json({error:"id yok"},400);
 if(!presIpOk(req,String(d.id)))return json({error:"cok fazla kimlik"},429);

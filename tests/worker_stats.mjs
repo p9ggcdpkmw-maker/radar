@@ -34,7 +34,7 @@ await presence(env, {id: 'user0001', st: {sec: 999999, ses: 3, op: -5, rd: 4.9, 
 let md = KV.md.get('u:' + DAY + ':user0001') || {};
 ok('sayaçlar sınırlanır (sec≤86400, negatif→0, kesirli→tam)', md.sec === 86400 && md.op === 0 && md.rd === 4 && md.ses === 3, JSON.stringify(md).slice(0, 80));
 ok('yalnız bilinen sekme/kategori anahtarları kalır', JSON.stringify(md.tab) === '{"feed":100,"market":50}' && JSON.stringify(md.cat) === '{"gundem":3}', JSON.stringify(md.tab) + JSON.stringify(md.cat));
-ok('fd/me/dv/t alanları; bilinmeyen alan yazılmaz', md.fd === '20261201' && md.me === 1 && md.dv === 'm' && md.t === t && !('extra' in md) && md.h === 16777215);
+ok('fd/dv/t alanları; istemcinin "me" alanı ve bilinmeyen alan yazılmaz', md.fd === '20261201' && !('me' in md) && md.dv === 'm' && md.t === t && !('extra' in md) && md.h === 16777215);
 ok('metadata 1 KB altında', JSON.stringify(md).length < 1000, String(JSON.stringify(md).length));
 
 // ---- 2) birleştirme: sayaçlar geriye gitmez; saatler birleşir
@@ -62,6 +62,7 @@ base();
 seed('visitorAAA', {sec: 1260, ses: 2, op: 9, rd: 7, sv: 2, lt: 1, pd: 1, tab: {feed: 900, market: 360}, cat: {gundem: 6, ekonomi: 3}, fd: DAY, me: 0, dv: 'm', h: (1 << 20) | (1 << 21)});
 seed('visitorBBB', {sec: 840, ses: 1, op: 5, rd: 3, sv: 0, lt: 0, pd: 0, tab: {feed: 400, scores: 440}, cat: {gundem: 2, teknoloji: 3}, fd: '20261201', me: 0, dv: 'd', h: (1 << 21) | (1 << 22)});
 seed('ownerDevice', {sec: 2040, ses: 2, op: 12, rd: 10, tab: {feed: 1000, menu: 1040}, cat: {gundem: 12}, fd: '20261101', me: 1, dv: 'd', h: (1 << 9) | (1 << 23)});
+KV.m.set('adm:marks', JSON.stringify({ownerDevice: 'me'}));
 KV.m.set('rep:20261203', JSON.stringify({v: 1, m: 10, o: 3}));
 t = TR2355 - 25 * 60000;                                                  // TR 23:30
 await run(env);
@@ -111,6 +112,43 @@ await tg(env, 555, '/rapor');
 ok('/rapor (sahip değil): hiçbir şey dönmez', sent.length === 0);
 await tg(env, 555, '/chatid');
 ok('/chatid herkese kendi kimliğini söyler', sent.length === 1 && sent[0].chat_id === '555' && /555/.test(sent[0].text));
+// ---- 6) yönetici: ADMIN_KEY, işaretleme, günlük özet
+const KEY = 'gizli-yonetici-anahtari-123';
+const adm = (env, path, body, key, ip = '9.9.9.9') => W.fetch(new Request('https://n.example/admin/' + path, {method: 'POST', headers: {'cf-connecting-ip': ip, ...(key ? {'x-admin-key': key} : {})}, body: JSON.stringify(body || {})}), env);
+base(); seed('visitorAAA', {sec: 600, ses: 1, op: 3, fd: DAY, dv: 'm', h: 1}); seed('testBot01', {sec: 5, fd: DAY, dv: 'd'});
+let r = await adm(env, 'stats', {}, KEY);
+ok('ADMIN_KEY tanımsızken yönetici uçları kapalı (503)', r.status === 503);
+env.ADMIN_KEY = 'kisa'; r = await adm(env, 'stats', {}, 'kisa');
+ok('çok kısa ADMIN_KEY kabul edilmez (503)', r.status === 503);
+env.ADMIN_KEY = KEY;
+r = await adm(env, 'stats', {}, '');
+ok('anahtarsız istek 401', r.status === 401);
+r = await adm(env, 'stats', {}, 'yanlis-anahtar-123456');
+ok('yanlış anahtar 401', r.status === 401);
+r = await W.fetch(new Request('https://n.example/admin/stats', {method: 'GET', headers: {'x-admin-key': KEY}}), env);
+ok('GET kabul edilmez (anahtar adrese sızmasın)', r.status === 405);
+r = await adm(env, 'stats', {}, KEY); let st = await r.json();
+ok('doğru anahtar: bugünün kullanıcıları kimlikle gelir', r.status === 200 && st.day === DAY && st.users.length === 2 && st.users[0].id === 'visitorAAA' && st.users[0].mark === '', JSON.stringify(st).slice(0, 120));
+r = await adm(env, 'mark', {id: 'testBot01', flag: 'skip'}, KEY); ok('işaretle: yok say', r.status === 200);
+r = await adm(env, 'mark', {id: 'visitorAAA', flag: 'me'}, KEY); ok('işaretle: benim', r.status === 200);
+r = await adm(env, 'mark', {id: '<img>', flag: 'me'}, KEY); ok('geçersiz kimlik reddedilir (400)', r.status === 400);
+r = await adm(env, 'mark', {id: 'visitorAAA', flag: 'admin'}, KEY); ok('geçersiz bayrak reddedilir (400)', r.status === 400);
+r = await adm(env, 'mark', {id: 'visitorAAA', flag: 'me'}, 'yanlis-anahtar-123456'); ok('anahtarsız işaretleme 401', r.status === 401);
+st = await (await adm(env, 'stats', {}, KEY)).json();
+ok('stats: işaretler görünür', st.users.find(u => u.id === 'testBot01').mark === 'skip' && st.users.find(u => u.id === 'visitorAAA').mark === 'me');
+t = TR2355; sent.length = 0; await run(env);
+ok('rapor işaretlere uyar: yok sayılan sayılmaz, "benim" Sen satırında', sent.length === 1 && /Ziyaretçi yok \(yalnız sen\)/.test(sent[0].text) && /Sen: 10 dk/.test(sent[0].text) && !/testBot/.test(sent[0].text), sent[0] && sent[0].text.split('\n').slice(1, 4).join(' | '));
+ok('günlük özet (agg) yazıldı: ziyaretçi 0 (hepsi işaretli)', KV.md.get('agg:' + DAY) && KV.md.get('agg:' + DAY).v === 0);
+await adm(env, 'mark', {id: 'visitorAAA', flag: ''}, KEY);
+ok('işaret geri alınır', !JSON.parse(KV.m.get('adm:marks')).visitorAAA);
+KV.m.set('agg:20261203', '1'); KV.md.set('agg:20261203', {v: 5, sec: 600, op: 9});
+st = await (await adm(env, 'stats', {}, KEY)).json();
+ok('stats: geçmiş günlük özetler (hist) gelir, tarihe göre sıralı', st.hist.length === 2 && st.hist[0].d === '20261203' && st.hist[0].v === 5 && st.hist[1].d === DAY);
+// kaba kuvvet: 10 yanlıştan sonra doğru anahtar bile bir saat engelli
+for (let i = 0; i < 10; i++) await adm(env, 'stats', {}, 'deneme-' + i + '-xxxxxxxxx', '8.8.8.8');
+r = await adm(env, 'stats', {}, KEY, '8.8.8.8'); ok('10 yanlış denemeden sonra IP engellenir (429)', r.status === 429);
+r = await adm(env, 'stats', {}, KEY, '7.7.7.7'); ok('başka IP etkilenmez', r.status === 200);
+
 Date.now = realNow;
 console.log(`\n${pass} geçti, ${fail} kaldı`);
 process.exit(fail ? 1 : 0);
