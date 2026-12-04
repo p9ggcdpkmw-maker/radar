@@ -47,4 +47,21 @@ export default [{
     await page.evaluate(() => document.querySelector('#mAdmin').classList.remove('on'));
     await page.waitForFunction(() => document.querySelector('#radBox').hidden, null, {timeout: 5000});
   }),
+}, {
+  name: 'önizleme: haber penceresi + yeni tema yalnız yönetici cihazında sınıf alır; normal ziyaretçide almaz; yatay taşma yok',
+  run: async c => {
+    await withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_haber: 1, radar_pv_tema: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => document.body.classList.contains('pvh') && document.body.classList.contains('pvt')), 'yönetici cihazında sınıflar yok');
+      await page.locator('#newsGrid .nc').first().click();
+      await page.waitForSelector('#mNews.on', {timeout: 5000});
+      const r = await page.evaluate(() => ({sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, link: document.querySelector('#nLink').getBoundingClientRect().bottom, h: innerHeight}));
+      expect(r.sw <= r.w + 1, 'yatay taşma: ' + JSON.stringify(r));
+      expect(r.link <= r.h + 1, 'Kaynakta oku düğmesi ekran dışında: ' + JSON.stringify(r));
+    });
+    await withPage(c, {ls: {radar_pv_haber: 1, radar_pv_tema: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => !document.body.classList.contains('pvh') && !document.body.classList.contains('pvt')), 'normal ziyaretçi önizleme sınıfı aldı');
+    });
+  },
 }];
