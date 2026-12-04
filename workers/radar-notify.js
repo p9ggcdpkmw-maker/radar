@@ -123,11 +123,13 @@ const quiet=set.quiet&&(hour>=23||hour<8);
 const alarms=await getAlarms(KV,chat);
 if(alarms.some(a=>!a.fired)&&!quiet){if(!Q)Q=await quotes(env);
 const hits=alarms.filter(a=>!a.fired&&Q[a.k]!=null&&(a.op===">"?Q[a.k]>=a.v:Q[a.k]<=a.v));
-if(hits.length){hits.forEach(a=>{a.fired=Date.now();a.at=Q[a.k]});
-// Tek bildirim: tetiklenen alarm işaretlenir, bir daha gönderilmez (KV yazma yalnız tetiklenince).
-await KV.put("alarm:"+chat,JSON.stringify(alarms));
-const t="🔔 Fiyat alarmı\n"+hits.map(a=>"• "+a.n+" "+fmtN(a.at)+" "+a.u+" → "+(a.op===">"?"▲ ":"▼ ")+fmtN(a.v)+" "+a.u+(a.op===">"?" üstüne çıktı":" altına indi")).join("\n")+"\n\nYeni alarm: /alarm gram 6000 · liste: /alarmlar";
-await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:t,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:"📈 Nabız'da aç",url:SITE+"?v=market"}]]}})});}}
+if(hits.length){const snap=hits.map(a=>({a:a,at:Q[a.k]}));
+// Tek bildirim: Telegram mesajı kabul edince alarm "fired" işaretlenir ve bir daha gönderilmez.
+// Gönderim başarısızsa işaret konmaz: sonraki taramada (5 dk) tekrar denenir. Gönder → işaretle sırası: en kötü durum çift bildirim, kayıp alarm değil.
+const t="🔔 Fiyat alarmı\n"+snap.map(h=>"• "+h.a.n+" "+fmtN(h.at)+" "+h.a.u+" → "+(h.a.op===">"?"▲ ":"▼ ")+fmtN(h.a.v)+" "+h.a.u+(h.a.op===">"?" üstüne çıktı":" altına indi")).join("\n")+"\n\nYeni alarm: /alarm gram 6000 · liste: /alarmlar";
+const rs=await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:t,disable_web_page_preview:true,reply_markup:{inline_keyboard:[[{text:"📈 Nabız'da aç",url:SITE+"?v=market"}]]}})}).catch(()=>null);
+if(rs&&rs.ok){snap.forEach(h=>{h.a.fired=Date.now();h.a.at=h.at});await KV.put("alarm:"+chat,JSON.stringify(alarms))}
+else console.log("fiyat alarmı gönderilemedi (HTTP "+(rs?rs.status:0)+"), sonraki taramada tekrar denenecek")}}
 const matched=[];
 if(set.eq!==false)eqNew.forEach(q=>{const hm=new Date(q.t+3*3600e3).toISOString().slice(11,16);
 matched.push({urgent:true,text:"🌍 Deprem M"+q.mag.toFixed(1)+" · "+q.place+" · derinlik "+Math.round(q.depth)+" km · "+hm+" (AFAD)",url:SITE+"?deprem=1",all:SITE+"?deprem=1",btn:"🌍 Son depremler"})});
@@ -172,6 +174,11 @@ const ks=Object.keys(seenS);if(ks.length>400){const t={};ks.slice(-400).forEach(
 Object.keys(seenS).forEach(k=>{if(k.indexOf("s:")===0&&Date.now()-seenS[k]>864e5)delete seenS[k]});
 const outS=JSON.stringify(seenS);if(outS!==rawS)await KV.put("seen:sc",outS);}
 // Güvenlik yardımcıları: gövde boyutu sınırı, eşleşme kodu biçimi, favori listesi temizliği.
+const PRES_IP=new Map();
+function presIpOk(req,id){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let r=PRES_IP.get(ip);
+if(!r||now-r.t>3600e3){r={t:now,ids:new Set()};PRES_IP.set(ip,r)}
+if(!r.ids.has(id)&&r.ids.size>=30)return false;r.ids.add(id);
+if(PRES_IP.size>1000){for(const[k,v]of PRES_IP){if(now-v.t>3600e3)PRES_IP.delete(k)}}return true}
 async function readJson(req,max){const raw=await req.text().catch(()=>"");if(raw.length>(max||20000))return null;try{return JSON.parse(raw)}catch(e){return null}}
 const CODE_RE=/^[0-9A-Za-zİı]{4,16}$/;
 function cleanFavs(a){if(!Array.isArray(a))return[];return a.slice(0,300).filter(o=>o&&typeof o==="object"&&!Array.isArray(o)).map(o=>{const r={};Object.keys(o).slice(0,10).forEach(k=>{const v=o[k];if(typeof v==="string")r[k]=v.slice(0,120);else if(typeof v==="number"||typeof v==="boolean")r[k]=v});return r})}
@@ -181,6 +188,7 @@ if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
 if(url.pathname==="/presence"&&req.method==="POST"){const d=await readJson(req,2000);
 if(!d||!/^[0-9a-z]{4,40}$/i.test(String(d.id||"")))return json({error:"id yok"},400);
+if(!presIpOk(req,String(d.id)))return json({error:"cok fazla kimlik"},429);
 // TTL, istemci aralığının (600 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
 const pid=String(d.id).slice(0,40),now=Date.now();
 if(!(now-(PRES_W.get(pid)||0)<480000)){if(PRES_W.size>5000)PRES_W.clear();PRES_W.set(pid,now);
@@ -207,7 +215,9 @@ if(!chat)return json({error:"eslesme yok - once Telegram'da /start"},404);
 await KV.put("favs:"+chat,JSON.stringify(cleanFavs(d.favs)));
 return json({ok:true});}
 if(url.pathname==="/tg"){
-if(env.TG_WEBHOOK_SECRET&&req.headers.get("x-telegram-bot-api-secret-token")!==env.TG_WEBHOOK_SECRET)return new Response("forbidden",{status:403});
+// Secret yoksa uç kapalı (503): doğrulamasız webhook kabul edilmez. Secret: Cloudflare Variables → TG_WEBHOOK_SECRET.
+if(!env.TG_WEBHOOK_SECRET)return new Response("webhook secret tanimli degil",{status:503});
+if(req.headers.get("x-telegram-bot-api-secret-token")!==env.TG_WEBHOOK_SECRET)return new Response("forbidden",{status:403});
 const up=await readJson(req,65000);
 if(!up||!up.message)return new Response("ok");
 const msg=up.message,chat=String(msg.chat.id),text=String(msg.text||"");

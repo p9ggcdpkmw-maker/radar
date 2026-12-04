@@ -40,7 +40,7 @@ ok('/scan yanlış anahtar 404', st === 404);
 // --- /tg
 const upd = {message: {chat: {id: 999}, text: '/yardim'}};
 [st] = await call(env, '/tg', 'POST', upd);
-ok('/tg secret tanımsızken eski davranış (geçiş) çalışır', st === 200, 'HTTP ' + st);
+ok('/tg secret tanımsızken KAPALI (503, komut işlenmez)', st === 503, 'HTTP ' + st);
 const env3 = {...env, TG_WEBHOOK_SECRET: 's3cret'};
 [st] = await call(env3, '/tg', 'POST', upd);
 ok('/tg secret tanımlıyken başlıksız istek 403', st === 403, 'HTTP ' + st);
@@ -51,6 +51,13 @@ ok('/tg doğru secret 200', st === 200, 'HTTP ' + st);
 // --- /presence
 [st] = await call(env, '/presence', 'POST', {id: 'abc12345'});
 ok('/presence geçerli kimlik', st === 200);
+for (let i = 0; i < 30; i++) await call(env, '/presence', 'POST', {id: 'kimlik' + String(i).padStart(3, '0')}, {'cf-connecting-ip': '9.9.9.9'});
+[st] = await call(env, '/presence', 'POST', {id: 'fazlalik31'}, {'cf-connecting-ip': '9.9.9.9'});
+ok('/presence aynı IP 30 kimlikten sonra 429', st === 429, 'HTTP ' + st);
+[st] = await call(env, '/presence', 'POST', {id: 'kimlik000'}, {'cf-connecting-ip': '9.9.9.9'});
+ok('/presence mevcut kimlik yenilenebilir', st === 200, 'HTTP ' + st);
+[st] = await call(env, '/presence', 'POST', {id: 'baskaip01'}, {'cf-connecting-ip': '8.8.8.8'});
+ok('/presence başka IP etkilenmez', st === 200, 'HTTP ' + st);
 [st] = await call(env, '/presence', 'POST', {id: '<script>'});
 ok('/presence biçimsiz kimlik reddedilir', st === 400);
 console.log(`\n${pass} geçti, ${fail} kaldı`);
