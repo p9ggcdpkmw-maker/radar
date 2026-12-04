@@ -11,6 +11,9 @@ export var LAT=41.1601,LON=27.8055,TZ='Europe/Istanbul';
 export var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
 export var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})};
 export var clamp=function(v,a,b){return v<a?a:v>b?b:v};
+// Önizleme anahtarları (yönetici panelinden açılır): yalnız yönetici cihazında etkin, diğer ziyaretçide hiçbir zaman.
+export var PV=[['tarama','🧪 Yeni Tarama görünümü','radar kutusu, yeni kart ve çipler']];
+export function pv(k){try{return !!localStorage.getItem('radar_admin')&&localStorage.getItem('radar_pv_'+k)==='1'}catch(e){return false}}
 export var LS={g:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
 s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},
 raw:function(k){try{return localStorage.getItem(k)}catch(e){return null}},

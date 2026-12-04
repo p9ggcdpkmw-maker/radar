@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=103';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=103';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=103';
-import {statAdd} from './stats.js?v=103';
+import {G,H} from './state.js?v=104';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,pv,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=104';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=104';
+import {statAdd} from './stats.js?v=104';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -121,9 +121,9 @@ return '<div class="horo">'+seg+'<p class="hint horoh">'+(tab==='gunluk'?esc(G.H
 list.map(function(s){var x=txt[s[0]]||{},on=s[0]===me;return '<article class="hz'+(on?' me':'')+'"><div class="hzh"><span class="hzi">'+s[2]+'</span><div><b>'+s[1]+'</b><small>'+s[3]+'</small></div>'+
 '<button class="hzs" data-burc="'+s[0]+'" aria-label="Burcum olarak işaretle">'+(on?'★':'☆')+'</button></div><p class="hzt">'+esc(x.text||'Yorum yok.')+'</p>'+
 (x.link?'<a class="hzl" href="'+esc(safeUrl(x.link))+'" target="_blank" rel="noopener">Kaynakta oku ↗</a>':'')+'</article>'}).join('')+'</div>'}
-// Yeni Tarama görünümü (önizleme, ayar: radar_ui2): en önemli 12 haber radar üstünde nokta; yakın = yüksek puan.
+// Yeni Tarama görünümü (önizleme, yönetici panelinden: radar_pv_tarama): en önemli 12 haber radar üstünde nokta; yakın = yüksek puan.
 function renderRad(a){var box=$('#radBox');if(!box)return;
-var on=LS.g('radar_ui2',0)===1&&S.cat==='all'&&!S.arch&&!S.saved&&S.view==='feed'&&a.length;
+var on=pv('tarama')&&S.cat==='all'&&!S.arch&&!S.saved&&S.view==='feed'&&a.length;
 box.hidden=!on;if(!on){box.innerHTML='';return}
 var top=a.slice().sort(function(x,y){return(y.score||0)-(x.score||0)}).slice(0,12);
 var dots=top.map(function(n,i){var s=Math.max(0,Math.min(10,n.score||5)),r=140-Math.max(0,Math.min(1,(s-4)/6))*120,g=(i*47+20)*Math.PI/180,
