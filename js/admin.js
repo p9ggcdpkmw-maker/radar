@@ -1,7 +1,7 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=97';
-import {openM} from './feed.js?v=97';
+import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=98';
+import {openM} from './feed.js?v=98';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var DATA=null,PID='';
 function dk(s){return Math.round((s||0)/60)}
@@ -18,7 +18,7 @@ h+='<div class="adm-c"><h3>Sağlık</h3>'
 +(nw?'<div class="adm-r"><span class="g">'+(nw.age>240?'⚠️':'✅')+' Haber botu</span><span class="v">'+esc(nw.age<60?nw.age+' dk':Math.round(nw.age/60)+' sa')+' önce · '+nw.items+' haber</span></div><div class="adm-r"><span class="g">🧠 Yapay zekâ çağrısı (son tur)</span><span class="v">Groq '+nw.groq+' · Gemini '+nw.gemini+' · CF '+nw.cf+'</span></div><div class="adm-r"><span class="g">'+(nw.flagged?'⚠️':'✅')+' Kaynaklar</span><span class="v">'+nw.src+(nw.flagged?' · '+nw.flagged+' işaretli (tıklama tuzağı)':'')+'</span></div>':'<div class="adm-r"><span class="g">⚠️ news.json okunamadı</span></div>')
 +'<div class="adm-r"><span class="g">'+(hl.wd==null||hl.wd>15?'⚠️':'✅')+' Bekçi (worker)</span><span class="v">'+(hl.wd==null?'—':hl.wd+' dk önce')+'</span></div>'
 +'<div class="adm-r"><span class="g">📲 Telegram kayıtlı sohbet</span><span class="v">'+(hl.chats==null?'—':hl.chats)+'</span></div></div>';
-h+='<div class="adm-k"><div><small>Ziyaretçi</small><b>'+n+'</b></div><div><small>Toplam süre</small><b>'+dk(tsec)+' dk</b></div><div><small>Ort. kalış</small><b>'+(n?Math.round(dk(tsec)/n*10)/10:0)+' dk</b></div><div><small>Açılan haber</small><b>'+sum('op')+'</b></div></div>';
+h+='<div class="adm-k"><div><small>Ziyaretçi</small><b>'+n+'</b></div><div><small>Toplam süre</small><b>'+dk(tsec)+' dk</b></div><div><small>Ort. kalış</small><b>'+(n?Math.round(dk(tsec)/n*10)/10:0)+' dk</b></div><div><small>Açılan haber</small><b>'+sum('op')+'</b></div><div><small>Okunan (3 sn+)</small><b>'+sum('rd')+'</b></div><div><small>Yeni / dönen</small><b>'+vs.filter(function(u){return u.fd===d.day}).length+' / '+vs.filter(function(u){return u.fd!==d.day}).length+'</b></div><div><small>📱 mobil / 🖥 PC</small><b>'+vs.filter(function(u){return u.dv==='m'}).length+' / '+vs.filter(function(u){return u.dv!=='m'}).length+'</b></div><div><small>Kaydet · sonra oku</small><b>'+sum('sv')+' · '+sum('lt')+'</b></div></div>';
 h+='<div class="adm-c"><h3>Saat saat (TR)</h3>'+bars(hc)+'<div class="adm-ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div>';
 h+='<div class="adm-c"><h3>Nereye bakıldı</h3>'+Object.keys(TAB).filter(function(k){return tb[k]}).sort(function(a,b){return tb[b]-tb[a]}).map(function(k){var p=Math.round(tb[k]/tt*100);return '<div class="adm-r"><span class="g">'+esc(TAB[k])+'</span><div class="adm-hb"><u style="width:'+p+'%"></u></div><span class="v">%'+p+'</span></div>'}).join('')+(tt>1?'':'<p class="adm-m">Henüz veri yok.</p>')+'</div>';
 if(d.hist&&d.hist.length)h+='<div class="adm-c"><h3>Son günler · ziyaretçi</h3>'+bars(d.hist.map(function(x){return x.v||0}),'g')+'<div class="adm-ax"><span>'+esc(d.hist[0].d.slice(6)+'.'+d.hist[0].d.slice(4,6))+'</span><span>'+esc(d.hist[d.hist.length-1].d.slice(6)+'.'+d.hist[d.hist.length-1].d.slice(4,6))+'</span></div></div>';
@@ -28,7 +28,7 @@ us.slice(0,40).forEach(function(u,j){var id=esc(u.id),lbl=u.mark==='me'?'👤 Se
 h+='<div class="adm-r'+(u.mark==='skip'?' off':'')+'"><span class="g">'+lbl+' <small>'+(u.dv==='m'?'📱':'🖥')+' '+id.slice(0,4)+'</small></span><span class="v">'+dk(u.sec)+' dk · '+(u.op||0)+' haber</span>'
 +(u.mark?'<button data-adm="" data-id="'+id+'">Geri al</button>':'<button data-adm="me" data-id="'+id+'">Ben</button><button data-adm="skip" data-id="'+id+'">Yok say</button>')+'</div>'});
 if(us.length>40)h+='<p class="adm-m">… +'+(us.length-40)+' kişi daha</p>';
-h+='</div><div class="adm-c"><h3>📢 Duyuru bandı (sitenin en üstünde)</h3><input id="admAnnTx" maxlength="200" placeholder="Örn. Bazı kaynaklar geç güncelleniyor" class="adm-in"><div class="adm-r" style="border:0"><select id="admAnnHr" class="adm-in" style="width:auto"><option value="6">6 saat</option><option value="24" selected>24 saat</option><option value="72">3 gün</option></select><button data-ann="set">Yayınla</button><button data-ann="clear">Kaldır</button></div></div><button class="adm-out" data-adm-out>Çıkış (anahtarı bu cihazdan sil)</button>';
+h+='</div><div class="adm-c"><h3>📢 Duyuru bandı (sitenin en üstünde)</h3><input id="admAnnTx" maxlength="200" placeholder="Örn. Bazı kaynaklar geç güncelleniyor" class="adm-in"><div class="adm-r" style="border:0"><select id="admAnnHr" class="adm-in" style="width:auto"><option value="6">6 saat</option><option value="24" selected>24 saat</option><option value="72">3 gün</option></select><button data-ann="set">Yayınla</button><button data-ann="clear">Kaldır</button></div></div><button class="adm-out" data-close>Kapat</button><button class="adm-out" data-adm-out>Çıkış (anahtarı bu cihazdan sil)</button>';
 $('#admBody').innerHTML=h}
 function load(){return call('stats').then(function(j){DATA=j;render()})}
 function fail(e){if(e&&e.status===401){LS.d(KEY);toast('Yönetici anahtarı yanlış','err')}else if(e&&e.status===429)toast('Çok fazla deneme, bir saat sonra dene','err');else if(e&&e.status===503)toast('Worker\'da ADMIN_KEY tanımlı değil','err');else toast('Yönetici verisi alınamadı','err')}
@@ -39,6 +39,7 @@ load().then(function(){if(!LS.raw('radar_admin_me')){LS.set('radar_admin_me','1'
 export function admRow(){var b=$('#admOpen');if(b)b.hidden=!LS.raw(KEY)}
 export function adminBind(){admRow();$('#admBody').addEventListener('click',function(e){
 if(e.target.closest('[data-adm-out]')){LS.d(KEY);LS.d('radar_admin_me');admRow();$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
+if(e.target.closest('[data-close]')){$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
 var an=e.target.closest('[data-ann]');
 if(an){an.disabled=true;var tx=an.dataset.ann==='set'?$('#admAnnTx').value.trim():'';if(an.dataset.ann==='set'&&!tx){toast('Duyuru metni boş','warn');an.disabled=false;return}
 call('announce',{text:tx,hours:+$('#admAnnHr').value}).then(function(){toast(tx?'Duyuru yayında (birkaç dk içinde herkese)':'Duyuru kaldırıldı');load()}).catch(function(x){fail(x);an.disabled=false});return}
