@@ -278,6 +278,15 @@ try{const w=+(await KV.get("wd:last")||0);h.wd=w?Math.round((Date.now()-w)/60000
 try{const l=await KV.list({prefix:"chat:"});h.chats=(l.keys||[]).length}catch(e){h.chats=null}
 return h}
 // Duyuru bandı: yönetici yazar (adm:ann, süreli), herkes okur (GET /ann; isolate'ta 60 sn önbellek: KV okuması kotayı yemesin).
+// Müdahaleler (adm:ovr): herkesten gizlenen haberler (hide), sabitlenenler (pin), gizlenen kaynaklar (src). Herkes GET /ovr ile okur (60 sn önbellek).
+let OVR={t:0,v:null};
+const OVR_CAP={hide:300,pin:20,src:50};
+async function ovrGet(KV){if(OVR.v&&Date.now()-OVR.t<60000)return OVR.v;let v={hide:[],pin:[],src:[]};
+try{const r=JSON.parse(await KV.get("adm:ovr")||"null");if(r&&typeof r==="object")["hide","pin","src"].forEach(k=>{if(Array.isArray(r[k]))v[k]=r[k].filter(x=>typeof x==="string").slice(-OVR_CAP[k])})}catch(e){}
+OVR={t:Date.now(),v};return v}
+function ovrApply(o,op,val){const M={hide:["hide",1],unhide:["hide",0],pin:["pin",1],unpin:["pin",0],hsrc:["src",1],ushsrc:["src",0]}[op];if(!M)return false;
+if(typeof val!=="string"||!val||val.length>(M[0]==="src"?80:400)||(M[0]!=="src"&&!/^https?:\/\//i.test(val)))return false;
+const k=M[0];o[k]=o[k].filter(x=>x!==val);if(M[1])o[k].push(val);o[k]=o[k].slice(-OVR_CAP[k]);return true}
 let ANN={t:0,v:{}};
 async function annGet(KV){if(Date.now()-ANN.t<60000)return ANN.v;let v={};try{const r=JSON.parse(await KV.get("adm:ann")||"null");if(r&&r.text&&(!r.exp||r.exp>Date.now()))v={text:String(r.text),id:r.id}}catch(e){}ANN={t:Date.now(),v};return v}
 const PRES_IP=new Map();
@@ -292,11 +301,15 @@ export default{async scheduled(ev,env,ctx){ctx.waitUntil(scan(env))},async fetch
 const url=new URL(req.url);
 if(req.method==="OPTIONS")return new Response(null,{status:204,headers:cors()});
 const KV=env.RADAR_KV;
+if(url.pathname==="/ovr"&&req.method==="GET"){const r=json(await ovrGet(KV));r.headers.set("cache-control","public, max-age=120");return r}
 if(url.pathname==="/ann"&&req.method==="GET"){const r=json(await annGet(KV));r.headers.set("cache-control","public, max-age=120");return r}
-if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"||url.pathname==="/admin/announce"){
+if(url.pathname==="/admin/stats"||url.pathname==="/admin/mark"||url.pathname==="/admin/announce"||url.pathname==="/admin/ovr"){
 if(req.method!=="POST")return json({error:"POST"},405);
 const a=adminCheck(req,env);if(a!==200)return json({error:a===401?"anahtar yanlış":a===429?"çok fazla deneme":"yönetici anahtarı tanımlı değil"},a);
 if(url.pathname==="/admin/stats")return json(await adminStats(KV));
+if(url.pathname==="/admin/ovr"){const d=await readJson(req,1500);OVR={t:0,v:null};const o=await ovrGet(KV);
+if(!d||!ovrApply(o,String(d.op||""),d.v))return json({error:"geçersiz"},400);
+await KV.put("adm:ovr",JSON.stringify(o));OVR={t:Date.now(),v:o};return json(o)}
 if(url.pathname==="/admin/announce"){const d=await readJson(req,1000);const tx=d&&typeof d.text==="string"?d.text.trim().slice(0,200):null;if(tx===null)return json({error:"geçersiz"},400);
 if(!tx){await KV.delete("adm:ann");ANN={t:0,v:{}};return json({ok:true})}
 const hr=Math.min(Math.max(Math.floor(+d.hours)||24,1),168);await KV.put("adm:ann",JSON.stringify({text:tx,id:Date.now(),exp:Date.now()+hr*36e5}),{expirationTtl:hr*3600});ANN={t:0,v:{}};return json({ok:true})}

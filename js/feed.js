@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=98';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=98';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=98';
-import {statAdd} from './stats.js?v=98';
+import {G,H} from './state.js?v=99';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=99';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=99';
+import {statAdd} from './stats.js?v=99';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -44,12 +44,13 @@ L.innerHTML=items.map(function(n,i){return '<button class="lrow" data-li="'+i+'"
 (items.length<asked?'<p class="hint">'+(asked-items.length)+' haber artık akışta ve arşivde yok.</p>':'');
 openM('#mList')}
 export var DL_LIST=[];
+function ovrLoad(){if(G.ovrP)return;G.ovrP=1;jget(NOTIFY_URL+'/ovr',8000).then(function(o){if(o&&o.hide){G.OVR=o;renderFeed()}}).catch(function(){})}
 export function loadData(path){var p=path||S.arch||'news.json';
 return jget(p+'?t='+Date.now(),12000).then(function(d){
 G.NEWS=Array.isArray(d.items)?d.items:[];G.HORO=d.horoscope||null;G.HORP=d.horoscope_periods||{};G.SRCS=Array.isArray(d.sources)?d.sources:[];H.renderSources();G.META=d.meta||null;G.BRIEF=d.briefings||{};
 G.MK=d.market||null;G.CR=Array.isArray(d.crypto)?d.crypto:[];G.ST=Array.isArray(d.stocks)?d.stocks:[];
 H.rebuildHist();G.booting=false;S.limit=24;
-seenTouch();renderCats();renderFeed();renderBrief();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
+seenTouch();renderCats();renderFeed();renderBrief();ovrLoad();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
 $('#sideMeta').textContent=(G.META&&G.META.model?String(G.META.model).split('/').pop():'—')+' · '+G.NEWS.length+' haber';
 deepLink();
 }).catch(function(e){G.booting=false;
@@ -69,6 +70,7 @@ function filtered(){var a=G.NEWS;
 if(S.saved)a=a.filter(function(n){return S.savedSet.has(n.link)});
 else if(S.cat==='all'){if(S.prefs&&S.prefs.length)a=a.filter(function(n){return S.prefs.indexOf(n.catId)>=0})}
 else a=a.filter(function(n){return n.catId===S.cat});
+if(!S.saved&&!G.ADM&&G.OVR){var ov=G.OVR;if(ov.hide&&ov.hide.length)a=a.filter(function(n){return ov.hide.indexOf(n.link)<0});if(ov.src&&ov.src.length)a=a.filter(function(n){return ov.src.indexOf(n.source)<0})}
 if(S.tone!=='all')a=a.filter(function(n){return n.tone===S.tone});
 if(S.biasOff)a=a.filter(function(n){return !(Number(n.bias_score)>=7)});
 // Sakin mod: olumsuz tonlu haberler gizlenir (AI ton etiketi). Kaynak gizleme: kullanıcının seçtiği kaynaklar hiç görünmez.
@@ -77,7 +79,8 @@ if(S.hideSrc.length)a=a.filter(function(n){return S.hideSrc.indexOf(n.source)<0}
 if(S.h12){var t=Date.now()-432e5;a=a.filter(function(n){return new Date(n.pubDate).getTime()>t})}
 if(S.q){var q=S.q.toLocaleLowerCase('tr');a=a.filter(function(n){return [n.title,n.summary,n.source,n.cat].some(function(x){return x&&String(x).toLocaleLowerCase('tr').indexOf(q)>=0})})}
 var now=Date.now(),seen=LS.g('radar_seen',{}),rk=function(n){return (n.score||0)-Math.min(Math.max(0,now-new Date(n.pubDate))/288e5,6)-Math.min(seen[n.link]||0,3)};
-return a.slice().sort(function(x,y){return (S.read.has(x.link)-S.read.has(y.link))||rk(y)-rk(x)||new Date(y.pubDate)-new Date(x.pubDate)})}
+var pin=(!S.saved&&G.OVR&&G.OVR.pin)||[],pn=function(n){return pin.indexOf(n.link)>=0?1:0};
+return a.slice().sort(function(x,y){return (pn(y)-pn(x))||(S.read.has(x.link)-S.read.has(y.link))||rk(y)-rk(x)||new Date(y.pubDate)-new Date(x.pubDate)})}
 /* Aynı haberler saatlerce tepede kalmasın: yeni oturumda (30 dk boşluk) tepedeki 15 okunmamış haberin "görüldü" sayısı artar, sıralamada puanı 1'er düşer (en çok 3). */
 var NEW_SINCE=LS.g('radar_new_since',0);
 export function seenTouch(){var t=LS.g('radar_seen_t',0);if(Date.now()-t<18e5)return;NEW_SINCE=t;LS.s('radar_new_since',t);LS.s('radar_seen_t',Date.now());
@@ -87,14 +90,14 @@ function cardHTML(n,i){var c=CATS[n.catId]||{l:'Haber',c:'#64748B'},sc=n.score||
 var sum=n.summary||'Özet yok — kaynaktan okuyabilirsin.',bad=sum.indexOf('ulaşılamadı')>=0;
 var multi=n.other_sources&&n.other_sources.length?'<span class="multi" title="Bu haberi '+(n.other_sources.length+1)+' kaynak verdi">'+(n.other_sources.length+1)+' kaynak</span>':'';
 var img=n.image?'<img class="nci" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(n.image)+'" alt="" data-ef="rm">':'';
-return '<article class="nc'+(S.read.has(n.link)?' read':'')+'" style="--cc:'+c.c+';animation-delay:'+Math.min(i,12)*35+'ms" data-link="'+esc(n.link)+'" tabindex="0"><div class="ncb">'+
+return '<article class="nc'+(S.read.has(n.link)?' read':'')+(G.ADM?G.ADM.cls(n):'')+'" style="--cc:'+c.c+';animation-delay:'+Math.min(i,12)*35+'ms" data-link="'+esc(n.link)+'" tabindex="0"><div class="ncb">'+
 '<div class="nct"><span class="dot"></span><span class="src">'+esc(n.source||'Kaynak')+'</span>'+multi+
 '<span class="score" style="color:'+scC+';border-color:'+scC+'">★ '+sc+'</span></div>'+
 '<h3 class="nch">'+esc(n.title||'')+'</h3><p class="ncs'+(bad?' bad':'')+'">'+esc(sum)+'</p>'+
 (n.why_important?'<div class="ncw">💡 '+esc(n.why_important)+'</div>':'')+
 '<div class="ncf"><span>'+ago(n.pubDate)+'</span>'+(NEW_SINCE&&!S.read.has(n.link)&&new Date(n.pubDate).getTime()>NEW_SINCE?'<span class="nwk">🆕 Yeni</span>':'')+(S.read.has(n.link)?'<span class="rdk" title="Okundu">✓<i> Okundu</i></span>':'')+(n.ai&&n.ai.model?'<span class="badge bai" data-ai role="button" tabindex="0">✦ AI</span>':'')+biasBadge(n)+
 '<span class="acts"><span class="act lt'+(S.later.has(n.link)?' on':'')+'" role="button" tabindex="0" aria-label="Sonra oku">🕑</span><span class="act sv'+(S.savedSet.has(n.link)?' on':'')+'" role="button" tabindex="0" aria-label="Kaydet">📌</span><span class="act lk'+(S.liked.has(n.link)?' liked':'')+'" role="button" tabindex="0" aria-label="Beğen">'+(S.liked.has(n.link)?'♥':'♡')+'</span></span></div>'+
-'</div>'+img+'</article>'}
+(G.ADM?G.ADM.tools(n):'')+'</div>'+img+'</article>'}
 function paintGrid(host,arr,limit){
 if(!arr.length){host.innerHTML='<div class="empty"><b>🔍</b><p>Bu filtreyle haber yok. Kategoriyi ya da ton filtresini değiştirmeyi dene.</p></div>';return}
 host.innerHTML=(limit?arr.slice(0,limit):arr).map(cardHTML).join('')}

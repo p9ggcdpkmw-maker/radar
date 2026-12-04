@@ -31,7 +31,7 @@ import glob
 v = set(re.findall(r'(?:style\.css|app\.js)\?v=(\d+)', h)); w = re.findall(r"radar-v(\d+)", s)
 v |= set(re.findall(r"\.js\?v=(\d+)", s))
 for f in ["app.js"] + glob.glob("js/*.js"):
-    v |= set(re.findall(r"""from\s+['"][^'"]+\.js\?v=(\d+)""", open(f, encoding="utf-8").read()))
+    v |= set(re.findall(r"""(?:from\s+|import\(\s*)['"][^'"]+\.js\?v=(\d+)""", open(f, encoding="utf-8").read()))
 if len(v) != 1 or not w or w[0] not in v:
     print(f"HATA sürüm uyuşmuyor (index/sw/modül importları): {sorted(v)} · sw {w[:1]}"); sys.exit(1)
 print(f"OK   sürüm v{w[0]}")

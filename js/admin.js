@@ -1,9 +1,10 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=98';
-import {openM} from './feed.js?v=98';
+import {$, esc, LS, NOTIFY_URL, toast} from './util.js?v=99';
+import {openM,renderFeed} from './feed.js?v=99';
+import {G} from './state.js?v=99';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
-var DATA=null,PID='';
+var DATA=null,PID='',BAR=null,INFO=LS.g('radar_admin_info',0)===1,HOOK=false;
 function dk(s){return Math.round((s||0)/60)}
 function call(path,body){return fetch(NOTIFY_URL+'/admin/'+path,{method:'POST',headers:{'x-admin-key':LS.raw(KEY)||'','content-type':'text/plain'},body:JSON.stringify(body||{})})
 .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw{status:r.status,msg:j.error||'hata'};return j})})}
@@ -35,13 +36,39 @@ function fail(e){if(e&&e.status===401){LS.d(KEY);toast('Yönetici anahtarı yanl
 export function adminOpen(presId){PID=presId;
 if(!LS.raw(KEY)){var k=prompt('Yönetici anahtarı');if(!k)return;LS.set(KEY,k.trim())}
 admRow();openM('#mAdmin');$('#admBody').innerHTML='<p class="adm-m">Yükleniyor…</p>';
-load().then(function(){if(!LS.raw('radar_admin_me')){LS.set('radar_admin_me','1');call('mark',{id:PID,flag:'me'}).then(load,function(){})}}).catch(function(e){fail(e);$('#mAdmin').classList.remove('on');document.body.classList.remove('lock')})}
+load().then(function(){LS.set('radar_admin_on','1');adminInit(PID);if(!LS.raw('radar_admin_me')){LS.set('radar_admin_me','1');call('mark',{id:PID,flag:'me'}).then(load,function(){})}}).catch(function(e){fail(e);$('#mAdmin').classList.remove('on');document.body.classList.remove('lock')})}
 export function admRow(){var b=$('#admOpen');if(b)b.hidden=!LS.raw(KEY)}
 export function adminBind(){admRow();$('#admBody').addEventListener('click',function(e){
-if(e.target.closest('[data-adm-out]')){LS.d(KEY);LS.d('radar_admin_me');admRow();$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
+if(e.target.closest('[data-adm-out]')){LS.d(KEY);LS.d('radar_admin_me');adminOff();admRow();$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
 if(e.target.closest('[data-close]')){$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
 var an=e.target.closest('[data-ann]');
 if(an){an.disabled=true;var tx=an.dataset.ann==='set'?$('#admAnnTx').value.trim():'';if(an.dataset.ann==='set'&&!tx){toast('Duyuru metni boş','warn');an.disabled=false;return}
 call('announce',{text:tx,hours:+$('#admAnnHr').value}).then(function(){toast(tx?'Duyuru yayında (birkaç dk içinde herkese)':'Duyuru kaldırıldı');load()}).catch(function(x){fail(x);an.disabled=false});return}
 var b=e.target.closest('[data-adm]');if(!b)return;b.disabled=true;
 call('mark',{id:b.dataset.id,flag:b.dataset.adm}).then(load).catch(function(x){fail(x);b.disabled=false})})}
+
+/* ===== Yönetici modu: siteyi gezerken müdahale. Giriş yapılan cihazda kalıcıdır (radar_admin_on); çıkış çubuktan.
+   Her işlem sunucuda anahtarla doğrulanır; burası yalnız arayüzdür. ===== */
+function ovr(){return G.OVR||{hide:[],pin:[],src:[]}}
+function cls(n){var o=ovr(),c='';if(o.hide.indexOf(n.link)>=0||o.src.indexOf(n.source)>=0)c+=' admh';if(o.pin.indexOf(n.link)>=0)c+=' admp';return c}
+function tools(n){var o=ovr(),hid=o.hide.indexOf(n.link)>=0,pin=o.pin.indexOf(n.link)>=0,sh=o.src.indexOf(n.source)>=0,l=esc(n.link),s=esc(n.source||'');
+return '<div class="admt" data-admt>'+(INFO?'<small>★'+(n.score||5)+' · '+esc(n.catId||'')+' · '+esc(String(n.source||'').slice(0,16))+'</small>':'')
++'<button data-adm-op="'+(hid?'unhide':'hide')+'" data-v="'+l+'">'+(hid?'↩ Geri getir':'🙈 Gizle')+'</button>'
++'<button data-adm-op="'+(pin?'unpin':'pin')+'" data-v="'+l+'">'+(pin?'📌 Çöz':'📌 Sabitle')+'</button>'
++'<button data-adm-op="'+(sh?'ushsrc':'hsrc')+'" data-v="'+s+'">'+(sh?'↩ Kaynak':'🚫 Kaynak')+'</button></div>'}
+function bar(){if(BAR)return;BAR=document.createElement('div');BAR.id='admBar';
+BAR.innerHTML='<button data-b="t" aria-label="Yönetici araçları">🛠</button><div class="admm" hidden><button data-b="p">📊 Panel</button><button data-b="i">🏷 Kart bilgisi</button><button data-b="x">🚪 Admin modundan çık</button></div>';
+document.body.appendChild(BAR);
+BAR.addEventListener('click',function(e){var b=e.target.closest('[data-b]');if(!b)return;var m=BAR.querySelector('.admm');
+if(b.dataset.b==='t')m.hidden=!m.hidden;
+else if(b.dataset.b==='p'){m.hidden=true;adminOpen(PID)}
+else if(b.dataset.b==='i'){INFO=!INFO;LS.s('radar_admin_info',INFO?1:0);m.hidden=true;renderFeed()}
+else adminOff()})}
+export function adminInit(presId){PID=presId||PID;G.ADM={cls:cls,tools:tools};bar();
+if(!HOOK){HOOK=true;document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-adm-op]');
+if(b){e.stopPropagation();e.preventDefault();b.disabled=true;
+call('ovr',{op:b.dataset.admOp,v:b.dataset.v}).then(function(o){G.OVR=o;renderFeed()}).catch(function(x){fail(x);b.disabled=false});return}
+if(e.target.closest&&e.target.closest('[data-admt]')){e.stopPropagation();e.preventDefault()}},true)}
+renderFeed()}
+export function adminOff(){LS.s('radar_admin_on',0);G.ADM=null;if(BAR){BAR.remove();BAR=null}renderFeed()}
+adminBind();
