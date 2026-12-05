@@ -1,16 +1,16 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=115';
-import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=115';
-import {CATS,MT,ORDER,S} from './state.js?v=115';
-import {renderFeed} from './feed.js?v=115';
-import {wkAll} from './market.js?v=115';
+import {G,H} from './state.js?v=118';
+import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=118';
+import {CATS,MT,ORDER,S} from './state.js?v=118';
+import {renderFeed} from './feed.js?v=118';
+import {wkAll} from './market.js?v=118';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
 document.documentElement.setAttribute('data-theme',mode);
 var mt=$('meta[name=theme-color]');if(mt)mt.content=mode==='dark'?'#0B1020':mode==='sepia'?'#F3EAD3':'#FAF7F2';
 document.body.classList.toggle('noimg',S.noimg);document.body.classList.toggle('compact',S.dens==='comp');
-document.body.classList.toggle('nomotion',S.nomotion);document.body.classList.toggle('ui2',pv('tarama'));document.body.classList.toggle('pvh',pv('haber'));document.body.classList.toggle('pvt',pv('tema'));document.body.classList.toggle('pva',pv('akis'));document.body.classList.toggle('pvs',pv('sekme'));pvFold();
+document.body.classList.toggle('nomotion',S.nomotion);document.body.classList.toggle('ui2',pv('tarama'));document.body.classList.toggle('pvh',pv('haber'));document.body.classList.toggle('pvt',pv('tema'));document.body.classList.toggle('pva',pv('akis'));document.body.classList.toggle('pvs',pv('sekme'));pvFold();document.body.classList.toggle('pvg',pv('cam'));pvGlass();
 document.documentElement.style.setProperty('--fs',String(S.fs/100));
 var g=mode==='dark'?'☀️':mode==='sepia'?'🌙':'📜';$('#btnTheme').textContent=g;$('#btnThemeM').textContent=g;
 $('#audio').muted=S.muted;syncCtl();redrawSparks()}
@@ -76,3 +76,11 @@ function pvFold(){if(!pv('sekme')||pvFoldDone)return;pvFoldDone=true;
 $$('#v-saved h3.st:not(#favHd)').forEach(function(h){h.setAttribute('role','button');h.tabIndex=0;h.dataset.pvf='1';if(/Podcast|Etkinlik/.test(h.textContent))h.classList.add('pvfold')});
 var tg=function(e){var h=e.target.closest&&e.target.closest('#v-saved h3[data-pvf]');if(!h||!document.body.classList.contains('pvs'))return;if(e.type==='keydown'&&e.key!=='Enter'&&e.key!==' ')return;e.preventDefault();h.classList.toggle('pvfold')};
 document.addEventListener('click',tg);document.addEventListener('keydown',tg)}
+// Önizleme (cam): PC kenar çubuğu daralt/genişlet düğmesi (durum bu cihazda saklanır); daralınca etiket title ile görünür. Yalnız body.pvg iken etkin.
+var pvGlassDone=false;
+function pvGlass(){if(!pv('cam')||pvGlassDone)return;pvGlassDone=true;
+var side=$('.side'),b=document.createElement('button');b.className='pvgtg';b.type='button';b.setAttribute('aria-label','Kenar çubuğunu daralt/genişlet');
+var set=function(m){document.body.classList.toggle('pvgmini',m);b.textContent=m?'›':'‹';LS.s('radar_pvg_mini',!!m)};
+b.addEventListener('click',function(){set(!document.body.classList.contains('pvgmini'))});
+$$('#sideNav .nav-i').forEach(function(n){n.title=(n.lastChild.textContent||'').trim()});
+if(side)side.appendChild(b);set(LS.g('radar_pvg_mini',false)===true)}
