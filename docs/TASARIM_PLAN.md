@@ -1,0 +1,28 @@
+# RADAR tasarım yenileme planı (devir notu)
+
+Hedef: tüm sitenin (Tarama, Nabız, Dalga, Saha, Kasa, Araçlar, modallar, mobil + PC) elden geçmesi. Kullanıcı Türkçe, kısa cevap ister (CLAUDE.md). Genç + yaşlı okur: okunaklı, sade ama boş değil, dokunma alanı ≥44px, yazı büyütülebilir.
+
+## Altyapı (hazır)
+- Önizleme sistemi: yalnız yönetici cihazında etkin. `js/util.js` → `PV` listesi + `pv(k)`; anahtar `localStorage.radar_pv_<k>`; yönetici panelinde ⚙️ → "Önizlemeler" kartından açılır. `js/settings.js applyTheme()` gövdeye sınıf ekler (`ui2`, `pvh`, `pvt`, `pva`). Yeni önizleme = `PV`'ye satır + `style.css` sonuna `body.pvX …` kuralları. Normal ziyaretçi hiçbir şey görmez (t16 testi).
+- Mevcut önizlemeler: `tarama` (radar kutusu `#radBox`, `renderRad` feed.js; kart/çip), `haber` (haber penceresi: önce metin, altta sabit eylem çubuğu, Aa, ⋯), `akis` (gazete akışı, sinyal çubuğu `.score` + `--n`), `tema` (tüm site ortak kart/sekme/yüzen alt çubuk).
+- Ekran görüntüsü: `OUT=/tmp/shots/ node tools/shots.mjs <etiket> '{"radar_admin":"x","radar_pv_haber":1,"radar_pv_tema":1,"radar_pv_tarama":1,"radar_pv_akis":1,"radar_theme_mode":"\"dark\""}'` → mobil+PC, 6 sekme + haber. Açık/sepia için `radar_theme_mode` değeri `"\"light\""` / `"\"sepia\""`. Çıktıları Read ile gör.
+- Akış: arayüz değişince `python3 tools/bump.py` sonra `bash tools/check.sh` (~3 dk, 67+ tarayıcı testi). `claude/*` dalına push → ship.yml main'e birleştirir. Önizleme değişikliği için t16'ya test ekle.
+- Kural: kullanıcı metni `esc()`; CSP inline handler yok; eski `news.json` alanları silinmez; yalnız ücretsiz katman; sırlar commitlenmez.
+- Skill: `~/.claude/skills/frontend-design` (Anthropic) kurulu olabilir; yoksa https://raw.githubusercontent.com/anthropics/skills/main/skills/frontend-design/SKILL.md . İlke: şablon kart yığını / büyük harf eyebrow / gradyan yıkama yerine tek akılda kalan öğe (RADAR'da: radar + sinyal çubuğu).
+
+## Yapılacaklar (sekme sekme; her sekme için: ekran görüntüsü al → sorunları yaz → önizlemede düzelt → test → push)
+1. **Nabız** (js/market.js): Isı Haritası ve Kripto listesi çok uzun (binlerce px); ilk N satır + "Tümünü göster", sabit başlık/filtre; kart içi yerleşim; tablolar mobilde taşmasın.
+2. **Saha** (js/scores.js): gün şeridi + sport segment + 2 filtre satırı ekranın üçte biri; tek sıkı kontrol çubuğu; maç satırlarında lig başlığı daraltma; canlı maç öne.
+3. **Dalga** (js/radio.js): kart yoğunluğu, çalan kanal mini oynatıcı çubuğu, favoriler üstte.
+4. **Kasa** (feed.js renderFavUniv + index.html #v-saved): Telegram/bülten/alarm/podcast kartları çok yoğun; bölümlere ayır (katlanır), etkinlikler listesi.
+5. **Araçlar** (index.html #v-menu, js/tools.js): zaten katlanır; başlıkları ve satır yüksekliklerini yaşlı dostu yap; Hava/namaz/deprem kartları.
+6. **Tarama üstü**: gün şeridi (imsak/deprem/maç) tek satır; radar kutusu ile Günün Analizi sırası; kategori çipleri.
+7. **Modallar**: arama paleti (`#pal`), coin/maç/hisse detayları, Site Haritası, Yönetici paneli; hepsinde kapat düğmesi görünür, klavye/odak.
+8. **Burç / Oyun / Yaşam** kategorileri kart düzeni.
+9. Üç temada (koyu/açık/sepia) ve 390px + 1280px'te her ekranı doğrula; yatay taşma yok.
+10. Bitince: kullanıcıdan onay al, sonra önizleme anahtarlarını varsayılan açık yap (tam geçiş yalnız onayla). Eski CSS'i silme, yeni kuralları `body.pv…` altında tut; geçiş onayından sonra birleştir.
+
+## Bilinen sorunlar (ekran görüntülerinden)
+- Test ortamında "Test bitti: 0/7 kanal" toast'ı Dalga testinden gelir (gerçek sorun değil).
+- Admin modu ve 🛠 yüzen düğmesi içeriğin üstüne biner (yalnız admin).
+- Kasa'da Telegram bağla açıklaması ile bildirim kanalları ardışık, çok metin.
