@@ -153,4 +153,34 @@ export default [{
       expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
     });
   },
+}, {
+  name: 'önizleme cam menü: PC kenar çubuğunda kategori akordeonu + Görünüm alt sayfası (tema değişir, geri döner); mobilde RADAR işareti cam sayfayı açar, sekme seçer, Esc kapatır; normal ziyaretçide yok',
+  run: async c => {
+    await withPage(c, {ls: {radar_pv_cam: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => !document.querySelector('#pvgSheet') && !document.querySelector('.pvgm')), 'normal ziyaretçide cam menü var');
+    });
+    await withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_cam: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      const mob = await page.evaluate(() => innerWidth <= 900);
+      const scope = mob ? '#pvgSheet' : '.side';
+      if (mob) { await page.click('.tbrand'); await page.waitForSelector('#pvgSheet:not([hidden])'); }
+      await page.click(scope + ' [data-pva=cats]');
+      expect(await page.evaluate(s => document.querySelectorAll(s + ' .pvgcats .pvgsubit').length, scope) >= 2, 'kategori listesi boş');
+      await page.click(scope + ' [data-pva=look]');
+      await page.click(scope + ' [data-pva=theme][data-val=light]');
+      expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light', 'tema değişmedi');
+      await page.click(scope + ' [data-pva=back]');
+      expect(await page.evaluate(s => !document.querySelector(s + ' .pvgmain').hidden, scope), 'geri dönmedi');
+      if (mob) {
+        await page.click('#pvgSheet [data-pva=view][data-v=market]');
+        await page.waitForFunction(() => document.querySelector('#pvgSheet').hidden && document.querySelector('#v-market').classList.contains('on'), null, {timeout: 5000});
+        await page.click('.tbrand'); await page.waitForSelector('#pvgSheet:not([hidden])');
+        await page.keyboard.press('Escape');
+        expect(await page.evaluate(() => document.querySelector('#pvgSheet').hidden), 'Esc kapatmadı');
+      }
+      const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
+    });
+  },
 }];
