@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=107">
+<link rel="stylesheet" href="style.css?v=110">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -149,7 +149,7 @@
 </section>
 <section class="view" id="v-saved">
 <div class="mh"><div><h2 class="vt">RADAR Kasa</h2><p class="vs" id="savedSub">—</p></div></div>
-<h3 class="st">⭐ Takip Listesi <em>Telegram'a bildirim olarak gider</em></h3>
+<h3 class="st" id="favHd">⭐ Takip Listesi <em>Telegram'a bildirim olarak gider</em></h3>
 <div class="cp" id="notifyPanel"><div id="favUnivBox"></div>
 <div class="cph mt">📡 Bildirim kanalları</div>
 
@@ -255,7 +255,7 @@
 <button class="mx" data-close aria-label="Kapat">✕</button>
 <div class="mk" id="nKicker"></div><h2 class="mt" id="nTitle"></h2>
 <div class="mm" id="nMeta"></div><div class="mb" id="nBias"></div><div class="mw" id="nWhy"></div>
-<div class="ma"><button class="btn pri" id="nSpeak">🔊 Dinle</button><button class="btn gh" id="nSave">📌 Kaydet</button><button class="btn gh" id="nShare">↗ Paylaş</button><button class="btn gh" id="nRead">📖 Okuma modu</button><button class="btn gh" id="nHideSrc">🚫 Kaynağı gizle</button><button class="btn gh" id="nFollowSrc">★ Kaynağı takip et</button>
+<div class="ma"><button class="btn pri" id="nSpeak">🔊 Dinle</button><button class="btn gh" id="nSave">📌 Kaydet</button><button class="btn gh" id="nShare" aria-label="Paylaş">↗<span> Paylaş</span></button><button class="btn gh" id="nFs" aria-label="Yazı boyutu" title="Yazı boyutu">Aa</button><button class="btn gh" id="nMore" aria-label="Daha fazla" title="Daha fazla">⋯</button><button class="btn gh" id="nRead">📖 Okuma modu</button><button class="btn gh" id="nHideSrc">🚫 Kaynağı gizle</button><button class="btn gh" id="nFollowSrc">★ Kaynağı takip et</button>
 <select class="sel sm" id="nRate" aria-label="Okuma hızı"><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option></select>
 <select class="sel sm" id="nVoice" aria-label="Ses seçimi"></select></div>
 <p class="mbody" id="nBody"></p><div class="mbody" id="readBox" hidden style="border-top:1px dashed var(--ln2);padding-top:14px;margin-top:4px"></div><div class="tl" id="nTL"></div>
@@ -335,6 +335,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script type="module" src="app.js?v=107"></script>
+<script type="module" src="app.js?v=110"></script>
 </body>
 </html>

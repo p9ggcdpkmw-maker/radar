@@ -64,4 +64,29 @@ export default [{
       expect(await page.evaluate(() => !document.body.classList.contains('pvh') && !document.body.classList.contains('pvt')), 'normal ziyaretçi önizleme sınıfı aldı');
     });
   },
+}, {
+  name: 'önizleme haber penceresi: eylem çubuğu ekranda sabit; ⋯ ikincil düğmeleri açar; Aa yazı boyutunu döndürür',
+  run: c => withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_haber: 1}}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    await page.locator('#newsGrid .nc').first().click();
+    await page.waitForSelector('#mNews.on', {timeout: 5000});
+    const vis = sel => page.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return e.offsetParent !== null && r.bottom <= innerHeight + 1 && r.top >= 0; }, sel);
+    expect(await vis('#nSpeak'), 'Dinle çubuğu görünmüyor');
+    expect(!(await page.evaluate(() => document.querySelector('#nRead').offsetParent !== null)), 'Okuma modu baştan açık');
+    await page.click('#nMore');
+    expect(await page.evaluate(() => document.querySelector('#nRead').offsetParent !== null), '⋯ ikincil düğmeleri açmadı');
+    expect(await vis('#nSpeak'), 'çubuk açılınca taştı');
+    await page.click('#nFs');
+    expect(await page.evaluate(() => localStorage.getItem('radar_fs')) === '115', 'Aa boyutu 115 yapmadı');
+  }),
+}, {
+  name: 'modal kapatma düğmesi uzun içerikte kaydırınca da görünür (Site Haritası)',
+  run: c => withPage(c, {}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    await page.evaluate(() => document.querySelector('[data-openmap]').click());
+    await page.waitForSelector('#mGuide.on');
+    await page.evaluate(() => { document.querySelector('#mGuide .moc').scrollTop = 600; });
+    const r = await page.evaluate(() => { const b = document.querySelector('#mGuide .mx').getBoundingClientRect(), m = document.querySelector('#mGuide .moc').getBoundingClientRect(); return {top: b.top, mt: m.top, bot: b.bottom, mb: m.bottom}; });
+    expect(r.top >= r.mt - 1 && r.bot <= r.mb + 1, 'kapat düğmesi kayboldu: ' + JSON.stringify(r));
+  }),
 }];

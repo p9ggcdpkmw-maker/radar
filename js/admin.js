@@ -1,8 +1,8 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, $$, esc, LS, NOTIFY_URL, PV, pv, toast} from './util.js?v=107';
-import {openM,renderFeed} from './feed.js?v=107';
-import {G} from './state.js?v=107';
+import {$, $$, esc, LS, NOTIFY_URL, PV, pv, toast} from './util.js?v=110';
+import {openM,renderFeed} from './feed.js?v=110';
+import {G} from './state.js?v=110';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var DATA=null,PID='',BAR=null,INFO=LS.g('radar_admin_info',0)===1,HOOK=false;
 function dk(s){return Math.round((s||0)/60)}
