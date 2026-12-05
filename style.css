@@ -857,3 +857,43 @@ body.pvt .cph,body.pvt .wgh{text-transform:none;letter-spacing:0;font-size:15px;
 body.pvt .cph em,body.pvt .wgh em{color:var(--ink3)}
 body.pvt #app[data-rail="0"] .hello p{display:none}
 body.pvt #app[data-rail="0"] .hello h1{font-size:18px}
+
+/* Önizleme: yeni sekme düzenleri (body.pvs, yalnız yönetici cihazı) */
+/* Nabız: tek satır kaydırmalı filtre çubuğu, büyük dokunma alanı, kısa kartlar */
+body.pvs #mkTabs button{min-height:44px}
+body.pvs .mkt-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+body.pvs .mkt-bar::-webkit-scrollbar{display:none}
+body.pvs .mkt-bar>*{flex:0 0 auto}
+body.pvs .mkt-bar .inp{min-width:170px;height:44px}
+body.pvs .mkt-bar .seg.sm button,body.pvs .mkt-bar .sel.sm{min-height:44px;height:44px}
+body.pvs #v-market .lst>*{min-height:56px}
+body.pvs #v-market .tbl{overflow-x:auto}
+body.pvs #v-market .cp.fxonly .hint,body.pvs #v-market #wgConv .hint{display:none}
+body.pvs #v-market .cp.fxonly,body.pvs #v-market #wgConv{padding-top:12px;padding-bottom:12px}
+body.pvs #cMore{min-height:48px}
+/* Saha: sıkı kontrol çubuğu */
+body.pvs .scdays{gap:5px;margin-bottom:8px}
+body.pvs .scday{min-height:44px}
+body.pvs .scsport{margin-bottom:8px}
+body.pvs .scsport button{min-height:42px}
+body.pvs .scchips{margin-bottom:6px}
+body.pvs .scchips button,body.pvs .scchips .sel{height:44px}
+body.pvs .scgh{min-height:44px}
+/* Dalga: tek sütun, sıkı satır; sağlık kartı kısa */
+body.pvs .radios{grid-template-columns:1fr;gap:8px}
+body.pvs .rs{padding:10px 12px;min-height:60px}
+body.pvs #radioHealth .hint{display:none}
+body.pvs #v-radio .vs{display:none}
+/* Kasa: katlanır başlıklar, bildirim kartı sıkı */
+body.pvs #v-saved h3[data-pvf]{cursor:pointer;min-height:44px;padding:4px 0}
+body.pvs #v-saved h3[data-pvf]::after{content:"˅";margin-left:auto;color:var(--ink3);font-size:14px}
+body.pvs #v-saved h3.pvfold::after{content:"˄"}
+body.pvs #v-saved h3.pvfold+*{display:none}
+body.pvs #notifyPanel .hint{margin-top:6px}
+body.pvs #notifyPanel .cph.mt{margin-top:18px;padding-top:14px;border-top:1px solid var(--ln)}
+body.pvs #ntfyLinks{display:flex;flex-wrap:wrap;gap:8px}
+body.pvs #ntfyLinks a{min-height:44px;display:inline-flex;align-items:center}
+/* Araçlar: büyük başlık ve satır yüksekliği */
+body.pvs #v-menu .wgh,body.pvs #v-menu .cph{font-size:16px;min-height:44px}
+body.pvs #v-menu .row{min-height:48px;font-size:15px}
+body.pvs #v-menu .seg.sm button{min-height:40px}
