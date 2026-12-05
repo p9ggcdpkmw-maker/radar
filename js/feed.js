@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=107';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,pv,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=107';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=107';
-import {statAdd} from './stats.js?v=107';
+import {G,H} from './state.js?v=111';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,pv,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=111';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=111';
+import {statAdd} from './stats.js?v=111';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -92,7 +92,7 @@ var multi=n.other_sources&&n.other_sources.length?'<span class="multi" title="Bu
 var img=n.image?'<img class="nci" loading="lazy" decoding="async" referrerpolicy="no-referrer" src="'+esc(n.image)+'" alt="" data-ef="rm">':'';
 return '<article class="nc'+(S.read.has(n.link)?' read':'')+(G.ADM?G.ADM.cls(n):'')+'" style="--cc:'+c.c+';animation-delay:'+Math.min(i,12)*35+'ms" data-link="'+esc(n.link)+'" tabindex="0"><div class="ncb">'+
 '<div class="nct"><span class="dot"></span><span class="src">'+esc(n.source||'Kaynak')+'</span>'+multi+
-'<span class="score" style="color:'+scC+';border-color:'+scC+'">★ '+sc+'</span></div>'+
+'<span class="score" style="color:'+scC+';border-color:'+scC+';--n:'+Math.max(1,Math.min(5,Math.ceil(sc/2)))+'">★ '+sc+'</span></div>'+
 '<h3 class="nch">'+esc(n.title||'')+'</h3><p class="ncs'+(bad?' bad':'')+'">'+esc(sum)+'</p>'+
 (n.why_important?'<div class="ncw">💡 '+esc(n.why_important)+'</div>':'')+
 '<div class="ncf"><span>'+ago(n.pubDate)+'</span>'+(NEW_SINCE&&!S.read.has(n.link)&&new Date(n.pubDate).getTime()>NEW_SINCE?'<span class="nwk">🆕 Yeni</span>':'')+(S.read.has(n.link)?'<span class="rdk" title="Okundu">✓<i> Okundu</i></span>':'')+(n.ai&&n.ai.model?'<span class="badge bai" data-ai role="button" tabindex="0">✦ AI</span>':'')+biasBadge(n)+
@@ -233,7 +233,7 @@ h+='<p class="hint" id="fvTgState">'+(LS.g('radar_tg_code','')?'🔗 Eşleşme k
 box.innerHTML=h}
 /* ================= HABER MODAL / SES ================= */
 export function updateNSave(){if(!G.cur)return;var on=S.savedSet.has(G.cur.link),b=$('#nSave');
-b.className='btn '+(on?'pri':'gh');b.textContent=on?'📌 Kaydedildi':'📌 Kaydet'}
+b.className='btn '+(on?'pri':'gh');b.innerHTML='📌<span> '+(on?'Kaydedildi':'Kaydet')+'</span>';b.setAttribute('aria-label',on?'Kaydedildi':'Kaydet')}
 export function openNews(n){G.cur=n;
 trackUsage('Haber açıldı');statAdd('cat',n.catId)                     
 // Haber penceresinde 3 sn kalınca okundu say; kart pencere kapanınca akışın sonuna iner.
