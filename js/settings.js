@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=118';
-import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=118';
-import {CATS,MT,ORDER,S} from './state.js?v=118';
-import {renderFeed} from './feed.js?v=118';
-import {wkAll} from './market.js?v=118';
+import {G,H} from './state.js?v=123';
+import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=123';
+import {CATS,MT,ORDER,S} from './state.js?v=123';
+import {renderFeed} from './feed.js?v=123';
+import {wkAll} from './market.js?v=123';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
@@ -83,4 +83,51 @@ var side=$('.side'),b=document.createElement('button');b.className='pvgtg';b.typ
 var set=function(m){document.body.classList.toggle('pvgmini',m);b.textContent=m?'›':'‹';LS.s('radar_pvg_mini',!!m)};
 b.addEventListener('click',function(){set(!document.body.classList.contains('pvgmini'))});
 $$('#sideNav .nav-i').forEach(function(n){n.title=(n.lastChild.textContent||'').trim()});
-if(side)side.appendChild(b);set(LS.g('radar_pvg_mini',false)===true)}
+if(side)side.appendChild(b);set(LS.g('radar_pvg_mini',false)===true);pvGlassMenu()}
+// Önizleme (cam) menüsü: arama, kategori akordeonu, Görünüm alt sayfası, gece anahtarı. PC'de .side içinde, mobilde RADAR işaretine basınca açılan cam sayfada. Mevcut denetimleri tetikler (yeni ayar/durum yok).
+function pvGlassMenu(){var side=$('.side'),nav=$('#sideNav');if(!side||!nav)return;
+var mk=function(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+var item=function(act,ic,txt,end){var b=mk('button','pvgit');b.type='button';b.dataset.pva=act;b.appendChild(mk('i',null,ic));b.appendChild(document.createTextNode(txt));if(end)b.appendChild(end);return b};
+var seg=function(lbl,key,items){var r=mk('div','pvgrow');r.appendChild(mk('span',null,lbl));var s=mk('div','pvgseg');items.forEach(function(it){var b=mk('button',null,it[1]);b.type='button';b.dataset.pva=key;b.dataset.val=it[0];s.appendChild(b)});r.appendChild(s);return r};
+var sw=function(lbl,key){var r=mk('div','pvgrow');r.appendChild(mk('span',null,lbl));var b=mk('button','pvgtgl');b.type='button';b.dataset.pva=key;b.setAttribute('aria-label',lbl);r.appendChild(b);return r};
+function build(sheet){var m=mk('div','pvgm'),main=mk('div','pvgmain'),sub=mk('div','pvgsub');sub.hidden=true;
+var sr=item('search','🔍','Ara…',mk('kbd',null,'Ctrl K'));sr.classList.add('pvgsr');main.appendChild(sr);
+if(sheet){main.appendChild(mk('div','pvgsec','Sekmeler'));$$('#sideNav .nav-i').forEach(function(n){var b=item('view',n.firstChild.textContent,n.lastChild.textContent.trim());b.dataset.v=n.dataset.view;main.appendChild(b)})}
+main.appendChild(mk('div','pvgsec','Keşfet'));
+var ct=item('cats','📰','Kategoriler',mk('span','pvgch','⌄')),cl=mk('div','pvgcats');cl.hidden=true;main.appendChild(ct);main.appendChild(cl);
+main.appendChild(item('look','🎨','Görünüm',mk('span','pvgch','›')));
+main.appendChild(item('night','🌙','Gece modu',mk('span','pvgtgl')));
+var bk=mk('button','pvgback');bk.type='button';bk.dataset.pva='back';bk.appendChild(mk('span',null,'‹'));bk.appendChild(mk('b',null,'Görünüm'));sub.appendChild(bk);
+sub.appendChild(seg('Tema','theme',[['auto','Sistem'],['light','Açık'],['sepia','Sepia'],['dark','Koyu']]));
+sub.appendChild(seg('Yoğunluk','dens',[['comf','Rahat'],['comp','Sıkı']]));
+sub.appendChild(seg('Yazı','fs',[['90','A−'],['100','A'],['115','A+'],['130','A++']]));
+sub.appendChild(sw('Görseller','img'));sub.appendChild(sw('Hareket','motion'));
+m.appendChild(main);m.appendChild(sub);return m}
+function sync(){$$('.pvgm').forEach(function(m){
+$$('[data-pva=theme]',m).forEach(function(b){var o=$('#themeSegSide [data-theme="'+b.dataset.val+'"]');b.classList.toggle('on',!!o&&o.classList.contains('on'))});
+$$('[data-pva=dens]',m).forEach(function(b){var o=$('#densSegSide [data-d="'+b.dataset.val+'"]');b.classList.toggle('on',!!o&&o.classList.contains('on'))});
+$$('[data-pva=fs]',m).forEach(function(b){b.classList.toggle('on',String(S.fs)===b.dataset.val)});
+$$('[data-pva=img]',m).forEach(function(b){b.classList.toggle('on',!S.noimg)});$$('[data-pva=motion]',m).forEach(function(b){b.classList.toggle('on',!S.nomotion)});
+var n=$('[data-pva=night] .pvgtgl',m);if(n)n.classList.toggle('on',document.documentElement.getAttribute('data-theme')==='dark')})}
+var sheet=mk('div','pvgsheet glass');sheet.id='pvgSheet';sheet.hidden=true;sheet.setAttribute('role','dialog');sheet.setAttribute('aria-label','Menü');
+var hd=mk('div','pvghd');hd.appendChild(mk('span','pvglg','📡'));var t=mk('div');t.appendChild(mk('b',null,'RADAR'));t.appendChild(mk('small',null,'akıllı gündem'));hd.appendChild(t);var cx=mk('button','pvgx','✕');cx.type='button';cx.dataset.pva='close';cx.setAttribute('aria-label','Kapat');hd.appendChild(cx);
+sheet.appendChild(hd);sheet.appendChild(build(true));var scrim=mk('div','pvgscrim');scrim.id='pvgScrim';scrim.hidden=true;
+document.body.appendChild(scrim);document.body.appendChild(sheet);nav.insertAdjacentElement('afterend',build(false));sync();
+var open=function(o){sheet.hidden=!o;scrim.hidden=!o;if(o){sync();$$('.pvgm',sheet).forEach(function(m){$('.pvgmain',m).hidden=false;$('.pvgsub',m).hidden=true});var cur=$('#sideNav .nav-i.on');$$('[data-pva=view]',sheet).forEach(function(b){b.classList.toggle('on',!!cur&&cur.dataset.view===b.dataset.v)});cx.focus()}};
+var tb=$('.tbrand');if(tb){tb.setAttribute('role','button');tb.tabIndex=0;tb.addEventListener('click',function(){if(document.body.classList.contains('pvg')&&innerWidth<=900)open(sheet.hidden)})}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!sheet.hidden)open(false);if((e.key==='Enter'||e.key===' ')&&e.target===tb&&document.body.classList.contains('pvg')&&innerWidth<=900){e.preventDefault();open(sheet.hidden)}});
+document.addEventListener('click',function(e){if(e.target===scrim){open(false);return}
+var t=e.target.closest&&e.target.closest('[data-pva]');if(!t||!document.body.classList.contains('pvg'))return;var m=t.closest('.pvgm'),a=t.dataset.pva,main=m&&$('.pvgmain',m),sub=m&&$('.pvgsub',m),q;
+var done=function(){if(!sheet.hidden)open(false)};
+if(a==='close')open(false);
+else if(a==='search'){done();q=$('#btnPalette');if(q)q.click()}
+else if(a==='view'){done();q=$('#sideNav [data-view="'+t.dataset.v+'"]');if(q)q.click()}
+else if(a==='cats'){var l=$('.pvgcats',m);if(!l.childNodes.length)$$('#cats .cat').forEach(function(c,i){var b=mk('button','pvgit pvgsubit',Array.prototype.filter.call(c.childNodes,function(n){return n.nodeType===3}).map(function(n){return n.textContent}).join('').trim());b.type='button';b.dataset.pva='cat';b.dataset.i=i;l.appendChild(b)});l.hidden=!l.hidden;t.classList.toggle('open',!l.hidden)}
+else if(a==='cat'){done();q=$('#sideNav [data-view="feed"]');if(q)q.click();q=$$('#cats .cat')[+t.dataset.i];if(q)q.click()}
+else if(a==='look'){main.hidden=true;sub.hidden=false;sync()}
+else if(a==='back'){sub.hidden=true;main.hidden=false}
+else if(a==='night'){q=$('#themeSegSide [data-theme="'+(document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark')+'"]');if(q)q.click();requestAnimationFrame(sync)}
+else if(a==='theme'){q=$('#themeSegSide [data-theme="'+t.dataset.val+'"]');if(q)q.click();requestAnimationFrame(sync)}
+else if(a==='dens'){q=$('#densSegSide [data-d="'+t.dataset.val+'"]');if(q)q.click();requestAnimationFrame(sync)}
+else if(a==='fs'){q=$('#fontRange');if(q){q.value=t.dataset.val;q.dispatchEvent(new Event('input',{bubbles:true}))}requestAnimationFrame(sync)}
+else if(a==='img'||a==='motion'){q=$(a==='img'?'#swImgSide':'#swMotionSide');if(q)q.click();requestAnimationFrame(sync)}})}

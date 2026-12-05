@@ -939,3 +939,60 @@ body.pvg.pvgmini .app,body.pvg.pvgmini .app[data-rail="0"]{grid-template-columns
 body.pvg .tabbar{left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));border-radius:26px;padding:6px 4px}
 body.pvg{padding-bottom:calc(var(--tab) + var(--pl) + 30px)}
 }
+
+/* Önizleme (cam) menüsü: arama, akordeon, Görünüm alt sayfası, mobil cam sayfa */
+.pvgsheet,.pvgscrim{display:none}
+body.pvg .sctl{display:none}
+body.pvg .pvgm{display:flex;flex-direction:column;gap:4px;margin-top:6px;min-height:0}
+body.pvg .pvgmain,body.pvg .pvgsub{display:flex;flex-direction:column;gap:3px;animation:pvgin .22s ease both}
+body.pvg [hidden].pvgmain,body.pvg [hidden].pvgsub,body.pvg .pvgcats[hidden]{display:none}
+body.pvg .pvgit{display:flex;align-items:center;gap:12px;width:100%;min-height:48px;padding:0 13px;border:1px solid transparent;border-radius:16px;background:none;color:var(--ink2);font:800 14.5px var(--sans);cursor:pointer;text-align:left;transition:background .16s,color .16s}
+body.pvg .pvgit i{font-style:normal;font-size:18px;width:24px;text-align:center}
+body.pvg .pvgit:hover{background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink)}
+body.pvg .pvgit.on{background:color-mix(in srgb,var(--ink) 14%,transparent);border-color:color-mix(in srgb,var(--ink) 18%,transparent);color:var(--ink)}
+body.pvg .pvgit kbd{margin-left:auto;font:700 10.5px var(--mono);color:var(--ink3);border:1px solid var(--ln2);border-radius:6px;padding:2px 6px}
+body.pvg .pvgsr{border-color:color-mix(in srgb,var(--ink) 16%,transparent);background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink3);font-weight:700}
+body.pvg .pvgch{margin-left:auto;color:var(--ink3);font-size:16px;transition:transform .2s}
+body.pvg .pvgit.open .pvgch{transform:rotate(180deg)}
+body.pvg .pvgsec{font:900 10.5px/1 var(--sans);letter-spacing:1.6px;text-transform:uppercase;color:var(--ink3);margin:12px 10px 4px}
+body.pvg .pvgcats{margin:0 0 4px 22px;padding-left:10px;border-left:1px solid var(--ln2);animation:pvgin .2s ease both}
+body.pvg .pvgsubit{min-height:44px;font-size:14px;font-weight:700;padding-left:10px}
+body.pvg .pvgtgl{margin-left:auto;position:relative;width:46px;height:28px;border-radius:99px;border:0;background:color-mix(in srgb,var(--ink) 22%,transparent);cursor:pointer;flex:none;transition:background .18s}
+body.pvg .pvgtgl::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s}
+body.pvg .pvgtgl.on{background:var(--ok,#2FD08A)}body.pvg .pvgtgl.on::after{transform:translateX(18px)}
+body.pvg .pvgback{display:flex;align-items:center;gap:10px;min-height:48px;border:0;background:none;color:var(--ink);font:900 16px var(--sans);cursor:pointer;padding:0 4px}
+body.pvg .pvgback span{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid var(--ln2);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+body.pvg .pvgrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:48px;padding:4px 6px;font:700 13.5px var(--sans);color:var(--ink2);border-bottom:1px solid color-mix(in srgb,var(--ink) 8%,transparent)}
+body.pvg .pvgseg{display:flex;gap:4px;margin-left:auto;padding:3px;border-radius:14px;background:color-mix(in srgb,var(--ink) 8%,transparent);border:1px solid var(--ln2)}
+body.pvg .pvgseg button{min-height:40px;min-width:40px;padding:0 10px;border:0;border-radius:11px;background:none;color:var(--ink2);font:800 12.5px var(--sans);cursor:pointer}
+body.pvg .pvgseg button.on{background:color-mix(in srgb,var(--ink) 20%,transparent);color:var(--ink)}
+@keyframes pvgin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+body.pvg.nomotion .pvgmain,body.pvg.nomotion .pvgsub,body.pvg.nomotion .pvgcats{animation:none}
+@media (prefers-reduced-motion:reduce){body.pvg .pvgmain,body.pvg .pvgsub,body.pvg .pvgcats{animation:none}}
+@media (min-width:901px){
+body.pvg .app{transition:grid-template-columns .28s ease}
+body.pvg .side{overflow-x:hidden}
+body.pvg .pvgsheet,body.pvg .pvgscrim{display:none!important}
+body.pvg.pvgmini .pvgm{display:none}
+body.pvg.pvgmini .side{overflow:visible}
+body.pvg.pvgmini .nav-i{position:relative}
+body.pvg.pvgmini .nav-i.on{border-radius:50%;width:52px;height:52px}
+body.pvg.pvgmini .nav-i::after{content:attr(title);position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%) translateX(-4px);padding:8px 13px;border-radius:12px;background:color-mix(in srgb,var(--sf) 85%,transparent);border:1px solid var(--ln2);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 8px 24px rgba(0,0,0,.3);color:var(--ink);font:800 13px var(--sans);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s;z-index:20}
+body.pvg.pvgmini .nav-i:hover::after,body.pvg.pvgmini .nav-i:focus-visible::after{opacity:1;transform:translateY(-50%)}
+}
+@media (max-width:900px){
+body.pvg .side .pvgm{display:none}
+body.pvg .tbrand{cursor:pointer}
+body.pvg .pvgscrim:not([hidden]){display:block;position:fixed;inset:0;z-index:310;background:var(--scrim,rgba(0,0,0,.45))}
+body.pvg .pvgsheet:not([hidden]){display:flex;flex-direction:column;position:fixed;left:12px;right:12px;top:calc(12px + env(safe-area-inset-top));bottom:calc(12px + env(safe-area-inset-bottom));z-index:320;border-radius:30px;padding:14px;overflow-y:auto;background:color-mix(in srgb,var(--sf) 62%,transparent);-webkit-backdrop-filter:blur(26px) saturate(1.5);backdrop-filter:blur(26px) saturate(1.5);border:1px solid color-mix(in srgb,var(--ink) 16%,transparent);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 color-mix(in srgb,#fff 22%,transparent);animation:pvgin .22s ease both}
+body.pvg.nomotion .pvgsheet{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--sf);animation:none}
+body.pvg .pvghd{display:flex;align-items:center;gap:11px;padding:4px 4px 8px}
+body.pvg .pvghd b{display:block;font-size:16px}body.pvg .pvghd small{color:var(--ink3);font-size:11.5px;font-weight:700}
+body.pvg .pvglg{width:40px;height:40px;border-radius:13px;background:linear-gradient(140deg,#22d3ee,#6d5cff);display:grid;place-items:center;font-size:20px}
+body.pvg .pvgx{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln2);background:color-mix(in srgb,var(--ink) 8%,transparent);color:var(--ink2);font-size:16px;cursor:pointer}
+}
+@media (min-width:901px){.pvghd{display:none}}
+body.pvg .pvgseg{margin-left:0;width:100%}
+body.pvg .pvgseg button{flex:1 1 0;min-width:0;padding:0 6px}
+body.pvg .pvgrow .pvgtgl{margin-left:auto}
+@media (min-width:901px){body.pvg .side{z-index:40}}
