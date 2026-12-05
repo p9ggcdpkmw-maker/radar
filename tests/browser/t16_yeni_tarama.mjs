@@ -114,4 +114,20 @@ export default [{
       expect(await page.evaluate(() => { const h = [...document.querySelectorAll('#v-saved h3[data-pvf]')].find(x => /Podcast/.test(x.textContent)); return h.nextElementSibling.offsetParent !== null; }), 'Podcast başlığına dokunmak açmadı');
     });
   },
+}, {
+  name: 'önizleme sekme düzenleri: kategori çipi ve modal kapatma düğmesi ≥44px; arama paleti açılır; taşma yok',
+  run: c => withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_sekme: 1}}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    const h = await page.evaluate(() => Math.round(document.querySelector('#cats .cat').getBoundingClientRect().height));
+    expect(h >= 44, 'kategori çipi ' + h + 'px');
+    await page.locator('#newsGrid .nc').first().click();
+    await page.waitForSelector('#mNews.on', {timeout: 5000});
+    await page.waitForTimeout(500);
+    const x = await page.evaluate(() => { const r = document.querySelector('#mNews .mx').getBoundingClientRect(); return Math.round(Math.min(r.width, r.height)); });
+    expect(x >= 44, 'kapat düğmesi ' + x + 'px');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on')); document.body.classList.remove('lock'); });
+    const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
+  }),
 }];

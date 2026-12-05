@@ -897,3 +897,17 @@ body.pvs #ntfyLinks a{min-height:44px;display:inline-flex;align-items:center}
 body.pvs #v-menu .wgh,body.pvs #v-menu .cph{font-size:16px;min-height:44px}
 body.pvs #v-menu .row{min-height:48px;font-size:15px}
 body.pvs #v-menu .seg.sm button{min-height:40px}
+/* Tarama üstü: kategori çipleri ≥44px, tek satır kaydırma */
+body.pvs .cat{min-height:44px;padding:0 16px}
+body.pvs .dchip{min-height:44px;display:inline-flex;align-items:center}
+/* Modallar: kapat düğmesi 44px, arama paleti büyük girdi ve satırlar, odak halkası görünür */
+body.pvs .mx,body.pvs.pvh #mNews .mx,body.pvs .adm-hd .mx{width:44px;height:44px;font-size:17px;flex:none}
+body.pvs.pvh #mNews .mx{margin-bottom:-44px}
+body.pvs #paIn{min-height:52px;font-size:16px}
+body.pvs .pai{min-height:48px}
+body.pvs .mx:focus-visible,body.pvs .pai:focus-visible,body.pvs .cat:focus-visible,body.pvs h3[data-pvf]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+/* Burç: okunaklı yorum, büyük yıldız düğmesi; tek sütun mobilde */
+body.pvs .hz{padding:16px}
+body.pvs .hz p{font-size:15px;line-height:1.65}
+body.pvs .hzs{min-width:44px;min-height:44px;font-size:22px}
+body.pvs .hzl{min-height:44px;display:inline-flex;align-items:center}
