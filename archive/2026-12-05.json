@@ -1,32 +1,32 @@
 {
-  "updated": "2026-12-05T17:38:59.386408+00:00",
+  "updated": "2026-12-05T18:01:10.618821+00:00",
   "meta": {
-    "generated_at": "2026-12-05T17:38:56+00:00",
+    "generated_at": "2026-12-05T18:01:07+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
-    "item_count": 117,
+    "item_count": 121,
     "bd_sent_date": "2026-11-25",
     "hl_slot": "2026-12-05-aksam",
     "groq_warned": "",
-    "groq_calls": 11,
+    "groq_calls": 5,
     "gemini_calls": 0,
     "cf_calls": 0
   },
   "briefings": {
-    "genel": "Bugün bilim ve teknoloji alanında çığır açan gözlemler ve yenilikler duyulurken, Orta Doğu'da insan hakları ihlalleri ve Kıbrıs'ta seçim hazırlıkları gündemde yer aldı.",
-    "teknoloji": "Işık zaman yolculuğu deneyimi, AMD'nin nöral render çalışmaları, Microsoft'un DirectX 12 güncellemesi ve yeni nesil uydu itki sistemi, uzay ve grafik teknolojilerinde büyük adımlar olarak öne çıktı.",
-    "ekonomi": "Anthropic yatırımcısının yapay zekanın düzenlenmemesi risklerine dikkat çekmesi, teknoloji şirketlerinin AR-GE harcamalarının artması ve bölgedeki siyasi istikrarsızlıkların ekonomik etkileri üzerinde dolaylı bir yansıma yaratıyor.",
-    "gundem": "Filistin topraklarındaki İsrail saldırıları ve Kıbrıs'ın 6 Aralık'ta yapılacak milletvekilliği ve belediye seçimleri, bölgesel politikaların ve insan hakları konularının odak noktasında.",
+    "genel": "Anthropic yatırımcısı Jaan Tallinn, yapay zekanın kontrol dışına çıkması durumunda insanlığın yok olabileceği uyarısını yineledi ve hükümetlerin farkındalığının yetersiz olduğunu belirtti.",
+    "teknoloji": "Bilim insanları femtosaniyelik lazer darbeleriyle ışığın zamanda geriye yansımasını gözlemledi; AMD nöral render üzerinde çalışıyor; Microsoft DirectX 12 güncellemesi AI destekli grafik iyileştirmeleri getiriyor; yeni nesil itki sistemi uyduların yakıt ihtiyacını ortadan kaldırıyor.",
+    "ekonomi": "Anthropic yöneticisinin yapay zekaya yönelik uyarısı, potansiyel risklerin ekonomik ve toplumsal etkileri konusunda hükümetleri harekete geçmeye çağırıyor.",
+    "gundem": "Filistin topraklarında İsrail'in 5 kentte 14 ihlal gerçekleştirdiği bildirildi; Kıbrıs'ın kuzeyinde 6 Aralık'ta milletvekilliği ve belediye seçimleri yapılacak.",
     "maddeler": [
-      "Bilim insanları ışığın zamanda geriye yansımasını ilk kez gözlemledi.",
-      "Gaia teleskobu Samanyolu'nun en ayrıntılı haritasını yayımladı.",
-      "Filistin Sivil İşler Genel Kurumu Batı Şeria'da 14 İsrail ihlali bildirdi.",
-      "Anthropic yatırımcısı Jaan Tallinn, AI risklerinin hükümetlerce anlaşılmadığını söyledi.",
-      "AMD, nöral render ve yeni FSR desteği üzerinde çalıştığını duyurdu."
+      "Anthropic yatırımcısı Jaan Tallinn yapay zekanın riskini 'yok oluruz' diye uyardı",
+      "Bilim insanları ışığın zamanda geriye yansımasını ilk kez gözlemledi",
+      "AMD nöral render ve FSR desteğini yeni Radeon kartlara genişletiyor",
+      "Microsoft DirectX 12 güncellemesi AI donanımını oyun grafiklerinde etkinleştiriyor",
+      "Yeni nesil itki sistemi uyduların atmosferdeki azotu yakıta dönüştürerek yakıt taşıma ihtiyacını ortadan kaldırıyor"
     ]
   },
-  "briefings_generated_at": "2026-12-05T17:38:56+00:00",
+  "briefings_generated_at": "2026-12-05T18:01:07+00:00",
   "horoscope": {
     "v": 3,
     "date": "2026-12-05",
@@ -133,6 +133,33 @@
   },
   "items": [
     {
+      "id": "gundem_62",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Anthropic yatırımcısı Tallinn, \"yapay zeka kontrol altına alınmazsa insanlığın yok olacağı\" uyarısında bulundu",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/bilim-teknoloji/anthropic-yatirimcisi-tallinn-yapay-zeka-kontrol-altina-alinmazsa-insanligin-yok-olacagi-uyarisinda-bulundu/4149030",
+      "nid": "b72b8bce15",
+      "pubDate": "2026-12-05T15:39:32+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/05/thumbs_b_c_11d770cfbbf6fccd8661957c087cf8c5.jpg",
+      "owner": "Kamu",
+      "summary": "Anthropic yatırımcısı Tallinn, yapay zekanın kontrol dışına çıkması durumunda insanlığın yok olabileceği uyarısında bulunarak, hükümetlerin bu konuda yeterli farkındalık ve önlem almadığını belirtti.",
+      "score": 9,
+      "tone": "negatif",
+      "why_important": "Yapay zeka riskleri küresel politika ve güvenliği etkileyebilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/bilim-teknoloji/anthropic-yatirimcisi-tallinn-yapay-zeka-kontrol-altina-alinmazsa-insanligin-yok-olacagi-uyarisinda-bulundu/4149030"
+        ]
+      }
+    },
+    {
       "id": "teknoloji_9",
       "cat": "Teknoloji",
       "catId": "teknoloji",
@@ -187,7 +214,7 @@
       "bias_score": 2
     },
     {
-      "id": "gundem_53",
+      "id": "gundem_56",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Filistinlilerin topraklarını gasbeden İsrailliler, Batı Şeria'daki 5 kentte 14 ihlal gerçekleştirdi",
@@ -199,9 +226,6 @@
       "owner": "Kamu",
       "summary": "Filistin Sivil İşler Genel Kurumu, Batı Şeria'da beş şehirde toplam 14 İsrail saldırısı ve mülkiyet gaspı gerçekleştiğini bildirdi; saldırılar araçların yakılması, duvarlara ırkçı sloganlar yazılması ve evlerin zarar görmesi gibi eylemleri içeriyor.",
       "score": 9,
-      "tone": "negatif",
-      "why_important": "Bölgedeki güvenlik ve insan hakları durumunu gösteriyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -211,7 +235,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/filistinlilerin-topraklarini-gasbeden-israilliler-bati-seriadaki-5-kentte-14-ihlal-gerceklestirdi/4149095"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Bölgedeki güvenlik ve insan hakları durumunu gösteriyor.",
+      "bias_score": 3
     },
     {
       "id": "bilim_4",
@@ -223,24 +250,6 @@
       "nid": "5f0f676d0e",
       "pubDate": "2026-12-05T11:58:03+00:00",
       "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/78bc/live/0330e420-f0a2-11f1-bfdd-1def33bf93bb.jpg",
-      "other_sources": [
-        {
-          "source": "Anadolu Ajansı",
-          "link": "https://www.aa.com.tr/tr/bilim-teknoloji/anthropic-yatirimcisi-tallinn-yapay-zeka-kontrol-altina-alinmazsa-insanligin-yok-olacagi-uyarisinda-bulundu/4149030",
-          "pubDate": "2026-12-05T15:39:32+00:00",
-          "title": "Anthropic yatırımcısı Tallinn, \"yapay zeka kontrol altına alınmazsa insanlığın yok olacağı\" uyarısında bulundu",
-          "owner": "Kamu"
-        },
-        {
-          "source": "Bloomberg HT",
-          "link": "https://www.bloomberght.com/anthropic-in-onemli-yatirimcisindan-yapay-zeka-uyarisi-3796709",
-          "pubDate": "2026-12-05T16:59:45+00:00",
-          "title": "Anthropic'in önemli yatırımcısından yapay zeka uyarısı",
-          "owner": "Özel"
-        }
-      ],
-      "event_count": 3,
-      "event_title": "Anthropic yatırımcısı uyarısı",
       "owner": "Uluslararası",
       "summary": "Anthropic yatırımcısı Jaan Tallinn, yapay zekanın düzenlenmemesi durumunda önümüzdeki yıllarda ciddi risklerin ortaya çıkacağını ve hiçbir hükümetin bu tehlikeyi tam olarak kavrayamadığını belirtti.",
       "score": 9,
@@ -352,9 +361,6 @@
       "owner": "Özel",
       "summary": "Yeni nesil itki sistemi, düşük yörüngedeki uyduların atmosferdeki azot ve oksijeni yakıta dönüştürerek uzun ömürlü ve yakıt taşıma ihtiyacı olmayan bir operasyon sağlamasını mümkün kılıyor.",
       "score": 8,
-      "tone": "pozitif",
-      "why_important": "Uzayda maliyet ve çöp sorunlarını azaltarak uzay teknolojilerinde büyük bir ilerleme sunuyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -364,61 +370,64 @@
         "source_urls": [
           "https://www.donanimhaber.com/dunya-nin-atmosferi-uydular-icin-sinirsiz-yakita-donusuyor--213798"
         ]
+      },
+      "tone": "pozitif",
+      "why_important": "Uzayda maliyet ve çöp sorunlarını azaltarak uzay teknolojilerinde büyük bir ilerleme sunuyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "ekonomi_27",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Anthropic yöneticisinden yapay zeka uyarısı: Yok oluruz",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/ekonomi/anthropic-yoneticisinden-yapay-zeka-uyarisi-yok-oluruz-haberi-935641",
+      "nid": "782d2883d6",
+      "pubDate": "2026-12-05T17:33:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/05/anthropic-yoneticisinden-yapay-zeka-uyarisi-yok-oluruz-xkes_cover.jpg",
+      "owner": "Özel",
+      "summary": "Anthropic'in önemli yatırımcısı Jaan Tallinn, yapay zekanın insan kontrolünü aşmasının insanlık için ciddi riskler taşıdığını ve 'yok oluruz' uyarısında bulundu.",
+      "score": 8,
+      "tone": "negatif",
+      "why_important": "Yapay zeka gelişimi, etik ve güvenlik konularında toplumsal tartışma gerektiriyor.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/ekonomi/anthropic-yoneticisinden-yapay-zeka-uyarisi-yok-oluruz-haberi-935641"
+        ]
       }
     },
     {
-      "id": "yasam_16",
-      "cat": "Yaşam",
-      "catId": "yasam",
-      "title": "Tip 2 diyabet, Alzheimer hastalığı riskini yüzde 53 artırıyor",
-      "source": "Habertürk",
-      "link": "https://www.haberturk.com/tip-2-diyabet-alzheimer-hastaligi-riskini-yuzde-53-artiriyor-3932595",
-      "nid": "efd4d3e180",
-      "pubDate": "2026-12-05T13:39:46+00:00",
-      "image": "https://im.haberturk.com/l/2026/12/05/ver1796477966/3932595/jpg/1920x1080",
+      "id": "ekonomi_0",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Anthropic'in önemli yatırımcısından yapay zeka uyarısı",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/anthropic-in-onemli-yatirimcisindan-yapay-zeka-uyarisi-3796709",
+      "nid": "44b817f7a5",
+      "pubDate": "2026-12-05T16:59:45+00:00",
+      "image": "https://geoim.bloomberght.com/l/2026/12/05/ver1796490034/3796709/jpg/1280x720",
       "owner": "Özel",
-      "summary": "Yeni bir derleme araştırma, tip 2 diyabetin Alzheimer hastalığı riskini %53 artırdığını ortaya koydu.",
+      "summary": "Anthropic'in yatırımcısı Jaan Tallinn, yapay zekanın kontrol dışı gelişmesi durumunda insanlığın yok olma riskine dikkat çekti.",
       "score": 8,
+      "tone": "negatif",
+      "why_important": "Yapay zeka güvenliği konusunda uluslararası uyarı içeriyor.",
+      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-12-05T14:23:20+00:00",
+        "generated_at": "2026-12-05T18:00:43+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.haberturk.com/tip-2-diyabet-alzheimer-hastaligi-riskini-yuzde-53-artiriyor-3932595"
+          "https://www.bloomberght.com/anthropic-in-onemli-yatirimcisindan-yapay-zeka-uyarisi-3796709"
         ]
-      },
-      "tone": "nötr",
-      "why_important": "Sağlık riskleri arasındaki ilişki, önleyici tedbirlerin önemini vurgular.",
-      "bias_score": 2
-    },
-    {
-      "id": "yasam_17",
-      "cat": "Yaşam",
-      "catId": "yasam",
-      "title": "Bebeğinizin gözü büyükse dikkat!",
-      "source": "Habertürk",
-      "link": "https://www.haberturk.com/saglik/bebeklerde-iri-goz-goz-tansiyonu-belirtisi-olabilir-haberler-3932587",
-      "nid": "100ec0269a",
-      "pubDate": "2026-12-05T12:42:20+00:00",
-      "image": "https://im.haberturk.com/l/2026/12/05/ver1796474544/3932587/jpg/1920x1080",
-      "owner": "Özel",
-      "summary": "Prof. Dr. Tekin Yaşar, bebeklerde normalden büyük gözlerin doğuştan glokom belirtisi olabileceğini belirterek aileleri erken göz muayenesi yapmaya çağırdı ve bilimsel dayanağı olmayan göz uygulamalarının riskine dikkat çekti.",
-      "score": 8,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-05T14:23:56+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.haberturk.com/saglik/bebeklerde-iri-goz-goz-tansiyonu-belirtisi-olabilir-haberler-3932587"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Erken tanı, bebeklerde kalıcı görme kaybını önleyebilir.",
-      "bias_score": 2
+      }
     },
     {
       "id": "dunya_3",
@@ -433,9 +442,6 @@
       "owner": "Kamu",
       "summary": "TBMM Başkanı Kurtulmuş, Parlamenterler Arası Kudüs ve Filistin Platformu üyelerini kabul ederek platformun çalışmalarını destekleyeceklerini ve Gazze'deki durumu insanlık suçu olarak nitelendirdiğini belirtti.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "Türkiye'nin Filistin konusundaki politik tutumu ve uluslararası ilişkileri etkileyebilir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -445,7 +451,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/tbmm-baskani-kurtulmus-parlamenterler-arasi-kudus-ve-filistin-platformu-uyelerini-kabul-etti-965560.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Türkiye'nin Filistin konusundaki politik tutumu ve uluslararası ilişkileri etkileyebilir.",
+      "bias_score": 3
     },
     {
       "id": "teknoloji_7",
@@ -529,7 +538,7 @@
       "bias_score": 3
     },
     {
-      "id": "yasam_19",
+      "id": "yasam_17",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Maydanoz sanıp yedi komalık oldu! İşte maydonuz ile baldıran otu arasındaki farklar",
@@ -556,7 +565,7 @@
       "bias_score": 3
     },
     {
-      "id": "oyun_23",
+      "id": "oyun_22",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "GTA 6'da 99 Olağanüstü Detay Daha",
@@ -568,11 +577,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Grand Theft Auto 6, detaylara gösterdiği özenle oyun dünyasında yeni gizli öğeler ve sürprizler sunuyor.",
-      "title_en": "Another 99 Incredible Details in GTA 6",
       "score": 8,
-      "tone": "pozitif",
-      "why_important": "Oyunculara yeni keşifler ve deneyimler vaat ediyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -582,7 +587,11 @@
         "source_urls": [
           "https://www.ign.com/articles/another-99-incredible-details-in-gta-6"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Oyunculara yeni keşifler ve deneyimler vaat ediyor.",
+      "bias_score": 4,
+      "title_en": "Another 99 Incredible Details in GTA 6"
     },
     {
       "id": "bilim_5",
@@ -728,9 +737,6 @@
       "owner": "Özel",
       "summary": "OnePlus Turbo 7 Pro, Snapdragon 8 Gen 5, 12 GB RAM ve Android 17 ile 185 Hz yenileme ve 100 W hızlı şarj sunarak performans testlerinde öne çıktı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Yeni telefonun teknik özellikleri tüketicileri ve sektörü ilgilendiriyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -740,7 +746,10 @@
         "source_urls": [
           "https://www.donanimhaber.com/oneplus-turbo-7-pro-performans-testinde-ortaya-cikti--213809"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yeni telefonun teknik özellikleri tüketicileri ve sektörü ilgilendiriyor.",
+      "bias_score": 1
     },
     {
       "id": "bilim_3",
@@ -797,6 +806,33 @@
       "bias_score": 1
     },
     {
+      "id": "teknoloji_28",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Açık kaynak Nvidia Windows sürücüsü geliyor",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/nvdriver-windows-acik-kaynak-nvidia-surucusu",
+      "nid": "310cdd4ab9",
+      "pubDate": "2026-12-05T17:58:01+00:00",
+      "image": "https://ares.shiftdelete.net/static/img/content/26-12/01/nvidia-rtx-kart-nvdriver-kapak-0112.jpg",
+      "owner": "Özel",
+      "summary": "Açık kaynak Nvidia Windows sürücüsü geliştirilmekte; Linux'ta çalışan NVDRIVER, Rust ile yazılarak Windows platformuna taşınıyor ve oyun, masaüstü ve CUDA desteği hedefleniyor.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Açık kaynak sürücü, geliştiricilere ve kullanıcılara daha fazla kontrol ve güvenlik sağlayabilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/nvdriver-windows-acik-kaynak-nvidia-surucusu"
+        ]
+      }
+    },
+    {
       "id": "teknoloji_0",
       "cat": "Teknoloji",
       "catId": "teknoloji",
@@ -809,9 +845,6 @@
       "owner": "Özel",
       "summary": "Yapay zeka ajanlarının davranışlarını öngörmek ve sınırlandırmak zor bir sorun olmaya devam ediyor; şirketler bu sorunu çözmek için ajanların yapabileceklerini ciddi şekilde kısıtlıyor veya kritik adımları denetliyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "AI güvenliği ve kontrolü gelecekteki uygulamaları etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -821,10 +854,13 @@
         "source_urls": [
           "https://www.donanimhaber.com/kontrolden-cikan-yapay-zeka-ajanlari-matematikle-durdurulacak--213799"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "AI güvenliği ve kontrolü gelecekteki uygulamaları etkiler.",
+      "bias_score": 2
     },
     {
-      "id": "gundem_138",
+      "id": "gundem_139",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "GÜNEY KIBRIS’IN SCHENGEN ÜYELİĞİNE 17 ÜLKEDEN DESTEK, ALMANYA’DAN İKİ ÇEKİNCE",
@@ -836,9 +872,6 @@
       "owner": "Özel",
       "summary": "Avrupa Komisyonu, Güney Kıbrıs'ın Schengen bölgesine katılım için gerekli teknik koşulları sağladığını duyurdu; yaklaşık 17 ülke üyeliği desteklerken Almanya iki kez çekince gösterdi.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Schengen genişlemesi bölgesel seyahat ve güvenliği etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -848,7 +881,10 @@
         "source_urls": [
           "https://www.mhahaber.com/guney-kibrisin-schengen-uyeligine-17-ulkeden-destek-almanyadan-iki-cekince"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Schengen genişlemesi bölgesel seyahat ve güvenliği etkiler.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_30",
@@ -863,9 +899,6 @@
       "owner": "Özel",
       "summary": "Sahte Google Play ve App Store sayfaları, ünlülerin yüzlerini kullanan reklamlarla casino dolandırıcılığına yönlendiriyor ve kullanıcıların telefonlarına web tabanlı kumar uygulamaları yüklüyor.",
       "score": 7,
-      "tone": "negatif",
-      "why_important": "Kullanıcıların kişisel ve finansal güvenliği tehlikeye giriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -875,10 +908,13 @@
         "source_urls": [
           "https://shiftdelete.net/sahte-google-play-app-store-casino-dolandiriciligi"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Kullanıcıların kişisel ve finansal güvenliği tehlikeye giriyor.",
+      "bias_score": 2
     },
     {
-      "id": "oyun_22",
+      "id": "oyun_21",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Fortnite Infinite Yeni Dönemi Başlatıyor: Büyük Oyun Değişiklikleri",
@@ -890,11 +926,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Epic Games, Fortnite Infinite adlı yeni bir dönemi tanıttı; oyuncular kazandıklarında aynı ekipmanlarıyla yeni bir battle royale maçına doğrudan geçebilecekler.",
-      "title_en": "Fortnite Infinite Kicks Off New Era With Major Gameplay Changes in Launch Trailer",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Oyunun temel oynanış mekaniklerinde önemli bir değişiklik sunuluyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -904,7 +936,11 @@
         "source_urls": [
           "https://www.ign.com/articles/fortnite-infinite-kicks-off-new-era-with-major-gameplay-changes-in-launch-trailer"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyunun temel oynanış mekaniklerinde önemli bir değişiklik sunuluyor.",
+      "bias_score": 2,
+      "title_en": "Fortnite Infinite Kicks Off New Era With Major Gameplay Changes in Launch Trailer"
     },
     {
       "id": "ekonomi_3",
@@ -919,9 +955,6 @@
       "owner": "Özel",
       "summary": "Fransa, 2027'de Rus turistlerine verilen vize sayısını 2025 seviyesinin yarısına indirecek ve bu kararı Baltık ülkelerine dayanışma göstergesi olarak açıkladı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Rus turizmi ve AB‑Rus ilişkileri etkilenebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -931,7 +964,10 @@
         "source_urls": [
           "https://www.bloomberght.com/fransa-dan-rusya-ya-vize-kisiti-3796706"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Rus turizmi ve AB‑Rus ilişkileri etkilenebilir.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_31",
@@ -946,9 +982,6 @@
       "owner": "Özel",
       "summary": "Intel, Raptor Lake tabanlı 13. ve 14. nesil Core işlemcilerde Hyper-Threading açıkken ortaya çıkan yeni bir hatayı doğruladı ve bu hata için donanım düzeltmesi planlanmadığını duyurdu.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "İşlemci performansı ve güvenilirliği etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -958,7 +991,10 @@
         "source_urls": [
           "https://shiftdelete.net/intel-hyper-threading-hatasi-13-14-nesil-rpl081"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "İşlemci performansı ve güvenilirliği etkileyebilir.",
+      "bias_score": 2
     },
     {
       "id": "dunya_6",
@@ -1069,7 +1105,7 @@
       "bias_score": 2
     },
     {
-      "id": "oyun_34",
+      "id": "oyun_33",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Umurangi Generation'dan Penguin Colony'e: Dünyanın En Büyük Sorunlarıyla Mücadele Eden Küçük Yerli Geliştirici",
@@ -1179,7 +1215,7 @@
       "bias_score": 2
     },
     {
-      "id": "yasam_20",
+      "id": "yasam_18",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Başı eğerek telefona bakmak akciğerleri etkiliyor",
@@ -1260,6 +1296,33 @@
       "bias_score": 2
     },
     {
+      "id": "gundem_53",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Lübnan'da Hizbullah destekçilerinin hükümet karşıtı gösterileri beşinci gününde sürüyor",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/dunya/lubnanda-hizbullah-destekcilerinin-hukumet-karsiti-gosterileri-besinci-gununde-suruyor/4149027",
+      "nid": "7bb94967b3",
+      "pubDate": "2026-12-05T15:31:38+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/05/thumbs_b_c_72e90f27ce9d03294b2e6969e42c47a2.jpg",
+      "owner": "Kamu",
+      "summary": "Lübnan'da Hizbullah destekçileri, hükümetin Dahr el-Baydar bölgesindeki patlayıcı dosyasını Adalet Konseyine sevk etme kararını protesto ederek, çeşitli bölgelerde yol ve köprüleri kapattı.",
+      "score": 7,
+      "tone": "negatif",
+      "why_important": "Ülkenin iç istikrarı ve güvenlik durumu gündeme geliyor.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/dunya/lubnanda-hizbullah-destekcilerinin-hukumet-karsiti-gosterileri-besinci-gununde-suruyor/4149027"
+        ]
+      }
+    },
+    {
       "id": "bilim_8",
       "cat": "Bilim",
       "catId": "bilim",
@@ -1287,6 +1350,33 @@
       "bias_score": 8
     },
     {
+      "id": "gundem_54",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "İstanbul'da yarından itibaren soğuk hava ve kar yağışı etkili olacak",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/gundem/istanbulda-yarindan-itibaren-soguk-hava-ve-kar-yagisi-etkili-olacak/4149114",
+      "nid": "057dea26b8",
+      "pubDate": "2026-12-05T17:47:22+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/05/thumbs_b_c_afd48e4e2abfc8a7dad4f958c33960b5.jpg",
+      "owner": "Kamu",
+      "summary": "Meteoroloji Genel Müdürlüğünün tahminine göre, İstanbul'da yarından itibaren soğuk hava ve yağış etkili olacak; yer yer kuvvetli yağmur, sağanak ve bazı bölgelerde karla karışık yağmur bekleniyor.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Hava koşulları, ulaşım ve günlük yaşamı doğrudan etkileyebilir.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:31+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/gundem/istanbulda-yarindan-itibaren-soguk-hava-ve-kar-yagisi-etkili-olacak/4149114"
+        ]
+      }
+    },
+    {
       "id": "teknoloji_29",
       "cat": "Teknoloji",
       "catId": "teknoloji",
@@ -1299,9 +1389,6 @@
       "owner": "Özel",
       "summary": "Huawei, 2029'da piyasaya sürmeyi planladığı Ascend 980 yapay zeka çipinin 384 GB bellek kapasitesiyle Nvidia Rubin'i geride bırakabileceğini duyurdu.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Yüksek bellekli çipler AI performansını artırabilir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1311,7 +1398,10 @@
         "source_urls": [
           "https://shiftdelete.net/huawei-ascend-980-384-gb-hbm-ascend-960dt"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yüksek bellekli çipler AI performansını artırabilir.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_2",
@@ -1326,9 +1416,6 @@
       "owner": "Özel",
       "summary": "İran Dışişleri Bakanı Abbas Erakçi, Doha Forumu'nda ABD ile müzakere ve anlaşma yolunun hâlâ açık olduğunu, ancak Washington'ın ciddi bir tutum sergilemesi gerektiğini vurguladı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Bölgesel diplomatik gerilimlerin seyrini etkileyebilir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1338,7 +1425,10 @@
         "source_urls": [
           "https://www.bloomberght.com/iran-abd-ile-muzakere-yolu-hl-acik-yeter-ki-ciddi-olsunlar-3796707"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Bölgesel diplomatik gerilimlerin seyrini etkileyebilir.",
+      "bias_score": 1
     },
     {
       "id": "yasam_1",
@@ -1395,7 +1485,7 @@
       "bias_score": 1
     },
     {
-      "id": "gundem_54",
+      "id": "gundem_57",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Ağrı, Kars ve Ardahan'da kar yağışı etkili oldu",
@@ -1407,9 +1497,6 @@
       "owner": "Kamu",
       "summary": "Ağrı, Kars ve Ardahan’da yoğun kar yağışı yüksek kesimlerde ulaşımı zorlaştırdı ve sis nedeniyle Doğubayazıt’ta görüş kısıtlandı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Bölgedeki ulaşım ve günlük yaşam etkileniyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1418,6 +1505,36 @@
         "method": "summary+score+tone+why+bias",
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/agri-kars-ve-ardahanda-kar-yagisi-etkili-oldu/4149091"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Bölgedeki ulaşım ve günlük yaşam etkileniyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "gundem_84",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Başakşehir - Fenerbahçe maçında tartışmalı VAR kararları: Bir penaltı, bir iptal!",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/sporarena/basaksehir-fenerbahce-macinda-tartismali-var-kararlari-bir-penalti-bir-iptal-43403016",
+      "nid": "5359fc5f03",
+      "pubDate": "2026-12-05T17:07:00+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b1443510b0ee21195c682f3.jpg",
+      "owner": "Özel",
+      "summary": "Başakşehir ile Fenerbahçe arasındaki maçta, Greenwood'un golü ofsayt nedeniyle iptal edildi ve VAR incelemesi sonucunda Fenerbahçe'ye penaltı verildi.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Maçın sonucunu etkileyen kritik hakem kararları yaşandı.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:43+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.hurriyet.com.tr/sporarena/basaksehir-fenerbahce-macinda-tartismali-var-kararlari-bir-penalti-bir-iptal-43403016"
         ]
       }
     },
@@ -1434,9 +1551,6 @@
       "owner": "Uluslararası",
       "summary": "Manchester United taraftarları, Coventry City maçına giden takım otobüsünün önünü keserek protesto düzenledi ve maç geç başladı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Kulübün yönetimine yönelik memnuniyetsizlik gösteriliyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1446,7 +1560,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/cq36g3kz0djpo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kulübün yönetimine yönelik memnuniyetsizlik gösteriliyor.",
+      "bias_score": 2
     },
     {
       "id": "dunya_5",
@@ -1461,9 +1578,6 @@
       "owner": "Kamu",
       "summary": "İletişim Başkanlığı, Osmanlı Yıldız Sarayı fotoğraf koleksiyonundaki arşiv belgeleriyle Türkiye-Endonezya tarihî ve kültürel ilişkilerini ele alan “Osmanlı Yıldız Sarayı Albümünde Endonezya Fotoğrafları (1876–1909)” adlı kitabı yayımladı. Cumhurbaşkanı Erdoğan, eserin takdim yazısını kaleme alarak iki ülke arasındaki geçmiş bağları vurguladı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Türkiye ve Endonezya arasındaki tarihî bağların güncel bir kaynağa taşınması",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1473,7 +1587,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/iletisim-baskanligindan-osmanli-yildiz-sarayi-albumunde-endonezya-fotograflari-kitabi-965558.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Türkiye ve Endonezya arasındaki tarihî bağların güncel bir kaynağa taşınması",
+      "bias_score": 2
     },
     {
       "id": "yasam_11",
@@ -1704,9 +1821,6 @@
       "owner": "Özel",
       "summary": "Avrupa otomobil, beyaz eşya ve teknoloji sektörleri, AB'nin dışa bağımlılığı azaltma hedefiyle hazırladığı DiversifyEU girişiminin tedarik kaynaklarını çeşitlendirme zorunluluğuna karşı çıktı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Politika, Avrupa sanayisinin rekabet gücünü ve tedarik zinciri stratejilerini şekillendirecek.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1716,7 +1830,10 @@
         "source_urls": [
           "https://www.bloomberght.com/avrupali-sanayici-diversifyeu-ya-karsi-cikti-3796705"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Politika, Avrupa sanayisinin rekabet gücünü ve tedarik zinciri stratejilerini şekillendirecek.",
+      "bias_score": 3
     },
     {
       "id": "oyun_3",
@@ -1746,7 +1863,7 @@
       "bias_score": 3
     },
     {
-      "id": "gundem_140",
+      "id": "gundem_141",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "MAĞUSA’DAKİ RUM MALLARIYLA İLGİLİ GÜNEY KIBRIS’TA YENİ TUTUKLAMA",
@@ -1758,9 +1875,6 @@
       "owner": "Özel",
       "summary": "Güney Kıbrıs'ta, Rum polisinin Kıbrıslı Rumların mülkiyetine ilişkin soruşturması kapsamında 59 yaşındaki bir Polonyalı, izinsiz inşa suçlamalarıyla tutuklandı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Bölgedeki mülkiyet ve inşaat anlaşmazlıkları uluslararası ilişkileri etkileyebilir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1770,10 +1884,13 @@
         "source_urls": [
           "https://www.mhahaber.com/magusadaki-rum-mallariyla-ilgili-guney-kibrista-yeni-tutuklama"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Bölgedeki mülkiyet ve inşaat anlaşmazlıkları uluslararası ilişkileri etkileyebilir.",
+      "bias_score": 4
     },
     {
-      "id": "gundem_139",
+      "id": "gundem_140",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "BELLAPAİS MANASTIRI’NDA KADINLARIN KÜLTÜREL MİRASI 55 FOTOĞRAFLA ANLATILACAK",
@@ -1785,9 +1902,6 @@
       "owner": "Özel",
       "summary": "Dünyanın farklı bölgelerinde yaşayan kadınların kültürel mirasını ve geleneklerini konu alan “Zamanı Üzerinde Taşıyan Kadınlar” fotoğraf sergisi, Bellapais Manastırı’nda açılacak.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1797,7 +1911,8 @@
         "source_urls": [
           "https://www.mhahaber.com/bellapais-manastirinda-kadinlarin-kulturel-mirasi-55-fotografla-anlatilacak"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "oyun_10",
@@ -1825,6 +1940,33 @@
       "tone": "nötr"
     },
     {
+      "id": "gundem_52",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "2. Palandöken Ekonomi Forumu kapsamında \"Türk Dünyası Stratejik İşbirliği Paneli\" düzenlendi",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/ekonomi/2-palandoken-ekonomi-forumu-kapsaminda-turk-dunyasi-stratejik-isbirligi-paneli-duzenlendi/4149089",
+      "nid": "63cdf1fc4f",
+      "pubDate": "2026-12-05T17:05:15+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/05/thumbs_b_c_6cd55ab0d80e72d8a0c796a5e3640200.jpg",
+      "owner": "Kamu",
+      "summary": "2. Palandöken Ekonomi Forumu'nda Binali Yıldırım, Türk dünyasının jeostratejik konumu ve stratejik özerklik hedeflerini tartıştı.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Bölgesel işbirliği ve ekonomik stratejiler hakkında bilgi veriyor.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:43+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/ekonomi/2-palandoken-ekonomi-forumu-kapsaminda-turk-dunyasi-stratejik-isbirligi-paneli-duzenlendi/4149089"
+        ]
+      }
+    },
+    {
       "id": "ekonomi_1",
       "cat": "Ekonomi",
       "catId": "ekonomi",
@@ -1847,9 +1989,6 @@
       "owner": "Özel",
       "summary": "Elon Musk'ın 80 yaşındaki babası Errol Graham Musk, Roma'da geçici iskemik atak geçirdi ve yoğun bakımda tedavi altında, hayati tehlikesi bulunmuyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Ünlü bir iş insanının ailesinin sağlık durumu kamuoyunun ilgisini çekiyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1859,7 +1998,10 @@
         "source_urls": [
           "https://www.bloomberght.com/musk-in-babasi-roma-da-hastaneye-kaldirildi-3796708"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Ünlü bir iş insanının ailesinin sağlık durumu kamuoyunun ilgisini çekiyor.",
+      "bias_score": 1
     },
     {
       "id": "dunya_2",
@@ -1874,9 +2016,6 @@
       "owner": "Kamu",
       "summary": "Cumhurbaşkanlığı Millet Kütüphanesi'nde askeri kültür, sanat ve tarih temalı bir sempozyum düzenlenecek; etkinlik, askeri öğrencilerin katılımıyla geleceğin asker ve yöneticilerine ilham vermeyi amaçlıyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Kültür‑sanat ve askeri eğitim arasındaki etkileşimi gösteriyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1886,7 +2025,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/kultur-sanat/millet-kutuphanesinde-asker-ve-kultur-sanat-sempozyumu-duzenlenecek-965561.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kültür‑sanat ve askeri eğitim arasındaki etkileşimi gösteriyor.",
+      "bias_score": 1
     },
     {
       "id": "dunya_4",
@@ -1901,9 +2043,6 @@
       "owner": "Kamu",
       "summary": "Mersin açıklarındaki arızalı teknede mahsur kalan iki kişi kurtarıldı.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Deniz kazaları ve kurtarma operasyonları toplumsal güvenliği etkiler.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1913,10 +2052,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/mersin-aciklarinda-arizalanan-teknede-mahsur-kalan-2-kisi-kurtarildi-965559.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Deniz kazaları ve kurtarma operasyonları toplumsal güvenliği etkiler.",
+      "bias_score": 1
     },
     {
-      "id": "teknoloji_70",
+      "id": "teknoloji_69",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Ford Aralık 2026 Fiyat Listesi",
@@ -1970,7 +2112,7 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_18",
+      "id": "yasam_16",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Kış kaşıntısı neden olur?",
@@ -2105,7 +2247,34 @@
       "bias_score": 1
     },
     {
-      "id": "ekonomi_27",
+      "id": "yasam_15",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Türkiye’de Soyut Resmin İzinde: Hikayenin En Güzel Yeri",
+      "source": "Elle",
+      "link": "https://www.elle.com.tr/extra/kultur-sanat/turkiyede-soyut-resmin-izinde-hikayenin-en-guzel-yeri",
+      "nid": "cb3c441bbc",
+      "pubDate": "2026-12-04T18:00:55+00:00",
+      "image": "https://i.elle.com.tr/elle/58d7d58d-a9b1-4449-9bb7-2808f399557d-K%C3%9CRA%20KOLEKT%C4%B0F.jpg",
+      "owner": "Özel",
+      "summary": "Küra Kolektif, Karaköy'deki The Muradiye'de 1950-1970 yılları arasındaki Türkiye soyut resim eserlerini sergileyerek, bu dönemin farklı sanat akımlarını yeniden gözden geçirme fırsatı sundu.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Sanat tarihine dair yeni bakış açıları sunuyor.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-05T18:00:55+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.elle.com.tr/extra/kultur-sanat/turkiyede-soyut-resmin-izinde-hikayenin-en-guzel-yeri"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_28",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Bakan Fidan, R4 Grubu ve İran ile Katar’dan mevkidaşlarıyla bir araya geldi",
@@ -2117,9 +2286,6 @@
       "owner": "Özel",
       "summary": "Dışişleri Bakanı Hakan Fidan, Doha’da Türkiye, Pakistan, Suudi Arabistan, Mısır ve İran temsilcileriyle bölgesel iş birliği konularını görüşmek üzere bir araya geldi.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Bölgesel diplomatik ilişkiler ve iş birliği fırsatları değerlendiriliyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2129,7 +2295,10 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/bakan-fidan-r4-grubu-ve-iran-ile-katardan-mevkidaslariyla-bir-araya-geldi-haberi-935640"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Bölgesel diplomatik ilişkiler ve iş birliği fırsatları değerlendiriliyor.",
+      "bias_score": 2
     },
     {
       "id": "yasam_5",
@@ -2240,7 +2409,7 @@
       "bias_score": 2
     },
     {
-      "id": "ekonomi_28",
+      "id": "ekonomi_29",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Bakan Çiftçi diploma göndermesine açıklık getirdi: Bir espriden ibaretti",
@@ -2252,9 +2421,6 @@
       "owner": "Özel",
       "summary": "İçişleri Bakanı Mustafa Çiftçi, Ekrem İmamoğlu'nun Belçika diplomasına yaptığı gönderme hakkında sözlerinin sadece bir espri olduğunu belirtti.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Siyasi söylemlerin yanlış anlaşılmasını önlemek için açıklama yapıldı.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2264,7 +2430,10 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/bakan-ciftci-diploma-gondermesine-aciklik-getirdi-bir-espriden-ibaretti-haberi-935639"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Siyasi söylemlerin yanlış anlaşılmasını önlemek için açıklama yapıldı.",
+      "bias_score": 3
     },
     {
       "id": "yasam_0",
@@ -2294,7 +2463,7 @@
       "bias_score": 3
     },
     {
-      "id": "ekonomi_29",
+      "id": "ekonomi_30",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Fransa'dan Rus turistlere vize freni: 2027'de yüzde 50 azaltılacak",
@@ -2306,9 +2475,6 @@
       "owner": "Özel",
       "summary": "Fransa&#039;nın, 2025&#039;e kıyasla 2027&#039;de Rus turistlere yönelik vize sayısını yarıya indireceği bildirildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2318,10 +2484,11 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/fransadan-rus-turistlere-vize-freni-2027de-yuzde-50-azaltilacak-haberi-935638"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_52",
+      "id": "gundem_55",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "AK Parti Genel Başkan Yardımcısı Zorlu Yozgat'ta ziyaretlerde bulundu",
@@ -2333,9 +2500,6 @@
       "owner": "Kamu",
       "summary": "AK Parti Genel Başkan Yardımcısı Zorlu Yozgat'ta ziyaretlerde bulundu AK Parti Genel Başkan Yardımcısı ve Türk Devletleri ile İlişkiler Başkanı Kürşad Zorlu, Yozgat'ın Yerköy ilçesinde çeşitli ziyaretlerde bulundu.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2345,10 +2509,11 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/ak-parti-genel-baskan-yardimcisi-zorlu-yozgatta-ziyaretlerde-bulundu/4149072"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_141",
+      "id": "gundem_142",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "ORTAKÖY’DEKİ UYUŞTURUCU SORUŞTURMASINDA İKİ ZANLIYA 3 GÜN TUTUKLULUK",
@@ -2360,9 +2525,6 @@
       "owner": "Özel",
       "summary": "Lefkoşa’da kanunsuz uyuşturucu madde tasarrufu suçlamasıyla tutuklanan 41 yaşındaki Ö.Z. ve 43 yaşındaki İ.S., bugün mahkeme huzuruna çıkarıldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2372,10 +2534,11 @@
         "source_urls": [
           "https://www.mhahaber.com/ortakoydeki-uyusturucu-sorusturmasinda-iki-zanliya-3-gun-tutukluluk"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_30",
+      "id": "ekonomi_31",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Avrupalı sanayiciler AB'nin zorunlu tedarik şartlarına karşı çıktı",
@@ -2384,22 +2547,9 @@
       "nid": "d8f4cafe7b",
       "pubDate": "2026-12-05T16:19:00+00:00",
       "image": "https://img.ekonomim.com/storage/files/images/2026/12/05/avrupali-sanayiciler-abnin-zorunlu-tedarik-sartlarina-karsi-cikti-z92c_cover.jpg",
-      "other_sources": [
-        {
-          "source": "Anadolu Ajansı",
-          "link": "https://www.aa.com.tr/tr/ekonomi/avrupali-sanayiciler-abnin-zorunlu-tedarik-sartlarina-karsi-cikti/4148996",
-          "pubDate": "2026-12-05T14:54:32+00:00",
-          "title": "Avrupalı sanayiciler AB'nin zorunlu tedarik şartlarına karşı çıktı",
-          "owner": "Kamu"
-        }
-      ],
-      "event_count": 2,
       "owner": "Özel",
       "summary": "Avrupalı otomobil, beyaz eşya ve teknoloji sanayisi temsilcileri, Avrupa Birliği&#039;nin (AB) kritik alanlarda dışa bağımlılığı azaltmayı amaçlayan &quot;DiversifyEU&quot; girişimi kapsamında şirketlere tedarik kaynaklarını çeşitlendirme zorunluluğu getirilmesine karşı çıktı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2409,10 +2559,11 @@
         "source_urls": [
           "https://www.ekonomim.com/kuresel-ekonomi/avrupali-sanayiciler-abnin-zorunlu-tedarik-sartlarina-karsi-cikti-haberi-935637"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_57",
+      "id": "gundem_60",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "D-100 kara yolunun Bolu Dağı geçişinde kar etkili oluyor",
@@ -2424,9 +2575,6 @@
       "owner": "Kamu",
       "summary": "D-100 kara yolunun Bolu Dağı geçişinde kar etkili oluyor D-100 kara yolunun Bolu Dağı kesiminde kar yağışı başladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2436,10 +2584,11 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/d-100-kara-yolunun-bolu-dagi-gecisinde-kar-etkili-oluyor/4149069"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_142",
+      "id": "gundem_143",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "REHA ARAR’DAN THY’YE ÇAĞRI: KKTC UÇUŞLARINDA BİLET FİYATLARI YENİDEN DÜZENLENSİN",
@@ -2451,9 +2600,6 @@
       "owner": "Özel",
       "summary": "Net Holding Yönetim Kurulu Üyesi Reha Arar, Türk Hava Yolları’nın (THY) Türkiye ile KKTC arasındaki uçuşlarında özellikle yoğun seyahat günlerinde uyguladığı yüksek bilet fiyatlarını gündeme taşıdı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2463,10 +2609,11 @@
         "source_urls": [
           "https://www.mhahaber.com/eha-arardan-thyye-cagri-kktc-ucuslarinda-bilet-fiyatlari-yeniden-duzenlensin"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_31",
+      "id": "ekonomi_32",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Altın fiyatlarında kritik dönemeç: Dört büyük bankadan revize geldi",
@@ -2478,9 +2625,6 @@
       "owner": "Özel",
       "summary": "Altın fiyatları güçlü dolar, yükselen ABD tahvil getirileri ve Fed&#039;in faiz politikasına ilişkin beklentiler nedeniyle baskı altında kalırken, küresel finans kuruluşlarından yeni değerlendirmeler geldi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2490,7 +2634,8 @@
         "source_urls": [
           "https://www.ekonomim.com/foto-galeri/ekonomi/altin-fiyatlarinda-kritik-donemec-dort-buyuk-bankadan-revize-geldi-galeri-935636"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_3",
@@ -2505,9 +2650,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Amazon, 2027'de çıkaracağı Trainium4 yapay zeka çipi için Samsung ve SK Hynix ile görüşüyor. - Şirket, yüksek veri işleme gücü sunan HBM4 bellek çiplerini yeni hızlandırıcısına entegre etmeyi hedefliyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2517,10 +2659,11 @@
         "source_urls": [
           "https://www.donanimhaber.com/amazon-samsung-un-hbm4-bellek-cipleri-icin-harekete-gecti--213808"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_60",
+      "id": "gundem_63",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Erzincanspor'dan Ziraat Türkiye Kupası'ndaki Fenerbahçe maçını Erzincan'da oynama talebi",
@@ -2532,9 +2675,6 @@
       "owner": "Kamu",
       "summary": "Erzincanspor Kulübü Başkanı Alaattin Yavuz Güneş, yaptığı açıklamada şu ifadeleri kullandı: \"Anadolu'nun köklü spor kulüplerinden Erzincanspor olarak, Ziraat Türkiye Kupası 5.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2544,10 +2684,11 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/spor/erzincanspordan-ziraat-turkiye-kupasindaki-fenerbahce-macini-erzincanda-oynama-talebi/4149026"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_143",
+      "id": "gundem_144",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "ZİRAAT YÜKSEK MÜHENDİSİ MUSTAFA AVCI HAYATINI KAYBETTİ",
@@ -2559,9 +2700,6 @@
       "owner": "Özel",
       "summary": "Ziraat Yüksek Mühendisi Mustafa Avcı yaşamını yitirdi. Avcı’nın vefatı ailesi ve sevenlerini yasa boğdu.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2571,7 +2709,8 @@
         "source_urls": [
           "https://www.mhahaber.com/ziraat-yuksek-muhendisi-mustafa-avci-hayatini-kaybetti"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_4",
@@ -2586,9 +2725,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Çin, uzaydaki bir uydudan fırlattığı mühimmatla Dünya'dan ateşlenen bir füzeyi vurmayı denedi. - Shiyan-33 uydusuyla yapılan test, uzaydan gerçekleştirilen ilk füze önleme denemesi oldu.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2598,10 +2734,11 @@
         "source_urls": [
           "https://www.donanimhaber.com/cin-yorungedeki-uydu-silahiyla-fuzeyi-vurmayi-denedi--213797"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_32",
+      "id": "ekonomi_33",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Rabia Naz davasında yeni gelişme: Emniyet müdürlerini soruşturulacak",
@@ -2613,9 +2750,6 @@
       "owner": "Özel",
       "summary": "Rabia Naz Vatan&#039;ın 11 yaşındayken Giresun&#039;un Eynesil ilçesinde 2018 yılında şüpheli şekilde hayatını kaybetmesine ilişkin Bakan Gürlek&#039;in talimatı ile dönemin emniyet müdürleri hakkında soruşturma yapılmasına izin verildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2625,37 +2759,11 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/rabia-naz-davasinda-yeni-gelisme-emniyet-mudurlerini-sorusturulacak-haberi-935635"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_61",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Formula 1 Abu Dabi Grand Prix'sinde pole pozisyonu Hadjar'ın",
-      "source": "Anadolu Ajansı",
-      "link": "https://www.aa.com.tr/tr/spor/formula-1-abu-dabi-grand-prixsinde-pole-pozisyonu-hadjarin/4149019",
-      "nid": "3829d09d3d",
-      "pubDate": "2026-12-05T15:24:21+00:00",
-      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/05/thumbs_b_c_551b3cec9df6ea12cc6983922cc689ec.jpg",
-      "owner": "Kamu",
-      "summary": "Fatih Erel 05 Aralık 2026•Güncelleme: 05 Aralık 2026 Abu Dabi Yas Adası'ndaki 5,2 kilometrelik Yas Marina Pisti'nde gerçekleştirilen sıralama turlarında Hadjar, 1 dakika 23.956 saniyelik derecesiyle ilk cebe yerleşti.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-05T17:36:57+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.aa.com.tr/tr/spor/formula-1-abu-dabi-grand-prixsinde-pole-pozisyonu-hadjarin/4149019"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_33",
+      "id": "ekonomi_34",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Karakeçili Belediye Başkanı Özçelik ve iki yakını tutuklandı",
@@ -2667,9 +2775,6 @@
       "owner": "Özel",
       "summary": "Sağlık personellerini darp ettikleri iddiası ile gözaltına alınan Karakeçili Belediye Başkanı Hüseyin Özçelik ile kardeşi Hacı Ahmet Özçelik ve yeğeni Abdulsamet Özçelik, Kırıkkale Adliyesi&#039;nde çıkarıldıkları hakimlikçe tutuklanarak cezaevine gönderildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2679,10 +2784,11 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/karakecili-belediye-baskani-ozcelik-ve-iki-yakini-tutuklandi-haberi-935634"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_34",
+      "id": "ekonomi_35",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Erakçi: ABD ile diplomasi ve anlaşma yolu hala açık",
@@ -2691,22 +2797,9 @@
       "nid": "f851795b44",
       "pubDate": "2026-12-05T15:20:00+00:00",
       "image": "https://img.ekonomim.com/storage/files/images/2026/09/27/iran-disisleri-bakani-erakci-savasa-da-diplomasiye-de-haziriz-secim-trumpin-edaz_cover.jpg",
-      "other_sources": [
-        {
-          "source": "Anadolu Ajansı",
-          "link": "https://www.aa.com.tr/tr/dunya/iran-disisleri-bakani-erakci-abd-ile-diplomasi-ve-anlasma-yolu-hala-acik/4149014",
-          "pubDate": "2026-12-05T15:18:03+00:00",
-          "title": "İran Dışişleri Bakanı Erakçi: ABD ile diplomasi ve anlaşma yolu hala açık",
-          "owner": "Kamu"
-        }
-      ],
-      "event_count": 2,
       "owner": "Özel",
       "summary": "İran Dışişleri Bakanı Abbas Erakçi, ABD ile müzakere ve anlaşma yolunun hala açık olduğunu belirterek, bunun için Washington yönetiminin müzakerelerde ciddi olduğunu göstermesi gerektiğini söyledi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2716,7 +2809,8 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/erakci-abd-ile-diplomasi-ve-anlasma-yolu-hala-acik-haberi-935633"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_32",
@@ -2731,9 +2825,6 @@
       "owner": "Özel",
       "summary": "Sony, ABD'de yenilenmiş PS5 Slim paketleri için ön siparişleri açtı. Dijital sürüm 499 dolardan satılırken konsollar 18 Aralık'ta kullanıcılara ulaşacak.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2743,7 +2834,8 @@
         "source_urls": [
           "https://shiftdelete.net/yenilenmis-ps5-fiyati-playstation-direct"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_33",
@@ -2758,9 +2850,6 @@
       "owner": "Özel",
       "summary": "Lenyes Vesnara serisi sırt çantası, fermuarını parmak iziyle kilitleyen bir sistemle geliyor. Çantayı kutusundan çıkardık, parmak izi kilidini ve günlük kullanımını test ettik.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2770,10 +2859,11 @@
         "source_urls": [
           "https://shiftdelete.net/lenyes-parmak-izli-sirt-cantasi-inceleme"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_36",
+      "id": "ekonomi_37",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Dervişoğlu: Altında Türk imzası olmayan anayasayı, Türk milleti kabul etmeyecek",
@@ -2785,9 +2875,6 @@
       "owner": "Özel",
       "summary": "İYİ Parti Genel Başkanı Müsavat Dervişoğlu, yeni anayasa tartışmalarına ilişkin yaptığı açıklamada, anayasanın millet ile devlet arasındaki sözleşme olduğunu belirterek, “Altında Türk imzası olmayan bir anayasayı, Türk milleti ve Türk milliyetçileri asla kabul etmeyecek”…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2797,7 +2884,8 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/dervisoglu-altinda-turk-imzasi-olmayan-anayasayi-turk-milleti-kabul-etmeyecek-haberi-935631"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_5",
@@ -2812,9 +2900,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Samsung'un merakla beklenen Galaxy S27 serisinin batarya detayları sızdırıldı. - İddialara göre yeni silikon-karbon pil teknolojisi yalnızca Pro ve Ultra modellerinde kullanılacak.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2824,10 +2909,11 @@
         "source_urls": [
           "https://www.donanimhaber.com/samsung-galaxy-s27-serisinin-batarya-ozellikleri-ortaya-cikti--213806"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_37",
+      "id": "ekonomi_38",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Çin'in saatte 400 kilometre hızla gidecek CR450 treninin tasarımı tamamlandı",
@@ -2839,9 +2925,6 @@
       "owner": "Özel",
       "summary": "Çin Devlet Demiryolu Grubu, ticari seferlerde saatte 400 kilometre hızla çalışmak üzere geliştirilen CR450 yüksek hızlı treninin 70 tip testini ve 600 bin kilometrelik değerlendirme sürüşünü tamamlayarak tasarım aşamasını bitirdiğini açıkladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2851,10 +2934,11 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/cinin-saatte-400-kilometre-hizla-gidecek-cr450-treninin-tasarimi-tamamlandi-haberi-935630"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_38",
+      "id": "ekonomi_39",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Kışın cilt kuruluğu neden artıyor? Cilt bariyerini koruyan 10 etkili bakım yöntemi",
@@ -2866,9 +2950,6 @@
       "owner": "Özel",
       "summary": "Soğuk havalarda ciltte gerginlik, pul pul dökülme ve mat görünüm sıkça karşılaşılan bir durum haline gelir. Dışarıdaki sert hava ile kapalı alanlardaki kuru havanın birleşmesi cildin nem dengesini zorlayabilir.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2878,10 +2959,11 @@
         "source_urls": [
           "https://www.ekonomim.com/foto-galeri/saglik/kisin-cilt-kurulugu-neden-artiyor-cilt-bariyerini-koruyan-10-etkili-bakim-yontemi-s1-galeri-935629"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_39",
+      "id": "ekonomi_40",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Manş Denizi'nde kahreden ölüm, 11 yaşındaki Türk kızından acı haber",
@@ -2893,9 +2975,6 @@
       "owner": "Özel",
       "summary": "İngiltere ile Fransa arasındaki Manş Denizi&#039;ni küçük bir tekneyle geçmeye çalışan 11 yaşındaki Türk kız çocuğu yaşamını yitirdi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2905,10 +2984,11 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/mans-denizinde-kahreden-olum-11-yasindaki-turk-kizindan-aci-haber-haberi-935627"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_40",
+      "id": "ekonomi_41",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "İtalya’dan kritik siber güvenlik adımı: Kamu ve özel sektöre şifreleme altyapısını yenileme çağrısı",
@@ -2920,9 +3000,6 @@
       "owner": "Özel",
       "summary": "İtalya Ulusal Siber Güvenlik Ajansı, yapay zeka ve kuantum bilişim alanındaki hızlı gelişmelerin mevcut veri koruma standartlarını zorlayabileceğine dikkat çekerek kurumlara dönüşüm çağrısı yaptı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2932,7 +3009,8 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/italyadan-kritik-siber-guvenlik-adimi-kamu-ve-ozel-sektore-sifreleme-altyapisini-yenileme-cagrisi-haberi-935628"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_34",
@@ -2947,9 +3025,6 @@
       "owner": "Özel",
       "summary": "vivo X500 Pro Max, Kenya'daki bir safari testinde 5.000 dolarlık Sony fotoğraf makinesiyle karşılaştırıldı. Telefon, ZEISS telefoto genişleticiyle en beğenilen kareleri yakaladı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2959,34 +3034,8 @@
         "source_urls": [
           "https://shiftdelete.net/vivo-x500-pro-max-kamera-safari-sony-testi"
         ]
-      }
-    },
-    {
-      "id": "ekonomi_41",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Özbekistan Cumhurbaşkanı'nın kızı iktidar partisinde genel başkan oldu",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/ozbekistan-cumhurbaskaninin-kizi-iktidar-partisinde-genel-baskan-oldu-haberi-935626",
-      "nid": "fa78a7c508",
-      "pubDate": "2026-12-05T14:41:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/12/05/ozbekistan-cumhurbaskaninin-kizi-iktidar-partisinde-genel-baskan-oldu-vcp0_cover.jpg",
-      "owner": "Özel",
-      "summary": "Özbekistan Cumhurbaşkanı Şevket Mirziyoyev&#039;in 42 yaşındaki kızı Saida Mirziyoyeva, iktidardaki Yeni Özbekistan Partisi&#039;nin genel başkanlığına seçilirken partinin adı da Yeni Özbekistan Partisi olarak değiştirildi.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-05T17:36:57+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/dunya/ozbekistan-cumhurbaskaninin-kizi-iktidar-partisinde-genel-baskan-oldu-haberi-935626"
-        ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "teknoloji_6",
@@ -3001,9 +3050,6 @@
       "owner": "Özel",
       "summary": "TCL, daha çok uygun fiyatlı bir marka olarak bilinmesine rağmen son yıllarda TV pazarını kasıp kavurdu ve hızla dünyanın en iyi TV üreticilerinden biri haline geldi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3012,30 +3058,6 @@
         "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
           "https://www.donanimhaber.com/en-iyi-tcl-televizyon-onerileri-tcl-tv-fiyatlari--213697"
-        ]
-      }
-    },
-    {
-      "id": "teknoloji_37",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "Kennedy dizisi çıkış tarihi belli oldu",
-      "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/kennedy-dizisi-cikis-tarihi-netflix",
-      "nid": "eac0645e60",
-      "pubDate": "2026-12-05T12:48:29+00:00",
-      "image": "https://ares.shiftdelete.net/static/img/content/26-12/05/kennedy-dizisi-netflix-kapak-0512.jpg",
-      "owner": "Özel",
-      "summary": "Netflix, Michael Fassbender'ın başrolde olduğu Kennedy dizisinin yayın tarihini duyurdu. Sekiz bölümlük ilk sezon, Kennedy ailesinin 1930'lardan başlayan yükselişini anlatıyor.",
-      "score": 4,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-05T14:22:10+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://shiftdelete.net/kennedy-dizisi-cikis-tarihi-netflix"
         ]
       },
       "tone": "nötr"
@@ -3266,7 +3288,7 @@
       "tone": "nötr"
     },
     {
-      "id": "gundem_56",
+      "id": "gundem_59",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "YediHilal Derneğinin 8. Genel Kurulu yapıldı",
@@ -3278,9 +3300,6 @@
       "owner": "Kamu",
       "summary": "YediHilal Derneği'nin 8. Genel Kurulu'nda Samet Paçacı yeniden genel başkan seçildi; toplantı, Milli Eğitim Bakan Yardımcısı Cihad Demirli'nin derneğin misyonunu vurgulayan konuşmasıyla sürdü.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "Dernek liderliğindeki değişiklikler sivil toplum faaliyetlerini yönlendirir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3290,10 +3309,13 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/yedihilal-derneginin-8-genel-kurulu-yapildi/4149081"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Dernek liderliğindeki değişiklikler sivil toplum faaliyetlerini yönlendirir.",
+      "bias_score": 2
     },
     {
-      "id": "oyun_35",
+      "id": "oyun_34",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Ne Oynadık - \"Bu, TV dizisi 24'ü anımsatan çılgın bir şekilde absürt bir deneyimdi\"",
@@ -3374,15 +3396,7 @@
     {
       "source": "Elle",
       "owner": "Özel",
-      "n": 23,
-      "bait": 0,
-      "rate": 0.0,
-      "flag": false
-    },
-    {
-      "source": "Habertürk",
-      "owner": "Özel",
-      "n": 22,
+      "n": 24,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3391,6 +3405,14 @@
       "source": "Eurogamer",
       "owner": "Özel",
       "n": 22,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Habertürk",
+      "owner": "Özel",
+      "n": 20,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3454,9 +3476,9 @@
     {
       "source": "Hürriyet",
       "owner": "Özel",
-      "n": 11,
+      "n": 12,
       "bait": 1,
-      "rate": 0.091,
+      "rate": 0.083,
       "flag": false
     },
     {
@@ -3854,12 +3876,12 @@
         16,
         0
       ],
-      "DonanımHaber": [
-        10,
-        0
-      ],
       "ShiftDelete": [
         9,
+        0
+      ],
+      "DonanımHaber": [
+        10,
         0
       ],
       "Webtekno": [
@@ -3887,15 +3909,19 @@
         0
       ],
       "Elle": [
-        4,
+        5,
         0
       ],
       "Habertürk": [
-        5,
+        3,
         0
       ],
       "Anadolu Ajansı": [
         10,
+        0
+      ],
+      "Hürriyet": [
+        1,
         0
       ],
       "MHA Haber": [
@@ -3905,7 +3931,7 @@
     }
   },
   "weather": {
-    "temp": 1.0,
+    "temp": 0.9,
     "desc": "Kapalı",
     "city": "Çorlu"
   },
@@ -3959,18 +3985,18 @@
       "change_pct": 2.08
     },
     "market_open": false,
-    "updated_at": "20:38"
+    "updated_at": "21:01"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 2246491,
-      "change_pct": -12.497646212594045
+      "price": 2261963,
+      "change_pct": -11.535018938575424
     },
     {
       "label": "Ethereum",
-      "price": 68774,
-      "change_pct": -12.893884958447227
+      "price": 69105,
+      "change_pct": -12.656597045880252
     }
   ],
   "stocks": [
