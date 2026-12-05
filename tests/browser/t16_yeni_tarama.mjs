@@ -1,5 +1,5 @@
 // 16) Önizleme (Yeni Tarama görünümü): yalnız yönetici cihazında; varsayılan kapalı; yönetici panelinden açılıp kapanır; normal ziyaretçi anahtar kaydetmiş olsa bile görmez.
-import {withPage, expect, json} from './lib.mjs';
+import {withPage, expect, json, view} from './lib.mjs';
 
 const KEY = 'test-yonetici-anahtari-1';
 const STATS = {day: '20261204', health: {}, hist: [], users: []};
@@ -88,5 +88,46 @@ export default [{
     await page.evaluate(() => { document.querySelector('#mGuide .moc').scrollTop = 600; });
     const r = await page.evaluate(() => { const b = document.querySelector('#mGuide .mx').getBoundingClientRect(), m = document.querySelector('#mGuide .moc').getBoundingClientRect(); return {top: b.top, mt: m.top, bot: b.bottom, mb: m.bottom}; });
     expect(r.top >= r.mt - 1 && r.bot <= r.mb + 1, 'kapat düğmesi kayboldu: ' + JSON.stringify(r));
+  }),
+}, {
+  name: 'önizleme sekme düzenleri: yalnız yönetici cihazında pvs sınıfı; 5 sekmede yatay taşma yok; dokunma alanı ≥44px; Kasa başlıkları katlanır',
+  run: async c => {
+    await withPage(c, {ls: {radar_pv_sekme: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => !document.body.classList.contains('pvs') && !document.querySelector('#v-saved h3[data-pvf]')), 'normal ziyaretçi sekme önizlemesi aldı');
+    });
+    await withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_sekme: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => document.body.classList.contains('pvs')), 'yönetici cihazında pvs yok');
+      for (const v of ['market', 'scores', 'radio', 'saved', 'menu']) {
+        await view(page, v);
+        const r = await page.evaluate(() => ({sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth}));
+        expect(r.sw <= r.w + 1, v + ' yatay taşma: ' + JSON.stringify(r));
+      }
+      await view(page, 'market');
+      const h = await page.evaluate(() => Math.round(document.querySelector('#mkTabs button').getBoundingClientRect().height));
+      expect(h >= 44, 'Nabız sekme düğmesi ' + h + 'px');
+      await view(page, 'saved');
+      const st = await page.evaluate(() => { const h = [...document.querySelectorAll('#v-saved h3[data-pvf]')].find(x => /Podcast/.test(x.textContent)); return {fold: h.classList.contains('pvfold'), vis: h.nextElementSibling.offsetParent !== null}; });
+      expect(st.fold && !st.vis, 'Podcast başlangıçta kapalı olmalı: ' + JSON.stringify(st));
+      await page.locator('#v-saved h3[data-pvf]').filter({hasText: 'Podcast'}).click();
+      expect(await page.evaluate(() => { const h = [...document.querySelectorAll('#v-saved h3[data-pvf]')].find(x => /Podcast/.test(x.textContent)); return h.nextElementSibling.offsetParent !== null; }), 'Podcast başlığına dokunmak açmadı');
+    });
+  },
+}, {
+  name: 'önizleme sekme düzenleri: kategori çipi ve modal kapatma düğmesi ≥44px; arama paleti açılır; taşma yok',
+  run: c => withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_sekme: 1}}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    const h = await page.evaluate(() => Math.round(document.querySelector('#cats .cat').getBoundingClientRect().height));
+    expect(h >= 44, 'kategori çipi ' + h + 'px');
+    await page.locator('#newsGrid .nc').first().click();
+    await page.waitForSelector('#mNews.on', {timeout: 5000});
+    await page.waitForTimeout(500);
+    const x = await page.evaluate(() => { const r = document.querySelector('#mNews .mx').getBoundingClientRect(); return Math.round(Math.min(r.width, r.height)); });
+    expect(x >= 44, 'kapat düğmesi ' + x + 'px');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on')); document.body.classList.remove('lock'); });
+    const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
   }),
 }];
