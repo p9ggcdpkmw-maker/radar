@@ -130,4 +130,27 @@ export default [{
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
   }),
+}, {
+  name: 'önizleme cam: normal ziyaretçide yok; yönetici cihazında pvg sınıfı, kenar çubuğu daralır/genişler ve durum saklanır; taşma yok',
+  run: async c => {
+    await withPage(c, {ls: {radar_pv_cam: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => !document.body.classList.contains('pvg') && !document.querySelector('.pvgtg')), 'normal ziyaretçi cam önizlemesi aldı');
+    });
+    await withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_cam: 1}}, async ({page}) => {
+      await page.waitForSelector('#newsGrid .nc');
+      expect(await page.evaluate(() => document.body.classList.contains('pvg') && !!document.querySelector('.pvgtg')), 'yönetici cihazında pvg/düğme yok');
+      const mob = await page.evaluate(() => innerWidth <= 900);
+      if (!mob) {
+        await page.click('.pvgtg');
+        expect(await page.evaluate(() => document.body.classList.contains('pvgmini') && localStorage.getItem('radar_pvg_mini') === 'true'), 'daralmadı/saklanmadı');
+        const t = await page.evaluate(() => document.querySelector('#sideNav .nav-i').title);
+        expect(t === 'Tarama', 'daralmış şeritte etiket (title) yok: ' + t);
+        await page.click('.pvgtg');
+        expect(await page.evaluate(() => !document.body.classList.contains('pvgmini')), 'genişlemedi');
+      }
+      const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+      expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
+    });
+  },
 }];

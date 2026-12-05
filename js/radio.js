@@ -1,7 +1,7 @@
 /* RADAR — js/radio.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=115';
-import {$,LS,PROXY,esc,jget,toast} from './util.js?v=115';
-import {BASE,EXTRA,MT,OFF,S,STATIONS} from './state.js?v=115';
+import {G,H} from './state.js?v=118';
+import {$,LS,PROXY,esc,jget,toast} from './util.js?v=118';
+import {BASE,EXTRA,MT,OFF,S,STATIONS} from './state.js?v=118';
 /* ================= RADYO ================= */
 export function buildStations(){STATIONS.length=0;
 BASE.forEach(function(s){if(!OFF.has(s.n))STATIONS.push(s)});
