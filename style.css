@@ -1045,3 +1045,14 @@ body.pvg .pvgrow .pvgtgl{margin-left:auto}
 @media (min-width:901px){body.pvg .side{z-index:40}}
 
 .pvgbtn,.pvgp,.pvgscrim{display:none}
+@media (max-width:900px){
+body.pvg .tabbar{display:none}
+body.pvg .trow.t1{flex-direction:row-reverse}
+body.pvg .trow.t1 .mpill{margin-left:0;margin-right:auto}
+body.pvg .mpill .pvgbtn{order:1}
+body.pvg .mpill #btnRefreshM{order:2}
+body.pvg .mpill #calW{order:3}
+body.pvg .mpill #btnPaletteM{order:4}
+body.pvg .mpill .pres{order:5}
+body.pvg .mpill .admtop{order:6}
+}

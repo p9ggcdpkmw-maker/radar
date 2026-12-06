@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=126';
-import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=126';
-import {CATS,MT,ORDER,S} from './state.js?v=126';
-import {renderFeed} from './feed.js?v=126';
-import {wkAll} from './market.js?v=126';
+import {G,H} from './state.js?v=127';
+import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=127';
+import {CATS,MT,ORDER,S} from './state.js?v=127';
+import {renderFeed} from './feed.js?v=127';
+import {wkAll} from './market.js?v=127';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
@@ -161,7 +161,7 @@ var sz=function(){var r=$('.pvgrl',P);P.style.setProperty('--rh',Math.min(r.scro
 var setS=function(s,k){P.dataset.s=s;if(s==='full'){if(cur!=='main'){$('[data-pg="'+cur+'"]',pgs).hidden=true;$('[data-pg="main"]',pgs).hidden=false;cur='main'}if(k)go2(k);pvgSync();cb.focus()}else{var e=$('[data-pvq="expand"]',P);if(e)e.focus()}};
 var mark=function(){var c=$('#sideNav .nav-i.on'),v=c&&c.dataset.view;$$('[data-pvq="view"]',P).forEach(function(b){b.classList.toggle('on',b.dataset.v===v)})};
 var open=function(o,s){if(o){mark();P.hidden=false;scrim.hidden=false;P.dataset.s='rail';sz();setS(s||'rail');btn.setAttribute('aria-expanded','true');if(!s)$('[data-pvq="expand"]',P).focus()}else{P.hidden=true;scrim.hidden=true;btn.setAttribute('aria-expanded','false');btn.focus()}};
-btn.addEventListener('click',function(){open(P.hidden)});
+btn.addEventListener('click',function(){open(P.hidden)});window.dispatchEvent(new Event('resize'));
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!P.hidden){if(P.dataset.s==='full'&&cur!=='main')go2('main');else open(false)}});
 scrim.addEventListener('click',function(){open(false)});
 P.addEventListener('click',function(e){var t=e.target.closest('[data-pvq]');if(!t)return;var a=t.dataset.pvq;

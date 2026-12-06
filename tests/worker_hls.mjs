@@ -46,7 +46,8 @@ const cfg = fs.readFileSync(path.join(root, 'radar', 'config.py'), 'utf8');
 const feeds = [...cfg.slice(cfg.indexOf('CATEGORIES')).matchAll(/"(https?:\/\/[^"]+)"/g)].map(m => m[1]);
 let links = [];
 try { links = JSON.parse(fs.readFileSync(path.join(root, 'news.json'), 'utf8')).items.map(i => i.link); } catch (e) {}
-const bad = [...stations, ...feeds, ...links].filter(u => !M.allowed(u));
+const VIDEO = /^https?:\/\/(www\.)?(youtu\.be|youtube\.com)\//; // video bağlantısı okuma moduna açılmaz
+const bad = [...stations, ...feeds, ...links].filter(u => !VIDEO.test(u) && !M.allowed(u));
 ok(`izin listesi: ${stations.length} istasyon + ${feeds.length} feed + ${links.length} haber linki`, stations.length >= 5 && feeds.length >= 10 && bad.length === 0, bad.slice(0, 5).join(' '));
 ok('alt alan adı ve www farkı', M.allowed('https://25643.live.streamtheworld.com/x') && M.allowed('https://ntv.com.tr/a') && M.allowed('https://www.ntv.com.tr/a'));
 ok('benzer ama farklı alan adı reddedilir', !M.allowed('https://kotuntv.com.tr/a') && !M.allowed('https://ntv.com.tr.example.com/a') && !M.allowed('https://github.io/x'));

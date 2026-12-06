@@ -174,6 +174,10 @@ export default [{
         expect(await page.evaluate(s => !document.querySelector(s + ' .pvgmain').hidden, scope), 'geri dönmedi');
       } else {
         expect(await page.evaluate(() => getComputedStyle(document.querySelector('#btnThemeM')).display === 'none' && getComputedStyle(document.querySelector('#pvgBtn')).display !== 'none'), 'tema düğmesi gizlenmedi / ⚡ düğmesi yok');
+        const lay = await page.evaluate(() => { const r = s => { const e = document.querySelector(s); return e && e.offsetParent !== null ? e.getBoundingClientRect() : null; }, ids = ['#pvgBtn', '#btnRefreshM', '#calW', '#btnPaletteM'].map(r), br = r('.tbrand'), mp = r('.mpill'); return {tab: getComputedStyle(document.querySelector('#tabbar')).display, xs: ids.map(b => b && Math.round(b.left)), brand: br && Math.round(br.left), pill: mp && Math.round(mp.left)}; });
+        expect(lay.tab === 'none', 'alt sekme çubuğu hâlâ görünüyor');
+        expect(lay.xs.every(x => x != null) && lay.xs.every((x, i) => i === 0 || x > lay.xs[i - 1]), 'üst çubuk sırası ⚡ → yenile → takvim → arama değil: ' + JSON.stringify(lay.xs));
+        expect(lay.brand > lay.pill, 'RADAR yazısı sağda, panel solda değil: ' + JSON.stringify(lay));
         await page.click('#pvgBtn');
         await page.waitForSelector('.pvgp:not([hidden])[data-s=rail]');
         expect(await page.evaluate(() => document.querySelectorAll('.pvgrl .pvgrb').length >= 9), 'şerit düğmeleri eksik');
