@@ -154,7 +154,7 @@ export default [{
     });
   },
 }, {
-  name: 'önizleme cam menü: PC kenar çubuğunda kategori akordeonu + Görünüm alt sayfası (tema değişir, geri döner); mobilde RADAR işareti cam sayfayı açar, sekme seçer, Esc kapatır; normal ziyaretçide yok',
+  name: 'önizleme cam menü: PC kenar çubuğunda kategori akordeonu + Görünüm alt sayfası (tema değişir, geri döner); mobilde ⚡ düğmesi (tema düğmesinin yerine) şerit → genişleyen panel; alt sayfalar, sekme seçme, Esc; normal ziyaretçide yok',
   run: async c => {
     await withPage(c, {ls: {radar_pv_cam: 1}}, async ({page}) => {
       await page.waitForSelector('#newsGrid .nc');
@@ -163,21 +163,41 @@ export default [{
     await withPage(c, {mocks, ls: {radar_admin: KEY, radar_pv_cam: 1}}, async ({page}) => {
       await page.waitForSelector('#newsGrid .nc');
       const mob = await page.evaluate(() => innerWidth <= 900);
-      const scope = mob ? '#pvgSheet' : '.side';
-      if (mob) { await page.click('.tbrand'); await page.waitForSelector('#pvgSheet:not([hidden])'); }
-      await page.click(scope + ' [data-pva=cats]');
-      expect(await page.evaluate(s => document.querySelectorAll(s + ' .pvgcats .pvgsubit').length, scope) >= 2, 'kategori listesi boş');
-      await page.click(scope + ' [data-pva=look]');
-      await page.click(scope + ' [data-pva=theme][data-val=light]');
-      expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light', 'tema değişmedi');
-      await page.click(scope + ' [data-pva=back]');
-      expect(await page.evaluate(s => !document.querySelector(s + ' .pvgmain').hidden, scope), 'geri dönmedi');
-      if (mob) {
-        await page.click('#pvgSheet [data-pva=view][data-v=market]');
-        await page.waitForFunction(() => document.querySelector('#pvgSheet').hidden && document.querySelector('#v-market').classList.contains('on'), null, {timeout: 5000});
-        await page.click('.tbrand'); await page.waitForSelector('#pvgSheet:not([hidden])');
+      if (!mob) {
+        const scope = '.side';
+        await page.click(scope + ' [data-pva=cats]');
+        expect(await page.evaluate(s => document.querySelectorAll(s + ' .pvgcats .pvgsubit').length, scope) >= 2, 'kategori listesi boş');
+        await page.click(scope + ' [data-pva=look]');
+        await page.click(scope + ' [data-pva=theme][data-val=light]');
+        expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light', 'tema değişmedi');
+        await page.click(scope + ' [data-pva=back]');
+        expect(await page.evaluate(s => !document.querySelector(s + ' .pvgmain').hidden, scope), 'geri dönmedi');
+      } else {
+        expect(await page.evaluate(() => getComputedStyle(document.querySelector('#btnThemeM')).display === 'none' && getComputedStyle(document.querySelector('#pvgBtn')).display !== 'none'), 'tema düğmesi gizlenmedi / ⚡ düğmesi yok');
+        const lay = await page.evaluate(() => { const r = s => { const e = document.querySelector(s); return e && e.offsetParent !== null ? e.getBoundingClientRect() : null; }, ids = ['#pvgBtn', '#btnRefreshM', '#calW', '#btnPaletteM'].map(r), br = r('.tbrand'), mp = r('.mpill'); return {tab: getComputedStyle(document.querySelector('#tabbar')).display, xs: ids.map(b => b && Math.round(b.left)), brand: br && Math.round(br.left), pill: mp && Math.round(mp.left)}; });
+        expect(lay.tab === 'none', 'alt sekme çubuğu hâlâ görünüyor');
+        expect(lay.xs.every(x => x != null) && lay.xs.every((x, i) => i === 0 || x > lay.xs[i - 1]), 'üst çubuk sırası ⚡ → yenile → takvim → arama değil: ' + JSON.stringify(lay.xs));
+        expect(lay.brand > lay.pill, 'RADAR yazısı sağda, panel solda değil: ' + JSON.stringify(lay));
+        await page.click('#pvgBtn');
+        await page.waitForSelector('.pvgp:not([hidden])[data-s=rail]');
+        expect(await page.evaluate(() => document.querySelectorAll('.pvgrl .pvgrb').length >= 9), 'şerit düğmeleri eksik');
+        await page.click('.pvgrl [data-pvq=expand]');
+        await page.waitForSelector('.pvgp[data-s=full] .pvgfl .pvgq[data-v=market]', {state: 'visible'});
+        await page.click('.pvgfl .pvgq[data-v=wx]');
+        await page.waitForSelector('.pvgfl [data-pg=wx]:not([hidden])');
+        await page.click('.pvgfl [data-pg=wx] .pvgback');
+        await page.waitForSelector('.pvgfl [data-pg=main]:not([hidden])');
+        await page.click('.pvgfl [data-pvq=pg][data-v=look]');
+        await page.click('.pvgfl [data-pg=look] [data-pvq=theme][data-val=light]');
+        expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light', 'tema değişmedi');
+        await page.click('.pvgfl [data-pg=look] .pvgback');
+        await page.click('.pvgfl [data-pvq=cats]');
+        expect(await page.evaluate(() => document.querySelectorAll('.pvgfl .pvgcats .pvgsubit').length >= 2), 'kategori listesi boş');
+        await page.click('.pvgfl .pvgq[data-pvq=view][data-v=market]');
+        await page.waitForFunction(() => document.querySelector('.pvgp').hidden && document.querySelector('#v-market').classList.contains('on'), null, {timeout: 5000});
+        await page.click('#pvgBtn'); await page.waitForSelector('.pvgp:not([hidden])');
         await page.keyboard.press('Escape');
-        expect(await page.evaluate(() => document.querySelector('#pvgSheet').hidden), 'Esc kapatmadı');
+        expect(await page.evaluate(() => document.querySelector('.pvgp').hidden), 'Esc kapatmadı');
       }
       const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
       expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
