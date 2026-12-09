@@ -1,6 +1,7 @@
 # RADAR — çalışma kuralları
 
 Kullanıcı Türkçe yazar; cevaplar Türkçe, kısa, ilk satırda yapılacak iş. Gereksiz soru sorma: yalnız cevabı yapılacak işi değiştiren durumlarda sor.
+Üslup: en az token. `caveman` (kısa, süssüz; dil Türkçe kalır) + `ponytail` (en küçük tam çözüm). Selam, özet tekrarı, kapanış cümlesi yok. Güvenlik uyarısı, geri alınamaz işlem, commit/doküman metni normal yazılır.
 
 ## Proje
 - Statik site (GitHub Pages): `index.html` + `app.js` + `js/*.js` + `style.css` + `sw.js`. Bot: `fetch_and_summarize.py` (Actions, ~3 saatte bir). Workers: `workers/*.js` (Cloudflare).
