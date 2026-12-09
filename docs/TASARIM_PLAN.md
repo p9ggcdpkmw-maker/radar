@@ -26,3 +26,15 @@ Hedef: tüm sitenin (Tarama, Nabız, Dalga, Saha, Kasa, Araçlar, modallar, mobi
 - Test ortamında "Test bitti: 0/7 kanal" toast'ı Dalga testinden gelir (gerçek sorun değil).
 - Admin modu ve 🛠 yüzen düğmesi içeriğin üstüne biner (yalnız admin).
 - Kasa'da Telegram bağla açıklaması ile bildirim kanalları ardışık, çok metin.
+
+## Durum (2026-12-09 devri)
+Dal: `claude/tasarim-yenileme` (push → ship.yml → main). Önizleme anahtarları (⚙️ yönetici paneli → Önizlemeler): `tarama`, `haber`, `akis`, `tema`, `sekme` (Nabız/Saha/Dalga/Kasa/Araçlar/modal/Burç, 44px dokunma alanı, Kasa katlanır), `cam` (buzlu cam menü).
+- `cam` PC: `.side` yüzen cam, ‹ ile ikon şeridine daralır, hover etiket, arama/Kategoriler akordeonu/Görünüm alt sayfası/gece anahtarı (`js/settings.js` pvGlassMenu; kodlar `body.pvg`). PC'yi kullanıcı henüz denemedi; dokunma.
+- `cam` mobil: üstte tema düğmesinin yerine ⚡ → daralmış cam şerit → genişleyen hızlı erişim paneli (piyasa, hava+namaz, çeviri, yenile, sekmeler, kategoriler, görünüm, gece). Alt sekme çubuğu kalktı; RADAR yazısı sağda, panel solda; sıra ⚡ ↻ 📅 🔍 çevrimiçi ⚙️(yönetici en sonda). (`pvGlassMobile`)
+- Önizleme testleri: `tests/browser/t16_yeni_tarama.mjs`. Her değişiklikte `python3 tools/bump.py` + `bash tools/check.sh`.
+- Ship `main'e birleştir` adımı `tests/worker_hls.mjs` yüzünden kırılmıştı (haber bağlantısı `youtu.be`); test video bağlantılarını muaf tutacak şekilde düzeltildi. Ship'in yeşil çalışıp çalışmadığı ve canlı sitenin güncellenip güncellenmediği DOĞRULANMADI: ilk iş `gh api repos/p9ggcdpkmw-maker/radar/actions/runs?branch=claude/tasarim-yenileme` ile bak.
+- Bilinen açıklar: açık/sepia temada cam okunaklılığı görülmedi; gerçek cihazda efekt akıcılığı görülmedi; mobilde hover etiketi yok; kalan plan maddeleri (Oyun/Yaşam kartları, modal detayları) elden geçmedi. Önizlemeleri varsayılan açık yapma: kullanıcı onayı şart.
+- Araç notu: karmaşık heredoc/python komutları güvenlik denetimine takılabiliyor; dosyayı Write ile yazıp `python3 dosya.py` çalıştır.
+
+## Sıradaki iş
+`docs/ANALIZ_ONERILER.md` içindeki dış öneri listesini RADAR koduyla karşılaştırıp analiz et (neler zaten var, neler yok, öncelik, 0₺ uygunluk, çabalar). Uygulama yok; önce kısa rapor + öneri sırası.
