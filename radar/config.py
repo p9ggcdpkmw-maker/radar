@@ -34,7 +34,7 @@ SOURCE_NAMES = {
     "milliyet": "Milliyet", "cnnturk": "CNN Türk", "mhahaber": "MHA Haber", "hamileyim": "Hamileyim", "elle": "Elle",
     "aa": "Anadolu Ajansı", "trthaber": "TRT Haber", "haberturk": "Habertürk", "dw": "DW Türkçe",
     "t24": "T24", "diken": "Diken", "bloomberght": "Bloomberg HT", "ekonomim": "Ekonomim", "bigpara": "Bigpara",
-    "merlininkazani": "Merlin'in Kazanı", "ign": "IGN", "gamespot": "GameSpot", "eurogamer": "Eurogamer"
+    "merlininkazani": "Merlin'in Kazanı", "ign": "IGN", "pcgamer": "PC Gamer", "gamesradar": "GamesRadar", "rockpapershotgun": "Rock Paper Shotgun", "gameinformer": "Game Informer", "gamespot": "GameSpot", "eurogamer": "Eurogamer"
 }
 
 
@@ -54,7 +54,7 @@ BAIT_LIMIT = 0.15  # 7 günlük tuzak oranı bunu aşan kaynak "Kaynaklarımız"
 
 CATEGORIES = [
     # Oyun: GamerPower ücretsiz oyun kampanyaları (API) + oyun haberi RSS'leri (1 Türkçe + 3 İngilizce; İngilizceyi AI Türkçe özetler).
-    {"id": "oyun", "label": "Oyun", "api": "gamerpower", "feeds": ["https://www.merlininkazani.com/feed/", "https://feeds.ign.com/ign/games-all", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"]},
+    {"id": "oyun", "label": "Oyun", "api": "gamerpower", "feeds": ["https://www.merlininkazani.com/feed/", "https://www.pcgamer.com/rss/", "https://www.gamesradar.com/rss/", "https://www.rockpapershotgun.com/feed", "https://www.gameinformer.com/rss.xml", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"]},
     {"id": "teknoloji", "label": "Teknoloji", "feeds": ["https://www.donanimhaber.com/rss/tum/", "https://shiftdelete.net/feed", "https://www.webtekno.com/rss.xml", "https://webrazzi.com/feed/"]},
     {"id": "bilim", "label": "Bilim", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},
     {"id": "ekonomi", "label": "Ekonomi", "feeds": ["https://www.bloomberght.com/rss", "https://www.ekonomim.com/rss"]},
@@ -65,7 +65,7 @@ CATEGORIES = [
 
 
 # İngilizce beslemeler: AI Türkçe başlık + özet üretir; kategori başı AI sınırına takılmaz (toplam MAX_AI_SUMMARIES yine geçerli).
-EN_FEEDS = {"https://feeds.ign.com/ign/games-all", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"}
+EN_FEEDS = {"https://www.pcgamer.com/rss/", "https://www.gamesradar.com/rss/", "https://www.rockpapershotgun.com/feed", "https://www.gameinformer.com/rss.xml", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"}
 
 MAX_AGE_DAYS = 1.0
 MAX_TEXT_LENGTH = 3500

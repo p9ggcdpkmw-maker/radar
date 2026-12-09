@@ -8,7 +8,7 @@ export const ALLOW = [
   "donanimhaber.com", "shiftdelete.net", "webtekno.com", "webrazzi.com", "ntv.com.tr", "bbc.com", "bbci.co.uk",
   "bloomberght.com", "ekonomim.com", "trthaber.com", "hamileyim.net", "elle.com.tr", "haberturk.com",
   "aa.com.tr", "diken.com.tr", "hurriyet.com.tr", "mhahaber.com", "milliyet.com.tr", "gamerpower.com",
-  "merlininkazani.com", "ign.com", "gamespot.com", "eurogamer.net",
+  "merlininkazani.com", "ign.com", "pcgamer.com", "gamesradar.com", "rockpapershotgun.com", "gameinformer.com", "gamespot.com", "eurogamer.net",
 ];
 const MAX_M3U8 = 2 * 1024 * 1024;
 const MAX_REDIRECTS = 3;
