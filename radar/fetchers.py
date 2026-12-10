@@ -6,6 +6,7 @@ import json
 import re
 import requests
 import sys
+import time
 import trafilatura
 from bs4 import BeautifulSoup
 from datetime import datetime, timedelta, timezone
@@ -310,8 +311,15 @@ def fetch_market(old_market=None):
                "Gram Gümüş": "gram_gumus", "22 Ayar Bilezik": "y22_altin", "Has Altın": "has_altin"}
     metals = {}
     try:
-        r = requests.get("https://radar-market.69sygknn4y.workers.dev/market?g=metal", headers=HEADERS, timeout=15)
-        r.raise_for_status()
+        for deneme in range(2):  # Worker/Truncgil ara sıra takılıyor (tek seferlik okuma zaman aşımı) → bir kez daha dene
+            try:
+                r = requests.get("https://radar-market.69sygknn4y.workers.dev/market?g=metal", headers=HEADERS, timeout=15)
+                r.raise_for_status()
+                break
+            except requests.RequestException:
+                if deneme:
+                    raise
+                time.sleep(3)
         for q in r.json().get("quotes") or []:
             key = MKT_MAP.get(q.get("k"))
             v = q.get("satis") or q.get("v")
