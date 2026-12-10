@@ -1,4 +1,4 @@
-// 17) Önizleme (Yeni Ana Sayfa, mobil): yalnız yönetici cihazında ve anahtar açıkken; normal ziyaretçi ve PC etkilenmez.
+// 17) Yeni Ana Sayfa (mobil + PC): herkese açık (util.js LIVE); açılış sayfası; ?v=/cat=/q= bağlantıları eski gibi çalışır.
 import {withPage, expect, json} from './lib.mjs';
 
 const KEY = 'test-yonetici-anahtari-1';
@@ -19,16 +19,24 @@ const on = (page, id) => page.waitForSelector(`#v-${id}.on`, {timeout: 5000});
 const tap = (page, v) => page.locator(`#tabbar .tbn[data-view="${v}"]`).click();
 
 export default [{
-  name: 'ana sayfa önizlemesi: normal ziyaretçide yok (anahtar kaydedilmiş olsa bile)',
-  run: c => withPage(c, {ls: {radar_pv_ana: 1}}, async ({page}) => {
-    await page.waitForSelector('#newsGrid .nc');
-    const r = await page.evaluate(() => ({home: !!document.querySelector('#v-home'), tbn: document.querySelectorAll('.tbn').length, hlv: document.querySelectorAll('.hlv').length, pvn: document.body.classList.contains('pvn'), view: document.querySelector('.view.on').id}));
-    expect(!r.home && !r.tbn && !r.hlv && !r.pvn && r.view === 'v-feed', 'normal ziyaretçi görüyor: ' + JSON.stringify(r));
-  }),
+  name: 'ana sayfa: normal ziyaretçide de açılış sayfası; ?v=feed ve ?cat= bağlantıları Tarama\'yı açar',
+  run: async c => {
+    await withPage(c, {path: ''}, async ({page}) => {
+      await page.waitForSelector('#v-home.on');
+      const r = await page.evaluate(() => ({home: !!document.querySelector('#v-home'), pvn: document.body.classList.contains('pvn'), view: document.querySelector('.view.on').id}));
+      expect(r.home && r.pvn && r.view === 'v-home', 'açılış Ana Sayfa değil: ' + JSON.stringify(r));
+    });
+    await withPage(c, {path: '?cat=teknoloji'}, async ({page}) => {
+      await page.waitForSelector('#v-feed.on', {timeout: 5000});
+    });
+    await withPage(c, {path: '?v=market'}, async ({page}) => {
+      await page.waitForSelector('#v-market.on', {timeout: 5000});
+    });
+  },
 }, {
   name: 'ana sayfa önizlemesi: açılışta Ana Sayfa; 3 bilgi kartı, canlı takip, gündem kaydırıcısı, piyasa, araçlar, 4 sekme; taşma yok',
   profiles: ['mobil'],
-  run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
+  run: c => withPage(c, {mocks, path: '', ls: ADM}, async ({page}) => {
     await on(page, 'home');
     await page.waitForSelector('#hLive .hm[data-live]', {timeout: 8000});
     await page.waitForSelector('#hMk .hmr em.up', {timeout: 8000});
@@ -49,7 +57,7 @@ export default [{
 }, {
   name: 'ana sayfa önizlemesi: sekmeler (Gündem, Canlı + Saha/Dalga, Araçlar), zil → Kasa, haber kartı modal açar, gündem sekmesi değişir',
   profiles: ['mobil'],
-  run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
+  run: c => withPage(c, {mocks, path: '', ls: ADM}, async ({page}) => {
     await on(page, 'home');
     await page.waitForSelector('#hsl .hs');
     const nt = await page.evaluate(() => ({tabs: document.querySelectorAll('#hnts .hnt').length, more: document.querySelectorAll('.hmore').length, h3: parseFloat(getComputedStyle(document.querySelector('#hsl h3')).fontSize)}));
@@ -87,7 +95,7 @@ export default [{
 }, {
   name: 'ana sayfa önizlemesi (PC): iki sütun, kenar çubuğunda Ana Sayfa ilk sırada; taşma yok; Tarama sekmesi açılır',
   profiles: ['pc'],
-  run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
+  run: c => withPage(c, {mocks, path: '', ls: ADM}, async ({page}) => {
     await on(page, 'home');
     await page.waitForSelector('#hLive .hm[data-live]', {timeout: 8000});
     const r = await page.evaluate(() => {
@@ -96,6 +104,21 @@ export default [{
     });
     expect(r.first === 'home' && r.on, 'kenar çubuğu: ' + JSON.stringify(r));
     expect(r.box > r.cards && r.sw <= r.w + 1 && r.top === 'none' && !r.tbn, 'PC düzeni: ' + JSON.stringify(r));
+    const cnt = () => page.locator('#hscn').innerText();
+    expect(/^1 \/ \d+$/.test(await cnt()), 'sayaç: ' + await cnt());
+    await page.locator('.hsn.r').click();
+    await page.waitForFunction(() => /^2 \//.test(document.querySelector('#hscn').innerText));
+    await page.locator('.hsn.l').click();
+    await page.waitForFunction(() => /^1 \//.test(document.querySelector('#hscn').innerText));
+    await page.locator('.hsn.l').click();
+    await page.waitForFunction(() => { const t = document.querySelector('#hscn').innerText.split(' / '); return t[0] === t[1]; });
+    await page.locator('.hsn.r').click();
+    await page.waitForFunction(() => /^1 \//.test(document.querySelector('#hscn').innerText));
+    const bx = await page.locator('#hsl').boundingBox();
+    await page.mouse.move(bx.x + bx.width * 0.8, bx.y + bx.height * 0.3);
+    await page.mouse.down(); await page.mouse.move(bx.x + bx.width * 0.2, bx.y + bx.height * 0.3, {steps: 8}); await page.mouse.up();
+    await page.waitForFunction(() => /^2 \//.test(document.querySelector('#hscn').innerText), null, {timeout: 4000});
+    expect(await page.evaluate(() => !document.querySelector('.modal.on')), 'sürükleme haberi açtı');
     await page.locator('#sideNav [data-view="feed"]').click();
     await on(page, 'feed');
     await page.locator('#sideNav [data-view="home"]').click();
@@ -106,7 +129,7 @@ export default [{
   profiles: ['mobil'],
   run: c => {
     const lum = css => { const m = css.match(/\d+(\.\d+)?/g).map(Number); return (m[0] * 299 + m[1] * 587 + m[2] * 114) / 1000; };
-    return withPage(c, {mocks, ls: {...ADM, radar_theme_mode: '"dark"'}}, async ({page}) => {
+    return withPage(c, {mocks, path: '', ls: {...ADM, radar_theme_mode: '"dark"'}}, async ({page}) => {
       await on(page, 'home');
       const read = () => page.evaluate(() => ({ink: getComputedStyle(document.querySelector('.hhello')).color, bg: getComputedStyle(document.body).backgroundImage, tab: getComputedStyle(document.querySelector('#tabbar')).backgroundColor, th: document.documentElement.dataset.theme}));
       const d = await read();

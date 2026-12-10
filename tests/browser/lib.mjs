@@ -66,7 +66,7 @@ export async function routeAll(ctx, base, mocks = [], calls = []) {
 // Bilinen (beklenen) konsol hataları: kesilen istekler, WebSocket, favicon vb.
 const KNOWN = /Failed to load resource|net::ERR_|WebSocket|SW kayıt hatası|ERR_BLOCKED/i;
 
-export async function open(browser, profile, {base, mocks = [], sw = false, ls = {}, path: p = '', wait = '#newsGrid', bypassCSP = false, init = null} = {}) {
+export async function open(browser, profile, {base, mocks = [], sw = false, ls = {}, path: p = '?v=feed', wait = '#newsGrid', bypassCSP = false, init = null} = {}) {
   const ctx = await browser.newContext({...PROFILES[profile], serviceWorkers: sw ? 'allow' : 'block', locale: 'tr-TR', timezoneId: 'Europe/Istanbul', bypassCSP});
   const calls = [];
   await routeAll(ctx, base, mocks, calls);
@@ -89,8 +89,10 @@ export async function open(browser, profile, {base, mocks = [], sw = false, ls =
 }
 
 export async function view(page, v) {
-  const btn = page.locator(`#sideNav [data-view="${v}"], #tabbar [data-view="${v}"]`).filter({visible: true}).first();
-  await btn.click();
+  // Mobilde Ana Sayfa alt çubuğunda yalnız 4 sekme var (Nabız/Dalga/Kasa başka yoldan açılır): görünür düğme yoksa gizli asıl sekme düğmesi tetiklenir.
+  const vis = page.locator(`#sideNav [data-view="${v}"], #tabbar [data-view="${v}"]`).filter({visible: true});
+  if (await vis.count()) await vis.first().click();
+  else await page.locator(`#tabbar .tb[data-view="${v}"]`).first().dispatchEvent('click');
   await page.waitForSelector(`#v-${v}.on`, {timeout: 5000});
 }
 
