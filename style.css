@@ -1120,3 +1120,6 @@ body.pvn #v-home>.hrow2{grid-column:1;grid-row:auto;grid-template-columns:1fr 1f
 }
 body.pvn.nomotion .hr.on .hbars s{animation:none}
 @media (prefers-reduced-motion:reduce){.hr.on .hbars s{animation:none}}
+/* Ana Sayfa pencereleri: başlık zaten pencerede; kart başlığı ve açılır-kapanır oku tekrar etmesin */
+.hmod .mh::after{display:none}
+#mPray .hmb2 .wg>.wgh:first-child,#mCalc .wgh{display:none}
