@@ -1,44 +1,14 @@
 /* RADAR — js/home.js: Önizleme (ana): mobil "Ana Sayfa" panosu.
    Yalnız yönetici cihazında ve body.pvn iken kurulur (settings.js applyTheme → H.homeInit); normal ziyaretçide DOM'a hiçbir şey eklenmez.
    Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo mevcut modüllerden okunur; Ana Sayfa yalnız bunları gösterir. */
-import {G,H} from './state.js?v=146';
-import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=146';
-import {CATS,S,STATIONS,SPE} from './state.js?v=146';
-import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=146';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=146';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=146';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=146';
+import {G,H} from './state.js?v=152';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=152';
+import {CATS,S,STATIONS,SPE} from './state.js?v=152';
+import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=152';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=152';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=152';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=152';
 
-var P={ // 24x24 çizgi simgeleri (currentColor)
-radar:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 12L19 5"/>',
-search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
-bell:'<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8zM10 20a2 2 0 004 0"/>',
-gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
-mosque:'<path d="M3 21V9l1.5-2L6 9v12M18 21V9l1.5-2L21 9v12M7 21v-8a5 5 0 0110 0v8M12 5V3M2 21h20"/>',
-pulse:'<path d="M2 12h5l2-6 4 12 3-9 1.5 3H22"/>',
-cloud:'<circle cx="16.5" cy="8" r="3.2" stroke="#FFC83D"/><path d="M6.5 19a4 4 0 010-8 5 5 0 019.4 1.2A3.4 3.4 0 0116.5 19z" style="stroke:var(--hs)"/>',
-pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>',
-clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
-live:'<circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8 8a5.6 5.6 0 000 8M16 8a5.6 5.6 0 010 8M5 5a9.8 9.8 0 000 14M19 5a9.8 9.8 0 010 14"/>',
-news:'<rect x="3" y="4" width="14" height="16" rx="2"/><path d="M17 9h2.5A1.5 1.5 0 0121 10.5V18a2 2 0 01-2 2M7 8.5h6M7 12h6M7 15.5h6"/>',
-home:'<path d="M3 11l9-8 9 8M5 9.5V20h5v-6h4v6h5V9.5"/>',
-grid:'<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>',
-football:'<circle cx="12" cy="12" r="9"/><path d="M12 8.2l3.4 2.4-1.3 4H9.9l-1.3-4zM12 3v5.2M20.3 9.5l-4.9 1.1M17 19l-2.9-4.4M7 19l2.9-4.4M3.7 9.5l4.9 1.1"/>',
-basketball:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18M5.6 5.6c3.8 3 3.8 10.8 0 12.8M18.4 5.6c-3.8 3-3.8 10.8 0 12.8"/>',
-volleyball:'<circle cx="12" cy="12" r="9"/><path d="M12 3c0 6 3 9 8.5 10M12 3c-3 5-3 9 0 18M3.5 13C9 12 12 9 12 3"/>',
-prev:'<path d="M6 5v14M19 6v12L9 12z" fill="currentColor"/>',
-next:'<path d="M18 5v14M5 6v12l10-6z" fill="currentColor"/>',
-play:'<path d="M8 5v14l11-7z" fill="currentColor" stroke="none"/>',
-pause:'<path d="M8 5v14M16 5v14" stroke-width="3.2"/>',
-cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
-calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/>',
-globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18"/>',
-compass:'<circle cx="12" cy="12" r="9"/><path d="M15.6 8.4l-2 5.2-5.2 2 2-5.2z"/>',
-star:'<path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.7l1.1-6L3.4 9.5l6-.8z"/>',
-chart:'<path d="M4 20V11M10 20V5M16 20v-6M22 20H2"/>',
-arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
-chev:'<path d="M9 5l7 7-7 7"/>',chevl:'<path d="M15 5l-7 7 7 7"/>'};
-var ico=function(n,c){return '<svg class="hi'+(c?' '+c:'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+P[n]+'</svg>'};
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
 var NIGHT=(function(){var d=[],x=7;for(var i=0;i<150;i++){x=(x*9301+49297)%233280;var a=x/233280;x=(x*9301+49297)%233280;var b=x/233280;
@@ -104,7 +74,8 @@ function nav(v){var c=(v==='radio')?'scores':v;$$('#tabbar .tbn').forEach(functi
  $$('.hlv button').forEach(function(b){b.classList.toggle('on',b.dataset.hn===v)});
  if(!HS.on)return;if(v==='home'){render();wkLoad().then(render,render);liveLoad(false)}}
 
-function click(e){if(HS.on&&(e.target.closest('.hmod .mx')||e.target.classList.contains('hmod'))){closeM();return}
+function click(e){var sv=e.target.closest('#sideNav .nav-i[data-view="home"]');if(sv&&HS.on){H.setView('home');return}
+ if(HS.on&&(e.target.closest('.hmod .mx')||e.target.classList.contains('hmod'))){closeM();return}
  var tb=e.target.closest('.tbn');if(tb&&HS.on){H.setView(tb.dataset.view);return}
  var t=e.target.closest('[data-hn],[data-hp],[data-hr],[data-hmap],[data-hmod],[data-hcat],[data-ht],[data-hsc],[data-hl],#hhello');if(!t||!HS.on||!t.closest('#v-home,.hlv'))return;
  if(t.dataset.hn){H.setView(t.dataset.hn);return}
@@ -140,12 +111,13 @@ function build(){if($('#v-home'))return;modBuild();var s=document.createElement(
  '<div class="hrow2"><section class="hbox hmk"><div class="hsh">'+ico('chart')+'<h2>PİYASALAR</h2><button class="hall" data-hn="market">Tüm Veriler '+ico('arrow')+'</button></div><div id="hMk"></div></section>'+
  '<section class="hbox htl"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div>';
  $('#v-feed').parentNode.insertBefore(s,$('#v-feed'));
+ var sn=$('#sideNav');if(sn){var ni=document.createElement('button');ni.className='nav-i';ni.dataset.view='home';ni.title='Ana Sayfa';ni.innerHTML='<span>🏠</span>Ana Sayfa';sn.insertBefore(ni,sn.firstChild)}
  var tb=$('#tabbar');[['home','home','Ana Sayfa'],['feed','news','Gündem'],['scores','live','Canlı'],['menu','grid','Araçlar']].forEach(function(t,i){var b=document.createElement('button');b.className='tbn';b.dataset.view=t[0];b.innerHTML=ico(t[1])+t[2];tb.insertBefore(b,tb.children[i])});
  ['scores','radio'].forEach(function(v){var sec=$('#v-'+v);if(!sec)return;var d=document.createElement('div');d.className='hlv';d.innerHTML='<button data-hn="scores">Saha</button><button data-hn="radio">Dalga</button>';sec.insertBefore(d,sec.firstChild)});
  var pv=$('#plPrev'),nx=$('#plNext');if(pv)pv.innerHTML=ico('prev');if(nx)nx.innerHTML=ico('next');
  if(!HS.bound){HS.bound=true;document.addEventListener('click',click);document.addEventListener('keydown',key);
   HS.timer=setInterval(function(){if(HS.on&&S.view==='home'&&!document.hidden){wkLoad().then(render,render);liveLoad(false);render()}},30000)}}
-function destroy(){['#v-home'].forEach(function(q){var e=$(q);if(e)e.remove()});$$('.tbn,.hlv').forEach(function(e){e.remove()});
+function destroy(){['#v-home'].forEach(function(q){var e=$(q);if(e)e.remove()});$$('.tbn,.hlv,#sideNav .nav-i[data-view="home"]').forEach(function(e){e.remove()});
  var m=$('#mCalc'),w=$('#wgConv');if(m&&w&&m._ph&&m._ph.parentNode&&m.contains(w))m._ph.parentNode.insertBefore(w,m._ph.nextSibling);if($('#hMods'))$('#hMods').remove();
  var pv=$('#plPrev'),nx=$('#plNext');if(pv)pv.textContent='⏮';if(nx)nx.textContent='⏭'}
 H.homeNav=nav;
