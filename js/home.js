@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Önizleme (ana): mobil "Ana Sayfa" panosu.
    Yalnız yönetici cihazında ve body.pvn iken kurulur (settings.js applyTheme → H.homeInit); normal ziyaretçide DOM'a hiçbir şey eklenmez.
    Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo mevcut modüllerden okunur; Ana Sayfa yalnız bunları gösterir. */
-import {G,H} from './state.js?v=142';
-import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=142';
-import {CATS,S,STATIONS,SPE} from './state.js?v=142';
-import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=142';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=142';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=142';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=142';
+import {G,H} from './state.js?v=146';
+import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=146';
+import {CATS,S,STATIONS,SPE} from './state.js?v=146';
+import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=146';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=146';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=146';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=146';
 
 var P={ // 24x24 çizgi simgeleri (currentColor)
 radar:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 12L19 5"/>',

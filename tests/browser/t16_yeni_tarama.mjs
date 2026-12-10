@@ -74,7 +74,12 @@ export default [{
     expect(await vis('#nSpeak'), 'Dinle çubuğu görünmüyor');
     for (const id of ['#nSave', '#nShare', '#nRead', '#nHideSrc', '#nFollowSrc', '#nMore']) expect(await vis(id), id + ' ilk ekranda yok');
     const w = await page.evaluate(() => ['#nSpeak', '#nRead', '#nHideSrc', '#nFollowSrc'].map(s => document.querySelector(s).getBoundingClientRect().width));
-    expect(w[0] <= 110 && w[1] <= 40 && w[2] <= 40 && w[3] <= 40, 'düğmeler küçük değil: ' + w);
+    expect(w.every(x => x <= 40), 'düğmeler küçük değil: ' + w);
+    await page.locator('#nSpeak').dispatchEvent('pointerdown');
+    await page.waitForSelector('.nTip', {timeout: 3000});
+    expect(/Dinle/.test(await page.locator('.nTip').innerText()), 'ipucu yanlış');
+    await page.locator('#nSpeak').dispatchEvent('pointerup');
+    await page.waitForFunction(() => !document.querySelector('.nTip'));
     expect(!(await page.evaluate(() => document.querySelector('#nFs').offsetParent !== null)), 'Aa baştan açık');
     await page.click('#nMore');
     expect(await page.evaluate(() => document.querySelector('#nFs').offsetParent !== null), '⋯ Aa düğmesini açmadı');
