@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=174';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=174';
-import {CATS,LV,MT,S,STATIONS} from './state.js?v=174';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=174';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=174';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=174';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=174';
+import {G,H} from './state.js?v=175';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=175';
+import {CATS,LV,MT,S,STATIONS} from './state.js?v=175';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=175';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=175';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=175';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=175';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -53,10 +53,11 @@ function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var it=new
  (it.length?'<button class="hsn l" data-hsc="-1" aria-label="Önceki haber">'+ico('chevl')+'</button><button class="hsn r" data-hsc="1" aria-label="Sonraki haber">'+ico('chev')+'</button><div class="hsc"><b id="hscn">1 / '+it.length+'</b><button data-hsc="-1" aria-label="Önceki">'+ico('chevl')+'</button><button data-hsc="1" aria-label="Sonraki">'+ico('chev')+'</button></div>':'')+'</div>'+
  '<div class="hdots" id="hdots">'+it.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>'}
 
-function mrow(l,v,p){return '<div class="hmr"><span>'+l+'</span><b>'+(v!=null&&isFinite(v)?nf(v,2):'—')+'</b><em class="'+(p==null?'fl':cls(p))+'">'+(p==null?'':arw(p)+' '+pct(p).replace('+','').replace('−',''))+'</em></div>'}
+function mrow(l,v,p,d){return '<div class="hmr"><span>'+l+'</span><b>'+(v!=null&&isFinite(v)?nf(v,d==null?2:d):'—')+'</b><em class="'+(p==null?'fl':cls(p))+'">'+(p==null?'':arw(p)+' '+pct(p).replace('+','').replace('−',''))+'</em></div>'}
 function market(){var q=null;wkAll().forEach(function(x){if(x.k==='BIST 100'||x.k==='XU100')q=x});var b=G.ST&&G.ST.filter(function(s){return s.label==='BIST 100'})[0],
  u=findFx('USDTRY'),e=findFx('EURTRY'),g=gramBase(),mk=G.MK||{};
- return mrow('BIST 100',q?q.v:b&&b.price,q?q.p:b&&b.change_pct)+mrow('Dolar',u?u.v:mk.usdtry,u?u.p:null)+mrow('Euro',e?e.v:mk.eurtry,e?e.p:null)+mrow('Altın',g.v,g.p)}
+ return mrow('BIST 100',q?q.v:b&&b.price,q?q.p:b&&b.change_pct)+mrow('Dolar',u?u.v:mk.usdtry,u?u.p:null)+mrow('Euro',e?e.v:mk.eurtry,e?e.p:null)+mrow('Altın',g.v,g.p)+crow('Bitcoin','BTCTRY',0)+crow('Ethereum','ETHTRY',1)}
+function crow(l,sy,i){var c=MT.live[sy]||MT.bin.filter(function(x){return x.sym===sy})[0],f=G.CR&&G.CR[i];return mrow(l,c?c.v:f&&f.price,c?c.p:f&&f.change_pct,0)}
 
 function tool(i,t,a){return '<button class="hxt" '+a+'>'+ico(i)+'<span>'+t+'</span></button>'}
 function tools(){return tool('cal','Etkinlikler','data-hmod="mEvt"')+tool('calc','Çevirici','data-hmod="mCalc"')+tool('star','Burçlar','data-hcat="burc"')+tool('compass','Keşfet','data-hmap')+tool('box','Kasa · kayıtlarım','data-hn="saved" data-w="1"')}
