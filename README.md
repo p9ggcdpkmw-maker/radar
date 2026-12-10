@@ -19,15 +19,16 @@ Kurulumdan sonra bakım gerektirmez; bir şey bozulursa site kendi kendini ihbar
 
 <table>
 <tr>
-<td align="center"><img src="docs/img/mobil-tarama.jpg" width="170"><br><sub>Tarama</sub></td>
-<td align="center"><img src="docs/img/mobil-nabiz.jpg" width="170"><br><sub>Nabız</sub></td>
-<td align="center"><img src="docs/img/mobil-saha.jpg" width="170"><br><sub>Saha</sub></td>
-<td align="center"><img src="docs/img/mobil-kasa.jpg" width="170"><br><sub>Kasa</sub></td>
-<td align="center"><img src="docs/img/mobil-araclar.jpg" width="170"><br><sub>Araçlar</sub></td>
+<td align="center"><img src="docs/img/mobil-anasayfa.jpg" width="140"><br><sub>Ana Sayfa</sub></td>
+<td align="center"><img src="docs/img/mobil-gundem.jpg" width="140"><br><sub>Gündem</sub></td>
+<td align="center"><img src="docs/img/mobil-saha.jpg" width="140"><br><sub>Saha</sub></td>
+<td align="center"><img src="docs/img/mobil-dalga.jpg" width="140"><br><sub>Dalga</sub></td>
+<td align="center"><img src="docs/img/mobil-kasa.jpg" width="140"><br><sub>Kasa</sub></td>
+<td align="center"><img src="docs/img/mobil-araclar.jpg" width="140"><br><sub>Araçlar</sub></td>
 </tr>
 </table>
 
-<img src="docs/img/pc-tarama.jpg" width="49%"> <img src="docs/img/pc-nabiz.jpg" width="49%">
+<img src="docs/img/pc-anasayfa.jpg" width="80%">
 
 ---
 
