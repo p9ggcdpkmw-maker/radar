@@ -814,8 +814,9 @@ body.pvh #mNews #nLink{order:80;margin:6px 0 18px}
 body.pvh #mNews .ma{order:90;position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:0 -20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--sf);border-top:1px solid var(--ln);box-shadow:0 -8px 22px color-mix(in srgb,var(--bg) 70%,transparent);z-index:4}
 body.pvh #mNews .ma{gap:6px;align-items:center}
 body.pvh #mNews .ma .btn{min-height:38px;border-radius:12px;font-size:14px;padding:0 10px}
-body.pvh #mNews .ma #nSpeak{order:0;flex:0 0 auto;font-size:13px}
-body.pvh #mNews #nSave,body.pvh #mNews #nShare,body.pvh #mNews #nRead,body.pvh #mNews #nHideSrc,body.pvh #mNews #nFollowSrc,body.pvh #mNews #nMore,body.pvh #mNews #nFs{display:inline-block;flex:0 0 36px;width:36px;height:38px;min-height:38px;padding:0;font-size:17px;line-height:36px;text-align:center;white-space:normal;overflow:hidden}
+body.pvh #mNews .ma #nSpeak{order:0}
+body.pvh #mNews #nSpeak,body.pvh #mNews #nSave,body.pvh #mNews #nShare,body.pvh #mNews #nRead,body.pvh #mNews #nHideSrc,body.pvh #mNews #nFollowSrc,body.pvh #mNews #nMore,body.pvh #mNews #nFs{display:inline-block;flex:0 0 36px;width:36px;height:38px;min-height:38px;padding:0;font-size:17px;line-height:36px;text-align:center;white-space:normal;overflow:hidden}
+body.pvh #mNews .ma .btn{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 body.pvh #mNews #nSave{order:1}body.pvh #mNews #nShare{order:2}body.pvh #mNews #nRead{order:3}body.pvh #mNews #nHideSrc{order:4}body.pvh #mNews #nFollowSrc{order:5}body.pvh #mNews #nMore{order:6;padding:0;text-align:center}
 body.pvh #mNews #nSave span,body.pvh #mNews #nShare span{display:none}
 body.pvh #mNews #nFs{order:7;display:none;padding:0;text-align:center;font:900 15px/36px var(--sans)}
@@ -1201,3 +1202,6 @@ body.pvn .player .plx .hi{width:17px;height:17px}
 
 /* Mobil Safari: araç çubukları görünür alanı küçültür; vh yerine dvh kullanılınca pencerenin üstü (✕) çubuğun altında kalmaz */
 @supports (height:1dvh){@media (max-width:900px){.moc{max-height:86dvh}body.pvh #mNews .moc{max-height:calc(100dvh - 8px)}}}
+
+/* Önizleme (haber): simge düğmelerinde basılı tutunca ipucu */
+.nTip{position:fixed;z-index:400;padding:6px 11px;border-radius:9px;background:var(--ov);color:var(--ink);border:1px solid var(--ln2);font:700 12px var(--sans);box-shadow:var(--sh1);pointer-events:none;white-space:nowrap}
