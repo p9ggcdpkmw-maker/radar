@@ -52,6 +52,20 @@ export default [{
   run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
     await on(page, 'home');
     await page.waitForSelector('#hsl .hs');
+    const nt = await page.evaluate(() => ({tabs: document.querySelectorAll('#hnts .hnt').length, more: document.querySelectorAll('.hmore').length, h3: parseFloat(getComputedStyle(document.querySelector('#hsl h3')).fontSize)}));
+    expect(nt.tabs >= 4 && nt.more === 0 && nt.h3 <= 16.5, 'sekmeler/başlık: ' + JSON.stringify(nt));
+    for (const [sel, id, rx] of [['.hcn', 'mPray', /Namaz|İmsak|Yatsı/], ['.hcw', 'mWx', /Hava/], ['[data-hmod="mEvt"]', 'mEvt', /Etkinlik/]]) {
+      await page.locator('#v-home ' + sel).click();
+      await page.waitForSelector('#' + id + '.on', {timeout: 5000});
+      const r = await page.evaluate(i => ({tx: document.querySelector('#' + i).innerText, view: document.querySelector('.view.on').id, close: document.querySelector('#' + i + ' .mx').getBoundingClientRect().top}), id);
+      expect(rx.test(r.tx) && r.view === 'v-home' && r.close >= 0 && r.close < 120, id + ': ' + JSON.stringify(r).slice(0, 200));
+      await page.locator('#' + id + ' .mx').click();
+      await page.waitForFunction(i => !document.querySelector('#' + i).classList.contains('on'), id);
+    }
+    await page.locator('[data-hmod="mCalc"]').click();
+    await page.waitForSelector('#mCalc.on #wgConv #cvA', {timeout: 5000});
+    await page.locator('#mCalc .mx').click();
+    await page.waitForFunction(() => !document.querySelector('#mCalc').classList.contains('on') && document.querySelector('#v-market #wgConv'));
     await page.locator('#hNews .hnt[data-ht="dunya"]').click();
     await page.waitForSelector('#hNews .hnt.on[data-ht="dunya"]');
     await page.locator('#hsl .hs').first().click();
