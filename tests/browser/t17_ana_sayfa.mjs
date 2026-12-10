@@ -26,6 +26,13 @@ export default [{
       const r = await page.evaluate(() => ({home: !!document.querySelector('#v-home'), pvn: document.body.classList.contains('pvn'), view: document.querySelector('.view.on').id}));
       expect(r.home && r.pvn && r.view === 'v-home', 'açılış Ana Sayfa değil: ' + JSON.stringify(r));
     });
+    await withPage(c, {path: ''}, async ({page}) => {
+      await page.waitForSelector('#v-home.on');
+      expect(!/[?&]v=/.test(await page.evaluate(() => location.search)), 'Ana Sayfa adresinde v= olmamalı: ' + await page.evaluate(() => location.search));
+      await page.locator('#sideNav [data-view="feed"], #tabbar .tbn[data-view="feed"]').filter({visible: true}).first().click(); await on(page, 'feed');
+      expect(/[?&]v=feed/.test(await page.evaluate(() => location.search)), 'Tarama adresinde v=feed olmalı');
+      await page.reload(); await page.waitForSelector('#v-feed.on', {timeout: 5000});
+    });
     await withPage(c, {path: '?cat=teknoloji'}, async ({page}) => {
       await page.waitForSelector('#v-feed.on', {timeout: 5000});
     });

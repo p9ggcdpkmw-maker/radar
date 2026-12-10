@@ -1,9 +1,9 @@
 /* RADAR — js/tools.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=158';
-import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=158';
-import {wx} from './state.js?v=158';
-import {closeM,openM} from './feed.js?v=158';
-import {findFx,gramBase} from './market.js?v=158';
+import {G,H} from './state.js?v=164';
+import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=164';
+import {wx} from './state.js?v=164';
+import {closeM,openM} from './feed.js?v=164';
+import {findFx,gramBase} from './market.js?v=164';
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
@@ -12,7 +12,7 @@ function prayGet(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.city===G.
 if(PRAY_P&&PRAY_P.city===G.CITY.n)return PRAY_P;PRAY_P=jget('https://api.aladhan.com/v1/timings?latitude='+G.CITY.la+'&longitude='+G.CITY.lo+'&method=13',10000);PRAY_P.city=G.CITY.n;PRAY_P.catch(function(){PRAY_P=null});return PRAY_P}
 export function prayLoad(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.city===G.CITY.n)return renderDay();
 prayGet().then(function(d){PRAY={t:(d.data&&d.data.timings)||{},city:G.CITY.n,day:new Date().toDateString()};renderDay()},function(){})}
-export function eqLoad(){jget(NOTIFY_URL+'/deprem',10000).then(function(d){EQS=Array.isArray(d.items)?d.items:[];renderDay();renderEqW();if($('#mEq').classList.contains('on'))renderEqList()},function(){})}
+export function eqLoad(){jget(NOTIFY_URL+'/deprem',10000).then(function(d){EQS=Array.isArray(d.items)?d.items:[];renderDay();renderEqW();if($('#mEq').classList.contains('on'))renderEqList()},function(){if(!EQS){EQS=false;if(H.home)H.home()}})}
 export function eqs(){return EQS}
 export function prayNext(){if(!PRAY)return null;var now=new Date(),nm=now.getHours()*60+now.getMinutes();
 for(var i=0;i<PMAP.length;i++){var v=String(PRAY.t[PMAP[i][1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(isFinite(mm)&&mm>nm)return{n:PMAP[i][0],h:String(PRAY.t[PMAP[i][1]]).slice(0,5),left:mm-nm}}
@@ -56,6 +56,7 @@ wgb('wgSun').className='wgb';wgb('wgSun').innerHTML='<div class="kv"><span>🌅 
 '<div class="bar" style="margin-top:10px"><i style="left:0;width:'+(p*100)+'%;background:linear-gradient(90deg,var(--gold),var(--warn))"></i></div>'+
 '<p class="hint">'+(Date.now()<A?'Gün henüz başlamadı':Date.now()>B?'Gün battı':'Günün %'+Math.round(p*100)+"'i geçti")+'</p>'}
 }).catch(function(){
+    G.WXN=false;if(H.home)H.home();
     wgb('wgWeather').className='wgb';
     wgb('wgWeather').innerHTML='<p class="hint">Hava servisi yanıt vermedi.</p>';
     $('#railWx').innerHTML='<p class="hint">Hava verisi alınamadı.</p>';if(rb)rb.hidden=false});
