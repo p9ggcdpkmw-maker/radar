@@ -918,9 +918,8 @@ body.pvn:has(#v-home.on) .top,body.pvn:has(#v-home.on) .aur,body.pvn:has(#v-home
 body.pvn #v-home{position:relative;overflow:hidden;margin:0 -4px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 0;color:var(--hi);font-family:var(--sans)}
 body.pvn #v-home>*:not(.hbg){position:relative;z-index:1}
 :where(#v-home) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.hbg{position:absolute;top:-20px;right:-96px;width:330px;height:330px;pointer-events:none;z-index:0;opacity:.95}
-.hbg .hglobe{position:absolute;inset:34px;width:262px;height:262px;filter:drop-shadow(0 0 22px rgba(60,160,255,.55))}
-.hbg .hrings{position:absolute;inset:0;width:330px;height:330px}
+.hbg{position:absolute;top:-78px;right:-64px;width:410px;height:313px;pointer-events:none;z-index:0;opacity:.8}
+.hbg img{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:radial-gradient(ellipse 62% 66% at 62% 52%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 62% 66% at 62% 52%,#000 45%,transparent 100%)}
 .hi{width:22px;height:22px;flex:0 0 auto}
 .hh{display:flex;align-items:center;justify-content:space-between;height:52px}
 .hlogo{display:flex;align-items:center;gap:8px;color:var(--ha)}
@@ -1056,7 +1055,7 @@ body.pvn .player .plx .hi{width:17px;height:17px}
 body.pvn #v-home.on{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;max-width:1220px;margin:0 auto;padding:20px 10px 34px}
 body.pvn #v-home>.hh{height:60px}
 body.pvn #v-home>.hrow2{grid-template-columns:1fr 1fr;margin-top:26px;gap:16px}
-.hbg{top:-30px;right:-40px;width:420px;height:420px}.hbg .hglobe{inset:44px;width:332px;height:332px}.hbg .hrings{width:420px;height:420px}
+.hbg{top:-30px;right:-40px;width:520px;height:397px}
 .hlogo b{font-size:32px}.hlogo .hi{width:44px;height:44px}
 .hbt button{width:42px;height:42px}.hbt .hi{width:22px;height:22px}
 .hdate{font-size:15px;margin-top:10px}.hhello{font-size:38px;line-height:44px}.hsub{font-size:16px;line-height:22px;margin-top:4px}

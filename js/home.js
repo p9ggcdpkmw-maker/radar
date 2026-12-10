@@ -1,22 +1,16 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=175';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=175';
-import {CATS,LV,MT,S,STATIONS} from './state.js?v=175';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=175';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=175';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=175';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=175';
+import {G,H} from './state.js?v=177';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=177';
+import {CATS,LV,MT,S,STATIONS} from './state.js?v=177';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=177';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=177';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=177';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=177';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
-var NIGHT=(function(){var d=[],x=7;for(var i=0;i<150;i++){x=(x*9301+49297)%233280;var a=x/233280;x=(x*9301+49297)%233280;var b=x/233280;
- var px=40+a*120,py=60+b*110,dx=px-100,dy=py-100;if(dx*dx+dy*dy<92*92)d.push([px.toFixed(1),py.toFixed(1),(0.5+((i*7)%5)*0.28).toFixed(1)])}return d})();
-var globe=function(){return '<svg class="hglobe" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="hgb" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#14407e"/><stop offset=".55" stop-color="#071b3d"/><stop offset="1" stop-color="#020a1c"/></radialGradient><radialGradient id="hgr" cx="50%" cy="50%" r="50%"><stop offset=".86" stop-color="#2c8cff" stop-opacity="0"/><stop offset=".97" stop-color="#4ab4ff" stop-opacity=".75"/><stop offset="1" stop-color="#8fe6ff" stop-opacity=".95"/></radialGradient></defs><circle cx="100" cy="100" r="92" fill="url(#hgb)"/>'+
- NIGHT.map(function(p){return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+p[2]+'" fill="#ffc15a" opacity=".85"/>'}).join('')+'<circle cx="100" cy="100" r="92" fill="url(#hgr)"/></svg>'};
-var rings='<svg class="hrings" viewBox="0 0 300 300" aria-hidden="true"><g fill="none" stroke="#2fd9d0" stroke-opacity=".28"><circle cx="150" cy="150" r="148"/><circle cx="150" cy="150" r="110"/><circle cx="150" cy="150" r="72"/><path d="M150 2v296M2 150h296"/></g></svg>';
-
 function greet(){var h=new Date().getHours(),g=h<5?'İyi geceler':h<12?'Günaydın':h<18?'İyi günler':h<22?'İyi akşamlar':'İyi geceler',n=LS.g('radar_name','');
  return n?'Merhaba <span>'+esc(n)+',</span>':'<span>'+g+',</span>'}
 function dateTxt(){var d=new Date();return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+' • '+d.toLocaleDateString('tr-TR',{weekday:'long'})}
@@ -110,7 +104,7 @@ function modBuild(){var h='';Object.keys(MOD).concat('mCalc').forEach(function(i
  var d=document.createElement('div');d.id='hMods';d.innerHTML=h;document.body.appendChild(d);
  var m=$('#mCalc');new MutationObserver(function(){if(!m.classList.contains('on')&&m._ph&&m._ph.parentNode){var w=$('#wgConv');if(w)m._ph.parentNode.insertBefore(w,m._ph.nextSibling)}}).observe(m,{attributes:true,attributeFilter:['class']})}
 function build(){if($('#v-home'))return;modBuild();var s=document.createElement('section');s.className='view';s.id='v-home';
- s.innerHTML='<div class="hbg" aria-hidden="true">'+rings+globe()+'</div><header class="hh"><div class="hlogo"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">'+P.radar+'</svg><b>RADAR</b></div>'+
+ s.innerHTML='<div class="hbg" aria-hidden="true"><img src="img/dunya.jpg" alt="" width="800" height="611" decoding="async"></div><header class="hh"><div class="hlogo"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">'+P.radar+'</svg><b>RADAR</b></div>'+
  '<div class="hbt"><button data-hp aria-label="Ara">'+ico('search')+'</button><button data-hn="saved" aria-label="Kasa ve bildirimler">'+ico('bell')+'<i class="hbd" id="hbd" hidden></i></button><button data-hn="menu" aria-label="Araçlar ve ayarlar">'+ico('gear')+'</button></div></header>'+
  '<div class="hdate" id="hdate">'+esc(dateTxt())+'</div><h1 class="hhello" id="hhello" role="button" tabindex="0"></h1><p class="hsub">Dünyanın nabzı, senin ekranında.</p>'+
  '<div class="hcs3" id="hCards"></div>'+
