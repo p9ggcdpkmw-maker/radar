@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=170';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=170';
-import {CATS,LV,MT,S,STATIONS} from './state.js?v=170';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=170';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=170';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=170';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=170';
+import {G,H} from './state.js?v=173';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=173';
+import {CATS,LV,MT,S,STATIONS} from './state.js?v=173';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=173';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=173';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=173';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=173';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -48,7 +48,7 @@ function newsItems(){var all=homeNews(),a=all.filter(function(n){return n.catId=
  var top=a.slice(0,8),im=top.filter(function(n){return n.image});return im.concat(top.filter(function(n){return !n.image})).slice(0,5)}
 function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var it=newsItems(),tb=tl.map(function(k){return '<button class="hnt'+(HS.tab===k?' on':'')+'" data-ht="'+k+'">'+esc((CATS[k]||{l:k}).l)+'</button>'}).join('');
  var sl=it.map(function(n){var c=CATS[n.catId]||{l:'Haber'},age=(Date.now()-new Date(n.pubDate).getTime())/36e5,hot=age<3&&(+n.score||0)>=7;
-  return '<article class="hs" data-hl="'+esc(n.link)+'" role="button" tabindex="0">'+(n.image?'<img src="'+esc(n.image)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ef="rm">':'')+'<div class="hxg"></div><div class="hst"><span class="htag'+(hot?' hot':'')+'">'+(hot?'SON DAKİKA':esc(c.l).toLocaleUpperCase('tr'))+'</span><h3>'+esc(n.title||'')+'</h3><p>'+esc(n.summary||'')+'</p></div></article>'}).join('');
+  return '<article class="hs" data-hl="'+esc(n.link)+'" role="button" tabindex="0">'+(n.image?'<img src="'+esc(n.image)+'" alt="" decoding="async" referrerpolicy="no-referrer" data-ef="rm">':'')+'<div class="hxg"></div><div class="hst"><span class="htag'+(hot?' hot':'')+'">'+(hot?'SON DAKİKA':esc(c.l).toLocaleUpperCase('tr'))+'</span><h3>'+esc(n.title||'')+'</h3><p>'+esc(n.summary||'')+'</p></div></article>'}).join('');
  return '<div class="hsh">'+ico('news')+'<h2>GÜNDEM</h2><div class="hnts" id="hnts">'+tb+'</div></div><div class="hsw"><div class="hsl" id="hsl">'+(sl||'<p class="hnone">'+(G.booting?'Haber yükleniyor…':'Haber bulunamadı')+'</p>')+'</div>'+
  (it.length?'<button class="hsn l" data-hsc="-1" aria-label="Önceki haber">'+ico('chevl')+'</button><button class="hsn r" data-hsc="1" aria-label="Sonraki haber">'+ico('chev')+'</button><div class="hsc"><b id="hscn">1 / '+it.length+'</b><button data-hsc="-1" aria-label="Önceki">'+ico('chevl')+'</button><button data-hsc="1" aria-label="Sonraki">'+ico('chev')+'</button></div>':'')+'</div>'+
  '<div class="hdots" id="hdots">'+it.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>'}
@@ -59,7 +59,7 @@ function market(){var q=null;wkAll().forEach(function(x){if(x.k==='BIST 100'||x.
  return mrow('BIST 100',q?q.v:b&&b.price,q?q.p:b&&b.change_pct)+mrow('Dolar',u?u.v:mk.usdtry,u?u.p:null)+mrow('Euro',e?e.v:mk.eurtry,e?e.p:null)+mrow('Altın',g.v,g.p)}
 
 function tool(i,t,a){return '<button class="hxt" '+a+'>'+ico(i)+'<span>'+t+'</span></button>'}
-function tools(){return tool('cal','Etkinlikler','data-hmod="mEvt"')+tool('calc','Çevirici','data-hmod="mCalc"')+tool('star','Burçlar','data-hcat="burc"')+tool('compass','Keşfet','data-hmap')}
+function tools(){return tool('cal','Etkinlikler','data-hmod="mEvt"')+tool('calc','Çevirici','data-hmod="mCalc"')+tool('star','Burçlar','data-hcat="burc"')+tool('compass','Keşfet','data-hmap')+tool('box','Kasa · kayıtlarım','data-hn="saved" data-w="1"')}
 
 function render(){if(!HS.on||!$('#v-home'))return;
  var ts=$('#hnts'),sx=ts?ts.scrollLeft:0;
