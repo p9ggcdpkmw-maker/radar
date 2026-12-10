@@ -1,14 +1,13 @@
 /* RADAR — js/home.js: Önizleme (ana): mobil "Ana Sayfa" panosu.
    Yalnız yönetici cihazında ve body.pvn iken kurulur (settings.js applyTheme → H.homeInit); normal ziyaretçide DOM'a hiçbir şey eklenmez.
    Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo mevcut modüllerden okunur; Ana Sayfa yalnız bunları gösterir. */
-import {G,H} from './state.js?v=138';
-import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=138';
-import {CATS,S,STATIONS,SPE} from './state.js?v=138';
-import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=138';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=138';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=138';
-import {measure} from './radio.js?v=138';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=138';
+import {G,H} from './state.js?v=142';
+import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=142';
+import {CATS,S,STATIONS,SPE} from './state.js?v=142';
+import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=142';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=142';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=142';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=142';
 
 var P={ // 24x24 çizgi simgeleri (currentColor)
 radar:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 12L19 5"/>',
@@ -101,12 +100,9 @@ function render(){if(!HS.on||!$('#v-home'))return;
   if(c)c.textContent=(i+1)+' / '+sl.children.length;$$('#hdots i').forEach(function(d,k){d.classList.toggle('on',k===i)})},{passive:true})}}
 var soft=function(){if(HS.on&&!HS.q){HS.q=requestAnimationFrame(function(){HS.q=0;render()})}};
 
-function player(v){var pl=$('#player');if(!pl)return;
- if(v==='home'&&!pl.classList.contains('on')){pl.classList.add('on','hpre');$('#plName').textContent='RADAR Radyo';$('#plState').textContent='Kesintisiz Yayın';measure()}
- else if(v!=='home'&&pl.classList.contains('hpre')&&G.curSt<0){pl.classList.remove('on','hpre');measure()}}
 function nav(v){var c=(v==='radio')?'scores':v;$$('#tabbar .tbn').forEach(function(b){b.classList.toggle('on',b.dataset.view===c)});
  $$('.hlv button').forEach(function(b){b.classList.toggle('on',b.dataset.hn===v)});
- if(!HS.on)return;player(v);if(v==='home'){render();wkLoad().then(render,render);liveLoad(false)}}
+ if(!HS.on)return;if(v==='home'){render();wkLoad().then(render,render);liveLoad(false)}}
 
 function click(e){if(HS.on&&(e.target.closest('.hmod .mx')||e.target.classList.contains('hmod'))){closeM();return}
  var tb=e.target.closest('.tbn');if(tb&&HS.on){H.setView(tb.dataset.view);return}
@@ -150,7 +146,6 @@ function build(){if($('#v-home'))return;modBuild();var s=document.createElement(
  if(!HS.bound){HS.bound=true;document.addEventListener('click',click);document.addEventListener('keydown',key);
   HS.timer=setInterval(function(){if(HS.on&&S.view==='home'&&!document.hidden){wkLoad().then(render,render);liveLoad(false);render()}},30000)}}
 function destroy(){['#v-home'].forEach(function(q){var e=$(q);if(e)e.remove()});$$('.tbn,.hlv').forEach(function(e){e.remove()});
- var pl=$('#player');if(pl&&pl.classList.contains('hpre')&&G.curSt<0){pl.classList.remove('on','hpre');measure()}
  var m=$('#mCalc'),w=$('#wgConv');if(m&&w&&m._ph&&m._ph.parentNode&&m.contains(w))m._ph.parentNode.insertBefore(w,m._ph.nextSibling);if($('#hMods'))$('#hMods').remove();
  var pv=$('#plPrev'),nx=$('#plNext');if(pv)pv.textContent='⏮';if(nx)nx.textContent='⏭'}
 H.homeNav=nav;

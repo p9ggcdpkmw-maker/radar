@@ -43,7 +43,7 @@ export default [{
     expect(r.slides >= 1 && r.slides <= 5, 'kaydırıcı: ' + r.slides);
     expect(r.mk === 4 && /11\.245,32/.test(r.mkTx) && /34,71/.test(r.mkTx) && /36,48/.test(r.mkTx) && /4\.124,50/.test(r.mkTx), 'piyasa: ' + r.mkTx);
     expect(r.tools === 4 && r.tbn === 4 && r.orig === 0 && r.on === 'home', 'araçlar/sekme: ' + JSON.stringify(r));
-    expect(r.topHidden === 'none' && r.player, 'üst çubuk gizli, mini oynatıcı görünür olmalı: ' + JSON.stringify(r));
+    expect(r.topHidden === 'none' && !r.player, 'üst çubuk gizli, radyo kendiliğinden açılmamalı: ' + JSON.stringify(r));
     expect(r.sw <= r.w + 1, 'yatay taşma: ' + JSON.stringify(r));
   }),
 }, {

@@ -1,8 +1,8 @@
 /* RADAR — js/scores.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {H} from './state.js?v=138';
-import {$,$$,LIVE_URL,LS,SCORES_URL,copyTxt,errTR,esc,hhmm,jget,normK,toast} from './util.js?v=138';
-import {LV,SC,SPE} from './state.js?v=138';
-import {fvSyncTeam,openM,rowArrows} from './feed.js?v=138';
+import {H} from './state.js?v=142';
+import {$,$$,LIVE_URL,LS,SCORES_URL,copyTxt,errTR,esc,hhmm,jget,normK,toast} from './util.js?v=142';
+import {LV,SC,SPE} from './state.js?v=142';
+import {fvSyncTeam,openM,rowArrows} from './feed.js?v=142';
 function scPad(n){return (n<10?'0':'')+n}
 export function scKey(d){return ''+d.getFullYear()+scPad(d.getMonth()+1)+scPad(d.getDate())}
 function scToInput(k){return k.slice(0,4)+'-'+k.slice(4,6)+'-'+k.slice(6,8)}
