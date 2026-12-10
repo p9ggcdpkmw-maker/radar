@@ -917,7 +917,7 @@ body.pvn:has(#v-home.on) #admBar{display:none}
 body.pvn:has(#v-home.on) .top,body.pvn:has(#v-home.on) .aur,body.pvn:has(#v-home.on) .grain,body.pvn:has(#v-home.on) #mapHint{display:none}
 body.pvn #v-home{position:relative;overflow:hidden;margin:0 -4px;padding:calc(10px + env(safe-area-inset-top,0px)) 0 0;color:var(--hi);font-family:var(--sans)}
 body.pvn #v-home>*:not(.hbg){position:relative;z-index:1}
-body.pvn #v-home button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:where(#v-home) button{font-family:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .hbg{position:absolute;top:-20px;right:-96px;width:330px;height:330px;pointer-events:none;z-index:0;opacity:.95}
 .hbg .hglobe{position:absolute;inset:34px;width:262px;height:262px;filter:drop-shadow(0 0 22px rgba(60,160,255,.55))}
 .hbg .hrings{position:absolute;inset:0;width:330px;height:330px}
