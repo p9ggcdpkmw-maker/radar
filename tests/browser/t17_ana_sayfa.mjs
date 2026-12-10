@@ -92,4 +92,21 @@ export default [{
     const r = await page.evaluate(() => ({view: document.querySelector('.view.on').id, home: getComputedStyle(document.querySelector('#v-home')).display, tbn: [...document.querySelectorAll('.tbn')].some(b => b.offsetParent), sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth}));
     expect(r.view === 'v-feed' && r.home === 'none' && !r.tbn && r.sw <= r.w + 1, 'PC: ' + JSON.stringify(r));
   }),
+}, {
+  name: 'ana sayfa önizlemesi: tema değişince renkler değişir (koyu → açık → sepia)',
+  profiles: ['mobil'],
+  run: c => {
+    const lum = css => { const m = css.match(/\d+(\.\d+)?/g).map(Number); return (m[0] * 299 + m[1] * 587 + m[2] * 114) / 1000; };
+    return withPage(c, {mocks, ls: {...ADM, radar_theme_mode: '"dark"'}}, async ({page}) => {
+      await on(page, 'home');
+      const read = () => page.evaluate(() => ({ink: getComputedStyle(document.querySelector('.hhello')).color, bg: getComputedStyle(document.body).backgroundImage, tab: getComputedStyle(document.querySelector('#tabbar')).backgroundColor, th: document.documentElement.dataset.theme}));
+      const d = await read();
+      for (const t of ['light', 'sepia']) {
+        await page.evaluate(m => document.querySelector('#themeSegSide [data-theme="' + m + '"]').click(), t);
+        await page.waitForFunction(m => document.documentElement.dataset.theme === m, t);
+        const r = await read();
+        expect(lum(r.ink) < 120 && r.bg !== d.bg && r.tab !== d.tab, t + ': ' + JSON.stringify([d, r]));
+      }
+    });
+  },
 }];
