@@ -1,5 +1,5 @@
 /* RADAR — js/state.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {LAT,LON,LS,esc,toast} from './util.js?v=156';
+import {LAT,LON,LS,esc,toast} from './util.js?v=158';
 // Paylaşılan durum: G (yeniden atanan değişkenler), H (alt katmanların çağırdığı üst katman fonksiyonları)
 export const G={},H={};
 /* ================= KATEGORİLER ================= */

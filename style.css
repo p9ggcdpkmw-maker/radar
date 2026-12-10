@@ -790,16 +790,18 @@ body.ui2 .nc .score{border-radius:99px;padding:2px 9px}
 /* Önizleme: yeni haber penceresi (body.pvh, yalnız yönetici cihazı): önce metin, eylemler altta sabit çubukta */
 #nFs,#nMore{display:none}
 body.pvh #mNews{align-items:flex-end;padding:0}
-body.pvh #mNews .moc{display:flex;flex-direction:column;max-width:700px;max-height:94vh;border-radius:24px 24px 0 0;border:0;border-top:1px solid var(--ln2);padding:16px 20px 0;background:var(--sf)}
-body.pvh #mNews .moc::before{content:"";align-self:center;width:42px;height:4px;border-radius:9px;background:var(--ln2);margin:0 0 14px;flex:0 0 auto}
-body.pvh #mNews .mx{order:-1;float:none;align-self:flex-end;position:sticky;top:0;margin:0 0 -40px;width:40px;height:40px}
+body.pvh #mNews .moc{display:flex;flex-direction:column;overflow:hidden;max-width:700px;max-height:94vh;border-radius:24px 24px 0 0;border:0;border-top:1px solid var(--ln2);padding:0;background:var(--sf)}
+/* Kaydırılan yalnız .mscr; eylem çubuğu (.ma) kaydırıcının dışında, hep altta (üstüne metin binmez) */
+body.pvh #mNews .mscr{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px}
+body.pvh #mNews .moc::before{content:"";align-self:center;width:42px;height:4px;border-radius:9px;background:var(--ln2);margin:14px 0 14px;flex:0 0 auto}
+body.pvh #mNews .mx{float:none;position:absolute;top:12px;right:14px;margin:0;width:40px;height:40px;z-index:6}
 body.pvh #mNews .mk{align-self:flex-start;text-transform:none;letter-spacing:0;font:800 13px var(--sans);padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--pri) 14%,transparent);margin-bottom:10px}
 body.pvh #mNews .mt{font:800 calc(25px*var(--fs))/1.25 var(--serif);letter-spacing:-.3px;padding-right:44px;margin-bottom:10px}
 body.pvh #mNews .mm{font:600 14px var(--sans);margin-bottom:10px}
 body.pvh #mNews .mw{padding:3px 0 3px 14px;font-size:calc(16px*var(--fs));line-height:1.6;border-left:3px solid var(--gold);border-radius:0;background:none;margin-bottom:14px}
 body.pvh #mNews .mbody{font:400 calc(19px*var(--fs))/1.8 var(--serif);color:var(--ink);margin-bottom:14px}
 body.pvh #mNews #nLink{order:80;margin:6px 0 18px}
-body.pvh #mNews .ma{order:90;position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:0 -20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--sf);border-top:1px solid var(--ln);box-shadow:0 -8px 22px color-mix(in srgb,var(--bg) 70%,transparent);z-index:4}
+body.pvh #mNews .ma{flex:0 0 auto;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--sf);border-top:1px solid var(--ln)}
 body.pvh #mNews .ma{gap:6px;align-items:center}
 body.pvh #mNews .ma .btn{min-height:38px;border-radius:12px;font-size:14px;padding:0 10px}
 body.pvh #mNews .ma #nSpeak{order:0}
@@ -892,7 +894,7 @@ body.pvs .cat{min-height:44px;padding:0 16px}
 body.pvs .dchip{min-height:44px;display:inline-flex;align-items:center}
 /* Modallar: kapat düğmesi 44px, arama paleti büyük girdi ve satırlar, odak halkası görünür */
 body.pvs .mx,body.pvs.pvh #mNews .mx,body.pvs .adm-hd .mx{width:44px;height:44px;font-size:17px;flex:none}
-body.pvs.pvh #mNews .mx{margin-bottom:-44px}
+body.pvs.pvh #mNews .mx{margin:0}
 body.pvs #paIn{min-height:52px;font-size:16px}
 body.pvs .pai{min-height:48px}
 body.pvs .mx:focus-visible,body.pvs .pai:focus-visible,body.pvs .cat:focus-visible,body.pvs h3[data-pvf]:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
