@@ -13,8 +13,8 @@ export var esc=function(s){return String(s==null?'':s).replace(/[&<>"']/g,functi
 export var clamp=function(v,a,b){return v<a?a:v>b?b:v};
 // Önizleme anahtarları (yönetici panelinden açılır): yalnız yönetici cihazında etkin, diğer ziyaretçide hiçbir zaman.
 // Önizlemeler: LIVE'dakiler herkese açık (onaylandı); PV'dekiler yalnız yönetici cihazında, panelden açılır.
-export var LIVE=['tarama','haber','akis','tema','sekme'];
-export var PV=[['ana','🧪 Yeni Ana Sayfa','kart panosu, canlı takip, gündem kaydırıcısı; mobilde 4 sekmeli alt çubuk, PC\'de iki sütun']];
+export var LIVE=['tarama','haber','akis','tema','sekme','ana'];
+export var PV=[];
 export function pv(k){var on=LIVE.indexOf(k)>=0;try{return on||(!!localStorage.getItem('radar_admin')&&localStorage.getItem('radar_pv_'+k)==='1')}catch(e){return on}}
 export var LS={g:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
 s:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},

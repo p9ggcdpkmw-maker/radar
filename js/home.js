@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Önizleme (ana): mobil "Ana Sayfa" panosu.
    Yalnız yönetici cihazında ve body.pvn iken kurulur (settings.js applyTheme → H.homeInit); normal ziyaretçide DOM'a hiçbir şey eklenmez.
    Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo mevcut modüllerden okunur; Ana Sayfa yalnız bunları gösterir. */
-import {G,H} from './state.js?v=152';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=152';
-import {CATS,S,STATIONS,SPE} from './state.js?v=152';
-import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=152';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=152';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=152';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=152';
+import {G,H} from './state.js?v=156';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=156';
+import {CATS,S,STATIONS,SPE} from './state.js?v=156';
+import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=156';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=156';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=156';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=156';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -50,7 +50,7 @@ function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var it=new
  var sl=it.map(function(n){var c=CATS[n.catId]||{l:'Haber'},age=(Date.now()-new Date(n.pubDate).getTime())/36e5,hot=age<3&&(+n.score||0)>=7;
   return '<article class="hs" data-hl="'+esc(n.link)+'" role="button" tabindex="0">'+(n.image?'<img src="'+esc(n.image)+'" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-ef="rm">':'')+'<div class="hxg"></div><div class="hst"><span class="htag'+(hot?' hot':'')+'">'+(hot?'SON DAKİKA':esc(c.l).toLocaleUpperCase('tr'))+'</span><h3>'+esc(n.title||'')+'</h3><p>'+esc(n.summary||'')+'</p></div></article>'}).join('');
  return '<div class="hsh">'+ico('news')+'<h2>GÜNDEM</h2><div class="hnts" id="hnts">'+tb+'</div></div><div class="hsw"><div class="hsl" id="hsl">'+(sl||'<p class="hnone">Haber yükleniyor…</p>')+'</div>'+
- (it.length?'<div class="hsc"><b id="hscn">1 / '+it.length+'</b><button data-hsc="-1" aria-label="Önceki">'+ico('chevl')+'</button><button data-hsc="1" aria-label="Sonraki">'+ico('chev')+'</button></div>':'')+'</div>'+
+ (it.length?'<button class="hsn l" data-hsc="-1" aria-label="Önceki haber">'+ico('chevl')+'</button><button class="hsn r" data-hsc="1" aria-label="Sonraki haber">'+ico('chev')+'</button><div class="hsc"><b id="hscn">1 / '+it.length+'</b><button data-hsc="-1" aria-label="Önceki">'+ico('chevl')+'</button><button data-hsc="1" aria-label="Sonraki">'+ico('chev')+'</button></div>':'')+'</div>'+
  '<div class="hdots" id="hdots">'+it.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>'}
 
 function mrow(l,v,p){return '<div class="hmr"><span>'+l+'</span><b>'+(v!=null&&isFinite(v)?nf(v,2):'—')+'</b><em class="'+(p==null?'fl':cls(p))+'">'+(p==null?'':arw(p)+' '+pct(p).replace('+','').replace('−',''))+'</em></div>'}
@@ -66,15 +66,22 @@ function render(){if(!HS.on||!$('#v-home'))return;
  setHTML('#hCards',cards());setHTML('#hLive',live());setHTML('#hMk',market());setHTML('#hNews',newsSec());ts=$('#hnts');if(ts&&sx)ts.scrollLeft=sx;
  var n=S.later.size,bd=$('#hbd');if(bd){bd.textContent=n;bd.hidden=!n}
  var hl=$('#hhello');if(hl)setHTML('#hhello',greet());
- var sl=$('#hsl');if(sl&&!sl._b){sl._b=1;sl.addEventListener('scroll',function(){var w=sl.clientWidth||1,i=Math.round(sl.scrollLeft/w),c=$('#hscn');
+ var sl=$('#hsl');if(sl&&!sl._b){sl._b=1;drag(sl);sl.addEventListener('scroll',function(){var w=sl.clientWidth||1,i=Math.round(sl.scrollLeft/w),c=$('#hscn');
   if(c)c.textContent=(i+1)+' / '+sl.children.length;$$('#hdots i').forEach(function(d,k){d.classList.toggle('on',k===i)})},{passive:true})}}
+// PC: fareyle sürükleyerek kaydır (dokunmatikte zaten kayar); sürüklemeden sonraki tıklama haberi açmaz
+function drag(sl){var x0=0,s0=0,on=false,moved=false;
+sl.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button)return;on=true;moved=false;x0=e.clientX;s0=sl.scrollLeft});
+window.addEventListener('pointermove',function(e){if(!on)return;var d=e.clientX-x0;if(Math.abs(d)>5&&!moved){moved=true;sl.classList.add('drag')}if(moved)sl.scrollLeft=s0-d});
+window.addEventListener('pointerup',function(){if(!on)return;on=false;if(moved){var w=sl.clientWidth||1;sl.classList.remove('drag');sl.scrollTo({left:Math.round(sl.scrollLeft/w)*w,behavior:'smooth'});setTimeout(function(){moved=false},0)}});
+sl.addEventListener('click',function(e){if(moved){e.stopPropagation();e.preventDefault()}},true)}
 var soft=function(){if(HS.on&&!HS.q){HS.q=requestAnimationFrame(function(){HS.q=0;render()})}};
 
 function nav(v){var c=(v==='radio')?'scores':v;$$('#tabbar .tbn').forEach(function(b){b.classList.toggle('on',b.dataset.view===c)});
  $$('.hlv button').forEach(function(b){b.classList.toggle('on',b.dataset.hn===v)});
  if(!HS.on)return;if(v==='home'){render();wkLoad().then(render,render);liveLoad(false)}}
 
-function click(e){var sv=e.target.closest('#sideNav .nav-i[data-view="home"]');if(sv&&HS.on){H.setView('home');return}
+function click(e){if(HS.on&&e.target.closest('.hlogo')){var tl=$('.tbrand');if(tl)tl.click();return}
+ var sv=e.target.closest('#sideNav .nav-i[data-view="home"]');if(sv&&HS.on){H.setView('home');return}
  if(HS.on&&(e.target.closest('.hmod .mx')||e.target.classList.contains('hmod'))){closeM();return}
  var tb=e.target.closest('.tbn');if(tb&&HS.on){H.setView(tb.dataset.view);return}
  var t=e.target.closest('[data-hn],[data-hp],[data-hr],[data-hmap],[data-hmod],[data-hcat],[data-ht],[data-hsc],[data-hl],#hhello');if(!t||!HS.on||!t.closest('#v-home,.hlv'))return;
@@ -85,7 +92,7 @@ function click(e){var sv=e.target.closest('#sideNav .nav-i[data-view="home"]');i
  if(t.dataset.hmod){modal(t.dataset.hmod);return}
  if(t.dataset.hcat!=null){S.cat=t.dataset.hcat||'all';S.saved=false;S.limit=24;H.setView('feed');renderCats();renderFeed();return}
  if(t.dataset.ht){HS.tab=t.dataset.ht;render();return}
- if(t.dataset.hsc){var s=$('#hsl');if(s)s.scrollBy({left:s.clientWidth*(+t.dataset.hsc),behavior:'smooth'});return}
+ if(t.dataset.hsc){var s=$('#hsl');if(s){var n=s.children.length,i=Math.round(s.scrollLeft/(s.clientWidth||1))+(+t.dataset.hsc);if(i>=n)i=0;if(i<0)i=n-1;s.scrollTo({left:i*s.clientWidth,behavior:'smooth'})}return}
  if(t.dataset.hl){var n=findNews(t.dataset.hl);if(n)openNews(n);return}
  if(t.id==='hhello'){var nm=prompt('Adın (boş bırakırsan gizlenir):',LS.g('radar_name',''));if(nm!=null){LS.s('radar_name',nm.trim().slice(0,24));render()}}}
 function key(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target.closest&&e.target.closest('.hs[data-hl]');if(t){e.preventDefault();click({target:t})}}

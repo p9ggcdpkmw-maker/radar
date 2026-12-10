@@ -1,8 +1,8 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, $$, esc, LS, NOTIFY_URL, PV, pv, toast} from './util.js?v=152';
-import {openM,renderFeed} from './feed.js?v=152';
-import {G} from './state.js?v=152';
+import {$, $$, esc, LS, NOTIFY_URL, PV, pv, toast} from './util.js?v=156';
+import {openM,renderFeed} from './feed.js?v=156';
+import {G} from './state.js?v=156';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var DATA=null,PID='',BAR=null,INFO=LS.g('radar_admin_info',0)===1,HOOK=false;
 function dk(s){return Math.round((s||0)/60)}
@@ -15,7 +15,7 @@ for(i=0;i<24;i++)hc.push(vs.filter(function(u){return(u.h||0)&(1<<i)}).length);
 vs.forEach(function(u){Object.keys(u.tab||{}).forEach(function(k){tb[k]=(tb[k]||0)+u.tab[k]})});
 var tt=Object.keys(tb).reduce(function(a,k){return a+tb[k]},0)||1;
 var hl=d.health||{},nw=hl.news,h='';
-h+='<div class="adm-c"><h3>🧪 Önizlemeler (yalnız bu cihazda)</h3>'+PV.map(function(p){return '<div class="adm-r"><span class="g">'+esc(p[1])+'<small> · '+esc(p[2])+'</small></span><button class="sw mini'+(pv(p[0])?' on':'')+'" data-pv="'+esc(p[0])+'" aria-label="'+esc(p[1])+'"></button></div>'}).join('')+'</div>';
+if(PV.length)h+='<div class="adm-c"><h3>🧪 Önizlemeler (yalnız bu cihazda)</h3>'+PV.map(function(p){return '<div class="adm-r"><span class="g">'+esc(p[1])+'<small> · '+esc(p[2])+'</small></span><button class="sw mini'+(pv(p[0])?' on':'')+'" data-pv="'+esc(p[0])+'" aria-label="'+esc(p[1])+'"></button></div>'}).join('')+'</div>';
 h+='<div class="adm-c"><h3>Sağlık</h3>'
 +(nw?'<div class="adm-r"><span class="g">'+(nw.age>240?'⚠️':'✅')+' Haber botu</span><span class="v">'+esc(nw.age<60?nw.age+' dk':Math.round(nw.age/60)+' sa')+' önce · '+nw.items+' haber</span></div><div class="adm-r"><span class="g">🧠 Yapay zekâ çağrısı (son tur)</span><span class="v">Groq '+nw.groq+' · Gemini '+nw.gemini+' · CF '+nw.cf+'</span></div><div class="adm-r"><span class="g">'+(nw.flagged?'⚠️':'✅')+' Kaynaklar</span><span class="v">'+nw.src+(nw.flagged?' · '+nw.flagged+' işaretli (tıklama tuzağı)':'')+'</span></div>':'<div class="adm-r"><span class="g">⚠️ news.json okunamadı</span></div>')
 +'<div class="adm-r"><span class="g">'+(hl.wd==null||hl.wd>15?'⚠️':'✅')+' Bekçi (worker)</span><span class="v">'+(hl.wd==null?'—':hl.wd+' dk önce')+'</span></div>'

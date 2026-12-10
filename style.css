@@ -1088,3 +1088,16 @@ body.pvn #v-home.on{grid-template-columns:minmax(0,1fr)}
 body.pvn #v-home>.hrow2{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;margin-top:26px}
 }
 @media (min-width:901px){.hxc,.hm,.hbox{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}body.pvn.nomotion .hxc,body.pvn.nomotion .hm,body.pvn.nomotion .hbox{-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* Ana Sayfa gündem kaydırıcısı: PC'de büyük yan oklar + fareyle sürükleme */
+.hsn{display:none}
+.hsl.drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
+@media (min-width:901px){
+.hsl{cursor:grab}
+.hsc button{display:none}
+.hsn{display:grid;place-items:center;position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--hl);background:rgba(6,16,36,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;cursor:pointer;z-index:3;opacity:.55;transition:opacity .15s,background .15s}
+.hsn.l{left:14px}.hsn.r{right:14px}
+.hsw:hover .hsn,.hsn:focus-visible{opacity:1}
+.hsn:hover{background:var(--ha);color:var(--hon)}
+.hsn .hi{width:24px;height:24px}
+}

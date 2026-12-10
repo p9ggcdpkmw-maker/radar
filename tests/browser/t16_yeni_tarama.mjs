@@ -7,22 +7,21 @@ const STATS = {day: '20261204', health: {}, hist: [], users: []};
 const mocks = [[/radar-notify[^?]*\/admin\/stats/, json(STATS)], [/radar-notify[^?]*\/admin\/devices/, json({devices: []})]];
 
 export default [{
-  name: 'yeni görünüm herkese açık: sınıflar yönetici anahtarı olmadan da var; radar kutusu ve cam çubuğu yok; ⚙️ düğmesi görünmez; Ana Sayfa önizlemesi kapalı',
-  run: c => withPage(c, {}, async ({page}) => {
-    await page.waitForSelector('#newsGrid .nc');
+  name: 'yeni görünüm herkese açık: sınıflar yönetici anahtarı olmadan da var; Ana Sayfa kuruldu; radar kutusu ve cam çubuğu yok; ⚙️ düğmesi görünmez',
+  run: c => withPage(c, {path: ''}, async ({page}) => {
+    await page.waitForSelector('#v-home.on');
     const r = await page.evaluate(() => ({ui2: document.body.classList.contains('ui2'), pvh: document.body.classList.contains('pvh'), pvt: document.body.classList.contains('pvt'), pva: document.body.classList.contains('pva'), pvs: document.body.classList.contains('pvs'),
       pvg: document.body.classList.contains('pvg') || !!document.querySelector('.pvgtg,.pvgm,#pvgBtn,.pvgp,.pvgscrim'), pvn: document.body.classList.contains('pvn'), rad: !!document.querySelector('#radBox'), adm: [...document.querySelectorAll('.admtop')].some(b => b.offsetParent !== null), home: !!document.querySelector('#v-home')}));
-    expect(r.ui2 && r.pvh && r.pvt && r.pva && r.pvs && !r.rad && !r.adm && !r.pvn && !r.home && !r.pvg, 'canlı sınıflar / kaldırılanlar: ' + JSON.stringify(r));
+    expect(r.ui2 && r.pvh && r.pvt && r.pva && r.pvs && r.pvn && r.home && !r.rad && !r.adm && !r.pvg, 'canlı sınıflar / kaldırılanlar: ' + JSON.stringify(r));
   }),
 }, {
-  name: 'yönetici paneli: yalnız Ana Sayfa önizlemesi listelenir; anahtar kaydedilir',
+  name: 'yönetici paneli: önizleme bölümü yok (hepsi canlıda)',
   run: c => withPage(c, {mocks, ls: {radar_admin: KEY}}, async ({page}) => {
     await page.waitForSelector('#newsGrid .nc');
     await page.locator('.admtop').filter({visible: true}).first().click();
-    await page.waitForSelector('#mAdmin.on [data-pv="ana"]', {timeout: 8000});
-    expect(await page.evaluate(() => [...document.querySelectorAll('#mAdmin [data-pv]')].map(b => b.dataset.pv).join()) === 'ana', 'panelde yalnız ana olmalı');
-    await page.locator('[data-pv="ana"]').click();
-    expect(await page.evaluate(() => localStorage.getItem('radar_pv_ana')) === '1', 'ayar kaydedilmedi');
+    await page.waitForSelector('#mAdmin.on', {timeout: 8000});
+    await page.waitForSelector('#mAdmin .adm-c');
+    expect(await page.evaluate(() => document.querySelectorAll('#mAdmin [data-pv]').length) === 0, 'panelde önizleme anahtarı kalmamalı');
   }),
 }, {
   name: 'haber penceresi + tema: normal ziyaretçide de var; yatay taşma yok; Kaynakta oku düğmesi ekranda',

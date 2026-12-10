@@ -1,6 +1,6 @@
 // 15) Yönetici modu: giriş yapılan cihazda kalıcı, kartlarda gizle/sabitle/kaynak araçları, çubuktan çıkış.
 // Sıradan ziyaretçi: yönetici kodu hiç indirilmez, araç yok; ama sunucudaki müdahaleler (gizli/sabit/kaynak) herkese uygulanır.
-import {withPage, expect, sleep, json, NEWS} from './lib.mjs';
+import {withPage, expect, sleep, json, view, NEWS} from './lib.mjs';
 
 const KEY = 'test-yonetici-anahtari-1';
 const it = NEWS.items;
@@ -34,7 +34,7 @@ export default [{
       expect(await dim.count() >= 1, 'gizli kart soluk işaretlenmedi');
       expect(/Geri getir/.test(await dim.first().locator('.admt').innerText()), '"Geri getir" düğmesi yok');
       // mod yenilemede de açık
-      await page.reload(); await page.waitForSelector('#admBar', {timeout: 8000});
+      await page.reload(); await page.waitForSelector('#v-home.on'); await view(page, 'feed'); await page.waitForSelector('#admBar', {timeout: 8000});
       // çubuk → çıkış
       await page.locator('#admBar [data-b="t"]').click();
       await page.locator('#admBar [data-b="x"]').click();

@@ -197,7 +197,7 @@ if(TG_RATE.size>2000){for(const[k,v]of TG_RATE){if(!v.some(x=>now-x<60000))TG_RA
 // ===== Anonim günlük kullanım ölçümü =====
 // İstemci (rastgele kimlik, kişisel veri yok) bu cihazda toplanan günlük sayaçları presence sinyaliyle gönderir. Anahtar u:<TR günü>:<kimlik>,
 // değer "1", veri KV metadata'sında (≤1 KB): tek KV.list ile hepsi okunur. Yazma sıklığı eski presence ile aynı (kimlik başına ≤8 dk'da bir).
-const U_TABS=["feed","market","radio","scores","saved","menu"],U_CATS=["gundem","ekonomi","teknoloji","bilim","dunya","yasam","oyun","burc"];
+const U_TABS=["feed","market","radio","scores","saved","menu","home"],U_CATS=["gundem","ekonomi","teknoloji","bilim","dunya","yasam","oyun","burc"];
 function uDay(ms){return new Date((ms||Date.now())+3*36e5).toISOString().slice(0,10).replace(/-/g,"")}
 function unum(v,max){v=Math.floor(+v);return isFinite(v)&&v>0?Math.min(v,max):0}
 function cleanStat(st){const o={};if(!st||typeof st!=="object")return o;
@@ -220,7 +220,7 @@ do{const l=await KV.list({prefix:"u:"+day+":",cursor:cur});(l.keys||[]).forEach(
 // Yönetici işaretleri: "me" = benim cihazım (raporda "Sen"), "skip" = yok say (test/bot). İstemci kendini işaretleyemez.
 function applyMarks(us,marks){return us.filter(u=>marks[u.id]!=="skip").map(u=>({...u,me:marks[u.id]==="me"?1:0}))}
 async function dayUsers(KV,day){return applyMarks(await dayUsersRaw(KV,day),await getMarks(KV))}
-const TAB_N={feed:"Tarama",market:"Nabız",radio:"Dalga",scores:"Saha",saved:"Kasa",menu:"Araçlar"},CAT_N={gundem:"Gündem",ekonomi:"Ekonomi",teknoloji:"Teknoloji",bilim:"Bilim",dunya:"Dünya",yasam:"Yaşam",oyun:"Oyun",burc:"Burç"};
+const TAB_N={home:"Ana Sayfa",feed:"Tarama",market:"Nabız",radio:"Dalga",scores:"Saha",saved:"Kasa",menu:"Araçlar"},CAT_N={gundem:"Gündem",ekonomi:"Ekonomi",teknoloji:"Teknoloji",bilim:"Bilim",dunya:"Dünya",yasam:"Yaşam",oyun:"Oyun",burc:"Burç"};
 const AYLAR=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
 const dk=s=>Math.round((s||0)/60);
 function hrRange(h){let a=-1,b=-1;for(let i=0;i<24;i++)if(h&(1<<i)){if(a<0)a=i;b=i}return a<0?"—":String(a).padStart(2,"0")+":00–"+String((b+1)%24).padStart(2,"0")+":00"}

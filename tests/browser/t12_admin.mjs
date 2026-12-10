@@ -49,7 +49,7 @@ const MAIN = [{
       expect(vis, 'kaydırınca kapat düğmesi ekrandan çıktı');
       await page.locator('#admBody [data-close]').click();
       expect(await page.locator('#mAdmin.on').count() === 0, 'alttaki Kapat paneli kapatmadı');
-      await page.locator('.brand:visible, .tbrand:visible').first().click({clickCount: 5});
+      await page.locator('.brand:visible, .tbrand:visible, .hlogo:visible').first().click({clickCount: 5});
       await page.waitForSelector('#mAdmin.on #admBody .adm-k');
       // çıkış anahtarı siler
       await page.locator('#admBody [data-adm-out]').click();
@@ -83,10 +83,10 @@ more.push({
     mk.calls = [];
     await withPage(c, {...opts(true), path: '', init: () => { window.prompt = () => 'test-yonetici-anahtari-1'; }}, async ({page}) => {
       expect(await page.locator('#admOpen').isHidden(), 'anahtarsızken yönetici düğmesi görünüyor');
-      for (let i = 0; i < 4; i++) await page.locator('.brand:visible, .tbrand:visible').first().click();
+      for (let i = 0; i < 4; i++) await page.locator('.brand:visible, .tbrand:visible, .hlogo:visible').first().click();
       await sleep(300);
       expect(await page.locator('#mAdmin.on').count() === 0, '4 dokunuşta panel açılmamalı');
-      await page.locator('.brand:visible, .tbrand:visible').first().click();
+      await page.locator('.brand:visible, .tbrand:visible, .hlogo:visible').first().click();
       await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
       await page.keyboard.press('Escape'); await page.evaluate(() => document.querySelector('#mAdmin [data-close]').click());
       await page.evaluate(() => { document.querySelector('#v-menu').scrollIntoView(); });
@@ -102,7 +102,7 @@ more.push({
       expect(/Bazı kaynaklar/.test(await page.locator('#annTx').textContent()) && await page.locator('#ann img').count() === 0, 'duyuru metni yanlış/kaçışsız');
       await page.locator('#annX').click();
       expect(await page.locator('#ann').isHidden(), 'kapatılmadı');
-      await page.reload(); await page.waitForSelector('#newsGrid .nc'); await sleep(800);
+      await page.reload(); await page.waitForSelector('#v-home.on'); await sleep(800);
       expect(await page.locator('#ann').isHidden(), 'kapatılan duyuru yeniden çıktı');
     });
   },
