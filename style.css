@@ -812,14 +812,15 @@ body.pvh #mNews .mw{padding:3px 0 3px 14px;font-size:calc(16px*var(--fs));line-h
 body.pvh #mNews .mbody{font:400 calc(19px*var(--fs))/1.8 var(--serif);color:var(--ink);margin-bottom:14px}
 body.pvh #mNews #nLink{order:80;margin:6px 0 18px}
 body.pvh #mNews .ma{order:90;position:sticky;bottom:0;display:flex;flex-wrap:wrap;gap:8px;margin:0 -20px;padding:10px 20px calc(10px + env(safe-area-inset-bottom));background:var(--sf);border-top:1px solid var(--ln);box-shadow:0 -8px 22px color-mix(in srgb,var(--bg) 70%,transparent);z-index:4}
-body.pvh #mNews .ma .btn{min-height:48px;border-radius:14px;font-size:15px;padding:0 14px}
-body.pvh #mNews .ma #nSpeak{flex:1 1 auto}
-body.pvh #mNews #nSave,body.pvh #mNews #nShare,body.pvh #mNews #nFs,body.pvh #mNews #nMore{display:inline-flex;flex:0 0 52px;width:52px;padding:0;font-size:20px}
+body.pvh #mNews .ma{gap:6px;align-items:center}
+body.pvh #mNews .ma .btn{min-height:38px;border-radius:12px;font-size:14px;padding:0 10px}
+body.pvh #mNews .ma #nSpeak{order:0;flex:0 0 auto;font-size:13px}
+body.pvh #mNews #nSave,body.pvh #mNews #nShare,body.pvh #mNews #nRead,body.pvh #mNews #nHideSrc,body.pvh #mNews #nFollowSrc,body.pvh #mNews #nMore,body.pvh #mNews #nFs{display:inline-block;flex:0 0 36px;width:36px;height:38px;min-height:38px;padding:0;font-size:17px;line-height:36px;text-align:center;white-space:normal;overflow:hidden}
+body.pvh #mNews #nSave{order:1}body.pvh #mNews #nShare{order:2}body.pvh #mNews #nRead{order:3}body.pvh #mNews #nHideSrc{order:4}body.pvh #mNews #nFollowSrc{order:5}body.pvh #mNews #nMore{order:6;padding:0;text-align:center}
 body.pvh #mNews #nSave span,body.pvh #mNews #nShare span{display:none}
-body.pvh #mNews #nFs{font:900 17px var(--sans)}
-body.pvh #mNews .ma #nRead,body.pvh #mNews .ma #nHideSrc,body.pvh #mNews .ma #nFollowSrc,body.pvh #mNews .ma .sel{display:none;order:-1;flex:1 1 44%}
-body.pvh #mNews .ma.mo #nRead,body.pvh #mNews .ma.mo #nHideSrc,body.pvh #mNews .ma.mo #nFollowSrc,body.pvh #mNews .ma.mo .sel{display:inline-flex}
-body.pvh #mNews .ma.mo .sel{display:block}
+body.pvh #mNews #nFs{order:7;display:none;padding:0;text-align:center;font:900 15px/36px var(--sans)}
+body.pvh #mNews .ma .sel{display:none;order:8;flex:1 1 40%;min-height:38px}
+body.pvh #mNews .ma.mo #nFs{display:inline-block}body.pvh #mNews .ma.mo .sel{display:block}
 @media (min-width:700px){body.pvh #mNews{align-items:center;padding:20px}body.pvh #mNews .moc{border-radius:24px;border:1px solid var(--ln2)}body.pvh #mNews .moc::before{display:none}}
 
 /* Önizleme: yeni haber akışı (body.pva): gazete düzeni, sinyal çubuğu */

@@ -2,7 +2,7 @@
    Sayaçlar bu cihazda tutulur (LS radar_stat, günlük); presence sinyaliyle (10 dk) ve sekme kapanırken radar-notify'a gider.
    Kimlik: rastgele cihaz kimliği (radar_pres_id). Ad, e-posta, IP, konum, okunan içerik başlıkları toplanmaz; yalnız süre, sayılar, sekme ve kategori adları.
    Kapatma: Araçlar → Verilerim → "Anonim kullanım ölçümü" ya da tarayıcının "Do Not Track" ayarı. */
-import {LS} from './util.js?v=138';
+import {LS} from './util.js?v=140';
 var KEY='radar_stat',lastAct=Date.now(),view='feed';
 function trDay(){return new Date(Date.now()+3*36e5).toISOString().slice(0,10).replace(/-/g,'')}
 function trHour(){return new Date(Date.now()+3*36e5).getUTCHours()}

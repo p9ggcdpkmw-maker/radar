@@ -72,9 +72,12 @@ export default [{
     await page.waitForSelector('#mNews.on', {timeout: 5000});
     const vis = sel => page.evaluate(s => { const e = document.querySelector(s), r = e.getBoundingClientRect(); return e.offsetParent !== null && r.bottom <= innerHeight + 1 && r.top >= 0; }, sel);
     expect(await vis('#nSpeak'), 'Dinle çubuğu görünmüyor');
-    expect(!(await page.evaluate(() => document.querySelector('#nRead').offsetParent !== null)), 'Okuma modu baştan açık');
+    for (const id of ['#nSave', '#nShare', '#nRead', '#nHideSrc', '#nFollowSrc', '#nMore']) expect(await vis(id), id + ' ilk ekranda yok');
+    const w = await page.evaluate(() => ['#nSpeak', '#nRead', '#nHideSrc', '#nFollowSrc'].map(s => document.querySelector(s).getBoundingClientRect().width));
+    expect(w[0] <= 110 && w[1] <= 40 && w[2] <= 40 && w[3] <= 40, 'düğmeler küçük değil: ' + w);
+    expect(!(await page.evaluate(() => document.querySelector('#nFs').offsetParent !== null)), 'Aa baştan açık');
     await page.click('#nMore');
-    expect(await page.evaluate(() => document.querySelector('#nRead').offsetParent !== null), '⋯ ikincil düğmeleri açmadı');
+    expect(await page.evaluate(() => document.querySelector('#nFs').offsetParent !== null), '⋯ Aa düğmesini açmadı');
     expect(await vis('#nSpeak'), 'çubuk açılınca taştı');
     await page.click('#nFs');
     expect(await page.evaluate(() => localStorage.getItem('radar_fs')) === '115', 'Aa boyutu 115 yapmadı');
