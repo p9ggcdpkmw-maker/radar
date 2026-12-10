@@ -92,9 +92,9 @@ export default [{
     await page.waitForSelector('#hLive .hm[data-live]', {timeout: 8000});
     const r = await page.evaluate(() => {
       const q = s => document.querySelector(s).getBoundingClientRect(), side = document.querySelector('#sideNav .nav-i');
-      return {first: side.dataset.view, on: side.classList.contains('on'), svg: !!side.querySelector('svg'), cards: q('#hCards').right, box: q('.hrow2').left, sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, top: getComputedStyle(document.querySelector('.top')).display, tbn: [...document.querySelectorAll('.tbn')].some(b => b.offsetParent)};
+      return {first: side.dataset.view, on: side.classList.contains('on'), cards: q('#hCards').right, box: q('.hrow2').left, sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, top: getComputedStyle(document.querySelector('.top')).display, tbn: [...document.querySelectorAll('.tbn')].some(b => b.offsetParent)};
     });
-    expect(r.first === 'home' && r.on && r.svg, 'kenar çubuğu: ' + JSON.stringify(r));
+    expect(r.first === 'home' && r.on, 'kenar çubuğu: ' + JSON.stringify(r));
     expect(r.box > r.cards && r.sw <= r.w + 1 && r.top === 'none' && !r.tbn, 'PC düzeni: ' + JSON.stringify(r));
     await page.locator('#sideNav [data-view="feed"]').click();
     await on(page, 'feed');

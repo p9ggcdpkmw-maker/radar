@@ -1,5 +1,5 @@
-// 16) Yeni görünüm (tarama kartları, haber penceresi, akış, tema, sekme düzenleri, PC cam kenar çubuğu): onaylandı, herkese açık (util.js LIVE).
-// Radar kutusu kaldırıldı; cam çubuğu yalnız PC'de; yeni Ana Sayfa hâlâ yalnız yönetici önizlemesi (t17).
+// 16) Yeni görünüm (tarama kartları, haber penceresi, akış, tema, sekme düzenleri): onaylandı, herkese açık (util.js LIVE).
+// Radar kutusu ve cam kenar çubuğu tamamen kaldırıldı; yeni Ana Sayfa hâlâ yalnız yönetici önizlemesi (t17).
 import {withPage, expect, json, view} from './lib.mjs';
 
 const KEY = 'test-yonetici-anahtari-1';
@@ -7,13 +7,12 @@ const STATS = {day: '20261204', health: {}, hist: [], users: []};
 const mocks = [[/radar-notify[^?]*\/admin\/stats/, json(STATS)], [/radar-notify[^?]*\/admin\/devices/, json({devices: []})]];
 
 export default [{
-  name: 'yeni görünüm herkese açık: sınıflar yönetici anahtarı olmadan da var; radar kutusu yok; ⚙️ düğmesi görünmez; Ana Sayfa önizlemesi kapalı',
+  name: 'yeni görünüm herkese açık: sınıflar yönetici anahtarı olmadan da var; radar kutusu ve cam çubuğu yok; ⚙️ düğmesi görünmez; Ana Sayfa önizlemesi kapalı',
   run: c => withPage(c, {}, async ({page}) => {
     await page.waitForSelector('#newsGrid .nc');
     const r = await page.evaluate(() => ({ui2: document.body.classList.contains('ui2'), pvh: document.body.classList.contains('pvh'), pvt: document.body.classList.contains('pvt'), pva: document.body.classList.contains('pva'), pvs: document.body.classList.contains('pvs'),
-      pvg: document.body.classList.contains('pvg'), pvn: document.body.classList.contains('pvn'), rad: !!document.querySelector('#radBox'), adm: [...document.querySelectorAll('.admtop')].some(b => b.offsetParent !== null), home: !!document.querySelector('#v-home'), mob: innerWidth <= 900, btn: !!document.querySelector('#pvgBtn,.pvgp,.pvgscrim')}));
-    expect(r.ui2 && r.pvh && r.pvt && r.pva && r.pvs && !r.rad && !r.adm && !r.pvn && !r.home, 'canlı sınıflar: ' + JSON.stringify(r));
-    expect(r.pvg === !r.mob && !r.btn, 'cam çubuğu yalnız PC\'de olmalı: ' + JSON.stringify(r));
+      pvg: document.body.classList.contains('pvg') || !!document.querySelector('.pvgtg,.pvgm,#pvgBtn,.pvgp,.pvgscrim'), pvn: document.body.classList.contains('pvn'), rad: !!document.querySelector('#radBox'), adm: [...document.querySelectorAll('.admtop')].some(b => b.offsetParent !== null), home: !!document.querySelector('#v-home')}));
+    expect(r.ui2 && r.pvh && r.pvt && r.pva && r.pvs && !r.rad && !r.adm && !r.pvn && !r.home && !r.pvg, 'canlı sınıflar / kaldırılanlar: ' + JSON.stringify(r));
   }),
 }, {
   name: 'yönetici paneli: yalnız Ana Sayfa önizlemesi listelenir; anahtar kaydedilir',
@@ -51,6 +50,7 @@ export default [{
     expect(/Dinle/.test(await page.locator('.nTip').innerText()), 'ipucu yanlış');
     await page.locator('#nSpeak').dispatchEvent('pointerup');
     await page.waitForFunction(() => !document.querySelector('.nTip'));
+    await page.waitForTimeout(120);
     expect(!(await page.evaluate(() => document.querySelector('#nFs').offsetParent !== null)), 'Aa baştan açık');
     await page.click('#nMore');
     expect(await page.evaluate(() => document.querySelector('#nFs').offsetParent !== null), '⋯ Aa düğmesini açmadı');
@@ -102,41 +102,5 @@ export default [{
     await page.evaluate(() => { document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on')); document.body.classList.remove('lock'); });
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
     expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
-  }),
-}, {
-  name: 'cam kenar çubuğu: yalnız PC (herkese açık), daralır/genişler ve durum saklanır; simgeler SVG; mobilde hiç yok (⚡, cam şerit, panel)',
-  run: c => withPage(c, {mocks}, async ({page}) => {
-    await page.waitForSelector('#newsGrid .nc');
-    const mob = await page.evaluate(() => innerWidth <= 900);
-    if (mob) {
-      const r = await page.evaluate(() => ({pvg: document.body.classList.contains('pvg'), tg: !!document.querySelector('.pvgtg'), btn: !!document.querySelector('#pvgBtn,.pvgp,.pvgscrim'), tab: getComputedStyle(document.querySelector('#tabbar')).display, theme: getComputedStyle(document.querySelector('#btnThemeM')).display}));
-      expect(!r.pvg && !r.tg && !r.btn && r.tab !== 'none' && r.theme !== 'none', 'mobilde cam kalıntısı: ' + JSON.stringify(r));
-    } else {
-      expect(await page.evaluate(() => document.body.classList.contains('pvg') && !!document.querySelector('.pvgtg')), 'PC\'de pvg/düğme yok');
-      const ic = await page.evaluate(() => [...document.querySelectorAll('#sideNav .nav-i')].map(n => n.firstElementChild && n.firstElementChild.querySelector('svg') ? 1 : 0));
-      expect(ic.length >= 6 && ic.every(Boolean), 'kenar çubuğu simgeleri SVG değil: ' + ic);
-      await page.click('.pvgtg');
-      expect(await page.evaluate(() => document.body.classList.contains('pvgmini') && localStorage.getItem('radar_pvg_mini') === 'true'), 'daralmadı/saklanmadı');
-      const t = await page.evaluate(() => document.querySelector('#sideNav .nav-i').title);
-      expect(t === 'Tarama', 'daralmış şeritte etiket (title) yok: ' + t);
-      await page.click('.pvgtg');
-      expect(await page.evaluate(() => !document.body.classList.contains('pvgmini')), 'genişlemedi');
-    }
-    const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
-    expect(sw[0] <= sw[1] + 1, 'yatay taşma: ' + sw);
-  }),
-}, {
-  name: 'cam menü (PC): kategori akordeonu + Görünüm alt sayfası (tema değişir, geri döner)',
-  profiles: ['pc'],
-  run: c => withPage(c, {mocks}, async ({page}) => {
-    await page.waitForSelector('#newsGrid .nc');
-    const scope = '.side';
-    await page.click(scope + ' [data-pva=cats]');
-    expect(await page.evaluate(s => document.querySelectorAll(s + ' .pvgcats .pvgsubit').length, scope) >= 2, 'kategori listesi boş');
-    await page.click(scope + ' [data-pva=look]');
-    await page.click(scope + ' [data-pva=theme][data-val=light]');
-    expect(await page.evaluate(() => document.documentElement.getAttribute('data-theme')) === 'light', 'tema değişmedi');
-    await page.click(scope + ' [data-pva=back]');
-    expect(await page.evaluate(s => !document.querySelector(s + ' .pvgmain').hidden, scope), 'geri dönmedi');
   }),
 }];

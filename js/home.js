@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Önizleme (ana): mobil "Ana Sayfa" panosu.
    Yalnız yönetici cihazında ve body.pvn iken kurulur (settings.js applyTheme → H.homeInit); normal ziyaretçide DOM'a hiçbir şey eklenmez.
    Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo mevcut modüllerden okunur; Ana Sayfa yalnız bunları gösterir. */
-import {G,H} from './state.js?v=150';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=150';
-import {CATS,S,STATIONS,SPE} from './state.js?v=150';
-import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=150';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=150';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=150';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=150';
+import {G,H} from './state.js?v=152';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=152';
+import {CATS,S,STATIONS,SPE} from './state.js?v=152';
+import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=152';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=152';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=152';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=152';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -111,7 +111,7 @@ function build(){if($('#v-home'))return;modBuild();var s=document.createElement(
  '<div class="hrow2"><section class="hbox hmk"><div class="hsh">'+ico('chart')+'<h2>PİYASALAR</h2><button class="hall" data-hn="market">Tüm Veriler '+ico('arrow')+'</button></div><div id="hMk"></div></section>'+
  '<section class="hbox htl"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div>';
  $('#v-feed').parentNode.insertBefore(s,$('#v-feed'));
- var sn=$('#sideNav');if(sn){var ni=document.createElement('button');ni.className='nav-i';ni.dataset.view='home';ni.title='Ana Sayfa';ni.innerHTML='<span>'+ico('home')+'</span>Ana Sayfa';sn.insertBefore(ni,sn.firstChild)}
+ var sn=$('#sideNav');if(sn){var ni=document.createElement('button');ni.className='nav-i';ni.dataset.view='home';ni.title='Ana Sayfa';ni.innerHTML='<span>🏠</span>Ana Sayfa';sn.insertBefore(ni,sn.firstChild)}
  var tb=$('#tabbar');[['home','home','Ana Sayfa'],['feed','news','Gündem'],['scores','live','Canlı'],['menu','grid','Araçlar']].forEach(function(t,i){var b=document.createElement('button');b.className='tbn';b.dataset.view=t[0];b.innerHTML=ico(t[1])+t[2];tb.insertBefore(b,tb.children[i])});
  ['scores','radio'].forEach(function(v){var sec=$('#v-'+v);if(!sec)return;var d=document.createElement('div');d.className='hlv';d.innerHTML='<button data-hn="scores">Saha</button><button data-hn="radio">Dalga</button>';sec.insertBefore(d,sec.firstChild)});
  var pv=$('#plPrev'),nx=$('#plNext');if(pv)pv.innerHTML=ico('prev');if(nx)nx.innerHTML=ico('next');
