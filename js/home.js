@@ -1,14 +1,14 @@
 /* RADAR — js/home.js: Önizleme (ana): mobil "Ana Sayfa" panosu.
    Yalnız yönetici cihazında ve body.pvn iken kurulur (settings.js applyTheme → H.homeInit); normal ziyaretçide DOM'a hiçbir şey eklenmez.
    Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo mevcut modüllerden okunur; Ana Sayfa yalnız bunları gösterir. */
-import {G,H} from './state.js?v=136';
-import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=136';
-import {CATS,S,STATIONS,SPE} from './state.js?v=136';
-import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=136';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=136';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=136';
-import {measure} from './radio.js?v=136';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=136';
+import {G,H} from './state.js?v=138';
+import {$,$$,LS,arw,cls,esc,nf,pct} from './util.js?v=138';
+import {CATS,S,STATIONS,SPE} from './state.js?v=138';
+import {closeM,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=138';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=138';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=138';
+import {measure} from './radio.js?v=138';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=138';
 
 var P={ // 24x24 çizgi simgeleri (currentColor)
 radar:'<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M12 12L19 5"/>',
@@ -17,7 +17,7 @@ bell:'<path d="M6 9a6 6 0 0112 0c0 6 2 7 2 8H4c0-1 2-2 2-8zM10 20a2 2 0 004 0"/>
 gear:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
 mosque:'<path d="M3 21V9l1.5-2L6 9v12M18 21V9l1.5-2L21 9v12M7 21v-8a5 5 0 0110 0v8M12 5V3M2 21h20"/>',
 pulse:'<path d="M2 12h5l2-6 4 12 3-9 1.5 3H22"/>',
-cloud:'<circle cx="16.5" cy="8" r="3.2" stroke="#FFC83D"/><path d="M6.5 19a4 4 0 010-8 5 5 0 019.4 1.2A3.4 3.4 0 0116.5 19z" stroke="#E8F4FF"/>',
+cloud:'<circle cx="16.5" cy="8" r="3.2" stroke="#FFC83D"/><path d="M6.5 19a4 4 0 010-8 5 5 0 019.4 1.2A3.4 3.4 0 0116.5 19z" style="stroke:var(--hs)"/>',
 pin:'<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>',
 clock:'<circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/>',
 live:'<circle cx="12" cy="12" r="1.8" fill="currentColor"/><path d="M8 8a5.6 5.6 0 000 8M16 8a5.6 5.6 0 010 8M5 5a9.8 9.8 0 000 14M19 5a9.8 9.8 0 010 14"/>',
