@@ -1,16 +1,17 @@
 /* RADAR — app.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './js/state.js?v=127';
-import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,copyTxt,esc,hhmm,jget,jpost,redrawSparks,toast} from './js/util.js?v=127';
-import {BD_USER,CATS,FV,LANGS,MT,S,SC,STATIONS} from './js/state.js?v=127';
-import {DL_LIST,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=127';
-import {binLoad,cgLoad,cgMktLoad,fngLoad,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkLoad,wsSet} from './js/market.js?v=127';
-import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=127';
-import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=127';
-import {converterCalc,eqLoad,openEq,prayLoad,renderDay,widgets} from './js/tools.js?v=127';
-import {statPayload,statView} from './js/stats.js?v=127';
-import {applyTheme,doTranslate,exportCSV,exportSaved,mq,renderAbout,renderPrefs,renderSources,setTheme,togglePref} from './js/settings.js?v=127';
+import {G,H} from './js/state.js?v=133';
+import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,copyTxt,esc,hhmm,jget,jpost,pv,redrawSparks,toast} from './js/util.js?v=133';
+import {BD_USER,CATS,FV,LANGS,MT,S,SC,STATIONS} from './js/state.js?v=133';
+import {DL_LIST,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=133';
+import {binLoad,cgLoad,cgMktLoad,fngLoad,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkLoad,wsSet} from './js/market.js?v=133';
+import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=133';
+import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=133';
+import {converterCalc,eqLoad,openEq,prayLoad,renderDay,widgets} from './js/tools.js?v=133';
+import {statPayload,statView} from './js/stats.js?v=133';
+import './js/home.js?v=127';
+import {applyTheme,doTranslate,exportCSV,exportSaved,mq,renderAbout,renderPrefs,renderSources,setTheme,togglePref} from './js/settings.js?v=133';
 /* ================= NAV / URL ================= */
-function setView(v){S.view=v;LS.s('radar_view',v);statView(v);
+function setView(v){if(v==='home'&&!$('#v-home'))v='feed';S.view=v;LS.s('radar_view',v);statView(v);
 $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
 $$('#sideNav .nav-i,#tabbar .tb').forEach(function(b){b.classList.toggle('on',b.dataset.view===v)});
 $('#app').dataset.rail=v==='feed'?'1':'0';
@@ -20,7 +21,7 @@ if(v==='scores')scEnter();
 if(v==='saved'){renderSaved();renderFavUniv()}
 if(v==='menu'){renderUsage();renderAbout()}
 if(v==='feed'){renderCats();renderFeed()}
-scrollTo({top:0,behavior:'auto'});syncUrl();measure()}
+scrollTo({top:0,behavior:'auto'});syncUrl();measure();if(H.homeNav)H.homeNav(v)}
 function hello(){var h=new Date().getHours(),g='İyi geceler',i='🌙';
 if(h>=5&&h<12){g='Günaydın';i='☀️'}else if(h>=12&&h<18){g='İyi günler';i='🌤️'}else if(h>=18&&h<22){g='İyi akşamlar';i='🌆'}
 $('#hello').textContent=g+' '+i}
@@ -28,7 +29,7 @@ function calMark(){var c=$('#calW');if(c){c.classList.toggle('on',!!S.arch);c.ti
 function tickClock(){var c=$('#clockM');if(c)c.textContent=hhmm(new Date())}
 function fromURL(){try{var p=new URLSearchParams(location.search),v=p.get('v'),c=p.get('cat'),t=p.get('tone'),q=p.get('q');
 if(c&&(c==='all'||CATS[c]))S.cat=c;if(t&&['pozitif','nötr','negatif'].indexOf(t)>=0)S.tone=t;if(q)S.q=q;
-if(v&&['feed','market','radio','scores','saved','menu'].indexOf(v)>=0)S.view=v;if(v==='harita')S.openMap=true;if(p.get('deprem'))S.openEq=true;
+if(v&&['feed','market','radio','scores','saved','menu','home'].indexOf(v)>=0)S.view=v;if(v==='harita')S.openMap=true;if(p.get('deprem'))S.openEq=true;
 $$('#toneSeg button').forEach(function(b){b.classList.toggle('on',b.dataset.tone===S.tone)})}catch(e){}}
 function filterURL(){var p=new URLSearchParams();if(S.view!=='feed')p.set('v',S.view);if(S.cat!=='all')p.set('cat',S.cat);
 if(S.tone!=='all')p.set('tone',S.tone);if(S.q)p.set('q',S.q);var q=p.toString();return location.origin+location.pathname+(q?'?'+q:'')}
@@ -370,7 +371,7 @@ e.hidden=false;var h='<span class="pav"></span><b>'+n+'</b><small>çevrimiçi</s
 // Yerel test (localhost) çevrimiçi sayısını şişirmesin: otomatik testler her pencerede yeni ziyaretçi sayılıyordu.
 var PRES_LOCAL=/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
 var ADM0=location.hash==='#admin';
-function admLoad(){return import('./js/admin.js?v=127')}
+function admLoad(){return import('./js/admin.js?v=133')}
 function admGo(){admLoad().then(function(m){m.adminOpen(PRES_ID)})}
 function admHash(){if(ADM0||location.hash==='#admin'){ADM0=false;history.replaceState(null,'',location.pathname+location.search);admGo()}}
 if(LS.raw('radar_admin')&&LS.g('radar_admin_on',0)===1)admLoad().then(function(m){m.adminInit(PRES_ID)});
@@ -394,7 +395,7 @@ applyTheme();hello();tickClock();renderPrefs();renderAbout();
 $('#trFrom').innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+'</option>'}).join('');
 $('#trTo').innerHTML=LANGS.filter(function(l){return l[0]!=='auto'}).map(function(l){return '<option value="'+l[0]+'"'+(l[0]==='en'?' selected':'')+'>'+l[1]+'</option>'}).join('');
 $('#plVol').value=S.vol;$('#goldPrim').value=G.GPRIM;$('#gpVal').textContent='%'+G.GPRIM;fillVoices();
-$('#cityNow').textContent=G.CITY.n;fromURL();renderCats();renderFeed();setView(S.view);archInit();loadData();prayLoad();eqLoad();setInterval(function(){if(!document.hidden)eqLoad()},180000);setInterval(renderDay,60000);
+$('#cityNow').textContent=G.CITY.n;fromURL();if(pv('ana')&&!new URLSearchParams(location.search).get('v')&&matchMedia('(max-width:900px)').matches)S.view='home';renderCats();renderFeed();setView(S.view);archInit();loadData();prayLoad();eqLoad();setInterval(function(){if(!document.hidden)eqLoad()},180000);setInterval(renderDay,60000);
 if(S.openEq)openEq();if(S.openMap)openMap();else if(!LS.g('radar_mapseen',0)){var mh=$('#mapHint');if(mh)mh.hidden=false}
 if(!G.wgDone){G.wgDone=true;widgets()}
 if(S.view!=='market')Promise.all([binLoad(),cgLoad(),fngLoad()]).then(function(){renderRail();renderFav()});

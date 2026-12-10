@@ -1,0 +1,81 @@
+// 17) Önizleme (Yeni Ana Sayfa, mobil): yalnız yönetici cihazında ve anahtar açıkken; normal ziyaretçi ve PC etkilenmez.
+import {withPage, expect, json} from './lib.mjs';
+
+const KEY = 'test-yonetici-anahtari-1';
+const hm = m => { const d = new Date(Date.now() + m * 60000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+const mocks = [
+  [/radar-notify[^?]*\/admin\/stats/, json({day: '20261210', health: {}, hist: [], users: []})],
+  [/radar-notify[^?]*\/admin\/devices/, json({devices: []})],
+  [/api\.aladhan\.com/, json({data: {timings: {Fajr: '00:01', Sunrise: '00:02', Dhuhr: '00:03', Asr: '00:04', Maghrib: '00:05', Isha: '23:59'}}})],
+  [/radar-notify[^?]*\/deprem/, json({items: [{mag: 4.1, prov: 'Malatya', place: 'Malatya', t: Date.now() - 5 * 60000, depth: 7}]})],
+  [/api\.open-meteo\.com/, json({current: {temperature_2m: 12, weather_code: 2, apparent_temperature: 10, relative_humidity_2m: 70, wind_speed_10m: 8}, hourly: {time: [], temperature_2m: [], weather_code: []}, daily: {time: [], weather_code: [], temperature_2m_max: [], temperature_2m_min: [], sunrise: [], sunset: []}})],
+  [/radar-scores[^?]*\/live/, json({as_of: Date.now(), date: '20261210', total: 9, live: [
+    {sport: 'football', lname: 'Süper Lig', m: {id: '1', home: 'Galatasaray', away: 'Beşiktaş', hs: 2, as: 1, state: 'in', clock: "72'", detail: ''}},
+    {sport: 'basketball', lname: 'Basketbol', m: {id: '2', home: 'Fenerbahçe', away: 'Anadolu Efes', hs: 78, as: 72, state: 'in', clock: '02:14', detail: '4. Çeyrek'}}]})],
+  [/radar-market[^?]*\/market/, json({as_of: Date.now(), quotes: [{grp: 'idx', k: 'BIST 100', n: 'BIST 100', v: 11245.32, p: 1.87}, {grp: 'fx', k: 'USDTRY', v: 34.71, p: 0.12}, {grp: 'fx', k: 'EURTRY', v: 36.48, p: 0.24}, {grp: 'metal', k: 'Gram Altın', v: 4124.5, alis: 4120, satis: 4124.5, p: 0.36}]})],
+];
+const ADM = {radar_admin: KEY, radar_pv_ana: 1};
+const on = (page, id) => page.waitForSelector(`#v-${id}.on`, {timeout: 5000});
+const tap = (page, v) => page.locator(`#tabbar .tbn[data-view="${v}"]`).click();
+
+export default [{
+  name: 'ana sayfa önizlemesi: normal ziyaretçide yok (anahtar kaydedilmiş olsa bile)',
+  run: c => withPage(c, {ls: {radar_pv_ana: 1}}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    const r = await page.evaluate(() => ({home: !!document.querySelector('#v-home'), tbn: document.querySelectorAll('.tbn').length, hlv: document.querySelectorAll('.hlv').length, pvn: document.body.classList.contains('pvn'), view: document.querySelector('.view.on').id}));
+    expect(!r.home && !r.tbn && !r.hlv && !r.pvn && r.view === 'v-feed', 'normal ziyaretçi görüyor: ' + JSON.stringify(r));
+  }),
+}, {
+  name: 'ana sayfa önizlemesi: açılışta Ana Sayfa; 3 bilgi kartı, canlı takip, gündem kaydırıcısı, piyasa, araçlar, 4 sekme; taşma yok',
+  profiles: ['mobil'],
+  run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
+    await on(page, 'home');
+    await page.waitForSelector('#hLive .hm[data-live]', {timeout: 8000});
+    await page.waitForSelector('#hMk .hmr em.up', {timeout: 8000});
+    const r = await page.evaluate(() => {
+      const q = s => [...document.querySelectorAll(s)], t = s => (document.querySelector(s) || {}).innerText || '';
+      return {cards: q('#hCards .hxc').length, cardTx: t('#hCards'), live: q('#hLive .hm[data-live]').length, radio: q('#hLive .hr').length, slides: q('#hsl .hs').length, mk: q('#hMk .hmr').length, mkTx: t('#hMk'),
+        tools: q('.hxt').length, tbn: q('#tabbar .tbn').length, orig: q('#tabbar .tb').filter(b => b.offsetParent).length, on: (document.querySelector('#tabbar .tbn.on') || {}).dataset?.view,
+        sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, sh: document.documentElement.scrollHeight, vh: innerHeight, topHidden: getComputedStyle(document.querySelector('.top')).display, player: document.querySelector('#player').classList.contains('on')};
+    });
+    expect(r.cards === 3 && /Namaz Vakitleri/.test(r.cardTx) && /Deprem Takibi/.test(r.cardTx) && /4\.1/.test(r.cardTx) && /Hava Durumu/.test(r.cardTx) && /12°C/.test(r.cardTx), 'kartlar: ' + r.cardTx);
+    expect(r.live === 2 && r.radio === 1, 'canlı takip: ' + JSON.stringify([r.live, r.radio]));
+    expect(r.slides >= 1 && r.slides <= 5, 'kaydırıcı: ' + r.slides);
+    expect(r.mk === 4 && /11\.245,32/.test(r.mkTx) && /34,71/.test(r.mkTx) && /36,48/.test(r.mkTx) && /4\.124,50/.test(r.mkTx), 'piyasa: ' + r.mkTx);
+    expect(r.tools === 4 && r.tbn === 4 && r.orig === 0 && r.on === 'home', 'araçlar/sekme: ' + JSON.stringify(r));
+    expect(r.topHidden === 'none' && r.player, 'üst çubuk gizli, mini oynatıcı görünür olmalı: ' + JSON.stringify(r));
+    expect(r.sw <= r.w + 1, 'yatay taşma: ' + JSON.stringify(r));
+  }),
+}, {
+  name: 'ana sayfa önizlemesi: sekmeler (Gündem, Canlı + Saha/Dalga, Araçlar), zil → Kasa, haber kartı modal açar, gündem sekmesi değişir',
+  profiles: ['mobil'],
+  run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
+    await on(page, 'home');
+    await page.waitForSelector('#hsl .hs');
+    await page.locator('#hNews .hnt[data-ht="dunya"]').click();
+    await page.waitForSelector('#hNews .hnt.on[data-ht="dunya"]');
+    await page.locator('#hsl .hs').first().click();
+    await page.waitForSelector('.modal.on', {timeout: 5000});
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on')); document.body.classList.remove('lock'); });
+    await tap(page, 'feed'); await on(page, 'feed');
+    await tap(page, 'scores'); await on(page, 'scores');
+    expect(await page.locator('#v-scores .hlv button.on').innerText() === 'Saha', 'Saha seçili olmalı');
+    await page.locator('#v-scores .hlv button[data-hn="radio"]').click(); await on(page, 'radio');
+    expect(await page.evaluate(() => document.querySelector('#tabbar .tbn.on').dataset.view) === 'scores', 'Dalga açıkken Canlı sekmesi seçili kalmalı');
+    await tap(page, 'menu'); await on(page, 'menu');
+    await tap(page, 'home'); await on(page, 'home');
+    await page.locator('.hbt button[data-hn="saved"]').click(); await on(page, 'saved');
+    await tap(page, 'home'); await on(page, 'home');
+    await page.locator('#hLive .hme, #hLive .hm[data-live]').first().waitFor();
+    await page.locator('.hall[data-hn="market"]').click(); await on(page, 'market');
+  }),
+}, {
+  name: 'ana sayfa önizlemesi: PC\'de görünmez; Tarama açılır, taşma yok',
+  profiles: ['pc'],
+  run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    const r = await page.evaluate(() => ({view: document.querySelector('.view.on').id, home: getComputedStyle(document.querySelector('#v-home')).display, tbn: [...document.querySelectorAll('.tbn')].some(b => b.offsetParent), sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth}));
+    expect(r.view === 'v-feed' && r.home === 'none' && !r.tbn && r.sw <= r.w + 1, 'PC: ' + JSON.stringify(r));
+  }),
+}];

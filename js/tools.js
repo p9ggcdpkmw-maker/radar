@@ -1,9 +1,9 @@
 /* RADAR — js/tools.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=127';
-import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=127';
-import {wx} from './state.js?v=127';
-import {closeM,openM} from './feed.js?v=127';
-import {findFx,gramBase} from './market.js?v=127';
+import {G,H} from './state.js?v=133';
+import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=133';
+import {wx} from './state.js?v=133';
+import {closeM,openM} from './feed.js?v=133';
+import {findFx,gramBase} from './market.js?v=133';
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
@@ -13,16 +13,17 @@ if(PRAY_P&&PRAY_P.city===G.CITY.n)return PRAY_P;PRAY_P=jget('https://api.aladhan
 export function prayLoad(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.city===G.CITY.n)return renderDay();
 prayGet().then(function(d){PRAY={t:(d.data&&d.data.timings)||{},city:G.CITY.n,day:new Date().toDateString()};renderDay()},function(){})}
 export function eqLoad(){jget(NOTIFY_URL+'/deprem',10000).then(function(d){EQS=Array.isArray(d.items)?d.items:[];renderDay();renderEqW();if($('#mEq').classList.contains('on'))renderEqList()},function(){})}
-function prayNext(){if(!PRAY)return null;var now=new Date(),nm=now.getHours()*60+now.getMinutes();
+export function eqs(){return EQS}
+export function prayNext(){if(!PRAY)return null;var now=new Date(),nm=now.getHours()*60+now.getMinutes();
 for(var i=0;i<PMAP.length;i++){var v=String(PRAY.t[PMAP[i][1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(isFinite(mm)&&mm>nm)return{n:PMAP[i][0],h:String(PRAY.t[PMAP[i][1]]).slice(0,5),left:mm-nm}}
 return{n:'İmsak',h:String(PRAY.t.Fajr||'').slice(0,5),left:null}}
-function agoMin(t){var m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce'}
+export function agoMin(t){var m=Math.max(0,Math.round((Date.now()-t)/6e4));return m<60?m+' dk önce':m<1440?Math.round(m/60)+' sa önce':Math.round(m/1440)+' gün önce'}
 function eqRow(q){return '<div class="eqr'+(q.mag>=4?' big':'')+'"><b>'+q.mag.toFixed(1)+'</b><span>'+esc(q.place)+'<small>'+agoMin(q.t)+' · '+Math.round(q.depth)+' km derinlik</small></span></div>'}
 export function renderDay(){var b=$('#dayStrip');if(!b)return;var p=prayNext(),h='';
 if(p)h+='<button class="dchip" data-gopray>🕌 '+p.n+' '+esc(p.h)+(p.left!=null?' <i>'+(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk')+'</i>':' <i>yarın</i>')+'</button>';
 if(EQS&&EQS.length){var q=EQS[0],big=EQS.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*3600e3})[0];if(big)q=big;
 h+='<button class="dchip'+(big?' warn':'')+'" data-eq><span class="dt">🌍 '+(big?'Deprem ':'Son deprem ')+'M'+q.mag.toFixed(1)+' · '+esc(q.prov||q.place)+'</span> <i>'+agoMin(q.t)+'</i></button>'}
-b.innerHTML=h;b.hidden=!h}
+b.innerHTML=h;b.hidden=!h;if(H.home)H.home()}
 function renderEqW(){var b=$('#wgEqB');if(!b||!EQS)return;b.className='wgb';b.innerHTML=EQS.length?EQS.slice(0,6).map(eqRow).join('')+'<button class="btn gh w" data-eq style="margin-top:8px">Tümü ›</button><p class="hint">Kaynak: AFAD · son 24 saat, 2.0+</p>':'<p class="hint">Son 24 saatte 2.0+ deprem yok.</p>'}
 function renderEqList(){var a=(EQS||[]).filter(function(q){return !EQ4||q.mag>=4});
 $('#eqList').innerHTML=a.length?a.map(eqRow).join(''):'<p class="hint">Bu filtreyle deprem yok.</p>';$('#eq4').classList.toggle('pri',EQ4)}
@@ -35,7 +36,7 @@ closeM();openEq()});
 function wgb(id){return $('#'+id+' .wgb')}
 export function widgets(retry){var wn=$('#wxName');if(wn)wn.textContent=G.CITY.n;var rb=$('#wxRetry');if(rb)rb.hidden=!retry;
 jget('https://api.open-meteo.com/v1/forecast?latitude='+G.CITY.la+'&longitude='+G.CITY.lo+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone='+encodeURIComponent(TZ)+'&forecast_days=7',11000).then(function(d){
-var c=d.current||{},hr=d.hourly||{},dy=d.daily||{},w=wx(c.weather_code);
+var c=d.current||{},hr=d.hourly||{},dy=d.daily||{},w=wx(c.weather_code);G.WXN={t:Math.round(c.temperature_2m||0),d:w[0],i:w[1],c:G.CITY.n};if(H.home)H.home();
 var h='<div class="wgn"><div class="wt">'+Math.round(c.temperature_2m||0)+'°</div><div class="wm"><b>'+w[1]+' '+w[0]+'</b>Hissedilen '+Math.round(c.apparent_temperature||0)+'° · nem %'+Math.round(c.relative_humidity_2m||0)+' · rüzgâr '+Math.round(c.wind_speed_10m||0)+' km/s</div></div>';
 var now=Date.now(),cnt=0,hs='';
 (hr.time||[]).forEach(function(t,i){if(cnt>=12)return;if(new Date(t).getTime()<now-36e5)return;cnt++;

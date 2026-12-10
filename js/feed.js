@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=127';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,pv,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=127';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=127';
-import {statAdd} from './stats.js?v=127';
+import {G,H} from './state.js?v=133';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,pv,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=133';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=133';
+import {statAdd} from './stats.js?v=133';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -52,7 +52,7 @@ G.MK=d.market||null;G.CR=Array.isArray(d.crypto)?d.crypto:[];G.ST=Array.isArray(
 H.rebuildHist();G.booting=false;S.limit=24;
 seenTouch();renderCats();renderFeed();renderBrief();ovrLoad();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();
 $('#sideMeta').textContent=(G.META&&G.META.model?String(G.META.model).split('/').pop():'—')+' · '+G.NEWS.length+' haber';
-deepLink();
+deepLink();if(H.home)H.home();
 }).catch(function(e){G.booting=false;
 $('#newsGrid').innerHTML='<div class="empty"><b>📡</b><p>Veri alınamadı: '+esc(errTR(e))+'. Bağlantını kontrol edip biraz sonra tekrar dene.</p></div>';
 toast('Veri alınamadı','err')})}

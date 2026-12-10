@@ -1,8 +1,8 @@
 /* RADAR — js/scores.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {H} from './state.js?v=127';
-import {$,$$,LIVE_URL,LS,SCORES_URL,copyTxt,errTR,esc,hhmm,jget,normK,toast} from './util.js?v=127';
-import {LV,SC,SPE} from './state.js?v=127';
-import {fvSyncTeam,openM,rowArrows} from './feed.js?v=127';
+import {H} from './state.js?v=133';
+import {$,$$,LIVE_URL,LS,SCORES_URL,copyTxt,errTR,esc,hhmm,jget,normK,toast} from './util.js?v=133';
+import {LV,SC,SPE} from './state.js?v=133';
+import {fvSyncTeam,openM,rowArrows} from './feed.js?v=133';
 function scPad(n){return (n<10?'0':'')+n}
 export function scKey(d){return ''+d.getFullYear()+scPad(d.getMonth()+1)+scPad(d.getDate())}
 function scToInput(k){return k.slice(0,4)+'-'+k.slice(4,6)+'-'+k.slice(6,8)}
@@ -103,10 +103,10 @@ var oth=q&&d.others&&d.others.length?'<div class="tmo">Bunu mu aradın: '+d.othe
 return '<div class="tmc"><div class="tmh">📅 <b>'+esc(d.team.name)+'</b><span>'+esc(d.team.flag+' '+d.team.lname)+' · tüm tarihler</span></div>'+rows+oth+'</div>'}).join('')}
 export function liveLoad(force){if(LV.loading||(!force&&Date.now()-LV.ts<30000))return;LV.loading=true;
 jget(LIVE_URL+'?t='+Date.now(),12000).then(function(d){LV.d=d;LV.err=false}).catch(function(){LV.err=true}).then(function(){LV.loading=false;LV.ts=Date.now();renderLiveRow()})}
-function liveSrc(){if(LV.d&&!LV.err&&Array.isArray(LV.d.live))return{tot:LV.d.total||0,live:LV.d.live.map(function(x){return{sport:x.sport,m:x.m}})};
-if(SC.data&&!SC.err&&SC.date===scKey(new Date())){var live=[],tot=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]).forEach(function(m){tot++;if(m.state==='in')live.push({sport:SC.sport,m:m})})});return{tot:tot,live:live}}
+export function liveSrc(){if(LV.d&&!LV.err&&Array.isArray(LV.d.live))return{tot:LV.d.total||0,live:LV.d.live.map(function(x){return{sport:x.sport,m:x.m,ln:x.lname}})};
+if(SC.data&&!SC.err&&SC.date===scKey(new Date())){var live=[],tot=0;(SC.data.leagues||[]).forEach(function(l){(l.matches||[]).forEach(function(m){tot++;if(m.state==='in')live.push({sport:SC.sport,m:m,ln:l.name})})});return{tot:tot,live:live}}
 return null}
-function renderLiveRow(){var box=$('#liveRow');if(!box)return;requestAnimationFrame(function(){rowArrows('liveRow')});
+function renderLiveRow(){if(H.home)H.home();var box=$('#liveRow');if(!box)return;requestAnimationFrame(function(){rowArrows('liveRow')});
 var src=liveSrc();if(!src){box.hidden=true;box.innerHTML='';return}
 var live=src.live,tot=src.tot;
 if(!live.length){box.classList.remove('mq');if(!tot){box.hidden=true;box.innerHTML='';return}
@@ -245,7 +245,7 @@ function oddsTxt(o){var m=String(o||'').trim().match(/^([A-Za-z]{2,5})\s*([-+])\
 var up=function(t){return normK(t)},ab=up(m[1]),H=SC.detail.m.home,A=SC.detail.m.away;
 var who=up(H).indexOf(ab)===0?'h':up(A).indexOf(ab)===0?'a':null;if(!who)return o;
 var fav=(m[2]==='-')===(who==='h')?H:A;return fav}
-function scClock(m){var c=String(m.clock||''),dt=String(m.detail||'');
+export function scClock(m){var c=String(m.clock||''),dt=String(m.detail||'');
 if(/^(HT|Halftime|Half Time)$/i.test(dt))return 'İY';
 return (dt.indexOf('+')>=0&&c.indexOf('+')<0)?dt:(c||dt||'CANLI')}
 export function scInit(){SC.date=scKey(new Date());var di=$('#scDate');if(di)di.value=scToInput(SC.date);scLoad(true);liveLoad(true)}
