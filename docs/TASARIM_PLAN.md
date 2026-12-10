@@ -38,3 +38,8 @@ Dal: `claude/tasarim-yenileme` (push → ship.yml → main). Önizleme anahtarla
 
 ## Sıradaki iş
 `docs/ANALIZ_ONERILER.md` içindeki dış öneri listesini RADAR koduyla karşılaştırıp analiz et (neler zaten var, neler yok, öncelik, 0₺ uygunluk, çabalar). Uygulama yok; önce kısa rapor + öneri sırası.
+
+## Durum (2026-12-10, kullanıcı onayıyla)
+- **Canlıya alındı (herkese açık):** `tarama` (kart/çip stili; radar kutusu KALDIRILDI), `haber`, `akis`, `tema`, `sekme`, `cam` (yalnız PC; mobildeki ⚡/cam şerit/panel silindi; kenar çubuğu simgeleri SVG). Mekanizma: `js/util.js` → `LIVE` listesi; `pv(k)` bunlar için hep true. Eski CSS silinmedi (`body.pv…` altında).
+- **Hâlâ yönetici önizlemesi:** `ana` (Yeni Ana Sayfa: mobil 4 sekmeli alt çubuk, PC iki sütun + kenar çubuğunda "Ana Sayfa"). `js/home.js`, simgeler `js/util.js` `P/ico`. Canlıya almak için kullanıcı "canlıya al" demeli: `LIVE`'a `'ana'` ekle, `PV`'den çıkar, testleri (t17, t16 ilk test) güncelle.
+- Haber penceresi `dvh` düzeltmesi (iOS Safari ✕ görünmezliği) tüm sitede geçerli.

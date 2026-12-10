@@ -85,12 +85,21 @@ export default [{
     await page.locator('.hall[data-hn="market"]').click(); await on(page, 'market');
   }),
 }, {
-  name: 'ana sayfa önizlemesi: PC\'de görünmez; Tarama açılır, taşma yok',
+  name: 'ana sayfa önizlemesi (PC): iki sütun, kenar çubuğunda Ana Sayfa ilk sırada; taşma yok; Tarama sekmesi açılır',
   profiles: ['pc'],
   run: c => withPage(c, {mocks, ls: ADM}, async ({page}) => {
-    await page.waitForSelector('#newsGrid .nc');
-    const r = await page.evaluate(() => ({view: document.querySelector('.view.on').id, home: getComputedStyle(document.querySelector('#v-home')).display, tbn: [...document.querySelectorAll('.tbn')].some(b => b.offsetParent), sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth}));
-    expect(r.view === 'v-feed' && r.home === 'none' && !r.tbn && r.sw <= r.w + 1, 'PC: ' + JSON.stringify(r));
+    await on(page, 'home');
+    await page.waitForSelector('#hLive .hm[data-live]', {timeout: 8000});
+    const r = await page.evaluate(() => {
+      const q = s => document.querySelector(s).getBoundingClientRect(), side = document.querySelector('#sideNav .nav-i');
+      return {first: side.dataset.view, on: side.classList.contains('on'), svg: !!side.querySelector('svg'), cards: q('#hCards').right, box: q('.hrow2').left, sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, top: getComputedStyle(document.querySelector('.top')).display, tbn: [...document.querySelectorAll('.tbn')].some(b => b.offsetParent)};
+    });
+    expect(r.first === 'home' && r.on && r.svg, 'kenar çubuğu: ' + JSON.stringify(r));
+    expect(r.box > r.cards && r.sw <= r.w + 1 && r.top === 'none' && !r.tbn, 'PC düzeni: ' + JSON.stringify(r));
+    await page.locator('#sideNav [data-view="feed"]').click();
+    await on(page, 'feed');
+    await page.locator('#sideNav [data-view="home"]').click();
+    await on(page, 'home');
   }),
 }, {
   name: 'ana sayfa önizlemesi: tema değişince renkler değişir (koyu → açık → sepia)',
