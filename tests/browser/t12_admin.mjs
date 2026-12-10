@@ -102,7 +102,7 @@ more.push({
       expect(/Bazı kaynaklar/.test(await page.locator('#annTx').textContent()) && await page.locator('#ann img').count() === 0, 'duyuru metni yanlış/kaçışsız');
       await page.locator('#annX').click();
       expect(await page.locator('#ann').isHidden(), 'kapatılmadı');
-      await page.reload(); await page.waitForSelector('#v-home.on'); await sleep(800);
+      await page.reload(); await page.waitForSelector('#newsGrid .nc'); await sleep(800);
       expect(await page.locator('#ann').isHidden(), 'kapatılan duyuru yeniden çıktı');
     });
   },

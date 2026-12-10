@@ -1005,7 +1005,7 @@ body.pvn #v-home button{font-family:inherit;color:inherit;cursor:pointer;-webkit
 .hbox{border-radius:15px;border:1px solid var(--hl);background:linear-gradient(160deg,var(--hc1),var(--hc2));padding:9px 10px 8px;min-width:0}
 .hbox .hsh{min-height:20px}.hbox .hsh{gap:6px}.hbox .hsh h2{font-size:12.5px;color:var(--hw);letter-spacing:.01em;white-space:nowrap}.hbox .hsh .hi{width:17px;height:17px}
 .hmk .hall{font-size:10px;gap:2px;white-space:nowrap}.hmk .hall .hi{width:11px;height:11px}
-.hmr{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:3px;align-items:baseline;font:500 12px/18px var(--sans);color:var(--hi);white-space:nowrap}
+.hmr{display:grid;grid-template-columns:minmax(0,1fr) auto 50px;gap:3px 7px;align-items:baseline;font:500 12px/18px var(--sans);color:var(--hi);white-space:nowrap}
 .hmr b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
 .hmr em{font:600 10.5px var(--sans);font-style:normal;text-align:right;white-space:nowrap}
 .hmr em.up{color:var(--hu)}.hmr em.dn{color:var(--hn)}.hmr em.fl{color:var(--hd)}
@@ -1050,12 +1050,11 @@ body.pvn .player .plx .hi{width:17px;height:17px}
 
 /* Önizleme (haber): simge düğmelerinde basılı tutunca ipucu */
 .nTip{position:fixed;z-index:400;padding:6px 11px;border-radius:9px;background:var(--ov);color:var(--ink);border:1px solid var(--ln2);font:700 12px var(--sans);box-shadow:var(--sh1);pointer-events:none;white-space:nowrap}
-/* Yeni Ana Sayfa — PC: iki sütun (sol: selam, kartlar, canlı takip, gündem; sağ: piyasalar, araçlar) */
-@media (min-width:901px){
-body.pvn #v-home.on{display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:22px;align-content:start;max-width:1220px;margin:0 auto;padding:20px 10px 34px}
-body.pvn #v-home>.hh{grid-column:1/-1;height:60px}
-body.pvn #v-home>.hdate,body.pvn #v-home>.hhello,body.pvn #v-home>.hsub,body.pvn #v-home>.hcs3,body.pvn #v-home>.hlive,body.pvn #v-home>.hnews{grid-column:1}
-body.pvn #v-home>.hrow2{grid-column:2;grid-row:2/span 6;grid-template-columns:1fr;align-self:start;margin-top:0;gap:16px}
+/* Ana Sayfa — geniş ekran: tablet ve PC'de büyük ölçüler; yalnız ≥901px'te iki sütun */
+@media (min-width:901px),(min-width:600px) and (min-height:560px){
+body.pvn #v-home.on{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;max-width:1220px;margin:0 auto;padding:20px 10px 34px}
+body.pvn #v-home>.hh{height:60px}
+body.pvn #v-home>.hrow2{grid-template-columns:1fr 1fr;margin-top:26px;gap:16px}
 .hbg{top:-30px;right:-40px;width:420px;height:420px}.hbg .hglobe{inset:44px;width:332px;height:332px}.hbg .hrings{width:420px;height:420px}
 .hlogo b{font-size:32px}.hlogo .hi{width:44px;height:44px}
 .hbt button{width:42px;height:42px}.hbt .hi{width:22px;height:22px}
@@ -1084,6 +1083,14 @@ body.pvn #v-home>.hrow2{grid-column:2;grid-row:2/span 6;grid-template-columns:1f
 .hmr{font-size:15px;line-height:30px;grid-template-columns:minmax(0,1fr) auto 78px}.hmr em{font-size:13px}
 .htg{gap:10px;margin-top:12px}.hxt{height:62px;border-radius:14px;font-size:13px;line-height:16px;gap:4px}.hxt .hi{width:22px;height:22px}
 body.pvn .hmod{padding:20px}
+body.pvn .hmod{padding:20px;align-items:center}
+body.pvn .hmod .moc{max-width:640px;height:auto;max-height:88vh;border-radius:24px;border:1px solid var(--ln2)}
+}
+@media (min-width:901px){
+body.pvn #v-home.on{grid-template-columns:minmax(0,1fr) 340px;column-gap:22px}
+body.pvn #v-home>.hh{grid-column:1/-1}
+body.pvn #v-home>.hdate,body.pvn #v-home>.hhello,body.pvn #v-home>.hsub,body.pvn #v-home>.hcs3,body.pvn #v-home>.hlive,body.pvn #v-home>.hnews{grid-column:1}
+body.pvn #v-home>.hrow2{grid-column:2;grid-row:2/span 6;grid-template-columns:1fr;align-self:start;margin-top:0}
 }
 @media (min-width:901px) and (max-width:1240px){
 body.pvn #v-home.on{grid-template-columns:minmax(0,1fr)}
@@ -1103,3 +1110,13 @@ body.pvn #v-home>.hrow2{grid-column:1;grid-row:auto;grid-template-columns:1fr 1f
 .hsn:hover{background:var(--ha);color:var(--hon)}
 .hsn .hi{width:24px;height:24px}
 }
+/* Ana Sayfa: dokunma alanı genişletme (görünüm değişmez), dar telefon, hareketi azalt */
+.hnt,.hall,.hsc button{position:relative}
+.hnt::after,.hall::after,.hsc button::after{content:"";position:absolute;inset:-7px -3px}
+@media (max-width:359px){
+.hlogo b{font-size:24px}.hlogo .hi{width:32px;height:32px}
+.hxc{padding:8px 8px 7px}.hct{font-size:9.5px}.hcv{font-size:21px}.hcs,.hcf{font-size:10px}.hce .hcf{font-size:9px}
+.hhello{font-size:22px}.hm{min-width:104px}.hsh h2{font-size:14.5px}
+}
+body.pvn.nomotion .hr.on .hbars s{animation:none}
+@media (prefers-reduced-motion:reduce){.hr.on .hbars s{animation:none}}
