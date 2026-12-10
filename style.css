@@ -357,7 +357,7 @@ html[data-theme=dark] .bai{color:#C4B5FD}
 .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
 @keyframes eqa{to{height:20px}}
 #plVol{flex:1;min-width:56px;max-width:140px;accent-color:var(--pri)}
-.plx{width:32px;height:32px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf2);color:var(--ink2);cursor:pointer;flex:0 0 auto}
+.plx{width:28px;height:28px;font-size:13px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf2);color:var(--ink2);cursor:pointer;flex:0 0 auto}
 .mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:13px;align-items:start;margin-bottom:6px}
 .mcols>.cp{margin-bottom:0}
 .cp{border:1px solid var(--ln);border-radius:var(--r3);background:var(--sf);padding:16px;box-shadow:var(--sh1)}
@@ -405,7 +405,7 @@ html[data-theme=dark] .bai{color:#C4B5FD}
 .lrow small{display:block;font:800 10.5px var(--mono);color:var(--ink3);margin-bottom:3px}.lrow b{font:800 14px/1.35 var(--sans)}
 .lrow:hover{border-color:var(--pri)}
 .guide p{margin:0 0 12px;font-size:14.5px;line-height:1.55}.guide p b{font-family:var(--sans)}
-.mx{position:sticky;float:right;top:0;margin:-8px -8px 0 10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf2);color:var(--ink2);cursor:pointer;z-index:2}
+.mx{position:sticky;float:right;top:0;margin:-8px -8px 0 10px;z-index:5;width:28px;height:28px;padding:0;display:inline-flex;align-items:center;justify-content:center;font:600 13px/1 var(--sans);position:sticky;border-radius:50%;border:1px solid var(--ln2);background:var(--sf2);color:var(--ink2);cursor:pointer;z-index:2}
 .mk{font:900 10.5px var(--sans);letter-spacing:1.5px;text-transform:uppercase;color:var(--pri);margin-bottom:8px}
 .mt{font:800 23px/1.28 var(--serif);letter-spacing:-.4px;padding-right:40px;margin-bottom:11px}
 .mm{display:flex;flex-wrap:wrap;gap:9px;font:700 12px var(--mono);color:var(--ink3);margin-bottom:13px}
@@ -765,7 +765,7 @@ details.fold:not([open]){padding-bottom:12px}
 
 .moc.adm{display:flex;flex-direction:column;padding:0;overflow:hidden;max-height:92vh}
 .adm-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-bottom:1px solid var(--ln);flex:0 0 auto}
-.adm-hd .mt{margin:0}.adm-hd .mx{position:static;flex:0 0 auto;width:40px;height:40px;font-size:16px}
+.adm-hd .mt{margin:0}.adm-hd .mx{position:relative;flex:0 0 auto}
 .moc.adm #admBody{overflow-y:auto;padding:14px 18px 18px;flex:1;-webkit-overflow-scrolling:touch}
 .brand,.tbrand{touch-action:manipulation;-webkit-user-select:none;user-select:none}
 
@@ -794,7 +794,7 @@ body.pvh #mNews .moc{display:flex;flex-direction:column;overflow:hidden;max-widt
 /* Kaydırılan yalnız .mscr; eylem çubuğu (.ma) kaydırıcının dışında, hep altta (üstüne metin binmez) */
 body.pvh #mNews .mscr{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:0 20px;margin-top:24px}
 body.pvh #mNews .moc::before{content:"";align-self:center;width:42px;height:4px;border-radius:9px;background:var(--ln2);margin:14px 0 14px;flex:0 0 auto}
-body.pvh #mNews .mx{float:none;position:absolute;top:12px;right:14px;margin:0;width:40px;height:40px;z-index:6}
+body.pvh #mNews .mx{float:none;position:absolute;top:12px;right:14px;margin:0;z-index:6}
 body.pvh #mNews .mk{align-self:flex-start;text-transform:none;letter-spacing:0;font:800 13px var(--sans);padding:4px 11px;border-radius:99px;background:color-mix(in srgb,var(--pri) 14%,transparent);margin-bottom:10px}
 body.pvh #mNews .mt{font:800 calc(25px*var(--fs))/1.25 var(--serif);letter-spacing:-.3px;padding-right:44px;margin-bottom:10px}
 body.pvh #mNews .mm{font:600 14px var(--sans);margin-bottom:10px}
@@ -893,7 +893,7 @@ body.pvs #v-menu .seg.sm button{min-height:40px}
 body.pvs .cat{min-height:44px;padding:0 16px}
 body.pvs .dchip{min-height:44px;display:inline-flex;align-items:center}
 /* Modallar: kapat düğmesi 44px, arama paleti büyük girdi ve satırlar, odak halkası görünür */
-body.pvs .mx,body.pvs.pvh #mNews .mx,body.pvs .adm-hd .mx{width:44px;height:44px;font-size:17px;flex:none}
+body.pvs .mx{width:34px;height:34px;font-size:15px}
 body.pvs.pvh #mNews .mx{margin:0}
 body.pvs #paIn{min-height:52px;font-size:16px}
 body.pvs .pai{min-height:48px}
@@ -1024,7 +1024,7 @@ body.pvn #v-home>*:not(.hbg){position:relative;z-index:1}
 body.pvn .hmod{padding:0;align-items:stretch}
 body.pvn .hmod .moc{max-width:none;max-height:none;height:100%;border-radius:0;border:0;padding:calc(12px + env(safe-area-inset-top,0px)) 16px calc(20px + env(safe-area-inset-bottom,0px));background:var(--bg)}
 body.pvn .hmod .mt{font-size:21px;margin:0 0 12px}
-body.pvn .hmod .mx{width:44px;height:44px;font-size:17px}
+body.pvn .hmod .mx{width:28px;height:28px}
 /* alt gezinme + mini oynatıcı (yalnız pvn) */
 body.pvn .tb{display:none}
 body.pvn .tbn{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1126,3 +1126,5 @@ body.pvn.nomotion .hr.on .hbars s{animation:none}
 #mPray .hmb2 .wg>.wgh:first-child,#mCalc .wgh{display:none}
 
 @media (max-width:900px){.hnews .hsh{position:relative}.hnews .hsh::after{content:"";position:absolute;right:0;top:0;bottom:0;width:28px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--hp1,#0a1c3a))}}
+
+.mx::after{content:"";position:absolute;inset:-8px}
