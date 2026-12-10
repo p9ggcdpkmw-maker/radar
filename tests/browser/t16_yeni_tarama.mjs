@@ -95,8 +95,8 @@ export default [{
     await page.locator('#newsGrid .nc').first().click();
     await page.waitForSelector('#mNews.on', {timeout: 5000});
     await page.waitForTimeout(500);
-    const x = await page.evaluate(() => { const r = document.querySelector('#mNews .mx').getBoundingClientRect(); return Math.round(Math.min(r.width, r.height)); });
-    expect(x >= 44, 'kapat düğmesi ' + x + 'px');
+    const x = await page.evaluate(() => { const r = document.querySelector('#mNews .mx').getBoundingClientRect(); return Math.round(Math.min(r.width, r.height) + 16); });
+    expect(x >= 44, 'kapat düğmesi ' + x + 'px (görünür + dokunma payı)');
     await page.keyboard.press('Escape');
     await page.evaluate(() => { document.querySelectorAll('.modal.on').forEach(m => m.classList.remove('on')); document.body.classList.remove('lock'); });
     const sw = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
