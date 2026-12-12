@@ -1,32 +1,32 @@
 {
-  "updated": "2026-12-12T01:33:56.447342+00:00",
+  "updated": "2026-12-12T02:34:44.230913+00:00",
   "meta": {
-    "generated_at": "2026-12-12T01:33:51+00:00",
+    "generated_at": "2026-12-12T02:34:41+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
-    "item_count": 116,
+    "item_count": 114,
     "bd_sent_date": "2026-11-25",
     "hl_slot": "2026-12-11-aksam",
     "groq_warned": "",
-    "groq_calls": 11,
+    "groq_calls": 3,
     "gemini_calls": 0,
     "cf_calls": 0
   },
   "briefings": {
-    "genel": "Bu günün haberleri arasında kültür, uluslararası çatışma, diplomasi, veri güvenliği ve teknoloji gelişmeleri öne çıktı.",
-    "teknoloji": "Nvidia AI çip takibi, Çin'in yeni X‑ray çip inceleme tekniği ve büyük yüz tanıma veri sızıntısı, siber güvenlik risklerini artırıyor.",
-    "ekonomi": "İBB soruşturmasında kripto para üzerinden yurt dışına para aktarımı iddiasıyla 11 kişi tutuklandı, 9 kişi adli kontrolle serbest bırakıldı.",
-    "gundem": "Zelenskiy, Trump'ı davet etti ve Rus saldırılarının etkilerini vurguladı; Trump ise süper zeka çağına yönelik siber güvenlik memorandumunu imzaladı.",
+    "genel": "Bu günün haberleri, kültür, uluslararası çatışma, diplomasi, veri güvenliği ve teknoloji alanlarında önemli gelişmeleri içeriyor.",
+    "teknoloji": "Yüz tanıma verileri sızması kimlik risklerini artırırken, Nvidia ve Çin yeni çip izleme ve analiz teknolojileri geliştirdi.",
+    "ekonomi": "İstanbul Büyükşehir Belediyesi kripto para üzerinden yurt dışına para aktarımı soruşturması kapsamında 11 kişi tutuklandı.",
+    "gundem": "Zelenskiy, Trump'ı ülkesine davet etti, Rus saldırılarının etkileri ve ABD'nin siber güvenlik memorandumunu vurguladı.",
     "maddeler": [
-      "Don McLean 81 yaşında kalp durmasıyla hayatını kaybetti.",
-      "İsrail ordusu Gazze'deki Ed-Derec Okulu bahçesine drone saldırısı düzenledi.",
-      "Zelenskiy, Trump'ı ülkesine davet etti ve ateşkes görüşmelerini duyurdu.",
-      "115 milyon yüz tanıma kaydı internete sızdı, kimlik hırsızlığı riski arttı.",
-      "Nvidia, AI çiplerini uçtan uca izleme sistemi kurdu."
+      "Don McLean 81 yaşında kalp durmasıyla vefat etti.",
+      "İsrail ordusu Gazze'deki okul bahçesine insansız hava aracıyla saldırdı.",
+      "Zelenskiy, Trump'ı Ukrayna'ya davet ettiğini ve ateşkes görüşmelerini duyurdu.",
+      "115 milyon yüz tanıma kaydı isim ve konum bilgileriyle internete sızdı.",
+      "Nvidia AI çiplerini Çin'e kaçırılmasını önlemek için uçtan uca izliyor."
     ]
   },
-  "briefings_generated_at": "2026-12-12T01:33:51+00:00",
+  "briefings_generated_at": "2026-12-12T02:34:41+00:00",
   "horoscope": {
     "v": 3,
     "date": "2026-12-12",
@@ -187,7 +187,7 @@
       "bias_score": 2
     },
     {
-      "id": "gundem_66",
+      "id": "gundem_67",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Ukrayna Devlet Başkanı Zelenskiy, ABD Başkanı Trump'ı ülkesine davet ettiğini belirtti",
@@ -253,9 +253,6 @@
       "owner": "Özel",
       "summary": "İstanbul Büyükşehir Belediyesi soruşturması kapsamında kripto para üzerinden yurt dışına para aktarımı iddiasıyla tutuklanan 11 kişi, 9 kişi ise adli kontrol şartıyla serbest bırakıldı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Kripto para düzenlemeleri ve kamu güvenliği açısından kritik bir olay.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -265,10 +262,13 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/ibb-davasinda-13-tutuklama-talebi-haberi-937015"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kripto para düzenlemeleri ve kamu güvenliği açısından kritik bir olay.",
+      "bias_score": 1
     },
     {
-      "id": "gundem_56",
+      "id": "gundem_57",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Trump, \"süper zeka\" çağına yönelik siber güvenlik memorandumunu imzaladı",
@@ -280,9 +280,6 @@
       "owner": "Kamu",
       "summary": "ABD, 'süper zeka' çağına yönelik siber güvenlik memorandumunu imzalayarak federal kurumların sistem envanteri ve risk değerlendirmesini 30-90 gün içinde tamamlamasını zorunlu kıldı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Kritik altyapıların siber saldırılara karşı dayanıklılığı artırılıyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -292,7 +289,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/bilim-teknoloji/trump-super-zeka-cagina-yonelik-siber-guvenlik-memorandumunu-imzaladi/4156426"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kritik altyapıların siber saldırılara karşı dayanıklılığı artırılıyor.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_1",
@@ -349,7 +349,7 @@
       "bias_score": 2
     },
     {
-      "id": "oyun_76",
+      "id": "oyun_60",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Ana Knights of the Old Republic Kadrosunun Tüm Üyeleri Remake'de Seslendirmeye Geri Dönüyor",
@@ -459,33 +459,6 @@
       "bias_score": 2
     },
     {
-      "id": "ekonomi_61",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/abdde-islami-merkeze-silahli-saldiri-haberi-937037",
-      "nid": "d3fc3ebb4a",
-      "pubDate": "2026-12-11T20:34:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/12/11/abdde-camiye-silahli-saldiri-cok-sayida-vurulan-var-eynx_cover.jpg",
-      "owner": "Özel",
-      "summary": "ABD'de bir camiye düzenlenen silahlı saldırıda bir kişi hayatını kaybetti, bir kişi yaralandı; ölen kişinin saldırgan olduğu bildirildi.",
-      "score": 8,
-      "tone": "negatif",
-      "why_important": "Dinî mekanlara yönelik şiddet olayları toplumsal güvenliği etkiler.",
-      "bias_score": 3,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-12T01:33:28+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.ekonomim.com/dunya/abdde-islami-merkeze-silahli-saldiri-haberi-937037"
-        ]
-      }
-    },
-    {
       "id": "teknoloji_4",
       "cat": "Teknoloji",
       "catId": "teknoloji",
@@ -540,7 +513,7 @@
       "bias_score": 3
     },
     {
-      "id": "gundem_61",
+      "id": "gundem_62",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "WSJ: Riyad, İsrail ile ilişki kurmazsa ABD ile sivil nükleer teknoloji anlaşması askıya alınacak",
@@ -552,9 +525,6 @@
       "owner": "Kamu",
       "summary": "Wall Street Journal, Suudi Arabistan'ın İsrail ile diplomatik ilişki kurmaması durumunda ABD'nin sivil nükleer teknoloji anlaşmasını askıya alabileceğini haber yaptı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Bölgesel güvenlik ve enerji işbirlikleri açısından önemli bir gelişmedir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -564,7 +534,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/wsj-riyad-israil-ile-iliski-kurmazsa-abd-ile-sivil-nukleer-teknoloji-anlasmasi-askiya-alinacak/4156406"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Bölgesel güvenlik ve enerji işbirlikleri açısından önemli bir gelişmedir.",
+      "bias_score": 4
     },
     {
       "id": "dunya_6",
@@ -779,7 +752,7 @@
       "bias_score": 1
     },
     {
-      "id": "oyun_70",
+      "id": "oyun_54",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "PlayStation yöneticisi, yapay zekanın oyun endüstrisinin bütçe sorununu çözebileceğini düşünüyor",
@@ -791,11 +764,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "PlayStation, büyük bütçeli AAA oyunların artan maliyet ve uzun geliştirme süreleri sorununu çözmek için yapay zekanın kullanılabileceğini değerlendiriyor.",
-      "title_en": "PlayStation exec thinks AI could be the cure to the games industry's budget problem",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Endüstri maliyet krizine yeni bir çözüm önerisi sunuyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -805,7 +774,11 @@
         "source_urls": [
           "https://www.gamesradar.com/games/playstation-exec-thinks-ai-could-be-the-cure-to-the-games-industrys-budget-problem/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Endüstri maliyet krizine yeni bir çözüm önerisi sunuyor.",
+      "bias_score": 2,
+      "title_en": "PlayStation exec thinks AI could be the cure to the games industry's budget problem"
     },
     {
       "id": "dunya_4",
@@ -830,9 +803,6 @@
       "owner": "Kamu",
       "summary": "Cumhurbaşkanı Erdoğan'ın imzasıyla yayımlanan genelge, çocukların eğitim süreçlerinin güvenliğini artırmak için bir işbirliği protokolünün 20 Haziran 2022'de yürürlüğe konulduğunu ve uygulama sürecinde dijital risklerin çeşitlenmesi ve kurumlar arası koordinasyon ihtiyacının ortaya çıktığını belirtiyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Eğitim ortamlarının güvenliği çocukların gelişimini doğrudan etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -842,10 +812,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/egitim-sureclerinin-guvenligi-konulu-genelge-resmi-gazetede-966298.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Eğitim ortamlarının güvenliği çocukların gelişimini doğrudan etkiler.",
+      "bias_score": 2
     },
     {
-      "id": "oyun_28",
+      "id": "oyun_24",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "BioShock yeniden yapımı Rapture'ı orijinal oyunun yapamadığı şekilde tam olarak hayata geçirecek",
@@ -862,24 +835,13 @@
           "pubDate": "2026-12-11T21:22:00+00:00",
           "title": "BioShock Remake Will Include Dual-Wielding, Thank Goodness, And We'll See The Game Again In August",
           "owner": "Özel"
-        },
-        {
-          "source": "Game Informer",
-          "link": "https://gameinformer.com/2026/12/11/the-bioshock-memento-mori-developer-has-been-renamed-lightkeeper-as-its-the-standard",
-          "pubDate": "2026-12-11T21:47:00+00:00",
-          "title": "The BioShock Memento Mori Developer Has Been Renamed Lightkeeper As It's The 'Standard Bearer For Everything This Franchise Means'",
-          "owner": "Özel"
         }
       ],
-      "event_count": 3,
-      "event_title": "BioShock remake details",
+      "event_count": 2,
+      "event_title": "BioShock remake announcements",
       "owner": "Özel",
       "summary": "BioShock'un yeniden yapımı, teknolojik ilerlemeler sayesinde orijinal oyunda kısıtlanan unsurları tam olarak hayata geçirecek.",
-      "title_en": "The BioShock remake will 'fully realize' Rapture in a way the original game never could: 'There were so many places where we scaled back our ambitions ... now, we can bring that vision fully to life'",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Serinin hayranları ve oyun endüstrisi için önemli bir gelişme.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -889,10 +851,14 @@
         "source_urls": [
           "https://www.pcgamer.com/games/fps/the-bioshock-remake-will-fully-realize-rapture-in-a-way-the-original-game-never-could-there-were-so-many-places-where-we-scaled-back-our-ambitions-now-we-can-bring-that-vision-fully-to-life/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Serinin hayranları ve oyun endüstrisi için önemli bir gelişme.",
+      "bias_score": 2,
+      "title_en": "The BioShock remake will 'fully realize' Rapture in a way the original game never could: 'There were so many places where we scaled back our ambitions ... now, we can bring that vision fully to life'"
     },
     {
-      "id": "gundem_62",
+      "id": "gundem_63",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "New York Fed, rezerv yönetimi alımlarına yeniden başlayacak",
@@ -904,9 +870,6 @@
       "owner": "Kamu",
       "summary": "New York Fed, yıl sonunda olası likidite sıkışıklığını önlemek amacıyla, 12,4 milyar dolar yeniden yatırım alımı ve yaklaşık 10 milyar dolar rezerv yönetimi alımı yapacağını duyurdu.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Merkez bankası likidite politikası finans piyasalarını etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -916,7 +879,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/ekonomi/new-york-fed-rezerv-yonetimi-alimlarina-yeniden-baslayacak/4156405"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Merkez bankası likidite politikası finans piyasalarını etkileyebilir.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_0",
@@ -985,9 +951,6 @@
       "owner": "Özel",
       "summary": "Cumhurbaşkanlığı, okullarda giriş-çıkış kontrollerini sıkılaştırmak, risk altındaki öğrencileri erken tespit etmek ve siber zorbalığa karşı önlemler artırmak amacıyla bir güvenlik genelgesi yayımladı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Okul güvenliği ve çocukların dijital tehditlerden korunması toplumsal bir önceliktir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -997,7 +960,10 @@
         "source_urls": [
           "https://www.ekonomim.com/egitim/egitimde-guvenlik-tedbirleri-yayimlandi-tum-okullarda-uygulanacak-haberi-937050"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Okul güvenliği ve çocukların dijital tehditlerden korunması toplumsal bir önceliktir.",
+      "bias_score": 2
     },
     {
       "id": "ekonomi_1",
@@ -1024,33 +990,6 @@
       },
       "tone": "nötr",
       "why_important": "Okul güvenliği ve çocuk koruması politikaları toplumun geniş kesimini ilgilendiriyor.",
-      "bias_score": 2
-    },
-    {
-      "id": "oyun_1",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "Yeni The Witcher 4 Detayları: Hikaye, Ekoller ve Dahası",
-      "source": "Merlin'in Kazanı",
-      "link": "https://www.merlininkazani.com/yeni-the-witcher-4-detaylari-hikaye-ekoller-ve-dahasi-haber-264997",
-      "nid": "2433e55bb1",
-      "pubDate": "2026-12-11T21:00:00+00:00",
-      "image": "https://www.merlininkazani.com/social-image/article/264997.jpg",
-      "owner": "Özel",
-      "summary": "CD Projekt RED, The Witcher 4'ün hikayesi, yeni canavarlar, karakterler, ekoller ve keşfedilebilir bölgeler hakkında detaylar verdi.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-11T22:19:07+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.merlininkazani.com/yeni-the-witcher-4-detaylari-hikaye-ekoller-ve-dahasi-haber-264997"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Serinin geleceği ve oyun içeriği hakkında bilgi verir.",
       "bias_score": 2
     },
     {
@@ -1174,9 +1113,6 @@
       "owner": "Kamu",
       "summary": "Bartın'da 7 Aralık'ta meydana gelen maden göçüğü sonrası soruşturma kapsamında işletmenin iş sağlığı ve güvenliği müdürü S.Y. tutuklandı, tutuklu sayısı beşe yükseldi.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Madencilikte iş güvenliği ihlallerinin artması toplumsal riskleri gösteriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1186,7 +1122,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/bartinda-maden-ocagindaki-gocukle-ilgili-bir-supheli-daha-tutuklandi-966287.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Madencilikte iş güvenliği ihlallerinin artması toplumsal riskleri gösteriyor.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_8",
@@ -1336,9 +1275,6 @@
       "owner": "Uluslararası",
       "summary": "Mardin ve Siirt belediye başkanlarının kayyumlarından çıkarılarak göreve iade edilmesi, kayyum uygulamasının sona erdirilmesi tartışmasını yeniden gündeme getirdi.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Yerel yönetimlerde demokratik denetim ve müdahale konusunu etkiler.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1348,10 +1284,13 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/ckjwjxdjg0d1o?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yerel yönetimlerde demokratik denetim ve müdahale konusunu etkiler.",
+      "bias_score": 3
     },
     {
-      "id": "gundem_65",
+      "id": "gundem_66",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "ABD'de Maryland Valiliği, siber saldırılara karşı işsizlik sigortası internet sitesini geçici olarak kapattı",
@@ -1378,7 +1317,7 @@
       "bias_score": 3
     },
     {
-      "id": "gundem_55",
+      "id": "gundem_56",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Netanyahu'dan İsrail'de hükümetin yakında düşeceği, kendisinin yeniden iktidara geleceği iddiası",
@@ -1390,9 +1329,6 @@
       "owner": "Kamu",
       "summary": "Netanyahu, yeni hükümetin Arap partilerinden 19 milletvekilinin desteğiyle kurulduğunu ve bu milletvekillerinin hükümeti kontrol ettiğini iddia etti.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "İsrail'in siyasi dengeleri ve koalisyon yapısı değişiyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1402,10 +1338,13 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/netanyahudan-israilde-hukumetin-yakinda-dusecegi-kendisinin-yeniden-iktidara-gelecegi-iddiasi/4156427"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "İsrail'in siyasi dengeleri ve koalisyon yapısı değişiyor.",
+      "bias_score": 4
     },
     {
-      "id": "gundem_64",
+      "id": "gundem_65",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Cezayir Cumhurbaşkanı: Fransa, Cezayir’deki sömürgecilik döneminde soykırım boyutunda suçlar işledi",
@@ -1417,9 +1356,6 @@
       "owner": "Kamu",
       "summary": "Cezayir Cumhurbaşkanı Tebbun, 1960'ta Fransız sömürge yönetiminin uyguladığı insan hakları ihlallerini soykırım olarak nitelendirerek, bağımsızlık mücadelesinin önemine vurgu yaptı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Tarihsel adalet ve uluslararası ilişkiler açısından kritik bir açıklamadır.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1429,7 +1365,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/cezayir-cumhurbaskani-fransa-cezayir-deki-somurgecilik-doneminde-soykirim-boyutunda-suclar-isledi/4156408"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Tarihsel adalet ve uluslararası ilişkiler açısından kritik bir açıklamadır.",
+      "bias_score": 4
     },
     {
       "id": "bilim_7",
@@ -1459,7 +1398,7 @@
       "bias_score": 4
     },
     {
-      "id": "gundem_57",
+      "id": "gundem_58",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "İskilip Kaymakamlığından 5,5 büyüklüğündeki depremle ilgili hasar tespit çalışmalarına ilişkin açıklama",
@@ -1471,9 +1410,6 @@
       "owner": "Kamu",
       "summary": "İskilip Kaymakamlığı, 3 Aralık'ta meydana gelen 5,5 büyüklüğündeki deprem sonrası AFAD Müracaat Merkezi'ne 181 başvuru alındığını ve bu başvuruların ilgili il müdürlüklerine iletildiğini bildirdi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Deprem sonrası yardım ve hasar tespiti süreçleri vatandaşları ilgilendiriyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1483,7 +1419,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/iskilip-kaymakamligindan-5-5-buyuklugundeki-depremle-ilgili-hasar-tespit-calismalarina-iliskin-aciklama/4156395"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Deprem sonrası yardım ve hasar tespiti süreçleri vatandaşları ilgilendiriyor.",
+      "bias_score": 1
     },
     {
       "id": "dunya_8",
@@ -1567,7 +1506,34 @@
       "bias_score": 1
     },
     {
-      "id": "oyun_71",
+      "id": "gundem_53",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "UKMTO: Hürmüz Boğazı'ndan geçen tankere belirlenemeyen bir mühimmat isabet etti",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/dunya/ukmto-hurmuz-bogazindan-gecen-tankere-belirlenemeyen-bir-muhimmat-isabet-etti/4156436",
+      "nid": "690524e884",
+      "pubDate": "2026-12-12T01:31:11+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/12/thumbs_b_c_500c28905006efdff17923b8a8a740d7.jpg",
+      "owner": "Kamu",
+      "summary": "UKMTO, Hürmüz Boğazı'ndan çıkan bir tankerin iskele tarafına belirlenemeyen bir mühimmatın isabet ettiğini, mürettebatın güvende olduğunu ve çevre kirliliği olmadığını bildirdi.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Deniz güvenliği ve olası çevresel etkiler açısından takip edilmesi gerekir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-12T02:34:29+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/dunya/ukmto-hurmuz-bogazindan-gecen-tankere-belirlenemeyen-bir-muhimmat-isabet-etti/4156436"
+        ]
+      }
+    },
+    {
+      "id": "oyun_55",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Blizzard, WoW: Forever baskınlarını daha geniş grup için erişilebilir kılmak amacıyla zayıflattı",
@@ -1579,11 +1545,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Blizzard, World of Warcraft: Forever'ın yeni baskınlarının beklenenden zor olduğunu belirterek, sadece 24 saat içinde bu içerikleri önemli ölçüde zayıflattı.",
-      "title_en": "Blizzard nerfs Wow: Forever raids to make them \"approachable for a wide variety of raid groups\"",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Oyuncu deneyimini dengelemek ve erişilebilirliği artırmak için yapılan hızlı bir ayarlamadır.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1593,7 +1555,11 @@
         "source_urls": [
           "https://www.gamesradar.com/games/world-of-warcraft/blizzard-nerfs-all-enemies-in-wow-forever-raids-to-make-them-approachable-for-a-wide-variety-of-raid-groups/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyuncu deneyimini dengelemek ve erişilebilirliği artırmak için yapılan hızlı bir ayarlamadır.",
+      "bias_score": 2,
+      "title_en": "Blizzard nerfs Wow: Forever raids to make them \"approachable for a wide variety of raid groups\""
     },
     {
       "id": "bilim_5",
@@ -1608,9 +1574,6 @@
       "owner": "Uluslararası",
       "summary": "Galatasaray ile AEK arasındaki Şampiyonlar Ligi maçında, AEK sahibi tribünlere 30 bin Yunan bayrağı dağıttı; ancak bir bölümde AEK taraftarları bayrağı kaldırmadı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Stadyumda bayrak gösterileri siyasi gerilim yaratabilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1620,7 +1583,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/c6kgr8dgpvlpo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Stadyumda bayrak gösterileri siyasi gerilim yaratabilir.",
+      "bias_score": 2
     },
     {
       "id": "ekonomi_50",
@@ -1821,6 +1787,17 @@
       "nid": "e3a039ca44",
       "pubDate": "2026-12-12T00:11:32+00:00",
       "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/eda7/live/ab22ca40-f5ac-11f1-8195-9b194497d3ab.jpg",
+      "other_sources": [
+        {
+          "source": "Ekonomim",
+          "link": "https://www.ekonomim.com/dunya/abdde-islami-merkeze-silahli-saldiri-haberi-937037",
+          "pubDate": "2026-12-11T20:34:00+00:00",
+          "title": "ABD'de camiye silahlı saldırı: 1 ölü, 1 yaralı",
+          "owner": "Özel"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "US mosque shooting incident",
       "owner": "Uluslararası",
       "summary": "Milwaukee, Wisconsin'de bir camide cuma namazı öncesi silahlı saldırı gerçekleşti; saldırıya giren askeri kıyafetli kişi güvenlik görevlisi tarafından vuruldu.",
       "score": 6,
@@ -1851,9 +1828,6 @@
       "owner": "Özel",
       "summary": "Alaattin Aktaş, doğalgaz faturalarında tüketim sınırını aşan miktarın tüm kullanımın üst tarifeden hesaplanmasına itiraz ederek, sadece aşan kısmın üst kademeden ücretlendirilmesi önerisini dile getirdi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Fiyatlandırma politikaları tüketicilerin enerji maliyetlerini etkiler.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1863,10 +1837,13 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/alaattin-aktastan-dogalgazda-sayac-nobetine-son-verecek-oneri-sadece-siniri-asan-kisim-ust-kademeden-hesaplansin-haberi-937051"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Fiyatlandırma politikaları tüketicilerin enerji maliyetlerini etkiler.",
+      "bias_score": 3
     },
     {
-      "id": "oyun_73",
+      "id": "oyun_57",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Blizzard, Diablo 3'ün yetenek sisteminde sürekli tartışmalar yaşandığını, eski sürüm gibi yapılması gerektiğini söylüyor",
@@ -1878,11 +1855,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Blizzard eski bir lider, Diablo 3'ün yetenek sisteminin geliştirilmesi sürecinde sürekli anlaşmazlıklar yaşandığını ve Diablo 2 tarzında bir yaklaşımın tercih edilmesi gerektiğini belirtti.",
-      "title_en": "Blizzard \"argued constantly\" over Diablo 3's skill system, says ex-lead: \"Just do it like Diablo 2\"",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Popüler bir serinin tasarım süreci, oyuncu beklentileri ve gelecekteki oyun geliştirmeleri için ilgi çekici.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1892,7 +1865,11 @@
         "source_urls": [
           "https://www.gamesradar.com/games/diablo/blizzard-argued-constantly-over-diablo-3s-skill-system-says-former-lead-and-half-the-team-just-wanted-to-do-it-like-diablo-2/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Popüler bir serinin tasarım süreci, oyuncu beklentileri ve gelecekteki oyun geliştirmeleri için ilgi çekici.",
+      "bias_score": 3,
+      "title_en": "Blizzard \"argued constantly\" over Diablo 3's skill system, says ex-lead: \"Just do it like Diablo 2\""
     },
     {
       "id": "yasam_3",
@@ -1949,7 +1926,7 @@
       "bias_score": 3
     },
     {
-      "id": "oyun_77",
+      "id": "oyun_61",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Slay the Spire 2'nin yeni sınıfı en kötüsüydü, ama şimdi en iyisi olabilir",
@@ -1978,33 +1955,6 @@
       "title_en": "Slay the Spire 2's new class was also the worst class, but it might be the best class now"
     },
     {
-      "id": "dunya_10",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "İmamoğlu İnşaat'a yönelik soruşturmada Mevlüt İmamoğlu tutuklandı",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/gundem/imamoglu-insaata-yonelik-sorusturmada-mevlut-imamoglu-tutuklandi-966292.html",
-      "nid": "ecf66263c4",
-      "pubDate": "2026-12-11T20:23:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2432000/gozalti-stok-2432947.jpg",
-      "owner": "Kamu",
-      "summary": "İstanbul Cumhuriyet Başsavcılığı, İmamoğlu İnşaat'ın ruhsata aykırı projeler ve usulsüz yapı denetimleri nedeniyle Mevlüt İmamoğlu'yu tutukladı.",
-      "score": 6,
-      "tone": "negatif",
-      "why_important": "Yolsuzluk ve inşaat sektöründeki usulsüzlükler kamu güvenini sarsar.",
-      "bias_score": 4,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-12T01:33:28+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.trthaber.com/haber/gundem/imamoglu-insaata-yonelik-sorusturmada-mevlut-imamoglu-tutuklandi-966292.html"
-        ]
-      }
-    },
-    {
       "id": "dunya_3",
       "cat": "Dünya",
       "catId": "dunya",
@@ -2027,9 +1977,6 @@
       "owner": "Kamu",
       "summary": "The Atlantic, Trump'ın 2027 öncesinde Küba'ya askeri müdahale planı olduğu ve bu planın ABD Dışişleri Bakanı Marco Rubio'nun onayını beklediği iddiasını yayınladı.",
       "score": 6,
-      "tone": "negatif",
-      "why_important": "ABD dış politikasındaki olası askeri eylemler uluslararası güvenliği etkileyebilir.",
-      "bias_score": 7,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2039,10 +1986,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/trump-2027-oncesi-kubaya-askeri-mudahalede-bulunabilir-iddiasi-966299.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "ABD dış politikasındaki olası askeri eylemler uluslararası güvenliği etkileyebilir.",
+      "bias_score": 7
     },
     {
-      "id": "oyun_166",
+      "id": "oyun_138",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Zombi Oyunları Yeniden Popülerleşiyor",
@@ -2054,11 +2004,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "2027'de çıkması planlanan en az on yeni zombi oyunu, Game Awards 2026 duyuruları ve erken erişim projeleriyle oyun severlerin ilgisini çekiyor.",
-      "title_en": "Zombie Games Are So Back",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Zombi türünün oyun pazarındaki canlılığını gösteriyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2068,7 +2014,11 @@
         "source_urls": [
           "https://www.gamespot.com/articles/zombie-games-2027/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Zombi türünün oyun pazarındaki canlılığını gösteriyor.",
+      "bias_score": 1,
+      "title_en": "Zombie Games Are So Back"
     },
     {
       "id": "dunya_5",
@@ -2191,9 +2141,6 @@
       "owner": "Uluslararası",
       "summary": "İstanbul'da yürütülen bir soruşturma kapsamında, Ekrem İmamoğlu'nun kuzeni Mevlüt İmagoğlu tutuklandı ve İstanbul Adalet Sarayı'na sevk edildi.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Siyasi figürlerin yakınlarının yasal süreçleri kamuoyunun ilgisini çeker.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2203,7 +2150,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/cm9w92l0wvg9o?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Siyasi figürlerin yakınlarının yasal süreçleri kamuoyunun ilgisini çeker.",
+      "bias_score": 2
     },
     {
       "id": "yasam_0",
@@ -2260,7 +2210,7 @@
       "bias_score": 2
     },
     {
-      "id": "oyun_74",
+      "id": "oyun_58",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "State of Decay 3 başkanı, Xbox'tan ayrılmanın \"her gün düşen bıçakları yakalamak\" gibi olduğunu söyledi",
@@ -2272,11 +2222,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Undead Labs stüdyo başkanı Philip Holt, Xbox'tan ayrılma sürecinin zorlayıcı olduğunu ve şirketin hayatta kalması için büyük çaba sarf edildiğini belirtti.",
-      "title_en": "State of Decay 3 head says surviving Xbox departure was \"like catching falling knives every day\"",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Oyun endüstrisindeki büyük şirket değişikliklerinin projelere etkisini gösterir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2286,10 +2232,43 @@
         "source_urls": [
           "https://www.gamesradar.com/games/survival/state-of-decay-3-head-says-surviving-xbox-departure-was-like-catching-falling-knives-every-day/"
         ]
+      },
+      "tone": "nötr",
+      "why_important": "Oyun endüstrisindeki büyük şirket değişikliklerinin projelere etkisini gösterir.",
+      "bias_score": 3,
+      "title_en": "State of Decay 3 head says surviving Xbox departure was \"like catching falling knives every day\""
+    },
+    {
+      "id": "oyun_112",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "BioShock Memento Mori Geliştiricisi Lightkeeper Olarak Yeniden Adlandırıldı",
+      "source": "Game Informer",
+      "link": "https://gameinformer.com/2026/12/11/the-bioshock-memento-mori-developer-has-been-renamed-lightkeeper-as-its-the-standard",
+      "nid": "e34f73d1c1",
+      "pubDate": "2026-12-11T21:47:00+00:00",
+      "image": "https://static.gameinformer.com/sites/default/files/styles/og_image/public/2026/12/11/7828b866/lightkeeper_1.jpg.webp",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "The Game Awards 2026'da 2K Games, BioShock Memento Mori projesini duyurdu ve Cloud Chamber'ın yeni adı Lightkeeper olduğunu açıkladı.",
+      "title_en": "The BioShock Memento Mori Developer Has Been Renamed Lightkeeper As It's The 'Standard Bearer For Everything This Franchise Means'",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Serinin gelecekteki yönü ve yeni geliştirici ekibi hakkında bilgi verir.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-12T02:34:29+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://gameinformer.com/2026/12/11/the-bioshock-memento-mori-developer-has-been-renamed-lightkeeper-as-its-the-standard"
+        ]
       }
     },
     {
-      "id": "oyun_129",
+      "id": "oyun_113",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "GI Podcast: Dropout'ın Vic Michaelis'i Oyunlar ve Doğaçlama Üzerine Konuşuyor",
@@ -2301,11 +2280,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "The Game Informer Show'da Vic Michaelis, Dropout'taki Very Important People sezonu, oyun ve doğaçlama geçmişi ve 2026 Game Awards'tan favori anları hakkında konuştu.",
-      "title_en": "GI Podcast: Dropout's Vic Michaelis On Games And Improv",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Video oyun topluluğu yeni içerik ve endüstri haberlerini takip ediyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2315,10 +2290,14 @@
         "source_urls": [
           "https://gameinformer.com/video-podcast/2026/12/11/dropouts-vic-michaelis-talks-games-and-improv-the-game-informer-show"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Video oyun topluluğu yeni içerik ve endüstri haberlerini takip ediyor.",
+      "bias_score": 3,
+      "title_en": "GI Podcast: Dropout's Vic Michaelis On Games And Improv"
     },
     {
-      "id": "oyun_75",
+      "id": "oyun_59",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "The Witcher 4 oyun içi görüntüleri sinematik fragman kadar iyi, CD Projekt Red söylüyor",
@@ -2328,6 +2307,17 @@
       "pubDate": "2026-12-11T21:04:43+00:00",
       "image": "https://cdn.mos.cms.futurecdn.net/GBWUJEEqSPkCAGvUb4ekqK-1920-80.jpg",
       "lang": "en",
+      "other_sources": [
+        {
+          "source": "Merlin'in Kazanı",
+          "link": "https://www.merlininkazani.com/yeni-the-witcher-4-detaylari-hikaye-ekoller-ve-dahasi-haber-264997",
+          "pubDate": "2026-12-11T21:00:00+00:00",
+          "title": "Yeni The Witcher 4 Detayları: Hikaye, Ekoller ve Dahası",
+          "owner": "Özel"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "The Witcher 4 reveal",
       "owner": "Özel",
       "summary": "The Witcher 4, Game Awards'ta uzun bir tanıtım videosu gösterdi; oyunun çıkış tarihi 2028 olarak belirlendi ancak henüz oynanabilir bir demo sunulmadı.",
       "score": 5,
@@ -2374,7 +2364,7 @@
       "bias_score": 3
     },
     {
-      "id": "oyun_72",
+      "id": "oyun_56",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Hollow Knight: Silksong oyuncu sayısı PC'de Sea of Sorrow DLC lansmanını kutlamak için patladı",
@@ -2394,14 +2384,10 @@
         }
       ],
       "event_count": 2,
-      "event_title": "Silksong launch stats",
+      "event_title": "Hollow Knight: Silksong Sea of Sorrow DLC launch",
       "owner": "Özel",
       "summary": "Hollow Knight: Silksong, 2025'te çıkışının ardından büyük satış başarısı elde etti; Sea of Sorrow genişleme paketi yayınlandığında PC oyuncu sayısı belirgin artış gösterdi.",
-      "title_en": "Hollow Knight: Silksong player counts explode on PC to celebrate the launch of Sea of Sorrow DLC",
       "score": 5,
-      "tone": "pozitif",
-      "why_important": "Oyunun popülerliği ve genişleme paketi, indie oyun piyasasındaki trendleri yansıtıyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2411,10 +2397,14 @@
         "source_urls": [
           "https://www.gamesradar.com/games/action/hollow-knight-silksong-player-counts-explode-on-steam-to-celebrate-the-launch-of-sea-of-sorrow-dlc/"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Oyunun popülerliği ve genişleme paketi, indie oyun piyasasındaki trendleri yansıtıyor.",
+      "bias_score": 4,
+      "title_en": "Hollow Knight: Silksong player counts explode on PC to celebrate the launch of Sea of Sorrow DLC"
     },
     {
-      "id": "gundem_53",
+      "id": "gundem_54",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Judo Milli Takımlar Teknik Direktörü Mesut Kapan: Büyükler Avrupa Takımlar Şampiyonası'nda ekibimiz üçüncü oldu",
@@ -2426,9 +2416,6 @@
       "owner": "Kamu",
       "summary": "Judo Milli Takımlar Teknik Direktörü Mesut Kapan: Büyükler Avrupa Takımlar Şampiyonası'nda ekibimiz üçüncü oldu Judo Milli Takımlar Teknik Direktörü Mesut Kapan, 2026 yılının judo açısından oldukça iyi geçtiğini söyledi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2438,10 +2425,11 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/spor/judo-milli-takimlar-teknik-direktoru-mesut-kapan-buyukler-avrupa-takimlar-sampiyonasinda-ekibimiz-ucuncu-oldu/4156371"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_54",
+      "id": "gundem_55",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Kış aylarında yatak odası sıcaklığı uyku kalitesini etkiliyor",
@@ -2453,9 +2441,6 @@
       "owner": "Kamu",
       "summary": "Kış aylarında yatak odası sıcaklığı uyku kalitesini etkiliyor Kış aylarında soğuk havanın etkisiyle evlerin fazla ısıtılması uyku kalitesini olumsuz etkileyebilirken, uzmanlar yatak odası sıcaklığının 19-20 derece civarında tutulmasını ve uyku öncesinde ortam ışığının…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2465,7 +2450,8 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/kis-aylarinda-yatak-odasi-sicakligi-uyku-kalitesini-etkiliyor/4156370"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_56",
@@ -2493,7 +2479,7 @@
       "tone": "nötr"
     },
     {
-      "id": "gundem_60",
+      "id": "gundem_61",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "İngiltere'den Eurofighter'lara yaklaşık 4 milyar sterlinlik yapay zeka, lazer ve 3 boyutlu yazıcı yatırımı",
@@ -2505,9 +2491,6 @@
       "owner": "Kamu",
       "summary": "Behlül Çetinkaya 12 Aralık 2026•Güncelleme: 12 Aralık 2026 İngiltere Savunma Bakanlığından yapılan açıklamada, İngiliz savunma sanayi şirketi BAE Systems ile Eurofighter Typhoon filosunun dayanıklılığını artırmak ve uçakları geliştirmek için yeni teknolojilerin kullanımını…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2517,34 +2500,8 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/ekonomi/ingiltereden-eurofighterlara-yaklasik-4-milyar-sterlinlik-yapay-zeka-lazer-ve-3-boyutlu-yazici-yatirimi/4156368"
         ]
-      }
-    },
-    {
-      "id": "gundem_58",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "ABD, bazı kritik kuantum ve yarı iletken teknolojilerine ihracat lisansı zorunluluğu getirecek",
-      "source": "Anadolu Ajansı",
-      "link": "https://www.aa.com.tr/tr/ekonomi/abd-bazi-kritik-kuantum-ve-yari-iletken-teknolojilerine-ihracat-lisansi-zorunlulugu-getirecek/4156367",
-      "nid": "783b4981b0",
-      "pubDate": "2026-12-11T21:10:54+00:00",
-      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/12/thumbs_b_c_7316cf5e62e98c60ce6d0045fbf04d1a.jpg",
-      "owner": "Kamu",
-      "summary": "Dilara Zengin Okay 12 Aralık 2026•Güncelleme: 12 Aralık 2026 ABD Ticaret Bakanlığının ABD Resmi Gazetesi'nde (Federal Register) duyurduğu ara nihai kuralda Sanayi ve Güvenlik Bürosunun (BIS) belirli kuantum ve yarı iletken malzemeler, yazılımlar ve teknolojiler için dünya…",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-12T01:31:53+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.aa.com.tr/tr/ekonomi/abd-bazi-kritik-kuantum-ve-yari-iletken-teknolojilerine-ihracat-lisansi-zorunlulugu-getirecek/4156367"
-        ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_57",
@@ -2656,6 +2613,17 @@
       "nid": "8fd73b2fee",
       "pubDate": "2026-12-11T20:21:00+00:00",
       "image": "https://img.ekonomim.com/storage/files/images/2026/12/11/ekrem-imamoglunun-kuzeni-mevlut-imamoglu-adliyeye-sevk-edildi-nfog_cover.jpg",
+      "other_sources": [
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/gundem/imamoglu-insaata-yonelik-sorusturmada-mevlut-imamoglu-tutuklandi-966292.html",
+          "pubDate": "2026-12-11T20:23:00+00:00",
+          "title": "İmamoğlu İnşaat'a yönelik soruşturmada Mevlüt İmamoğlu tutuklandı",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "Mevlüt İmamoğlu detention",
       "owner": "Özel",
       "summary": "İmamoğlu İnşaat şirketine yönelik soruşturmada gözaltına alınan tutuklu İBB Başkanı Ekrem İmamoğlu’nun kuzeni Mevlüt İmamoğlu tutuklandı.",
       "score": 4,
@@ -3958,7 +3926,7 @@
     }
   },
   "weather": {
-    "temp": 8.3,
+    "temp": 7.9,
     "desc": "Az bulutlu",
     "city": "Çorlu"
   },
@@ -4012,18 +3980,18 @@
       "change_pct": 2.67
     },
     "market_open": false,
-    "updated_at": "04:33"
+    "updated_at": "05:34"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 2433081,
-      "change_pct": 0.614861655142607
+      "price": 2426309,
+      "change_pct": 1.0253607898956711
     },
     {
       "label": "Ethereum",
-      "price": 74667,
-      "change_pct": 0.09272875360267883
+      "price": 74458,
+      "change_pct": 0.10266746278578996
     }
   ],
   "stocks": [
