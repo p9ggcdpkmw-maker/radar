@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=178">
+<link rel="stylesheet" href="style.css?v=180">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -46,7 +46,7 @@
 <header class="top" id="topbar">
 <div class="trow t1">
 <div class="tbrand"><span class="mark sm"></span>RADAR</div>
-<div class="mpill"><button class="pib" id="btnPaletteM" title="Ara" aria-label="Ara">🔍</button><button class="pib admtop" hidden title="Yönetici" aria-label="Yönetici paneli">⚙️</button><span class="pres" hidden></span><span class="pib calw" id="calW" title="Geçmiş günler">📅<select id="archSelM" aria-label="Geçmiş günler"><option value="">Bugün</option></select></span><button class="pib" id="btnRefreshM" title="Yenile" aria-label="Yenile">↻</button><button class="pib" id="btnThemeM" title="Tema" aria-label="Tema değiştir">🌙</button></div>
+<div class="mpill"><button class="pib" id="btnPaletteM" title="Ara" aria-label="Ara"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></button><button class="pib admtop" hidden title="Yönetici" aria-label="Yönetici paneli">⚙️</button><span class="pres" hidden></span><span class="pib calw" id="calW" title="Geçmiş günler">📅<select id="archSelM" aria-label="Geçmiş günler"><option value="">Bugün</option></select></span><button class="pib" id="btnRefreshM" title="Yenile" aria-label="Yenile">↻</button><button class="pib" id="btnThemeM" title="Tema" aria-label="Tema değiştir">🌙</button></div>
 </div>
 <div class="trow t2">
 <div class="hello"><h1 id="hello">Günaydın</h1><p id="helloSub">Bugün dünyada neler oluyor?</p></div>
@@ -66,7 +66,7 @@
 <div class="daystrip" id="dayStrip" hidden></div>
 <div class="cw" id="liveWrap"><button class="arr l" id="liveRowL" aria-label="Sola kaydır">‹</button><div class="pulse" id="liveRow" hidden></div><button class="arr r" id="liveRowR" aria-label="Sağa kaydır">›</button></div>
 <article class="brief" id="brief">
-<div class="bh"><span class="bic">✨</span><h2>Günün Analizi</h2><button class="chip ai" id="briefAI">RADAR AI</button><button class="rd" id="briefSpeak" aria-label="Analizi sesli oku">🔊</button></div>
+<div class="bh"><span class="bic">✨</span><h2>Günün Analizi</h2><button class="chip ai" id="briefAI">RADAR AI</button><button class="rd" id="briefSpeak" aria-label="Analizi sesli oku"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg></button></div>
 <div class="seg" id="briefTabs"><button class="on" data-b="genel">Özet</button><button data-b="teknoloji">Teknoloji</button><button data-b="gundem">Gündem</button><button data-b="ekonomi">Ekonomi</button></div>
 <p class="btx" id="briefText">Analiz hazırlanıyor…</p>
 </article>
@@ -106,7 +106,7 @@
 <p class="hint">Canlı takip açıkken eşik aşılırsa bildirim gelir.</p>
 </div>
 <div class="cp fxonly" style="margin-top:13px"><div class="cph">💰 Kuyumcu primi</div>
-<div class="row col"><span>Tahmini işçilik primi <b id="gpVal">%3</b></span><input type="range" id="goldPrim" min="0" max="15" step="0.5"></div>
+<div class="row col"><span>Tahmini işçilik primi <b id="gpVal">%3</b></span><input type="range" id="goldPrim" min="0" max="15" step="0.5" aria-label="Tahmini işçilik primi"></div>
 <p class="hint">Hesaplanan altın çeşitlerinin yanına kuyumcu satış tahmini ekler. Gerçek kuyumcu fiyatı değildir; piyasa/şehir farkı içermez.</p>
 </div>
 <div class="wg fxonly" id="wgConv" style="margin-top:13px"><div class="wgh">💱 Çevirici</div>
@@ -336,6 +336,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script type="module" src="app.js?v=178"></script>
+<script type="module" src="app.js?v=180"></script>
 </body>
 </html>

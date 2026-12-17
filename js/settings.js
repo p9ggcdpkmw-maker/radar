@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=178';
-import {$,$$,LS,esc,jget,pv,redrawSparks,toast} from './util.js?v=178';
-import {CATS,MT,ORDER,S} from './state.js?v=178';
-import {renderFeed} from './feed.js?v=178';
-import {wkAll} from './market.js?v=178';
+import {G,H} from './state.js?v=180';
+import {$,$$,LS,esc,ico,jget,pv,redrawSparks,toast} from './util.js?v=180';
+import {CATS,MT,ORDER,S} from './state.js?v=180';
+import {renderFeed} from './feed.js?v=180';
+import {wkAll} from './market.js?v=180';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
 var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
@@ -12,7 +12,7 @@ var mt=$('meta[name=theme-color]');if(mt)mt.content=mode==='dark'?'#0B1020':mode
 document.body.classList.toggle('noimg',S.noimg);document.body.classList.toggle('compact',S.dens==='comp');
 document.body.classList.toggle('nomotion',S.nomotion);document.body.classList.toggle('ui2',pv('tarama'));document.body.classList.toggle('pvh',pv('haber'));document.body.classList.toggle('pvt',pv('tema'));document.body.classList.toggle('pva',pv('akis'));document.body.classList.toggle('pvs',pv('sekme'));pvFold();document.body.classList.toggle('pvn',pv('ana'));if(H.homeInit)H.homeInit(pv('ana'));
 document.documentElement.style.setProperty('--fs',String(S.fs/100));
-var g=mode==='dark'?'☀️':mode==='sepia'?'🌙':'📜';$('#btnTheme').textContent=g;$('#btnThemeM').textContent=g;
+var g=ico(mode==='dark'?'sun':mode==='sepia'?'moon':'book');$('#btnTheme').innerHTML=g;$('#btnThemeM').innerHTML=g;
 $('#audio').muted=S.muted;syncCtl();redrawSparks()}
 function syncCtl(){
 $$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.theme===S.theme)});

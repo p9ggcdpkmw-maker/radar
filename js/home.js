@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=178';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=178';
-import {CATS,LV,MT,S,STATIONS} from './state.js?v=178';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=178';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=178';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=178';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=178';
+import {G,H} from './state.js?v=180';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=180';
+import {CATS,LV,MT,S,STATIONS} from './state.js?v=180';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=180';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=180';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=180';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=180';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -19,7 +19,7 @@ function setHTML(sel,h){var b=$(sel);if(b&&b._h!==h){b.innerHTML=h;b._h=h}}
 function cards(){var p=prayNext(),q=eqs(),w=G.WXN,left=p&&p.left!=null?(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk'):'yarın';
  var big=q&&q.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*36e5})[0],e=big||(q&&q[0]);
  return '<button class="hxc hcn" data-hmod="mPray">'+ico('mosque','hic')+'<span class="hct">Namaz Vakitleri</span><b class="hcv">'+(p?esc(p.h):'—')+'</b><span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span></button>'+
- '<button class="hxc hce'+(big?' warn':'')+'" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>'+
+ '<button class="hxc hce'+(big?' warn':'')+'" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>'+
  '<button class="hxc hcw" data-hmod="mWx">'+ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span><b class="hcv">'+(w?w.t+'°C':'—')+'</b><span class="hcs">'+esc(w?w.d:w===false?'veri alınamadı':'yükleniyor')+'</span><span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span></button>'}
 
 function crest(n){var t=String(n||'?').trim().split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toLocaleUpperCase('tr');return '<i class="hcr">'+esc(t)+'</i>'}
