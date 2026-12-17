@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=178';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,jget,jpost,safeUrl,toast} from './util.js?v=178';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=178';
-import {statAdd} from './stats.js?v=178';
+import {G,H} from './state.js?v=180';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=180';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=180';
+import {statAdd} from './stats.js?v=180';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -265,12 +265,12 @@ p.style.left=Math.max(8,Math.min(r.left,innerWidth-pr.width-10))+'px';
 p.style.top=(r.bottom+8+pr.height>innerHeight-8?Math.max(8,r.top-pr.height-8):r.bottom+8)+'px'}
 export function hidePop(){$('#pop').classList.remove('on')}
 export function stopSpeak(){try{if(window.speechSynthesis)speechSynthesis.cancel()}catch(e){}G.speaking=null;
-$('#nSpeak').textContent='🔊 Dinle';var b=$('#briefSpeak');b.textContent='🔊';b.classList.remove('on')}
+$('#nSpeak').textContent='🔊 Dinle';var b=$('#briefSpeak');b.innerHTML=ico('vol');b.classList.remove('on')}
 export function speak(text,btn,kind){if(!window.speechSynthesis){toast('Tarayıcı sesli okumayı desteklemiyor','warn');return}
 if(G.speaking===kind){stopSpeak();return}
 stopSpeak();var u=new SpeechSynthesisUtterance(text);u.lang='tr-TR'; u.rate=Number(($('#nRate')||{}).value||1); var vv=$('#nVoice');if(vv&&vv.value){var vc=speechSynthesis.getVoices().filter(function(x){return x.voiceURI===vv.value})[0];if(vc)u.voice=vc}
 u.onend=u.onerror=function(){if(G.speaking===kind)stopSpeak()};
-G.speaking=kind;if(kind==='news')btn.textContent='⏹ Durdur';else{btn.textContent='⏹';btn.classList.add('on')}
+G.speaking=kind;if(kind==='news')btn.textContent='⏹ Durdur';else{btn.innerHTML=ico('stop');btn.classList.add('on')}
 speechSynthesis.speak(u)}
 export function fillVoices(){var vv=$('#nVoice');if(!vv||!window.speechSynthesis)return;
 var vs=speechSynthesis.getVoices()||[],tr=vs.filter(function(x){return (x.lang||'').indexOf('tr')===0});
