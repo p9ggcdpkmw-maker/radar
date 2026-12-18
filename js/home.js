@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=180';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=180';
-import {CATS,LV,MT,S,STATIONS} from './state.js?v=180';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=180';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=180';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=180';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=180';
+import {G,H} from './state.js?v=183';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=183';
+import {CATS,LV,MT,S,STATIONS} from './state.js?v=183';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=183';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=183';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=183';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=183';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -100,7 +100,7 @@ function modal(id){var m=$('#'+id);if(!m)return;
  else{$('.hmb2',m).innerHTML='<div class="wg">'+MOD[id][1]().replace(/ id="[^"]*"/g,'')+'</div>'}
  openM('#'+id)}
 function modBuild(){var h='';Object.keys(MOD).concat('mCalc').forEach(function(id){var t=id==='mCalc'?'💱 Çevirici':MOD[id][0];
-  h+='<div class="modal hmod" id="'+id+'" role="dialog" aria-modal="true" aria-label="'+esc(t.replace(/^\S+\s/,''))+'"><div class="moc"><button class="mx" data-close aria-label="Kapat">✕</button><h2 class="mt">'+t+'</h2><div class="hmb2"></div></div></div>'});
+  h+='<div class="modal hmod" id="'+id+'" role="dialog" aria-modal="true" aria-label="'+esc(t.replace(/^\S+\s/,''))+'"><div class="moc"><button class="mx" data-close aria-label="Kapat">'+ico('x')+'</button><h2 class="mt">'+t+'</h2><div class="hmb2"></div></div></div>'});
  var d=document.createElement('div');d.id='hMods';d.innerHTML=h;document.body.appendChild(d);
  var m=$('#mCalc');new MutationObserver(function(){if(!m.classList.contains('on')&&m._ph&&m._ph.parentNode){var w=$('#wgConv');if(w)m._ph.parentNode.insertBefore(w,m._ph.nextSibling)}}).observe(m,{attributes:true,attributeFilter:['class']})}
 function build(){if($('#v-home'))return;modBuild();var s=document.createElement('section');s.className='view';s.id='v-home';
