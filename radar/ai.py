@@ -168,6 +168,35 @@ def ask_ai(prompt, is_json=True):
     return ""
 
 
+def _parse_summaries(raw):
+    """AI cevabından özet listesini çıkarır. JSON bozuksa (kesik/eksik virgül) tam olan nesneleri tek tek kurtarır; hiçbiri yoksa None."""
+    try:
+        return json.loads(clean_json_response(raw)).get("summaries", [])
+    except Exception:
+        pass
+    out, depth, start, in_str, esc_ = [], 0, None, False, False
+    for i, ch in enumerate(raw):
+        if in_str:
+            if esc_: esc_ = False
+            elif ch == "\\": esc_ = True
+            elif ch == '"': in_str = False
+            continue
+        if ch == '"': in_str = True
+        elif ch == "{":
+            depth += 1
+            if depth == 2: start = i
+        elif ch == "}":
+            if depth == 2 and start is not None:
+                try:
+                    o = json.loads(raw[start:i + 1])
+                    if isinstance(o, dict) and o.get("id"): out.append(o)
+                except Exception:
+                    pass
+                start = None
+            depth = max(0, depth - 1)
+    return out or None
+
+
 def summarize_batch(items):
     """Metni olmayan haberi AI'a göndermez; içeriği kısaltarak token tasarrufu yapar."""
     if not items: return {}
@@ -201,8 +230,12 @@ def summarize_batch(items):
     raw = ask_ai(prompt)
     if not raw:
         return {}
+    arr = _parse_summaries(raw)
+    if arr is None:  # bozuk cevap: bir kez daha sor (sağlayıcı değişebilir)
+        raw = ask_ai(prompt)
+        arr = _parse_summaries(raw) if raw else None
     try:
-        arr = json.loads(clean_json_response(raw)).get("summaries", [])
+        if arr is None: raise ValueError("özet çıkarılamadı")
         result = {}
         for item in arr:
             iid = item.get("id")
