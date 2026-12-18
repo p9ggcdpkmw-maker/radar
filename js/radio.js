@@ -1,7 +1,7 @@
 /* RADAR — js/radio.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=180';
-import {$,LS,PROXY,esc,jget,toast} from './util.js?v=180';
-import {BASE,EXTRA,MT,OFF,S,STATIONS} from './state.js?v=180';
+import {G,H} from './state.js?v=183';
+import {$,LS,PROXY,esc,ico,jget,toast} from './util.js?v=183';
+import {BASE,EXTRA,MT,OFF,S,STATIONS} from './state.js?v=183';
 /* ================= RADYO ================= */
 export function buildStations(){STATIONS.length=0;
 BASE.forEach(function(s){if(!OFF.has(s.n))STATIONS.push(s)});
@@ -13,7 +13,7 @@ renderRadio();renderHealth()}
 export function renderRadio(){var order=STATIONS.map(function(s,i){return i}).sort(function(a,b){return (S.fav.has(STATIONS[b].n)?1:0)-(S.fav.has(STATIONS[a].n)?1:0)});
 $('#radioGrid').innerHTML=order.map(function(i){var s=STATIONS[i],playing=G.curSt===i&&!$('#audio').paused,t=MT.rtest[s.n];
 var badge=t==='ok'?'<span class="rsg ok">✓ çalışıyor</span>':t==='bad'?'<span class="rsg bad">✗ yanıt yok</span>':t==='busy'?'<span class="rsg">test…</span>':'';
-return '<div class="rs'+(G.curSt===i?' on':'')+'" data-i="'+i+'"><div class="rsp" role="button" tabindex="0" aria-label="Oynat">'+(playing?'❚❚':'▶')+'</div>'+
+return '<div class="rs'+(G.curSt===i?' on':'')+'" data-i="'+i+'"><div class="rsp" role="button" tabindex="0" aria-label="Oynat">'+ico(playing?'pause':'play')+'</div>'+
 '<div class="rsb"><b>'+esc(s.n)+'</b><span>'+esc(s.d)+'</span><br><span class="rsg">'+esc(s.g)+'</span>'+
 (s.urls.length>1?'<span class="rsg mir">'+s.urls.length+' mirror</span>':'')+badge+'</div>'+
 '<span class="rsf'+(S.fav.has(s.n)?' on':'')+'" role="button" tabindex="0" data-f="'+esc(s.n)+'" aria-label="Favori">'+(S.fav.has(s.n)?'★':'☆')+'</span></div>'}).join('')}
@@ -111,7 +111,7 @@ navigator.mediaSession.setActionHandler('seekto',null);
 export function plSync(){var a=$('#audio'),on=!a.paused;
 if('mediaSession'in navigator){try{navigator.mediaSession.playbackState=on?'playing':'paused'}catch(e){}}
 $('#player').classList.toggle('playing',on);
-$('#plToggle').textContent=on?'❚❚':'▶';
+$('#plToggle').innerHTML=ico(on?'pause':'play');
 if(G.curSt>=0&&!G.radioBusy)$('#plState').textContent=on?(S.muted?'sessiz · çalıyor':'canlı çalıyor'):'duraklatıldı';
 if(S.view==='radio')renderRadio()}
 export function citySet(){var q=$('#cityIn').value.trim();if(!q)return;

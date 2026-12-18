@@ -357,7 +357,7 @@ html[data-theme=dark] .bai{color:#C4B5FD}
 .eq i:nth-child(2){animation-delay:.15s}.eq i:nth-child(3){animation-delay:.3s}.eq i:nth-child(4){animation-delay:.45s}
 @keyframes eqa{to{height:20px}}
 #plVol{flex:1;min-width:56px;max-width:140px;accent-color:var(--pri)}
-.plx{width:28px;height:28px;font-size:13px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf2);color:var(--ink2);cursor:pointer;flex:0 0 auto}
+.plx{width:32px;height:32px;display:grid;place-items:center;padding:0;font-size:13px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf2);color:var(--ink2);cursor:pointer;flex:0 0 auto}
 .mcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:13px;align-items:start;margin-bottom:6px}
 .mcols>.cp{margin-bottom:0}
 .cp{border:1px solid var(--ln);border-radius:var(--r3);background:var(--sf);padding:16px;box-shadow:var(--sh1)}
@@ -980,7 +980,7 @@ body.pvn #v-home>*:not(.hbg){position:relative;z-index:1}
 @keyframes hbar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
 .hbars s{transform-origin:bottom}
 .hr .rf{position:relative;z-index:1;margin-bottom:11px}
-.hsh .hnts{display:flex;gap:1px;margin-left:auto;overflow-x:auto;scrollbar-width:none;min-width:0}.hnts::-webkit-scrollbar{display:none}
+.hsh .hnts{display:flex;gap:1px;margin-left:auto;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;padding:8px 0;margin-top:-8px;margin-bottom:-8px;scrollbar-width:none;min-width:0}.hnts::-webkit-scrollbar{display:none}
 .hnt{flex:0 0 auto;border:none;background:none;font:500 12px/1 var(--sans);color:var(--hd);padding:7px 6px;border-radius:14px}
 .hnt.on{background:var(--ha);color:var(--hon);font-weight:700}
 .hsw{isolation:isolate;position:relative;margin-top:5px;height:138px;border-radius:16px;overflow:hidden;border:1px solid var(--hl);background:#0a1c3a}
@@ -1133,3 +1133,16 @@ body.pvn.nomotion .hr.on .hbars s{animation:none}
 .mini::before,button.chip::before,button.badge::before,.hsc button::before,.sw::before{content:"";position:absolute;inset:-6px}
 input[type=range]{min-height:24px}
 .pib .hi,.rd .hi,.ib .hi{width:17px;height:17px}
+
+/* simge tutarlılığı: kapat / oynat / tema düğmeleri SVG */
+.mx .hi,.plx .hi,.mh2 .hi,#annX .hi{width:14px;height:14px}
+#annX,.mh2{display:inline-grid;place-items:center}
+.plb{display:grid;place-items:center;padding:0}.plb .hi,.rsp .hi{width:19px;height:19px}
+.seg button .hi{width:16px;height:16px;display:inline-block;vertical-align:-3px;margin-right:3px}
+body.pvn .player{height:56px;padding:6px 14px 6px 12px;gap:4px}
+body.pvn .player .plx{width:42px;height:42px}
+body.pvn .player .plb{width:46px;height:46px;margin:0 2px}
+body.pvn .player #plClose{width:34px;height:34px;margin-left:4px}
+body.pvn .player .plx .hi,body.pvn .player .plb .hi{width:21px;height:21px}
+body.pvn .player #plClose .hi{width:15px;height:15px}
+.seg button .hi:only-child{margin-right:0}
