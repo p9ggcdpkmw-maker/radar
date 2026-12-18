@@ -61,6 +61,7 @@ import atexit
 
 AI_STATS = {"groq": 0, "gemini": 0, "cf": 0, "bos": 0, "groq429": 0, "bekleme": 0.0, "_uyari": 0}
 GROQ_KAPALI = False
+CF_KAPALI = False
 
 
 def _radar_ai_ozeti():
@@ -91,7 +92,7 @@ def _bekleme_suresi(resp, varsayilan):
 
 def ask_ai(prompt, is_json=True):
     """Groq önce; 429'da bekleyip tekrar dener, günlük kotada o tur için kapanır."""
-    global LAST_AI_MODEL, GROQ_KAPALI
+    global LAST_AI_MODEL, GROQ_KAPALI, CF_KAPALI
 
     if not GROQ_KEY and not AI_STATS["_uyari"]:
         print("  ! GROQ_API_KEY tanımsız — Gemini kullanılıyor.", file=sys.stderr)
@@ -144,7 +145,7 @@ def ask_ai(prompt, is_json=True):
             except Exception as e:
                 print(f"  ! Gemini hatası: {e}", file=sys.stderr)
                 time.sleep(3)
-    if CF_KEY and CF_ACCT:
+    if CF_KEY and CF_ACCT and not CF_KAPALI:
         for attempt in range(2):
             try:
                 body = {"model": AI_MODEL_CF, "max_tokens": 1600,
@@ -154,6 +155,10 @@ def ask_ai(prompt, is_json=True):
                     headers={"Authorization": f"Bearer {CF_KEY}"}, json=body, timeout=90)
                 if resp.status_code == 429:
                     time.sleep(10); continue
+                if resp.status_code in (404, 410):  # model/uç nokta kalktı: bu turda tekrar deneme
+                    CF_KAPALI = True
+                    print(f"  ! Cloudflare {resp.status_code}: model ({AI_MODEL_CF}) kaldırılmış olabilir — bu turda kapatıldı.", file=sys.stderr)
+                    break
                 resp.raise_for_status()
                 LAST_AI_MODEL = AI_MODEL_CF
                 AI_STATS["cf"] += 1
