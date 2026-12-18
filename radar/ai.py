@@ -59,15 +59,15 @@ def extractive_summary(text, max_chars=280):
 import atexit
 
 
-AI_STATS = {"groq": 0, "gemini": 0, "cf": 0, "bos": 0, "groq429": 0, "bekleme": 0.0, "_uyari": 0}
+AI_STATS = {"groq": 0, "gemini": 0, "cf": 0, "bos": 0, "groq429": 0, "bekleme": 0.0, "_uyari": 0, "groq_tok": 0}
 GROQ_KAPALI = False
 CF_KAPALI = False
 
 
 def _radar_ai_ozeti():
-        print("AI özeti → Groq: {} · Gemini: {} · Cloudflare: {} · boş cevap: {} · Groq 429: {} · beklenen: {:.0f} sn".format(
+        print("AI özeti → Groq: {} · Gemini: {} · Cloudflare: {} · boş cevap: {} · Groq 429: {} · beklenen: {:.0f} sn · Groq token: {}".format(
         AI_STATS["groq"], AI_STATS["gemini"], AI_STATS["cf"], AI_STATS["bos"],
-        AI_STATS["groq429"], AI_STATS["bekleme"]))
+        AI_STATS["groq429"], AI_STATS["bekleme"], AI_STATS["groq_tok"]))
 
 
 atexit.register(_radar_ai_ozeti)
@@ -110,6 +110,8 @@ def ask_ai(prompt, is_json=True):
                     AI_STATS["groq429"] += 1
                     if _gunluk_limit_mi(resp):
                         GROQ_KAPALI = True
+                        try: print("  · Groq limit mesajı: " + str(resp.json().get("error", {}).get("message", ""))[:300], file=sys.stderr)
+                        except Exception: pass
                         print("  ! Groq GÜNLÜK kota doldu — bu turda Groq kapatıldı, Gemini deneniyor.", file=sys.stderr)
                         break
                     w = _bekleme_suresi(resp, 12 + attempt * 10)
@@ -121,7 +123,9 @@ def ask_ai(prompt, is_json=True):
                 LAST_AI_MODEL = AI_MODEL_GROQ
                 AI_STATS["groq"] += 1
                 time.sleep(AI_PACE)
-                return resp.json()["choices"][0]["message"]["content"]
+                j = resp.json()
+                AI_STATS["groq_tok"] += int((j.get("usage") or {}).get("total_tokens") or 0)
+                return j["choices"][0]["message"]["content"]
             except Exception as e:
                 print(f"  ! Groq hatası: {e}", file=sys.stderr)
                 time.sleep(2)
