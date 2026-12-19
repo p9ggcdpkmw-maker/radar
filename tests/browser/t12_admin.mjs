@@ -86,6 +86,15 @@ const MAIN = [{
       for (const k of ['Trafik yorumu', 'Son 14 gün', 'Nereden geldiler', 'Google', 'Ülke', 'DE', 'Dönüş', 'Dün de gelenler', 'Nereden başladılar', 'Ana Sayfa → Tarama', 'En çok açılan kaynaklar', 'BBC Türkçe', 'Özellik kullanımı', 'Tema değiştirdi', 'İz: Ana Sayfa → Tarama', 'Oturum (300 sn, 340 sn)'.replace('Oturum', '2 oturum')])
         expect(txt.includes(k), 'eksik: ' + k + ' · ' + txt.slice(0, 80));
       expect(await page.locator('#admBody img').count() === 0 && await page.evaluate(() => !window.__pwn2), 'kaynak adındaki HTML işlendi (XSS)');
+      // dışa aktarma: .md ve .json indirilir; kimlik yok, etiketler anonim
+      const rd = async dl => { const p = await dl.path(); return (await import('fs')).readFileSync(p, 'utf8'); };
+      let [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-adm-exp="md"]').click()]);
+      const md = await rd(dl);
+      expect(/\.md$/.test(dl.suggestedFilename()) && /# RADAR kullanım raporu/.test(md) && /## Son 14 gün/.test(md) && /Ziyaretçi A/.test(md) && /iz: Ana Sayfa → Tarama/.test(md), 'md raporu eksik: ' + md.slice(0, 200));
+      expect(!/rich0001|rich0002/.test(md), 'md raporunda kimlik var');
+      [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-adm-exp="json"]').click()]);
+      const js = JSON.parse(await rd(dl));
+      expect(js.ozet.ziyaretci === 2 && js.son_14_gun.length === 14 && js.ziyaretciler[0].etiket === 'Ziyaretçi A' && !JSON.stringify(js).match(/rich000/), 'json eksik/kimlikli');
     });
   }
 }];
