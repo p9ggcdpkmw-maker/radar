@@ -19,7 +19,7 @@ const beat = id => W.fetch(new Request('https://n.example/presence', {method: 'P
 const realNow = Date.now; let t = Date.UTC(2026, 11, 4, 9, 0, 0); Date.now = () => t;  // sabit öğle (TR 12:00): gece yarısı sınırına takılmasın
 for (let i = 0; i < 5; i++) { await beat('abc12345'); t += 60000; }
 ok('aynı kimlik 5 beat / 5 dk → 1 KV yazma', puts.length === 1, 'yazma: ' + puts.length);
-ok('günlük kayıt: anahtar u:<gün>:<kimlik>, TTL 3 gün, metadata.t var', /^u:\d{8}:abc12345$/.test(puts[0][0]) && puts[0][1].expirationTtl === 259200 && puts[0][1].metadata.t > 0, puts[0][0]);
+ok('günlük kayıt: anahtar u:<gün>:<kimlik>, TTL 35 gün, metadata.t var', /^u:\d{8}:abc12345$/.test(puts[0][0]) && puts[0][1].expirationTtl === 35 * 86400 && puts[0][1].metadata.t > 0, puts[0][0]);
 t += 4 * 60000;
 await beat('abc12345');
 ok('8 dk sonra yeniden yazılır', puts.length === 2, 'yazma: ' + puts.length);

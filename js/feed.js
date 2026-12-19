@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=183';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=183';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=183';
-import {statAdd} from './stats.js?v=183';
+import {G,H} from './state.js?v=185';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=185';
+import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=185';
+import {statAdd} from './stats.js?v=185';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -225,7 +225,7 @@ box.innerHTML=h}
 export function updateNSave(){if(!G.cur)return;var on=S.savedSet.has(G.cur.link),b=$('#nSave');
 b.className='btn '+(on?'pri':'gh');b.innerHTML='📌<span> '+(on?'Kaydedildi':'Kaydet')+'</span>';b.setAttribute('aria-label',on?'Kaydedildi':'Kaydet')}
 export function openNews(n){G.cur=n;
-trackUsage('Haber açıldı');statAdd('cat',n.catId)                     
+trackUsage('Haber açıldı');statAdd('cat',n.catId);if(n.source)statAdd('src',String(n.source).replace(/[^\wğüşıöçĞÜŞİÖÇ .\-]/g,'').slice(0,18))                     
 // Haber penceresinde 3 sn kalınca okundu say; kart pencere kapanınca akışın sonuna iner.
 clearTimeout(window._rdT);window._rdT=setTimeout(function(){if(G.cur===n&&$('#mNews').classList.contains('on')&&!S.read.has(n.link)){S.read.add(n.link);statAdd('rd');LS.s('radar_read',Array.from(S.read));window._rdDirty=true}},3000);
 if(S.later.has(n.link)){S.later.delete(n.link);LS.s('radar_later',Array.from(S.later));renderLater()}

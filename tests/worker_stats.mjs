@@ -45,6 +45,23 @@ md = KV.md.get('u:' + DAY + ':user0001');
 ok('geri düşen sayaç (sec 500) eskisini ezmez; yeni artan (op 2) yazılır', md.sec === 86400 && md.op === 2 && md.tab.feed === 100 && md.cat.bilim === 2 && md.cat.gundem === 3);
 ok('ilk görülme günü en eskiyi korur', md.fd === '20261201');
 
+// ---- 2b) yeni alanlar: yönlendiren, iz, kaynaklar, özellikler, dönüş, ülke
+KV = mkKV(); env = {RADAR_KV: KV, TG_TOKEN: 't'};
+const rq = new Request('https://n.example/presence', {method: 'POST', headers: {'cf-connecting-ip': '3.3.3.3'}, body: JSON.stringify({id: 'rich0001', st: {sec: 120, ses: 2, ss: [60, 60, -5, 'x'], rf: 'gg', fl: 'hffmk', dys: 99, ld: '20261203',
+  src: {'BBC Türkçe': 3, '<img src=x onerror=1>': 2, ['a'.repeat(40)]: 1, k1: 1, k2: 1, k3: 1, k4: 1, k5: 1, k6: 1}, ft: {th: 2, evil: 9, ls: -1}}})});
+Object.defineProperty(rq, 'cf', {value: {country: 'DE'}}); await W.fetch(rq, env);
+md = KV.md.get('u:' + DAY + ':rich0001');
+ok('yönlendiren yalnız bilinen kategori; iz yalnız sekme harfleri', md.rf === 'gg' && md.fl === 'hffmk');
+ok('oturum süreleri sayıya çevrilir (negatif/yazı → 0)', JSON.stringify(md.ss) === '[60,60,0,0]', JSON.stringify(md.ss));
+ok('gün sayısı sınırlanır (≤31), önceki gün tarih biçimi', md.dys === 31 && md.ld === '20261203');
+ok('kaynak adları temizlenir (HTML işaretleri atılır, ≤18 karakter, en çok 6)', md.src['BBC Türkçe'] === 3 && !Object.keys(md.src).some(k => /[<>=]/.test(k)) && Object.keys(md.src).every(k => k.length <= 18) && Object.keys(md.src).length <= 6, JSON.stringify(md.src));
+ok('özellik yalnız bilinen anahtar, pozitif', JSON.stringify(md.ft) === '{"th":2}', JSON.stringify(md.ft));
+ok('ülke Cloudflare başlığından (iki harf); IP saklanmaz', md.c === 'DE' && !JSON.stringify(md).includes('3.3.3.3'));
+ok('yeni alanlarla metadata 1 KB altında', JSON.stringify(md).length < 1000, String(JSON.stringify(md).length));
+t += 9 * 60000; await presence(env, {id: 'rich0001', st: {sec: 200, rf: 'tg', fl: 'hf', ss: [200]}}, '3.3.3.3');
+md = KV.md.get('u:' + DAY + ':rich0001');
+ok('ikinci sinyal: ilk yönlendiren korunur, daha uzun iz/oturum listesi kalır, ülke silinmez', md.rf === 'gg' && md.fl === 'hffmk' && md.ss.length === 4 && md.c === 'DE');
+
 // ---- 3) eski istemci ({id} yalnız) ve son sinyal
 KV = mkKV(); env = {RADAR_KV: KV, TG_TOKEN: 't'};
 await presence(env, {id: 'oldclient1'});
@@ -130,6 +147,7 @@ r = await W.fetch(new Request('https://n.example/admin/stats', {method: 'GET', h
 ok('GET kabul edilmez (anahtar adrese sızmasın)', r.status === 405);
 r = await adm(env, 'stats', {}, KEY); let st = await r.json();
 ok('doğru anahtar: bugünün kullanıcıları kimlikle gelir', r.status === 200 && st.day === DAY && st.users.length === 2 && st.users[0].id === 'visitorAAA' && st.users[0].mark === '', JSON.stringify(st).slice(0, 120));
+ok('yönetici özeti: son 14 gün ("days") canlı hesaplanır, bugün 2 ziyaretçi', Array.isArray(st.days) && st.days.length === 14 && st.days[13].d === DAY && st.days[13].v === 2 && typeof st.days[13].rf === 'object', JSON.stringify(st.days && st.days[13]));
 r = await adm(env, 'mark', {id: 'testBot01', flag: 'skip'}, KEY); ok('işaretle: yok say', r.status === 200);
 r = await adm(env, 'mark', {id: 'visitorAAA', flag: 'me'}, KEY); ok('işaretle: benim', r.status === 200);
 r = await adm(env, 'mark', {id: '<img>', flag: 'me'}, KEY); ok('geçersiz kimlik reddedilir (400)', r.status === 400);

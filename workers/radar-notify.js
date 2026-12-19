@@ -197,6 +197,7 @@ if(TG_RATE.size>2000){for(const[k,v]of TG_RATE){if(!v.some(x=>now-x<60000))TG_RA
 // ===== Anonim günlük kullanım ölçümü =====
 // İstemci (rastgele kimlik, kişisel veri yok) bu cihazda toplanan günlük sayaçları presence sinyaliyle gönderir. Anahtar u:<TR günü>:<kimlik>,
 // değer "1", veri KV metadata'sında (≤1 KB): tek KV.list ile hepsi okunur. Yazma sıklığı eski presence ile aynı (kimlik başına ≤8 dk'da bir).
+const U_FT=["th","se","ls","sh","sv","rp","mp","cv","nm","hv","et","ks","rm","ts"];
 const U_TABS=["feed","market","radio","scores","saved","menu","home"],U_CATS=["gundem","ekonomi","teknoloji","bilim","dunya","yasam","oyun","burc"];
 function uDay(ms){return new Date((ms||Date.now())+3*36e5).toISOString().slice(0,10).replace(/-/g,"")}
 function unum(v,max){v=Math.floor(+v);return isFinite(v)&&v>0?Math.min(v,max):0}
@@ -204,16 +205,28 @@ function cleanStat(st){const o={};if(!st||typeof st!=="object")return o;
 o.sec=unum(st.sec,86400);o.ses=unum(st.ses,200);o.op=unum(st.op,5000);o.rd=unum(st.rd,5000);o.sv=unum(st.sv,2000);o.lt=unum(st.lt,2000);o.pd=unum(st.pd,500);o.h=unum(st.h,16777215);
 const tab={};U_TABS.forEach(k=>{const v=unum(st.tab&&st.tab[k],86400);if(v)tab[k]=v});o.tab=tab;
 const cat={};U_CATS.forEach(k=>{const v=unum(st.cat&&st.cat[k],5000);if(v)cat[k]=v});o.cat=cat;
-o.fd=/^\d{8}$/.test(String(st.fd||""))?String(st.fd):"";o.dv=st.dv==="m"?"m":"d";return o}
+o.fd=/^\d{8}$/.test(String(st.fd||""))?String(st.fd):"";o.dv=st.dv==="m"?"m":"d";
+o.ss=Array.isArray(st.ss)?st.ss.slice(-6).map(v=>unum(v,86400)):[];
+o.fl=/^[hfmrsku]{1,40}$/.test(String(st.fl||""))?String(st.fl):"";
+o.rf=/^(dr|gg|se|tg|tw|fb|ig|wa|yt|rd|li|ot)$/.test(String(st.rf||""))?String(st.rf):"";
+const src={};if(st.src&&typeof st.src==="object")Object.keys(st.src).slice(0,6).forEach(k=>{const n=String(k).replace(/[^\wğüşıöçĞÜŞİÖÇ .\-]/g,"").slice(0,18).trim(),v=unum(st.src[k],5000);if(n&&v)src[n]=v});o.src=src;
+const ft={};if(st.ft&&typeof st.ft==="object")U_FT.forEach(k=>{const v=unum(st.ft[k],5000);if(v)ft[k]=v});o.ft=ft;
+o.dys=unum(st.dys,31);o.ld=/^\d{8}$/.test(String(st.ld||""))?String(st.ld):"";return o}
 function mergeStat(a,b){const o={};["sec","ses","op","rd","sv","lt","pd"].forEach(k=>o[k]=Math.max(a[k]||0,b[k]||0));o.h=(a.h||0)|(b.h||0);
 o.tab={};U_TABS.forEach(k=>{const v=Math.max(a.tab&&a.tab[k]||0,b.tab&&b.tab[k]||0);if(v)o.tab[k]=v});
 o.cat={};U_CATS.forEach(k=>{const v=Math.max(a.cat&&a.cat[k]||0,b.cat&&b.cat[k]||0);if(v)o.cat[k]=v});
-o.fd=(a.fd&&b.fd)?(a.fd<b.fd?a.fd:b.fd):(a.fd||b.fd||"");o.dv=b.dv||a.dv;return o}
-async function presWrite(env,id,st){const KV=env.RADAR_KV,key="u:"+uDay()+":"+id;let old=null;
+o.fd=(a.fd&&b.fd)?(a.fd<b.fd?a.fd:b.fd):(a.fd||b.fd||"");o.dv=b.dv||a.dv;
+o.ss=((b.ss||[]).length>=(a.ss||[]).length?b.ss:a.ss)||[];o.fl=((b.fl||"").length>=(a.fl||"").length?b.fl:a.fl)||"";o.rf=a.rf||b.rf||"";
+o.src={};[a.src||{},b.src||{}].forEach(x=>Object.keys(x).forEach(k=>{o.src[k]=Math.max(o.src[k]||0,x[k])}));
+o.ft={};U_FT.forEach(k=>{const v=Math.max(a.ft&&a.ft[k]||0,b.ft&&b.ft[k]||0);if(v)o.ft[k]=v});
+o.dys=Math.max(a.dys||0,b.dys||0);o.ld=a.ld||b.ld||"";o.c=a.c||b.c||"";return o}
+async function presWrite(env,id,st,country){const KV=env.RADAR_KV,key="u:"+uDay()+":"+id;let old=null;
 try{const r=await KV.getWithMetadata(key);old=r&&r.metadata}catch(e){}
 const nw=cleanStat(st);const m=old&&old.t?mergeStat(old,nw):nw;m.t=Date.now();
-if(JSON.stringify(m).length>950)m.cat={};
-await KV.put(key,"1",{expirationTtl:259200,metadata:m})}
+if(/^[A-Z]{2}$/.test(String(country||"")))m.c=String(country);else if(old&&old.c)m.c=old.c;
+// KV metadata sınırı 1 KB: sığmazsa en az değerli alanları sırayla at
+for(const k of ["src","cat","ft","fl"]){if(JSON.stringify(m).length<=950)break;m[k]=k==="fl"?"":{}}
+await KV.put(key,"1",{expirationTtl:35*86400,metadata:m})}
 async function getMarks(KV){try{const m=JSON.parse(await KV.get("adm:marks")||"{}");return m&&typeof m==="object"?m:{}}catch(e){return{}}}
 async function dayUsersRaw(KV,day){const out=[];let cur,pg=0;
 do{const l=await KV.list({prefix:"u:"+day+":",cursor:cur});(l.keys||[]).forEach(k=>{if(k.metadata)out.push({...k.metadata,id:k.name.split(":")[2]})});cur=l.list_complete?undefined:l.cursor}while(cur&&++pg<3);return out}
@@ -236,6 +249,10 @@ L.push("⏱ Toplam "+dk(tsec)+" dk"+dlt(dk(tsec),prev&&prev.m)+" · ortalama "+d
 L.push("📰 Haber açılan "+sum("op")+dlt(sum("op"),prev&&prev.o)+" · okunan "+sum("rd")+" · kaydedilen "+sum("sv")+" · sonra oku "+sum("lt")+" · podcast "+sum("pd"));
 const tb=topKV(vs,"tab",TAB_N,3).map(([k,v])=>k+" "+dk(v)+" dk");if(tb.length)L.push("🧭 En çok bakılan: "+tb.join(" · "));
 const ct=topKV(vs,"cat",CAT_N,3).map(([k,v])=>k+" "+v);if(ct.length)L.push("🏷 Kategoriler: "+ct.join(" · "));
+const RF={dr:"Doğrudan",gg:"Google",se:"Arama",tg:"Telegram",tw:"X/Twitter",fb:"Facebook",ig:"Instagram",wa:"WhatsApp",yt:"YouTube",rd:"Reddit",li:"LinkedIn",ot:"Diğer"},rfc={},cc={};
+vs.forEach(u=>{if(u.rf)rfc[u.rf]=(rfc[u.rf]||0)+1;if(u.c)cc[u.c]=(cc[u.c]||0)+1});
+const rl=Object.entries(rfc).sort((x,y)=>y[1]-x[1]).slice(0,4).map(([k,v])=>(RF[k]||k)+" "+v),cl=Object.entries(cc).sort((x,y)=>y[1]-x[1]).slice(0,4).map(([k,v])=>k+" "+v);
+if(rl.length)L.push("🌐 Geldikleri yer: "+rl.join(" · "));if(cl.length)L.push("🌍 Ülke: "+cl.join(" · "));
 const hc=Array(24).fill(0);vs.forEach(u=>{for(let i=0;i<24;i++)if((u.h||0)&(1<<i))hc[i]++});const mx=Math.max(...hc);
 if(mx>0){const hh=hc.indexOf(mx);L.push("🕒 En yoğun saat: "+String(hh).padStart(2,"0")+":00 ("+mx+" kişi)")}}
 else L.push("👥 Ziyaretçi yok (yalnız sen)");
@@ -273,10 +290,17 @@ const g=req.headers.get("x-admin-key")||"";let d=g.length^k.length;for(let i=0;i
 if(d===0)return 200;
 if(/^[0-9a-f]{48}$/.test(g)){try{const fp=await KV.get("adm:tok:"+await sha(g));if(fp&&fp===(await sha(k)).slice(0,16))return 200}catch(e){}}
 f.n++;return 401}
+// Son N günün özeti (canlı hesap: u:<gün>:* anahtarlarından; Telegram raporuna bağlı değil). İşaretliler ("ben"/"yok say") hariç.
+async function daysAgg(KV,marks,n){const out=[],now=Date.now();
+for(let i=n-1;i>=0;i--){const d=uDay(now-i*864e5);let us=[];try{us=(await dayUsersRaw(KV,d)).filter(u=>!marks[u.id])}catch(e){}
+const a={d,v:us.length,sec:0,op:0,rd:0,ses:0,mob:0,nw:0,ret:0,rf:{},c:{}};
+us.forEach(u=>{a.sec+=u.sec||0;a.op+=u.op||0;a.rd+=u.rd||0;a.ses+=u.ses||0;if(u.dv==="m")a.mob++;if(u.fd===d)a.nw++;else a.ret++;
+if(u.rf)a.rf[u.rf]=(a.rf[u.rf]||0)+1;if(u.c)a.c[u.c]=(a.c[u.c]||0)+1});out.push(a)}
+return out}
 async function adminStats(KV){const day=uDay(),marks=await getMarks(KV);
 const users=(await dayUsersRaw(KV,day)).map(u=>({...u,mark:marks[u.id]||""})).sort((a,b)=>(b.sec||0)-(a.sec||0));
 const hist=[];try{const l=await KV.list({prefix:"agg:"});(l.keys||[]).forEach(k=>{if(k.metadata)hist.push({d:k.name.slice(4),...k.metadata})});hist.sort((a,b)=>a.d<b.d?-1:1)}catch(e){}
-return{day,users,hist:hist.slice(-30),health:await adminHealth(KV)}}
+return{day,users,hist:hist.slice(-30),days:await daysAgg(KV,marks,14),health:await adminHealth(KV)}}
 // Sağlık kartı: yayındaki news.json'un yaşı + bot sayaçları, bekçi (wd:last) ve kayıtlı sohbet sayısı. Her parça ayrı try: biri düşse kalanı gelir.
 async function adminHealth(KV){const h={};
 try{const r=await fetch(SITE+"news.json",{cf:{cacheTtl:300}});const d=await r.json();const m=d.meta||{};
@@ -343,7 +367,7 @@ if(!presIpOk(req,String(d.id)))return json({error:"cok fazla kimlik"},429);
 // TTL, istemci aralığının (600 sn) 2 katından fazla: bir kaçan beat kullanıcıyı düşürmez.
 const pid=String(d.id).slice(0,40),now=Date.now(),gap=d.fin?120000:480000;
 if(!(now-(PRES_W.get(pid)||0)<gap)){if(PRES_W.size>5000)PRES_W.clear();PRES_W.set(pid,now);
-try{await presWrite(env,pid,d.st)}catch(e){console.log("presWrite hata: "+e.message)}}
+try{await presWrite(env,pid,d.st,req.cf&&req.cf.country)}catch(e){console.log("presWrite hata: "+e.message)}}
 return json({ok:true,n:await presN(env)})}
 if(url.pathname==="/presence")return json({n:await presN(env)});
 if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()});

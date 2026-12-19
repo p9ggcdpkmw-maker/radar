@@ -4,7 +4,7 @@ import {withPage, view, expect, sleep, json} from './lib.mjs';
 const TEST_BEAT = () => { window.__RADAR_TEST_BEAT = 1; };           // localhost'ta da presence/ölçüm gönderilsin
 const MOCKS = [[/radar-notify[^?]*\/presence/, json({ok: true, n: 2})]];
 const ALLOWED = ['id', 'st', 'fin'];
-const ST_KEYS = ['sec', 'ses', 'op', 'rd', 'sv', 'lt', 'pd', 'tab', 'cat', 'h', 'fd', 'dv'];
+const ST_KEYS = ['sec', 'ses', 'op', 'rd', 'sv', 'lt', 'pd', 'tab', 'cat', 'h', 'fd', 'dv', 'ss', 'fl', 'src', 'ft', 'rf', 'dys', 'ld'];
 const bodies = calls => calls.filter(c => /\/presence/.test(c.url) && c.method === 'POST').map(c => { try { return JSON.parse(c.body); } catch (e) { return null; } }).filter(Boolean);
 const stat = page => page.evaluate(() => JSON.parse(localStorage.getItem('radar_stat') || 'null'));
 
@@ -36,6 +36,11 @@ export default [{
       if (b.st) expect(Object.keys(b.st).every(k => ST_KEYS.includes(k)), 'beklenmeyen istatistik alanı: ' + Object.keys(b.st).join(','));
     }
     expect(!/title|link|summary|email|mail/i.test(JSON.stringify(bs)), 'gönderimde kişisel/içerik alanı var');
+    const last = fin.st;
+    expect(/^[hfmrsku]*$/.test(last.fl || ''), 'iz yalnız sekme harfi olmalı: ' + last.fl);
+    expect(['', 'dr', 'gg', 'se', 'tg', 'tw', 'fb', 'ig', 'wa', 'yt', 'rd', 'li', 'ot'].includes(last.rf || ''), 'yönlendiren kategori dışı: ' + last.rf);
+    expect(!/https?:|\.com|\.org/i.test(JSON.stringify(last)), 'adres/alan adı gönderildi');
+    expect(Object.keys(last.ft || {}).every(k => /^[a-z]{2}$/.test(k)) && (last.ss || []).every(x => Number.isInteger(x)), 'özellik/oturum biçimi bozuk');
   }),
 }, {
   name: 'ölçüm: Verilerim anahtarı kapatınca sayaç ve gönderim durur; herkese açık "bu cihaz benim" anahtarı yok; Do Not Track saygı görür',
