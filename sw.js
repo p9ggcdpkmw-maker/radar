@@ -1,18 +1,18 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v186';
+const V = 'radar-v188';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './logo.png',
-  './js/feed.js?v=186',
-  './js/home.js?v=186',
-  './js/market.js?v=186',
-  './js/radio.js?v=186',
-  './js/scores.js?v=186',
-  './js/settings.js?v=186',
-  './js/state.js?v=186',
-  './js/tools.js?v=186',
-  './js/util.js?v=186'
+  './js/feed.js?v=188',
+  './js/home.js?v=188',
+  './js/market.js?v=188',
+  './js/radio.js?v=188',
+  './js/scores.js?v=188',
+  './js/settings.js?v=188',
+  './js/state.js?v=188',
+  './js/tools.js?v=188',
+  './js/util.js?v=188'
 ];
 const INDEX = './index.html';
 
@@ -53,6 +53,7 @@ self.addEventListener('fetch', e => {
   if (u.origin !== self.location.origin) return;
   if (r.headers.has('range')) return;
   if (u.pathname.endsWith('/sw.js')) return;
+  if (u.pathname.endsWith('/admin.html')) return;   /* yönetici sayfası: önbelleğe/INDEX yedeğine girmez */
 
   /* Sayfa gezinmesi: önce ağ, çevrimdışıysa önbellek */
   if (r.mode === 'navigate') {
