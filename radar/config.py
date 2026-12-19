@@ -102,6 +102,8 @@ MILLIYET_PERIOD = {"haftalik": "https://www.milliyet.com.tr/pembenar/astroloji/{
                    "aylik": "https://www.milliyet.com.tr/pembenar/astroloji/{}-burcu-aylik-yorum/"}
 
 
-AI_PACE = float(os.environ.get("AI_PACE_SECONDS", "10"))
+AI_PACE = float(os.environ.get("AI_PACE_SECONDS", "15"))
+# Groq ücretsiz katman: gpt-oss-120b günde 100 istek (kayan 24 sa). Parti büyüdükçe çağrı sayısı düşer; çağrı başına ~1k token, TPM sorun değil.
+AI_BATCH = int(os.environ.get("AI_BATCH", "6"))
 AI_TEXT_LIMIT = int(os.environ.get("AI_TEXT_LIMIT", "700"))
 EVENT_CLUSTER = os.environ.get("EVENT_CLUSTER", "0").strip() == "1"
