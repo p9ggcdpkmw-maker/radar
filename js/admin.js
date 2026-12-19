@@ -1,8 +1,8 @@
 /* RADAR — js/admin.js: gizli yönetici paneli (adres sonuna #admin). Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur, her istekte x-admin-key başlığıyla gider.
    Panel: bugünün ziyaretçileri, saat/sekme dağılımı, son günler; ziyaretçi işaretleme (benim / yok say). Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, $$, esc, LS, NOTIFY_URL, PV, pv, toast} from './util.js?v=185';
-import {openM,renderFeed} from './feed.js?v=185';
-import {G} from './state.js?v=185';
+import {$, $$, esc, LS, NOTIFY_URL, PV, pv, toast} from './util.js?v=186';
+import {openM,renderFeed} from './feed.js?v=186';
+import {G} from './state.js?v=186';
 var KEY='radar_admin',TAB={feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var TC={h:'🏠 Ana Sayfa',f:'📰 Tarama',m:'📈 Nabız',r:'📻 Dalga',s:'⚽ Saha',k:'🔖 Kasa',u:'🧰 Araçlar'},
 RF={dr:'Doğrudan / uygulama',gg:'Google',se:'Diğer arama',tg:'Telegram',tw:'X / Twitter',fb:'Facebook',ig:'Instagram',wa:'WhatsApp',yt:'YouTube',rd:'Reddit',li:'LinkedIn',ot:'Diğer site'},
@@ -28,6 +28,34 @@ var n=vs.length;if(n){var avg=vs.reduce(function(a,u){return a+(u.sec||0)},0)/n;
 var fi=tally(vs,function(u){return u.fl?u.fl[0]:null}),fk=sorted(fi,1)[0];if(fk)L.push('En sık ilk bakılan yer: '+(TC[fk]||fk)+'. En çok geçiş: '+(topPairs(vs)[0]||['—'])[0]+'.')}
 L.push('Not: ölçümü kapatanlar ve "Do Not Track" açık olanlar görünmez; gerçek ziyaretçi sayısı bunun biraz üstündedir.');return L}
 function topPairs(vs){var t={};vs.forEach(function(u){var f=u.fl||'';for(var i=0;i<f.length-1;i++){var k=(TC[f[i]]||f[i]).replace(/^\S+ /,'')+' → '+(TC[f[i+1]]||f[i+1]).replace(/^\S+ /,'');t[k]=(t[k]||0)+1}});return sorted(t,8).map(function(k){return [k,t[k]]})}
+/* Dışa aktarma: kimlik yok (ziyaretçiler "Ziyaretçi A, B…"), kişisel veri yok. Markdown rapor + ham JSON. */
+function exportData(){var d=DATA,us=d.users.filter(function(u){return u.mark!=='skip'}),vs=us.filter(function(u){return!u.mark}),days=d.days||[],n=vs.length,sum=function(k){return vs.reduce(function(a,u){return a+(u[k]||0)},0)},
+rf={},cc={};days.forEach(function(x){Object.keys(x.rf||{}).forEach(function(k){rf[k]=(rf[k]||0)+x.rf[k]});Object.keys(x.c||{}).forEach(function(k){cc[k]=(cc[k]||0)+x.c[k]})});
+var nm=function(t,N){var o={};Object.keys(t).forEach(function(k){o[N&&N[k]||k]=t[k]});return o},tb={},sc={},ft={},hc=[],i;
+vs.forEach(function(u){Object.keys(u.tab||{}).forEach(function(k){tb[(TAB[k]||k).replace(/^\S+ /,'')]=(tb[(TAB[k]||k).replace(/^\S+ /,'')]||0)+u.tab[k]});Object.keys(u.src||{}).forEach(function(k){sc[k]=(sc[k]||0)+u.src[k]});Object.keys(u.ft||{}).forEach(function(k){ft[FT[k]||k]=(ft[FT[k]||k]||0)+u.ft[k]})});
+for(i=0;i<24;i++)hc.push(vs.filter(function(u){return(u.h||0)&(1<<i)}).length);
+var dys=tally(vs,function(u){var y=u.dys||0;return y?(y<2?'1 gün':y<4?'2–3 gün':y<8?'4–7 gün':'8+ gün'):null});
+return {olusturulma:new Date().toISOString(),gun:d.day,
+ozet:{ziyaretci:n,toplam_sn:sum('sec'),ort_kalis_sn:n?Math.round(sum('sec')/n):0,oturum:sum('ses'),acilan_haber:sum('op'),okunan_haber:sum('rd'),kaydedilen:sum('sv'),sonra_oku:sum('lt'),yeni:vs.filter(function(u){return u.fd===d.day}).length,donen:vs.filter(function(u){return u.fd!==d.day}).length,mobil:vs.filter(function(u){return u.dv==='m'}).length,pc:vs.filter(function(u){return u.dv!=='m'}).length},
+yorum:insights(vs,days),son_14_gun:days,gelis_kaynagi_14gun:nm(rf,RF),ulke_14gun:cc,bugun_donus:dys,bugun_baslangic:nm(tally(vs,function(u){return u.fl?u.fl[0]:null}),TC),bugun_gecisler:topPairs(vs).reduce(function(o,p){o[p[0]]=p[1];return o},{}),
+bugun_sekme_sn:tb,bugun_saatler_TR:hc,bugun_haber_kaynaklari:sc,bugun_ozellikler:ft,
+ziyaretciler:us.slice(0,100).map(function(u,j){return {etiket:u.mark==='me'?'Sen':'Ziyaretçi '+String.fromCharCode(65+j%26),cihaz:u.dv==='m'?'mobil':'pc',ulke:u.c||'',yeni:u.fd===d.day,gun_sayisi:u.dys||1,gelis:RF[u.rf]||'',sure_sn:u.sec||0,oturum_sn:u.ss||[],haber:u.op||0,iz:flowTxt(u.fl),sekme_sn:u.tab||{},kaynaklar:u.src||{},ozellikler:nm(u.ft||{},FT)}})}}
+function exportMd(E){var L=['# RADAR kullanım raporu — '+E.gun,'','_Anonim ölçüm; kimlik yok. Oluşturulma: '+E.olusturulma+'_','','## Bugün'],o=E.ozet,kv=function(t){var k=Object.keys(t).sort(function(a,b){return t[b]-t[a]});return k.length?k.map(function(x){return '- '+x+': '+t[x]}):['- (veri yok)']};
+L.push('- Ziyaretçi: '+o.ziyaretci+' (yeni '+o.yeni+' / dönen '+o.donen+', mobil '+o.mobil+' / PC '+o.pc+')','- Toplam etkin süre: '+Math.round(o.toplam_sn/60)+' dk, ortalama kalış '+Math.round(o.ort_kalis_sn)+' sn, oturum '+o.oturum,'- Açılan haber '+o.acilan_haber+', okunan '+o.okunan_haber+', kaydedilen '+o.kaydedilen+', sonra oku '+o.sonra_oku,'','## Yorum');
+E.yorum.forEach(function(x){L.push('- '+x)});
+L.push('','## Son 14 gün (gün · ziyaretçi · yeni/dönen · dk · haber)');E.son_14_gun.forEach(function(x){L.push('- '+x.d+' · '+x.v+' · '+x.nw+'/'+x.ret+' · '+Math.round(x.sec/60)+' · '+x.op)});
+L.push('','## Nereden geldiler (14 gün)');kv(E.gelis_kaynagi_14gun).forEach(function(x){L.push(x)});L.push('','## Ülke (14 gün)');kv(E.ulke_14gun).forEach(function(x){L.push(x)});
+L.push('','## Dönüş (bugünkü ziyaretçiler son 30 günde kaç gün gelmiş)');kv(E.bugun_donus).forEach(function(x){L.push(x)});
+L.push('','## Nereden başladılar');kv(E.bugun_baslangic).forEach(function(x){L.push(x)});L.push('','## Geçişler');kv(E.bugun_gecisler).forEach(function(x){L.push(x)});
+L.push('','## Sekme süresi (sn)');kv(E.bugun_sekme_sn).forEach(function(x){L.push(x)});L.push('','## Açılan haber kaynakları');kv(E.bugun_haber_kaynaklari).forEach(function(x){L.push(x)});L.push('','## Özellik kullanımı');kv(E.bugun_ozellikler).forEach(function(x){L.push(x)});
+L.push('','## Saat saat (TR, kişi)','- '+E.bugun_saatler_TR.map(function(v,i){return ('0'+i).slice(-2)+':'+v}).join(' '));
+L.push('','## Ziyaretçiler');E.ziyaretciler.forEach(function(u){L.push('- **'+u.etiket+'** · '+u.cihaz+(u.ulke?' · '+u.ulke:'')+' · '+(u.yeni?'yeni':'dönen')+' · '+u.gun_sayisi+' gün geldi'+(u.gelis?' · '+u.gelis:'')+' · '+u.sure_sn+' sn · oturum ['+u.oturum_sn.join(', ')+'] · '+u.haber+' haber'+(u.iz?' · iz: '+u.iz:'')+(Object.keys(u.kaynaklar).length?' · kaynak: '+JSON.stringify(u.kaynaklar):'')+(Object.keys(u.ozellikler).length?' · yaptığı: '+JSON.stringify(u.ozellikler):''))});
+return L.join('\n')}
+function saveFile(name,text,type){var a=document.createElement('a'),u=URL.createObjectURL(new Blob([text],{type:type}));a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},1500)}
+function doExport(kind){if(!DATA)return;var E=exportData(),day=E.gun;
+if(kind==='json')saveFile('radar-analiz-'+day+'.json',JSON.stringify(E,null,1),'application/json');
+else if(kind==='md')saveFile('radar-analiz-'+day+'.md',exportMd(E),'text/markdown');
+else{var t=exportMd(E);if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){toast('Rapor kopyalandı, yapıştırıp paylaşabilirsin')},function(){saveFile('radar-analiz-'+day+'.md',t,'text/markdown');toast('Kopyalanamadı, dosya indirildi','warn')});else{saveFile('radar-analiz-'+day+'.md',t,'text/markdown');toast('Dosya indirildi')}}}
 function render(){var d=DATA,us=d.users,vs=us.filter(function(u){return!u.mark}),me=us.filter(function(u){return u.mark==='me'});
 var sum=function(k){return vs.reduce(function(a,u){return a+(u[k]||0)},0)},n=vs.length,tsec=sum('sec'),hc=[],i,tb={};
 for(i=0;i<24;i++)hc.push(vs.filter(function(u){return(u.h||0)&(1<<i)}).length);
@@ -39,6 +67,7 @@ h+='<div class="adm-c"><h3>Sağlık</h3>'
 +(nw?'<div class="adm-r"><span class="g">'+(nw.age>240?'⚠️':'✅')+' Haber botu</span><span class="v">'+esc(nw.age<60?nw.age+' dk':Math.round(nw.age/60)+' sa')+' önce · '+nw.items+' haber</span></div><div class="adm-r"><span class="g">🧠 Yapay zekâ çağrısı (son tur)</span><span class="v">Groq '+nw.groq+' · Gemini '+nw.gemini+' · CF '+nw.cf+'</span></div><div class="adm-r"><span class="g">'+(nw.flagged?'⚠️':'✅')+' Kaynaklar</span><span class="v">'+nw.src+(nw.flagged?' · '+nw.flagged+' işaretli (tıklama tuzağı)':'')+'</span></div>':'<div class="adm-r"><span class="g">⚠️ news.json okunamadı</span></div>')
 +'<div class="adm-r"><span class="g">'+(hl.wd==null||hl.wd>15?'⚠️':'✅')+' Bekçi (worker)</span><span class="v">'+(hl.wd==null?'—':hl.wd+' dk önce')+'</span></div>'
 +'<div class="adm-r"><span class="g">📲 Telegram kayıtlı sohbet</span><span class="v">'+(hl.chats==null?'—':hl.chats)+'</span></div></div>';
+h+='<div class="adm-c"><h3>📤 Analizi dışa aktar</h3><div class="adm-r" style="border:0;gap:6px;flex-wrap:wrap"><button data-adm-exp="copy">📋 Kopyala</button><button data-adm-exp="md">⬇ Rapor (.md)</button><button data-adm-exp="json">⬇ Ham veri (.json)</button></div><p class="adm-m">Kimlik yok: ziyaretçiler Ziyaretçi A, B… diye çıkar.</p></div>';
 h+='<div class="adm-k"><div><small>Ziyaretçi</small><b>'+n+'</b></div><div><small>Toplam süre</small><b>'+dk(tsec)+' dk</b></div><div><small>Ort. kalış</small><b>'+(n?Math.round(dk(tsec)/n*10)/10:0)+' dk</b></div><div><small>Açılan haber</small><b>'+sum('op')+'</b></div><div><small>Okunan (3 sn+)</small><b>'+sum('rd')+'</b></div><div><small>Yeni / dönen</small><b>'+vs.filter(function(u){return u.fd===d.day}).length+' / '+vs.filter(function(u){return u.fd!==d.day}).length+'</b></div><div><small>📱 mobil / 🖥 PC</small><b>'+vs.filter(function(u){return u.dv==='m'}).length+' / '+vs.filter(function(u){return u.dv!=='m'}).length+'</b></div><div><small>Kaydet · sonra oku</small><b>'+sum('sv')+' · '+sum('lt')+'</b></div></div>';
 h+='<div class="adm-c"><h3>Saat saat (TR)</h3>'+bars(hc)+'<div class="adm-ax"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div></div>';
 h+='<div class="adm-c"><h3>Nereye bakıldı</h3>'+Object.keys(TAB).filter(function(k){return tb[k]}).sort(function(a,b){return tb[b]-tb[a]}).map(function(k){var p=Math.round(tb[k]/tt*100);return '<div class="adm-r"><span class="g">'+esc(TAB[k])+'</span><div class="adm-hb"><u style="width:'+p+'%"></u></div><span class="v">%'+p+'</span></div>'}).join('')+(tt>1?'':'<p class="adm-m">Henüz veri yok.</p>')+'</div>';
@@ -89,6 +118,7 @@ export function admRow(){var b=$('#admOpen');if(b)b.hidden=!LS.raw(KEY);$$('.adm
 export function adminBind(){admRow();$('#admBody').addEventListener('click',function(e){
 if(e.target.closest('[data-adm-out]')){LS.d(KEY);LS.d('radar_admin_me');adminOff();admRow();$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
 if(e.target.closest('[data-close]')){$('#mAdmin').classList.remove('on');document.body.classList.remove('lock');return}
+var ex=e.target.closest('[data-adm-exp]');if(ex){doExport(ex.dataset.admExp);return}
 if(e.target.closest('[data-adm-pair]')){call('pair').then(function(j){$('#admPair').textContent='Yeni cihazda logoya 5 kez dokun, şu kodu yaz: '+j.code+' (2 dk geçerli, tek kullanımlık)'}).catch(fail);return}
 var rv=e.target.closest('[data-adm-revoke]');if(rv){var all=rv.dataset.admRevoke==='all';if(all&&!confirm('Eşleşmiş tüm cihazların erişimi kapansın mı?'))return;call('revoke',{id:rv.dataset.admRevoke}).then(function(){toast('İptal edildi');devices()}).catch(fail);return}
 var pb=e.target.closest('[data-pv]');if(pb){var kk='radar_pv_'+pb.dataset.pv;LS.s(kk,pv(pb.dataset.pv)?0:1);pb.classList.toggle('on',pv(pb.dataset.pv));document.dispatchEvent(new Event('radar:pv'));return}
