@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape as _xml_escape
 from radar import ai
 from radar.ai import AI_STATS, extractive_summary, summarize_batch
 from radar.clustering import cluster_items
-from radar.config import AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, GEMINI_KEY, GROQ_KEY, SITE_URL, TG_SESSIZ
+from radar.config import AI_BATCH, AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, GEMINI_KEY, GROQ_KEY, SITE_URL, TG_SESSIZ
 from radar.fetchers import fetch_category, fetch_crypto, fetch_horoscope, fetch_horoscope_periods, fetch_market, fetch_stocks, fetch_text_and_image, fetch_weather
 from radar.notify import bd_send, ntfy, tg_send
 from radar.output import generate_daily_briefings, write_feeds, write_share_pages
@@ -127,8 +127,8 @@ def main():
             print(f"  ! AI kota koruması: {len(ai_q)} haber AI ile, {len(rest)} haber AI'sız özetlenecek (kategori başı {MAX_AI_PER_CAT}).")
         need_summary = ai_q
         print(f"Özetleniyor ve Puanlanıyor ({len(need_summary)} haber)...")
-        for i in range(0, len(need_summary), 3):
-            chunk = need_summary[i:i+3]
+        for i in range(0, len(need_summary), AI_BATCH):
+            chunk = need_summary[i:i+AI_BATCH]
             summaries = summarize_batch(chunk)
             batch_generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
             
