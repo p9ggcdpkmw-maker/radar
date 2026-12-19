@@ -15,13 +15,13 @@ export default [{
     expect(r.ui2 && r.pvh && r.pvt && r.pva && r.pvs && r.pvn && r.home && !r.rad && !r.adm && !r.pvg, 'canlı sınıflar / kaldırılanlar: ' + JSON.stringify(r));
   }),
 }, {
-  name: 'yönetici paneli: önizleme bölümü yok (hepsi canlıda)',
+  name: 'yönetici paneli: siteden ayrı sayfaya (admin.html) gider; panelde önizleme bölümü yok (hepsi canlıda)',
   run: c => withPage(c, {mocks, ls: {radar_admin: KEY}}, async ({page}) => {
     await page.waitForSelector('#newsGrid .nc');
     await page.locator('.admtop').filter({visible: true}).first().click();
-    await page.waitForSelector('#mAdmin.on', {timeout: 8000});
-    await page.waitForSelector('#mAdmin .adm-c');
-    expect(await page.evaluate(() => document.querySelectorAll('#mAdmin [data-pv]').length) === 0, 'panelde önizleme anahtarı kalmamalı');
+    await page.waitForURL(/admin\.html/, {timeout: 8000});
+    await page.waitForSelector('#admBody .adm-c', {timeout: 8000});
+    expect(await page.evaluate(() => document.querySelectorAll('#admBody [data-pv]').length) === 0, 'panelde önizleme anahtarı kalmamalı');
   }),
 }, {
   name: 'haber penceresi + tema: normal ziyaretçide de var; yatay taşma yok; Kaynakta oku düğmesi ekranda',

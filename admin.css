@@ -1,0 +1,27 @@
+/* RADAR yönetici sayfası (admin.html): ayrı sayfa; jeton/renkler style.css'ten gelir. Mobil: üstte kaydırmalı sekmeler, PC: sol menü. */
+body.admpage{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans)}
+.admp{min-height:100vh;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto 1fr}
+.admh{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top,0px)) 16px 10px;background:var(--bg);border-bottom:1px solid var(--ln)}
+.admh h1{font:800 18px var(--serif,Georgia,serif);margin:0}.admsp{flex:1}
+.admb{color:var(--cy,var(--pri));font-weight:800;font-size:13px;text-decoration:none}
+.adm-ref{border:1px solid var(--ln2);background:var(--sf);color:var(--ink);border-radius:99px;padding:7px 13px;font:800 12px var(--sans);cursor:pointer}
+.admn{position:sticky;top:calc(49px + env(safe-area-inset-top,0px));z-index:19;display:flex;gap:6px;overflow-x:auto;overflow-y:hidden;padding:8px 16px;background:var(--bg);border-bottom:1px solid var(--ln);scrollbar-width:none}
+.admn::-webkit-scrollbar{display:none}
+.admn a{flex:0 0 auto;padding:9px 14px;border-radius:99px;border:1px solid var(--ln2);background:var(--sf);color:var(--ink2);font:800 13px var(--sans);text-decoration:none;white-space:nowrap}
+.admn a.on{background:linear-gradient(100deg,var(--pri),var(--pri2));color:#fff;border-color:transparent}
+.admm2{padding:14px 16px calc(40px + env(safe-area-inset-bottom,0px));max-width:1240px;width:100%;box-sizing:border-box}
+.admgrid{display:grid;grid-template-columns:1fr;gap:0 12px;align-items:start}
+.admgrid>.adm-c{break-inside:avoid}
+@media(min-width:900px){
+.admp{grid-template-columns:230px 1fr;grid-template-rows:auto 1fr}
+.admh{grid-column:1/-1}
+.admn{position:sticky;top:calc(53px + env(safe-area-inset-top,0px));align-self:start;flex-direction:column;overflow:visible;height:calc(100vh - 53px);border-bottom:0;border-right:1px solid var(--ln);padding:16px 12px;gap:4px}
+.admn a{border-radius:12px;border-color:transparent;background:none;font-size:14px;padding:11px 14px}
+.admn a.on{border-color:transparent}
+.admm2{padding:22px 28px 60px}
+.admgrid{grid-template-columns:1fr 1fr}
+.adm-k{grid-template-columns:repeat(4,1fr)}
+.adm-hb{width:160px}
+}
+@media(min-width:1400px){.admgrid{grid-template-columns:1fr 1fr 1fr}}
+body.admpage .adm-out{margin:0}

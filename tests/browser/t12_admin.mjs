@@ -1,4 +1,4 @@
-// 12) Gizli yönetici paneli (#admin): anahtar ister, bu cihazda saklar, verileri gösterir, işaretleme isteği yollar; yanlış anahtar silinir; HTML basılmaz.
+// 12) Yönetici sayfası (admin.html, ayrı sayfa + alt sekmeler): giriş formu, anahtar bu cihazda, veriler, işaretleme, analiz kartları, dışa aktarma, eşleşme; yanlış anahtar silinir; HTML basılmaz.
 import {withPage, expect, sleep, json} from './lib.mjs';
 
 const KEY = 'test-yonetici-anahtari-1';
@@ -8,39 +8,44 @@ const STATS = {day: '20261204', health: {news: {age: 20, items: 114, groq: 3, ge
   {id: 'bot00001', sec: 5, op: 0, tab: {}, h: 0, dv: 'd', mark: 'skip'}]};
 const mk = (status, body) => (route, u, req) => { mk.calls.push({u, key: req.headers()['x-admin-key'], body: req.postData()}); return route.fulfill({status, contentType: 'application/json', headers: {'access-control-allow-origin': '*', 'access-control-allow-headers': '*'}, body: JSON.stringify(body)}); };
 mk.calls = [];
-const opts = ok => ({mocks: [[/radar-notify[^?]*\/admin\/stats/, ok ? mk(200, STATS) : mk(401, {error: 'anahtar yanlış'})], [/radar-notify[^?]*\/admin\/mark/, mk(200, {ok: true})], [/radar-notify[^?]*\/admin\/announce/, mk(200, {ok: true})], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: '#admin'});
+const opts = ok => ({mocks: [[/radar-notify[^?]*\/admin\/stats/, ok ? mk(200, STATS) : mk(401, {error: 'anahtar yanlış'})], [/radar-notify[^?]*\/admin\/mark/, mk(200, {ok: true})], [/radar-notify[^?]*\/admin\/announce/, mk(200, {ok: true})], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: 'admin.html', wait: '#admBody'});
 
 const dy = (i, v) => { const d = new Date(Date.UTC(2026, 11, 4) - (13 - i) * 864e5).toISOString().slice(0, 10).replace(/-/g, ''); return {d, v, sec: v * 300, op: v * 3, rd: v, ses: v, mob: v, nw: Math.ceil(v / 2), ret: Math.floor(v / 2), rf: v ? {dr: v - 1, gg: 1} : {}, c: v ? {TR: v} : {}}; };
 const STATS2 = {day: '20261204', health: {}, hist: [], days: Array.from({length: 14}, (_, i) => dy(i, i % 4)), users: [
   {id: 'rich0001', sec: 640, ses: 2, op: 5, rd: 3, tab: {home: 100, feed: 400, market: 140}, h: 1 << 20, dv: 'm', mark: '', fd: '20261201', dys: 3, ld: '20261203', rf: 'gg', c: 'TR', fl: 'hffmf', ss: [300, 340],
     src: {'BBC Türkçe': 3, '<img src=x onerror=window.__pwn2=1>': 1}, ft: {th: 2, ls: 1, sh: 1}},
   {id: 'rich0002', sec: 90, ses: 1, op: 1, tab: {home: 90}, h: 1 << 9, dv: 'd', mark: '', fd: '20261204', dys: 1, ld: '', rf: 'dr', c: 'DE', fl: 'hk', ss: [90], src: {'BBC Türkçe': 1}, ft: {ks: 1}}]};
+
+const LS_KEY = {radar_admin: KEY};
+const ADM = {path: 'admin.html', wait: '#admBody'};
+const tab = async (page, sec) => { await page.locator(`#admNav [data-sec="${sec}"]`).click(); await sleep(150); };
 const MAIN = [{
-  name: 'yönetici: #admin anahtarı ister, paneli doldurur, ziyaretçiyi işaretler; HTML kaçışlı; anahtar başlıkla gider',
+  name: 'yönetici sayfası: anahtar ister (giriş formu), girince bölümleri doldurur, ziyaretçiyi işaretler; HTML kaçışlı; anahtar başlıkla gider',
   run: async c => {
     mk.calls = [];
-    await withPage(c, {...opts(true), init: () => { window.prompt = () => 'test-yonetici-anahtari-1'; }}, async ({page}) => {
-      await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
-      const txt = await page.locator('#admBody').textContent();
-      expect(/Ziyaretçi\s*2/i.test(txt) && /Toplam süre/i.test(txt), 'özet kartları yok: ' + txt.slice(0, 120));
-      expect(/Tarama/.test(txt) && /Nabız/.test(txt), 'sekme dağılımı yok');
-      expect(await page.locator('#admBody img').count() === 0 && await page.evaluate(() => !window.__pwn), 'kimlikteki HTML işlendi (XSS)');
+    await withPage(c, {...opts(true), ...ADM}, async ({page}) => {
+      await page.waitForSelector('#admKey', {timeout: 5000});
+      expect(await page.locator('#admNav a').count() === 5, 'alt sekmeler yok');
+      await page.fill('#admKey', KEY); await page.locator('[data-adm-login]').click();
+      await page.waitForSelector('#admBody .adm-k', {timeout: 8000});
+      let txt = await page.locator('#admBody').textContent();
+      expect(/Ziyaretçi \(bugün\)\s*2/i.test(txt) && /Toplam süre/i.test(txt), 'özet kartları yok: ' + txt.slice(0, 120));
       expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === KEY, 'anahtar cihazda saklanmadı');
       expect(mk.calls.length >= 1 && mk.calls.every(x => x.key === KEY), 'x-admin-key başlığı gitmedi');
       expect(!mk.calls.some(x => /admin\/stats/.test(x.u) && /[?&]key=/.test(x.u)), 'anahtar adreste');
-      // ilk girişte bu cihaz otomatik "benim" işaretlenir
       await sleep(400);
       expect(mk.calls.some(x => /admin\/mark/.test(x.u) && /"flag":"me"/.test(x.body || '')), 'bu cihaz otomatik "ben" işaretlenmedi');
-      // "Yok say" düğmesi
+      await tab(page, 'trafik'); txt = await page.locator('#admBody').textContent();
+      expect(/Tarama/.test(txt) && /Nabız/.test(txt), 'sekme dağılımı (Trafik) yok');
+      await tab(page, 'ziyaret');
+      expect(await page.locator('#admBody img').count() === 0 && await page.evaluate(() => !window.__pwn), 'kimlikteki HTML işlendi (XSS)');
       mk.calls.length = 0;
-      await page.locator('#admBody [data-adm="skip"]').first().click();
-      await sleep(300);
+      await page.locator('#admBody [data-adm="skip"]').first().click(); await sleep(400);
       expect(mk.calls.some(x => /admin\/mark/.test(x.u) && /"flag":"skip"/.test(x.body || '') && /abcd1234/.test(x.body || '')), 'yok say isteği gitmedi: ' + JSON.stringify(mk.calls.map(x => x.body)));
-      // işaretli satırda "Geri al"
-      expect(await page.locator('#admBody [data-adm=""]').count() >= 1, 'işaretli satırda "Geri al" yok');
-      const txt2 = await page.locator('#admBody').textContent();
-      expect(/Haber botu/.test(txt2) && /Groq 3/.test(txt2) && /Telegram kayıtlı sohbet/.test(txt2) && /Bekçi/.test(txt2), 'sağlık kartı eksik: ' + txt2.slice(0, 160));
-      mk.calls.length = 0;
+      await tab(page, 'ziyaret'); expect(await page.locator('#admBody [data-adm=""]').count() >= 1, 'işaretli satırda "Geri al" yok');
+      await tab(page, 'sistem'); const txt2 = await page.locator('#admBody').textContent();
+      expect(/Haber botu/.test(txt2) && /Groq 3/.test(txt2) && /Telegram kayıtlı sohbet/.test(txt2) && /Bekçi/.test(txt2), 'sağlık kartı (Sistem) eksik: ' + txt2.slice(0, 160));
+      await tab(page, 'icerik'); mk.calls.length = 0;
       await page.fill('#admAnnTx', 'Kaynak X bozuk <b>x</b>');
       await page.locator('[data-ann="set"]').click(); await sleep(300);
       const ac = mk.calls.find(x => /admin\/announce/.test(x.u));
@@ -48,45 +53,36 @@ const MAIN = [{
       mk.calls.length = 0;
       await page.locator('[data-ann="clear"]').click(); await sleep(300);
       expect(mk.calls.some(x => /admin\/announce/.test(x.u) && /"text":""/.test(x.body || '')), 'duyuru kaldırma isteği gitmedi');
-      // kapat düğmesi içerik kaydırılınca da görünür; alttaki "Kapat" paneli kapatır
-      await page.evaluate(() => { const b = document.querySelector('#admBody'); b.scrollTop = b.scrollHeight; });
-      const vis = await page.evaluate(() => { const r = document.querySelector('#mAdmin .adm-hd .mx').getBoundingClientRect(); return r.top >= 0 && r.bottom <= innerHeight && r.width > 30; });
-      expect(vis, 'kaydırınca kapat düğmesi ekrandan çıktı');
-      await page.locator('#admBody [data-close]').click();
-      expect(await page.locator('#mAdmin.on').count() === 0, 'alttaki Kapat paneli kapatmadı');
-      await page.locator('.brand:visible, .tbrand:visible, .hlogo:visible').first().click({clickCount: 5});
-      await page.waitForSelector('#mAdmin.on #admBody .adm-k');
-      // çıkış anahtarı siler
-      await page.locator('#admBody [data-adm-out]').click();
-      expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null, 'çıkışta anahtar silinmedi');
+      await tab(page, 'sistem'); await page.locator('[data-adm-out]').click();
+      expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null && await page.locator('#admKey').count() === 1, 'çıkışta anahtar silinmedi / giriş formu dönmedi');
     });
   },
 }, {
-  name: 'yönetici: yanlış anahtar (401) panelde kalmaz ve cihazdan silinir; anahtarsız ziyaretçi panel görmez',
+  name: 'yönetici sayfası: yanlış anahtar (401) cihazdan silinir, giriş formu döner; anahtarsız açılış giriş formu gösterir (veri yok)',
   run: async c => {
-    await withPage(c, {...opts(false), init: () => { window.prompt = () => 'yanlis-anahtar-123456'; }}, async ({page}) => {
-      await sleep(1500);
+    await withPage(c, {...opts(false), ...ADM, ls: {radar_admin: 'yanlis-anahtar-123456'}}, async ({page}) => {
+      await page.waitForSelector('#admKey', {timeout: 6000});
       expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null, 'yanlış anahtar silinmedi');
-      expect(await page.locator('#mAdmin.on').count() === 0, 'yanlış anahtarla panel açık kaldı');
+      expect(await page.locator('#admBody .adm-k').count() === 0, 'yanlış anahtarla veri gösterildi');
     });
-    // #admin yok: panel açılmaz, prompt sorulmaz
-    let asked = 0;
-    await withPage(c, {mocks: [[/radar-notify/, json({ok: true})]], init: () => { window.__asked = 0; window.prompt = () => { window.__asked++; return null; }; }}, async ({page}) => {
-      await sleep(800);
-      asked = await page.evaluate(() => window.__asked);
-      expect(asked === 0 && await page.locator('#mAdmin.on').count() === 0, 'sıradan ziyaretçiye yönetici penceresi açıldı');
+    mk.calls = [];
+    await withPage(c, {...opts(true), ...ADM}, async ({page}) => {
+      await sleep(600);
+      expect(await page.locator('#admKey').count() === 1 && mk.calls.length === 0, 'anahtarsız açılışta veri istendi: ' + mk.calls.length);
     });
   },
 }, {
-  name: 'yönetici: ayrıntılı analiz kartları (14 gün, kaynak, ülke, dönüş, akış, haber kaynağı, özellik, ziyaretçi izi); HTML kaçışlı',
+  name: 'yönetici sayfası: ayrıntılı analiz kartları (Trafik: 14 gün, kaynak, ülke, dönüş, akış; İçerik: kaynak, özellik; Ziyaretçiler: iz); HTML kaçışlı; dışa aktarma',
   run: async c => {
-    await withPage(c, {mocks: [[/radar-notify[^?]*\/admin\/stats/, mk(200, STATS2)], [/radar-notify[^?]*\/admin\/mark/, mk(200, {ok: true})], [/radar-notify[^?]*\/admin\/devices/, mk(200, {devices: []})], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: '#admin', init: () => { window.prompt = () => 'test-yonetici-anahtari-1'; }}, async ({page}) => {
-      await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
-      const txt = await page.locator('#admBody').textContent();
-      for (const k of ['Trafik yorumu', 'Son 14 gün', 'Nereden geldiler', 'Google', 'Ülke', 'DE', 'Dönüş', 'Dün de gelenler', 'Nereden başladılar', 'Ana Sayfa → Tarama', 'En çok açılan kaynaklar', 'BBC Türkçe', 'Özellik kullanımı', 'Tema değiştirdi', 'İz: Ana Sayfa → Tarama', 'Oturum (300 sn, 340 sn)'.replace('Oturum', '2 oturum')])
-        expect(txt.includes(k), 'eksik: ' + k + ' · ' + txt.slice(0, 80));
+    await withPage(c, {mocks: [[/radar-notify[^?]*\/admin\/stats/, mk(200, STATS2)], [/radar-notify[^?]*\/admin\/mark/, mk(200, {ok: true})], [/radar-notify[^?]*\/admin\/devices/, mk(200, {devices: []})], [/radar-notify[^?]*\/ovr/, json({hide: ['https://x.example/gizli-haber'], pin: [], src: []})]], ...ADM, ls: LS_KEY}, async ({page}) => {
+      await page.waitForSelector('#admBody .adm-k', {timeout: 8000});
+      const need = async (sec, keys) => { await tab(page, sec); const t = await page.locator('#admBody').textContent(); for (const k of keys) expect(t.includes(k), `eksik (${sec}): ${k} · ${t.slice(0, 80)}`); };
+      await need('ozet', ['Trafik yorumu', 'Analizi dışa aktar']);
+      await need('trafik', ['Son 14 gün', 'Nereden geldiler', 'Google', 'Ülke', 'Dönüş', 'Dün de gelenler', 'Nereden başladılar', 'Ana Sayfa → Tarama']);
+      await need('icerik', ['En çok açılan kaynaklar', 'BBC Türkçe', 'Özellik kullanımı', 'Tema değiştirdi', 'Herkesten gizlenen haberler (1)', 'gizli-haber', 'Duyuru bandı']);
+      await need('ziyaret', ['DE', 'İz: Ana Sayfa → Tarama', '2 oturum (300 sn, 340 sn)']);
       expect(await page.locator('#admBody img').count() === 0 && await page.evaluate(() => !window.__pwn2), 'kaynak adındaki HTML işlendi (XSS)');
-      // dışa aktarma: .md ve .json indirilir; kimlik yok, etiketler anonim
+      await tab(page, 'ozet');
       const rd = async dl => { const p = await dl.path(); return (await import('fs')).readFileSync(p, 'utf8'); };
       let [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-adm-exp="md"]').click()]);
       const md = await rd(dl);
@@ -97,23 +93,36 @@ const MAIN = [{
       expect(js.ozet.ziyaretci === 2 && js.son_14_gun.length === 14 && js.ziyaretciler[0].etiket === 'Ziyaretçi A' && !JSON.stringify(js).match(/rich000/), 'json eksik/kimlikli');
     });
   }
+}, {
+  name: 'yönetici sayfası: adres #trafik doğrudan o sekmeyi açar; sekmeler arası geçiş ve aktif işaret',
+  run: async c => {
+    await withPage(c, {...opts(true), path: 'admin.html#trafik', wait: '#admBody', ls: LS_KEY}, async ({page}) => {
+      await page.waitForSelector('#admBody .adm-c', {timeout: 8000});
+      expect(/Nereye bakıldı/.test(await page.locator('#admBody').textContent()) && await page.locator('#admNav a.on').getAttribute('data-sec') === 'trafik', '#trafik açılmadı');
+      await tab(page, 'sistem');
+      expect(await page.locator('#admNav a.on').getAttribute('data-sec') === 'sistem' && /#sistem$/.test(page.url()), 'sekme geçişi/adres güncellenmedi');
+    });
+  }
 }];
 
 const ANN = {text: 'Bazı kaynaklar geç güncelleniyor <img src=x>', id: 777};
 const annMocks = [[/radar-notify[^?]*\/ann(\?|$)/, json(ANN)], [/radar-notify[^?]*\/presence/, json({ok: true})]];
 const more = [];
 more.push({
-  name: 'yönetici girişi: logoya 5 kez dokunmak paneli açar; anahtar varken Araçlar\'da düğme çıkar; anahtarsızken düğme gizli',
+  name: 'yönetici girişi: sitede logoya 5 kez dokunmak yönetici sayfasına götürür; anahtar varken Araçlar\'da düğme çıkar; anahtarsızken düğme gizli; sıradan ziyaretçiye sayfa açılmaz',
   run: async c => {
     mk.calls = [];
-    await withPage(c, {...opts(true), path: '', init: () => { window.prompt = () => 'test-yonetici-anahtari-1'; }}, async ({page}) => {
+    await withPage(c, {...opts(true), path: '', wait: 'body'}, async ({page}) => {
       expect(await page.locator('#admOpen').isHidden(), 'anahtarsızken yönetici düğmesi görünüyor');
+      await sleep(600);
+      expect(!/admin\.html/.test(page.url()), 'sıradan ziyaretçi yönetici sayfasına gitti');
       for (let i = 0; i < 4; i++) await page.locator('.brand:visible, .tbrand:visible, .hlogo:visible').first().click();
       await sleep(300);
-      expect(await page.locator('#mAdmin.on').count() === 0, '4 dokunuşta panel açılmamalı');
+      expect(!/admin\.html/.test(page.url()), '4 dokunuşta sayfa açılmamalı');
       await page.locator('.brand:visible, .tbrand:visible, .hlogo:visible').first().click();
-      await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
-      await page.keyboard.press('Escape'); await page.evaluate(() => document.querySelector('#mAdmin [data-close]').click());
+      await page.waitForURL(/admin\.html/, {timeout: 6000});
+    });
+    await withPage(c, {...opts(true), path: '', wait: 'body', ls: LS_KEY}, async ({page}) => {
       await page.evaluate(() => { document.querySelector('#v-menu').scrollIntoView(); });
       expect(await page.evaluate(() => !document.querySelector('#admOpen').hidden), 'anahtar varken Araçlar düğmesi çıkmadı');
     });
@@ -144,11 +153,13 @@ more.push({
       [/radar-notify[^?]*\/admin\/devices/, mk(200, {devices: [{id: 'abcdef012345', t: Date.now(), l: 'Uygulama · iOS'}]})],
       [/radar-notify[^?]*\/admin\/pair/, mk(200, {code: 'QWER-TY23', ttl: 120})],
       ...opts(true).mocks];
-    await withPage(c, {mocks: m, path: '#admin', init: () => { window.prompt = () => 'qwer-ty23'; }}, async ({page}) => {
-      await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
+    await withPage(c, {mocks: m, ...ADM}, async ({page}) => {
+      await page.fill('#admKey', 'qwer-ty23'); await page.locator('[data-adm-login]').click();
+      await page.waitForSelector('#admBody .adm-k', {timeout: 8000});
       expect(rd.length === 1 && /"code":"qwer-ty23"/.test(rd[0]) && /"label":"[^"]+"/.test(rd[0]), 'kod gönderilmedi: ' + rd[0]);
       expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === TOK, 'belirteç saklanmadı');
       expect(mk.calls.length >= 1 && mk.calls.every(x => x.key === TOK), 'sonraki istekler belirteçle gitmedi');
+      await tab(page, 'sistem');
       await page.waitForSelector('#admDevL .adm-r', {timeout: 5000});
       expect(/Uygulama · iOS/.test(await page.locator('#admDevL').textContent()), 'cihaz listesi yok');
       await page.locator('[data-adm-pair]').click();
@@ -159,9 +170,10 @@ more.push({
 more.push({
   name: 'eşleşme: yanlış/süresi dolmuş kod belirteç vermez, panel açılmaz',
   run: async c => {
-    await withPage(c, {mocks: [[/radar-notify[^?]*\/admin\/redeem/, {status: 401, contentType: 'application/json', headers: {'access-control-allow-origin': '*'}, body: '{"error":"x"}'}], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: '#admin', init: () => { window.prompt = () => 'QWER-TY23'; }}, async ({page}) => {
-      await sleep(1500);
-      expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null && await page.locator('#mAdmin.on').count() === 0, 'yanlış kodla giriş oldu');
+    await withPage(c, {mocks: [[/radar-notify[^?]*\/admin\/redeem/, {status: 401, contentType: 'application/json', headers: {'access-control-allow-origin': '*'}, body: '{"error":"x"}'}], [/radar-notify[^?]*\/presence/, json({ok: true})]], ...ADM}, async ({page}) => {
+      await page.fill('#admKey', 'QWER-TY23'); await page.locator('[data-adm-login]').click();
+      await sleep(1200);
+      expect(await page.evaluate(() => localStorage.getItem('radar_admin')) === null && await page.locator('#admBody .adm-k').count() === 0, 'yanlış kodla giriş oldu');
     });
   },
 });
