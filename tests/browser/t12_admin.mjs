@@ -10,6 +10,11 @@ const mk = (status, body) => (route, u, req) => { mk.calls.push({u, key: req.hea
 mk.calls = [];
 const opts = ok => ({mocks: [[/radar-notify[^?]*\/admin\/stats/, ok ? mk(200, STATS) : mk(401, {error: 'anahtar yanlış'})], [/radar-notify[^?]*\/admin\/mark/, mk(200, {ok: true})], [/radar-notify[^?]*\/admin\/announce/, mk(200, {ok: true})], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: '#admin'});
 
+const dy = (i, v) => { const d = new Date(Date.UTC(2026, 11, 4) - (13 - i) * 864e5).toISOString().slice(0, 10).replace(/-/g, ''); return {d, v, sec: v * 300, op: v * 3, rd: v, ses: v, mob: v, nw: Math.ceil(v / 2), ret: Math.floor(v / 2), rf: v ? {dr: v - 1, gg: 1} : {}, c: v ? {TR: v} : {}}; };
+const STATS2 = {day: '20261204', health: {}, hist: [], days: Array.from({length: 14}, (_, i) => dy(i, i % 4)), users: [
+  {id: 'rich0001', sec: 640, ses: 2, op: 5, rd: 3, tab: {home: 100, feed: 400, market: 140}, h: 1 << 20, dv: 'm', mark: '', fd: '20261201', dys: 3, ld: '20261203', rf: 'gg', c: 'TR', fl: 'hffmf', ss: [300, 340],
+    src: {'BBC Türkçe': 3, '<img src=x onerror=window.__pwn2=1>': 1}, ft: {th: 2, ls: 1, sh: 1}},
+  {id: 'rich0002', sec: 90, ses: 1, op: 1, tab: {home: 90}, h: 1 << 9, dv: 'd', mark: '', fd: '20261204', dys: 1, ld: '', rf: 'dr', c: 'DE', fl: 'hk', ss: [90], src: {'BBC Türkçe': 1}, ft: {ks: 1}}]};
 const MAIN = [{
   name: 'yönetici: #admin anahtarı ister, paneli doldurur, ziyaretçiyi işaretler; HTML kaçışlı; anahtar başlıkla gider',
   run: async c => {
@@ -72,6 +77,17 @@ const MAIN = [{
       expect(asked === 0 && await page.locator('#mAdmin.on').count() === 0, 'sıradan ziyaretçiye yönetici penceresi açıldı');
     });
   },
+}, {
+  name: 'yönetici: ayrıntılı analiz kartları (14 gün, kaynak, ülke, dönüş, akış, haber kaynağı, özellik, ziyaretçi izi); HTML kaçışlı',
+  run: async c => {
+    await withPage(c, {mocks: [[/radar-notify[^?]*\/admin\/stats/, mk(200, STATS2)], [/radar-notify[^?]*\/admin\/mark/, mk(200, {ok: true})], [/radar-notify[^?]*\/admin\/devices/, mk(200, {devices: []})], [/radar-notify[^?]*\/presence/, json({ok: true})]], path: '#admin', init: () => { window.prompt = () => 'test-yonetici-anahtari-1'; }}, async ({page}) => {
+      await page.waitForSelector('#mAdmin.on #admBody .adm-k', {timeout: 8000});
+      const txt = await page.locator('#admBody').textContent();
+      for (const k of ['Trafik yorumu', 'Son 14 gün', 'Nereden geldiler', 'Google', 'Ülke', 'DE', 'Dönüş', 'Dün de gelenler', 'Nereden başladılar', 'Ana Sayfa → Tarama', 'En çok açılan kaynaklar', 'BBC Türkçe', 'Özellik kullanımı', 'Tema değiştirdi', 'İz: Ana Sayfa → Tarama', 'Oturum (300 sn, 340 sn)'.replace('Oturum', '2 oturum')])
+        expect(txt.includes(k), 'eksik: ' + k + ' · ' + txt.slice(0, 80));
+      expect(await page.locator('#admBody img').count() === 0 && await page.evaluate(() => !window.__pwn2), 'kaynak adındaki HTML işlendi (XSS)');
+    });
+  }
 }];
 
 const ANN = {text: 'Bazı kaynaklar geç güncelleniyor <img src=x>', id: 777};
