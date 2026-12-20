@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-20T11:34:02.659756+00:00",
+  "updated": "2026-12-20T12:19:30.942804+00:00",
   "meta": {
-    "generated_at": "2026-12-20T11:33:58+00:00",
+    "generated_at": "2026-12-20T12:19:26+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
@@ -9,24 +9,24 @@
     "bd_sent_date": "2026-11-25",
     "hl_slot": "2026-12-20-sabah",
     "groq_warned": "2026-12-19",
-    "groq_calls": 9,
+    "groq_calls": 6,
     "gemini_calls": 0,
     "cf_calls": 0
   },
   "briefings": {
-    "genel": "Türkiye’de bir genç evlilik teklifinden kısa bir süre sonra kız arkadaşını öldürürken, Karadeniz’de İHA saldırısı ve Antalya’da kayıp çocuk arama gibi olaylar gündemde; uluslararası alanda ise MH370 raporu ve Çin’de MERS vakaları dikkat çekiyor.",
-    "teknoloji": "Karadeniz’de üç kargo gemisine yönelik insansız hava aracı saldırısı, bölgedeki deniz güvenliğini ve drone kullanımını yeniden gündeme getirdi.",
-    "ekonomi": "Asgari Ücret Tespit Komisyonu üçüncü görüşme için toplanacak; işveren ve çalışan temsilcileri maaş artışı taleplerini değerlendirecek.",
-    "gundem": "Kayapınar’da evlilik teklifi sonrası cinayet, Antalya’da kayıp çocuk arama, Çin’de MERS vakaları ve MH370 raporu gibi gelişmeler ülke gündemini şekillendiriyor.",
+    "genel": "Öğrenci affı, deniz saldırısı, çocuk arama ve MERS vakaları gibi sosyal ve güvenlik olayları gündemde.",
+    "teknoloji": "Bilim insanları, mantar destekli, elektrik gerektirmeyen ve yıllarca parlayan bir ahşap geliştirdi.",
+    "ekonomi": "Turkcell, 10 yıllık %3,20 faizli 1,62 milyar yuan kredi anlaşması imzaladı; İran'da patlamalar ekonomik kayıplara yol açabilir.",
+    "gundem": "Tahran'da iki araçta patlama gerçekleşti, ölenlerin kimlikleri ve nedenleri araştırılıyor.",
     "maddeler": [
-      "Kayapınar’da genç, evlilik teklifinden 22 gün sonra kız arkadaşını öldürdü.",
-      "MH370 kayıp uçağı raporu, gerçek nedeni belirleyemedi.",
-      "Karadeniz’de üç kargo gemisine İHA saldırısı, Rusya suçlandı, bir Türk kaptan kayıp.",
-      "Antalya’da Tekke Deresi’ne düşen çocuk arama çalışmaları sekizinci gün devam ediyor.",
-      "Çin’de 11 yıl sonra ilk MERS vakaları tespit edildi, bir kişi hayatını kaybetti."
+      "Öğrenci affı ile 443.869 kişi üniversiteye döndü.",
+      "Karadeniz'de üç kargo gemisine İHA saldırısı, Rusya suçlandı.",
+      "Antalya'da Tekke Deresi'ne düşen çocuk sekizinci gün aranıyor.",
+      "Çin'de 11 yıl sonra ilk MERS vakaları tespit edildi, bir ölüm.",
+      "Turkcell, China Development Bank'tan 1,62 milyar yuan kredi aldı."
     ]
   },
-  "briefings_generated_at": "2026-12-20T11:33:58+00:00",
+  "briefings_generated_at": "2026-12-20T12:19:26+00:00",
   "horoscope": {
     "v": 3,
     "date": "2026-12-20",
@@ -133,58 +133,31 @@
   },
   "items": [
     {
-      "id": "gundem_120",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Evlilik teklifinde bulundu, 22 gün sonra öldürdü",
-      "source": "Hürriyet",
-      "link": "https://www.hurriyet.com.tr/gundem/evlilik-teklifinde-bulundu-22-gun-sonra-oldurdu-43420730",
-      "nid": "f8e2ae88e0",
-      "pubDate": "2026-12-20T10:21:00+00:00",
-      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27a9b15b4c3821c6ceafca.jpg",
-      "owner": "Özel",
-      "summary": "Kayapınar’da bir genç, kız arkadaşına evlilik teklifinden 22 gün sonra silahla saldırarak öldürmüş, şüpheli tutuklanıp mahkemeye sevk edilmiş.",
+      "id": "dunya_18",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Öğrenci affıyla 443 bin 869 kişi yeniden üniversiteli oldu",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/egitim/ogrenci-affiyla-443-bin-869-kisi-yeniden-universiteli-oldu-967224.html",
+      "nid": "c5e82e19b5",
+      "pubDate": "2026-12-20T09:24:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2316000/universite-aa-2316087.jpg",
+      "owner": "Kamu",
+      "summary": "Yükseköğretim Kurulu, öğrenci affı kapsamında 443.869 kişiyi üniversiteye geri döndürdü; aralarında uzun süreli askerlik hizmeti sonrası eğitimine başlayan eski albay ve emekli gümrük müşaviri de bulunuyor. Bu uygulama, eğitimine ara vermiş bireylerin yeniden akademik hayata katılımını sağladı.",
       "score": 9,
-      "tone": "negatif",
-      "why_important": "Şiddet olayları ve adli sürecin şeffaflığı önemlidir.",
-      "bias_score": 3,
+      "tone": "pozitif",
+      "why_important": "Eğitim fırsatlarının genişletilmesi ve toplumsal yeniden entegrasyon örneği sunuyor.",
+      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:33:22+00:00",
+        "generated_at": "2026-12-20T12:19:03+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.hurriyet.com.tr/gundem/evlilik-teklifinde-bulundu-22-gun-sonra-oldurdu-43420730"
+          "https://www.trthaber.com/haber/egitim/ogrenci-affiyla-443-bin-869-kisi-yeniden-universiteli-oldu-967224.html"
         ]
       }
-    },
-    {
-      "id": "bilim_14",
-      "cat": "Bilim",
-      "catId": "bilim",
-      "title": "Kayıp Malezya uçağının esrarı enkaz bulunursa çözülebilecek mi?",
-      "source": "BBC Türkçe",
-      "link": "https://www.bbc.com/turkce/articles/cqp8302d5vl8o?at_medium=RSS&at_campaign=rss",
-      "nid": "384dd5c3e1",
-      "pubDate": "2026-12-19T11:39:31+00:00",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/ff9a/live/ca5afac0-f568-11f1-a11e-7d1d67700488.jpg",
-      "owner": "Uluslararası",
-      "summary": "Malezya Airlines'ın MH370 uçağının kayboluşu üzerine yapılan 500 sayfalık rapor, olayın gerçek nedenini belirleyemediğini ortaya koydu.",
-      "score": 9,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-19T12:33:26+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.bbc.com/turkce/articles/cqp8302d5vl8o?at_medium=RSS&at_campaign=rss"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "En uzun süren havacılık gizemlerinden birinin hâlâ çözülmemiş olması, güvenlik ve araştırma politikalarını etkiler.",
-      "bias_score": 3
     },
     {
       "id": "bilim_12",
@@ -214,7 +187,7 @@
       "bias_score": 4
     },
     {
-      "id": "dunya_10",
+      "id": "dunya_13",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Antalya'da dereye düşen çocuğu arama çalışmaları sürüyor",
@@ -226,9 +199,6 @@
       "owner": "Kamu",
       "summary": "Antalya’da Tekke Deresi’ne düşen bir çocuk arama çalışmaları, AFAD ve jandarma ekiplerinin yoğun çabalarıyla sekizinci gün de devam ediyor.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Kayıp çocuk aramaları toplumsal duyarlılığı yansıtır.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -238,10 +208,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/antalyada-dereye-dusen-cocugu-arama-calismalari-suruyor-967229.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kayıp çocuk aramaları toplumsal duyarlılığı yansıtır.",
+      "bias_score": 1
     },
     {
-      "id": "yasam_25",
+      "id": "yasam_22",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Çin'de 11 yıl sonra ilk MERS vakalarına rastlandı",
@@ -268,7 +241,7 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_26",
+      "id": "yasam_23",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "8 aylık hamileyken kör oldu! Doğumun ardından sağlığına kavuştu",
@@ -295,7 +268,115 @@
       "bias_score": 1
     },
     {
-      "id": "dunya_7",
+      "id": "teknoloji_0",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Bilim insanları karanlıkta yıllarca parlayan ahşap geliştirdi",
+      "source": "DonanımHaber",
+      "link": "https://www.donanimhaber.com/bilim-insanlari-karanlikta-yillarca-parlayan-ahsap-gelistirdi--214410",
+      "nid": "409f7ecadb",
+      "pubDate": "2026-12-20T12:00:00+00:00",
+      "image": "https://www.donanimhaber.com/images/images/haber/214410/1200x675bilim-insanlari-karanlikta-yillarca-parlayan-ahsap-gelistirdi.jpg",
+      "owner": "Özel",
+      "summary": "Bilim insanları, mantarların yardımıyla elektrik gerektirmeden yeşil ışık yayan ve nemli tutulduğunda yıllarca parlayan bir ahşap geliştirdi.",
+      "score": 8,
+      "tone": "pozitif",
+      "why_important": "Enerji tasarrufu sağlayabilecek yeni malzeme potansiyeli taşıyor.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.donanimhaber.com/bilim-insanlari-karanlikta-yillarca-parlayan-ahsap-gelistirdi--214410"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_11",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "İran'ın başkenti Tahran'da patlama: Can kaybı olduğu bildirildi",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/dunya/iranin-baskenti-tahranda-patlama-can-kaybi-oldugu-bildirildi-haberi-938702",
+      "nid": "e3b0569a93",
+      "pubDate": "2026-12-20T11:37:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/12/20/iranin-baskenti-tahranda-patlama-can-kaybi-oldugu-bildirildi-kgwc_cover.jpg",
+      "owner": "Özel",
+      "summary": "İran'ın başkenti Tahran'da Melard ilçesinde bir otomobil ve kamyonette patlama meydana geldi, can kaybı bildirildi.",
+      "score": 8,
+      "tone": "negatif",
+      "why_important": "Güvenlik ve bölgesel istikrar açısından kritik bir olaydır.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:50+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/dunya/iranin-baskenti-tahranda-patlama-can-kaybi-oldugu-bildirildi-haberi-938702"
+        ]
+      }
+    },
+    {
+      "id": "gundem_135",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Son dakika... Tahran'da 2 araçta patlama",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/dunya/son-dakika-tahranda-patlama-43420802",
+      "nid": "1990592fd5",
+      "pubDate": "2026-12-20T11:37:00+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27bddf9a7be0d9c9fad1ef.jpg",
+      "owner": "Özel",
+      "summary": "Tahran'da iki araçta patlama gerçekleşti; ölenlerin kimlikleri henüz belirlenemedi ve neden araştırılıyor.",
+      "score": 8,
+      "tone": "negatif",
+      "why_important": "Olayın nedeni ve etkileri kamu güvenliği için önem taşır.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:50+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.hurriyet.com.tr/dunya/son-dakika-tahranda-patlama-43420802"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_12",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Turkcell’den 1,62 milyar yuanlık kredi anlaşması",
+      "source": "Ekonomim",
+      "link": "https://www.ekonomim.com/sirketler/turkcellden-162-milyar-yuanlik-kredi-anlasmasi-haberi-938701",
+      "nid": "700a86070c",
+      "pubDate": "2026-12-20T11:27:00+00:00",
+      "image": "https://img.ekonomim.com/storage/files/images/2026/05/11/turkcell-1-ceyrekte-463-milyar-tl-kar-acikladi-net-karda-yuzde-149luk-artis-vhki_cover.jpg",
+      "owner": "Özel",
+      "summary": "Turkcell, altyapı yatırımlarını finanse etmek amacıyla China Development Bank ile 10 yıl vadeli, yıllık %3,20 sabit faizli 1,62 milyar yuan kredi anlaşması imzaladı. Anlaşmanın ilk üç yılı anapara ödemesiz olarak gerçekleşecek.",
+      "score": 8,
+      "tone": "pozitif",
+      "why_important": "Şirketin büyük ölçekli yatırım finansmanı ve Çin-Türkiye ekonomik ilişkileri açısından kritik.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:19:03+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.ekonomim.com/sirketler/turkcellden-162-milyar-yuanlik-kredi-anlasmasi-haberi-938701"
+        ]
+      }
+    },
+    {
+      "id": "dunya_10",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Asgari ücrette gözler 3. toplantıda",
@@ -307,9 +388,6 @@
       "owner": "Kamu",
       "summary": "Asgari Ücret Tespit Komisyonu, üçüncü görüşme için yeni haftada toplanacak; hükümet, işveren ve çalışan temsilcileri maaş artışı konusundaki talepleri değerlendirecek.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Asgari ücret belirlemeleri geniş kitlelerin gelir seviyesini doğrudan etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -319,7 +397,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/asgari-ucrette-gozler-3-toplantida-967232.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Asgari ücret belirlemeleri geniş kitlelerin gelir seviyesini doğrudan etkiler.",
+      "bias_score": 2
     },
     {
       "id": "oyun_7",
@@ -415,9 +496,6 @@
       "owner": "Uluslararası",
       "summary": "Sırbistan, bir fabrikada meydana gelen patlamada 16 ölü ve 1700 yaralı sonrası uluslararası soruşturma talep ederken, New York Times Rusya'nın GRU'sunun sorumlu olabileceğini iddia etti.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Olay, bölgesel güvenlik ve uluslararası istihbarat ilişkilerini etkileyebilir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -427,10 +505,13 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/c3rrrl58rzdko?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Olay, bölgesel güvenlik ve uluslararası istihbarat ilişkilerini etkileyebilir.",
+      "bias_score": 4
     },
     {
-      "id": "gundem_115",
+      "id": "gundem_119",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "İsrail'de art arda krizler! Eisenkot'un Gazze planı ortaya çıktı",
@@ -442,9 +523,6 @@
       "owner": "Özel",
       "summary": "İsrail’de hükümet değişikliği sonrası sokak protestoları büyüdü, polis ve göstericiler arasında çatışmalar yaşandı; Başbakan Eisenkot, şiddete izin vermeyeceklerini belirtti.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "Siyasi istikrarsızlık bölgedeki güvenlik ve diplomatik ilişkileri etkileyebilir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -454,10 +532,13 @@
         "source_urls": [
           "https://www.hurriyet.com.tr/dunya/israilde-art-arda-krizler-eisenkotun-gazze-plani-ortaya-cikti-43420770"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Siyasi istikrarsızlık bölgedeki güvenlik ve diplomatik ilişkileri etkileyebilir.",
+      "bias_score": 4
     },
     {
-      "id": "teknoloji_29",
+      "id": "teknoloji_31",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Newsweek, OpenAI'a telif davası açtı",
@@ -469,9 +550,6 @@
       "owner": "Özel",
       "summary": "Newsweek, OpenAI’ın izinsiz olarak binlerce makaleyi kopyaladığını iddia ederek, lisans anlaşması yapmayan yayıncıları kapsayan toplu bir dava açtı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Yapay zeka ve telif hakları arasındaki hukuki sınırlar tartışılıyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -481,7 +559,10 @@
         "source_urls": [
           "https://shiftdelete.net/newsweek-openai-davasi-telif-toplu-dava"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yapay zeka ve telif hakları arasındaki hukuki sınırlar tartışılıyor.",
+      "bias_score": 4
     },
     {
       "id": "bilim_7",
@@ -496,9 +577,6 @@
       "owner": "Uluslararası",
       "summary": "İsrail'de Başbakan Gadi Eisenkot'un hükümetine karşı binlerce sağ görüşlü protestocu polisle çarpıştı, 43 polis yaralandı ve 45 kişi gözaltına alındı.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "Bölgedeki siyasi gerilim ve toplumsal kutuplaşmayı gösteriyor.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -508,10 +586,13 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/c51kk33klgrjo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Bölgedeki siyasi gerilim ve toplumsal kutuplaşmayı gösteriyor.",
+      "bias_score": 4
     },
     {
-      "id": "dunya_6",
+      "id": "dunya_9",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Rusya: Ukrayna, Kırım Köprüsü'ne saldırı düzenledi",
@@ -523,9 +604,6 @@
       "owner": "Kamu",
       "summary": "Rusya, Ukrayna'nın Kırım Köprüsü'ne saldırı düzenlediğini iddia ediyor. Olayın detayları ve doğruluğu henüz bağımsız kaynaklar tarafından teyit edilmedi.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "Bölgedeki gerilimin artması uluslararası güvenliği etkileyebilir.",
-      "bias_score": 6,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -535,7 +613,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/rusya-ukrayna-kirim-koprusune-saldiri-duzenledi-967233.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Bölgedeki gerilimin artması uluslararası güvenliği etkileyebilir.",
+      "bias_score": 6
     },
     {
       "id": "oyun_0",
@@ -746,7 +827,174 @@
       }
     },
     {
-      "id": "teknoloji_0",
+      "id": "dunya_7",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "Kasım ayının en soğuk ve en sıcak illeri belli oldu",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/turkiye/kasim-ayinin-en-soguk-ve-en-sicak-illeri-belli-oldu-967235.html",
+      "nid": "58423c91a6",
+      "pubDate": "2026-12-20T11:27:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2434000/hava-durumu-kapak-trt-haber-2434254.jpg",
+      "owner": "Kamu",
+      "summary": "Meteoroloji Genel Müdürlüğünün verilerine göre, Kasım 2026'da Türkiye'nin ortalama sıcaklığı 1991-2020 dönemine göre 1,4 derece yükseldi. En düşük sıcaklık Ardahan'da -15,6 °C, en yüksek ise Ordu'da 29,1 °C olarak ölçüldü.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "İklim değişikliğinin bölgesel etkilerini gösteren güncel bir sıcaklık raporu sunuyor.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:19:03+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/turkiye/kasim-ayinin-en-soguk-ve-en-sicak-illeri-belli-oldu-967235.html"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_0",
+      "cat": "Ekonomi",
+      "catId": "ekonomi",
+      "title": "Çiftçiden borçlara faizsiz 1 yıl erteleme talebi",
+      "source": "Bloomberg HT",
+      "link": "https://www.bloomberght.com/ciftciden-borclara-faizsiz-1-yil-erteleme-talebi-3798327",
+      "nid": "d27c6893c9",
+      "pubDate": "2026-12-20T12:08:07+00:00",
+      "image": "https://geoim.bloomberght.com/l/2026/12/20/ver1797768513/3798327/jpg/1280x720",
+      "owner": "Özel",
+      "summary": "Türkiye Ziraat Odaları Birliği Başkanı, çiftçilerin Ziraat Bankası ve Tarım Kredi Kooperatifleri'ne olan borçlarını en az bir yıl faizsiz ertelemelerini talep etti.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Tarım sektörü, ekonominin temel taşlarından biridir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bloomberght.com/ciftciden-borclara-faizsiz-1-yil-erteleme-talebi-3798327"
+        ]
+      }
+    },
+    {
+      "id": "bilim_10",
+      "cat": "Bilim",
+      "catId": "bilim",
+      "title": "Van'daki 5.7 büyüklüğünde depremde can kaybı yok",
+      "source": "BBC Türkçe",
+      "link": "https://www.bbc.com/turkce/articles/cmgqq2257qq9o?at_medium=RSS&at_campaign=rss",
+      "nid": "360e8537eb",
+      "pubDate": "2026-12-20T11:58:00+00:00",
+      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/e6c1/live/3e846700-fc4a-11f1-b462-6bbda1ac84cb.png",
+      "other_sources": [
+        {
+          "source": "NTV",
+          "link": "https://www.ntv.com.tr/turkiye/video-vandaki-57lik-depremde-2-evde-kismi-hasar-olustu-5-kisi-yaralandi-1756368",
+          "pubDate": "2026-12-20T05:52:54+00:00",
+          "title": "Van'daki 5.7'lik depremde 2 evde kısmi hasar oluştu, 5 kişi yaralandı",
+          "owner": "Özel"
+        },
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/turkiye/vandaki-deprem-bu-yil-kaydedilen-en-buyuk-deprem-oldu-967227.html",
+          "pubDate": "2026-12-20T10:02:00+00:00",
+          "title": "Van'daki deprem bu yıl kaydedilen en büyük deprem oldu",
+          "owner": "Kamu"
+        },
+        {
+          "source": "Ekonomim",
+          "link": "https://www.ekonomim.com/gundem/van-depremi-kac-saniye-surdu-van-depremi-olu-yarali-var-mi-s1-haberi-938690",
+          "pubDate": "2026-12-20T10:10:00+00:00",
+          "title": "Van depremi kaç saniye sürdü? Van depremi ölü yaralı var mı?",
+          "owner": "Özel"
+        },
+        {
+          "source": "TRT Haber",
+          "link": "https://www.trthaber.com/haber/gundem/bakan-kurum-vandaki-depremde-36-bagimsiz-bolum-hasar-aldi-967236.html",
+          "pubDate": "2026-12-20T11:27:00+00:00",
+          "title": "Bakan Kurum: Van'daki depremde 36 bağımsız bölüm hasar aldı",
+          "owner": "Kamu"
+        }
+      ],
+      "event_count": 5,
+      "event_title": "Van depremi",
+      "owner": "Uluslararası",
+      "summary": "Van'ın Muradiye ilçesinde 5,7 büyüklüğünde bir deprem meydana geldi, can kaybı yaşanmadı ve beş kişi yaralandı; hasar sınırlı ve iki evde kısmi hasar tespit edildi.",
+      "score": 7,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T08:17:43+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.bbc.com/turkce/articles/cmgqq2257qq9o?at_medium=RSS&at_campaign=rss"
+        ]
+      },
+      "tone": "nötr",
+      "why_important": "Deprem etkileri ve resmi bilgilendirme halkı ilgilendiriyor.",
+      "bias_score": 2
+    },
+    {
+      "id": "gundem_56",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Ankara-Eskişehir YHT Hattı'na ekolojik köprü kuruldu",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/ekonomi/ankara-eskisehir-yht-hattina-ekolojik-kopru-kuruldu/4165115",
+      "nid": "a2bfc3a1bc",
+      "pubDate": "2026-12-20T11:48:54+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/20/thumbs_b_c_0847b350b2eb32f02aea21b32fb60447.jpg",
+      "owner": "Kamu",
+      "summary": "Ankara-Eskişehir YHT hattının 393. kilometresinde ikinci ekolojik köprü tamamlandı ve yaban hayvanlarının güvenli geçişi sağlandı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Altyapı projelerinde biyolojik çeşitliliğin korunması önemlidir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:50+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/ekonomi/ankara-eskisehir-yht-hattina-ekolojik-kopru-kuruldu/4165115"
+        ]
+      }
+    },
+    {
+      "id": "gundem_58",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "İran'da iki araçta patlama meydana geldi",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/dunya/iranda-iki-aracta-patlama-meydana-geldi/4165103",
+      "nid": "6800233590",
+      "pubDate": "2026-12-20T11:35:34+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/20/thumbs_b_c_b36ec605721e162dc401fc2285d9cb6f.jpg",
+      "owner": "Kamu",
+      "summary": "İran'ın Safadaş bölgesinde bir otomobil ve bir kamyonda patlama meydana geldi, olayda ölenlerin kimlikleri henüz belirlenemedi. Patlamanın nedeni ve olası bir saldırı bağlantısı hakkında resmi bir açıklama yapılmadı.",
+      "score": 7,
+      "tone": "nötr",
+      "why_important": "Bölgedeki güvenlik riskleri ve olası saldırı ihtimali hakkında bilgi verir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:19:03+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/dunya/iranda-iki-aracta-patlama-meydana-geldi/4165103"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_1",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Lenovo Erazer Y800 oyuncu tableti duyuruldu",
@@ -758,9 +1006,6 @@
       "owner": "Özel",
       "summary": "Lenovo, 8.8 inç ekranı 165 Hz yenileme hızı ve Dimensity 8300 çipiyle 12 GB RAM, 512 GB depolama seçenekleri sunan Y800 oyun tabletini tanıttı; fiyatı henüz açıklanmadı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Mobil oyun performansı ve 5G desteği yeni bir tablet segmentine yön veriyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -770,10 +1015,13 @@
         "source_urls": [
           "https://www.donanimhaber.com/lenovo-erazer-y800-duyuruldu--214442"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Mobil oyun performansı ve 5G desteği yeni bir tablet segmentine yön veriyor.",
+      "bias_score": 2
     },
     {
-      "id": "ekonomi_11",
+      "id": "ekonomi_14",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Bedelsiz sermaye artırımı yapacak 24 şirket! SPK’dan onay bekliyorlar.",
@@ -785,9 +1033,6 @@
       "owner": "Özel",
       "summary": "BIST 100 endeksi haftalık %2,17 artarken, SPK bir bedelsiz sermaye artırımı onayı yayınladı ve bir şirket başvurusunu geri çekti.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Sermaye artırımı şirket değerlerini ve piyasa likiditesini etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -797,10 +1042,13 @@
         "source_urls": [
           "https://www.ekonomim.com/foto-galeri/aktuel/bedelsiz-sermaye-artirimi-yapacak-24-sirket-spkdan-onay-bekliyorlar-galeri-938698"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Sermaye artırımı şirket değerlerini ve piyasa likiditesini etkileyebilir.",
+      "bias_score": 2
     },
     {
-      "id": "dunya_9",
+      "id": "dunya_12",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "İletişim Başkanı Duran: Mazlumların yanında durmaya devam edeceğiz",
@@ -812,9 +1060,6 @@
       "owner": "Kamu",
       "summary": "İletişim Başkanı Burhanettin Duran, Cumhurbaşkanı Erdoğan’ın adil bir dünya hedefini vurgulayarak, küresel dayanışma ve mazlumların yanında durma taahhüdünü yineledi.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Uluslararası yardım politikalarının yönelimini gösterir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -824,10 +1069,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/iletisim-baskani-duran-mazlumlarin-yaninda-durmaya-devam-edecegiz-967230.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Uluslararası yardım politikalarının yönelimini gösterir.",
+      "bias_score": 2
     },
     {
-      "id": "teknoloji_7",
+      "id": "teknoloji_8",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Araçlarda kamera zorunluluğu ertelendi! İşte yeni takvim",
@@ -851,92 +1099,6 @@
       },
       "tone": "nötr",
       "why_important": "Güvenlik önlemlerinin yaygınlaşması yolcu güvenliğini artıracak.",
-      "bias_score": 2
-    },
-    {
-      "id": "bilim_10",
-      "cat": "Bilim",
-      "catId": "bilim",
-      "title": "Van'daki 5.7 büyüklüğünde depremde can kaybı yok",
-      "source": "BBC Türkçe",
-      "link": "https://www.bbc.com/turkce/articles/cmgqq2257qq9o?at_medium=RSS&at_campaign=rss",
-      "nid": "360e8537eb",
-      "pubDate": "2026-12-20T07:55:46+00:00",
-      "image": "https://ichef.bbci.co.uk/news/1200/branded_turkce/e6c1/live/3e846700-fc4a-11f1-b462-6bbda1ac84cb.png",
-      "other_sources": [
-        {
-          "source": "NTV",
-          "link": "https://www.ntv.com.tr/turkiye/video-vandaki-57lik-depremde-2-evde-kismi-hasar-olustu-5-kisi-yaralandi-1756368",
-          "pubDate": "2026-12-20T05:52:54+00:00",
-          "title": "Van'daki 5.7'lik depremde 2 evde kısmi hasar oluştu, 5 kişi yaralandı",
-          "owner": "Özel"
-        },
-        {
-          "source": "Anadolu Ajansı",
-          "link": "https://www.aa.com.tr/tr/gundem/vandaki-5-7lik-deprem-turkiyede-bu-yil-simdiye-kadar-kaydedilen-en-buyuk-deprem-oldu/4165035",
-          "pubDate": "2026-12-20T09:58:59+00:00",
-          "title": "Van'daki 5,7'lik deprem, Türkiye'de bu yıl şimdiye kadar kaydedilen en büyük deprem oldu",
-          "owner": "Kamu"
-        },
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/turkiye/vandaki-deprem-bu-yil-kaydedilen-en-buyuk-deprem-oldu-967227.html",
-          "pubDate": "2026-12-20T10:02:00+00:00",
-          "title": "Van'daki deprem bu yıl kaydedilen en büyük deprem oldu",
-          "owner": "Kamu"
-        },
-        {
-          "source": "Ekonomim",
-          "link": "https://www.ekonomim.com/gundem/van-depremi-kac-saniye-surdu-van-depremi-olu-yarali-var-mi-s1-haberi-938690",
-          "pubDate": "2026-12-20T10:10:00+00:00",
-          "title": "Van depremi kaç saniye sürdü? Van depremi ölü yaralı var mı?",
-          "owner": "Özel"
-        }
-      ],
-      "event_count": 5,
-      "event_title": "Van depremi 5.7 ölçeğinde gerçekleşti",
-      "owner": "Uluslararası",
-      "summary": "Van'ın Muradiye ilçesinde 5,7 büyüklüğünde bir deprem meydana geldi, can kaybı yaşanmadı ve beş kişi yaralandı; hasar sınırlı ve iki evde kısmi hasar tespit edildi.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T08:17:43+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.bbc.com/turkce/articles/cmgqq2257qq9o?at_medium=RSS&at_campaign=rss"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Deprem etkileri ve resmi bilgilendirme halkı ilgilendiriyor.",
-      "bias_score": 2
-    },
-    {
-      "id": "teknoloji_8",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "Grafik tasarım ve video düzenleme için monitör nasıl seçilir?",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/grafik-tasarim-icin-monitor-tavsiyeleri-ve-onerileri--214369",
-      "nid": "eb81f94508",
-      "pubDate": "2026-12-20T07:30:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/214369/1200x675grafik-tasarim-icin-monitor-tavsiyeleri-ve-onerileri.jpg",
-      "owner": "Özel",
-      "summary": "Monitör seçerken panel türü, renk gamı ve çözünürlük gibi özellikler önceliklidir; grafik tasarım ve video düzenleme için IPS paneller ve yüksek sRGB/Adobe RGB kapsamı önerilir.",
-      "score": 7,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T08:17:56+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.donanimhaber.com/grafik-tasarim-icin-monitor-tavsiyeleri-ve-onerileri--214369"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Doğru monitör, yaratıcı işlerin kalitesini artırır.",
       "bias_score": 2
     },
     {
@@ -967,34 +1129,34 @@
       "bias_score": 2
     },
     {
-      "id": "oyun_12",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "PlayStation'ın Unutulmuş Kedi Samuray Oyunu Nekozamurai 27 Yıl Sonra Geri Döndü",
-      "source": "Merlin'in Kazanı",
-      "link": "https://www.merlininkazani.com/playstation-in-unutulmus-kedi-samuray-oyunu-nekozamurai-27-yil-sonra-geri-dondu-haber-265213",
-      "nid": "00fe11d3ae",
-      "pubDate": "2026-12-20T02:23:00+00:00",
-      "image": "https://www.merlininkazani.com/social-image/article/265213.jpg",
+      "id": "yasam_13",
+      "cat": "Yaşam",
+      "catId": "yasam",
+      "title": "Marvel yıldızlarının kazançları ortaya çıktı. Robert Downey Jr. ve Tom Holland zirvede",
+      "source": "NTV",
+      "link": "https://www.ntv.com.tr/yasam/galeri-marvel-yildizlarinin-kazanclari-ortaya-cikti-robert-downey-jr-ve-tom-holland-zirvede-1756246",
+      "nid": "3fbce377d1",
+      "pubDate": "2026-12-19T13:20:05+00:00",
+      "image": "https://images.ntv.com.tr/images/MARVELOYUNCULARIÜCRETLER-276752.jpg",
       "owner": "Özel",
-      "summary": "Nekozamurai, 1999'da Human Entertainment tarafından geliştirilen ve PlayStation 1'de yayınlanan bir kedi samuray oyunu, 27 yıl sonra PlayStation 5 ve Nintendo Switch 2'de yeniden piyasaya sürülüyor. Oyun, alternatif bir Edo dönemi Japonya'sında insan ve kedi benzeri karakterlerin bir arada yaşadığı sıra dışı bir deneyim sunuyor.",
+      "summary": "Marvel Sinematik Evreni'nin yıldızları, özellikle Robert Downey Jr. ve Tom Holland, yeni film \"Avengers: Doomsday\"in vizyona girmesiyle birlikte yıllık kazançları 100 milyon dolar seviyesine ulaştı. Bu yüksek ücretler, film endüstrisindeki maaş trendlerini ve süper kahraman filmlerinin ekonomik etkisini gözler önüne seriyor.",
       "score": 7,
+      "tone": "nötr",
+      "why_important": "Ünlü oyuncuların maaşları, sektördeki mali dinamikleri anlamamıza yardımcı olur.",
+      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T03:06:50+00:00",
+        "generated_at": "2026-12-20T12:19:15+00:00",
         "method": "summary+score+tone+why+bias",
         "source_urls": [
-          "https://www.merlininkazani.com/playstation-in-unutulmus-kedi-samuray-oyunu-nekozamurai-27-yil-sonra-geri-dondu-haber-265213"
+          "https://www.ntv.com.tr/yasam/galeri-marvel-yildizlarinin-kazanclari-ortaya-cikti-robert-downey-jr-ve-tom-holland-zirvede-1756246"
         ]
-      },
-      "tone": "nötr",
-      "why_important": "Klasik bir oyunun modern platformlarda yeniden erişilebilir olması, retro oyun tutkunları ve yeni oyuncular için kültürel bir köprü oluşturur.",
-      "bias_score": 2
+      }
     },
     {
-      "id": "dunya_5",
+      "id": "dunya_8",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Bakan Fidan: Mekke Savunma İttifakı son derece önemli",
@@ -1006,9 +1168,6 @@
       "owner": "Kamu",
       "summary": "Dışişleri Bakanı Hakan Fidan, 17. Büyükelçiler Konferansı'nda Mekke Savunma İttifakı'nı kritik bir güvenlik ve istikrar unsuru olarak vurguladı ve küresel çatışmaların artışına dikkat çekti.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Bölgesel savunma ittifakları uluslararası güvenlik politikalarını şekillendiriyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1018,10 +1177,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/bakan-fidan-mekke-savunma-ittifaki-son-derece-onemli-967234.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Bölgesel savunma ittifakları uluslararası güvenlik politikalarını şekillendiriyor.",
+      "bias_score": 3
     },
     {
-      "id": "teknoloji_1",
+      "id": "teknoloji_2",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Robotikte dengeleri sarsan hamle: Çinli insansı robot olduğu yerde üç takla attı",
@@ -1033,9 +1195,6 @@
       "owner": "Özel",
       "summary": "Çinli EngineAI, insansı robot T800'ün aynı yerde üç takla atıp iki ayağı üzerine dengeli bir şekilde inmesini göstererek robotik denge teknolojisinde yeni bir kilometre taşı oluşturdu.",
       "score": 7,
-      "tone": "pozitif",
-      "why_important": "Gelişmiş denge algoritmaları, robotların gerçek dünyada daha güvenli ve etkili kullanılmasını sağlar.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1045,10 +1204,13 @@
         "source_urls": [
           "https://www.donanimhaber.com/cinli-insansi-robottan-dunyada-bir-ilk-oldugu-yerde-uc-takla-att--214441"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Gelişmiş denge algoritmaları, robotların gerçek dünyada daha güvenli ve etkili kullanılmasını sağlar.",
+      "bias_score": 3
     },
     {
-      "id": "ekonomi_14",
+      "id": "ekonomi_17",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "ABD Dışişleri Bakanı Rubio: İran ile çözüm yakın değil",
@@ -1060,9 +1222,6 @@
       "owner": "Özel",
       "summary": "ABD Dışişleri Bakanı Marco Rubio, İran ile yakın zamanda bir çözüm beklenmediğini ve Rusya‑Ukrayna çatışmasında da uzlaşmanın uzak olduğunu söyledi.",
       "score": 7,
-      "tone": "negatif",
-      "why_important": "ABD’nin dış politika tutumu bölgesel güvenlik ve diplomasi dinamiklerini şekillendirir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1072,10 +1231,13 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/abd-disisleri-bakani-rubio-iran-ile-cozum-yakin-degil-haberi-938696"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "ABD’nin dış politika tutumu bölgesel güvenlik ve diplomasi dinamiklerini şekillendirir.",
+      "bias_score": 3
     },
     {
-      "id": "teknoloji_28",
+      "id": "teknoloji_30",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Anthropic, Rattle programlama dilini tanıttı",
@@ -1084,12 +1246,20 @@
       "nid": "7bcba97262",
       "pubDate": "2026-12-20T10:47:07+00:00",
       "image": "https://ares.shiftdelete.net/2026/10/anthropic-claude-fable-5-5-icin-geri-sayim-basladi.webp",
+      "other_sources": [
+        {
+          "source": "DonanımHaber",
+          "link": "https://www.donanimhaber.com/anthropic-claude-un-yapay-zek-gelistirmesini-engelleyecek--214437",
+          "pubDate": "2026-12-20T10:00:00+00:00",
+          "title": "Anthropic, Claude'un yapay zekâ geliştirmesini engelleyecek",
+          "owner": "Özel"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "Anthropic duyurusu",
       "owner": "Özel",
       "summary": "Anthropic, Rust benzeri bir açık kaynak programlama dili olan Rattle'ı tanıttı. Dil, yapay zekanın ürettiği kodun matematiksel olarak doğrulanmasını amaçlıyor ve şu an sadece x86-64 Linux'ta çalışıyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Yazılım güvenliğinde yeni bir yaklaşım sunuyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1099,10 +1269,96 @@
         "source_urls": [
           "https://shiftdelete.net/anthropic-rattle-programlama-dili"
         ]
+      },
+      "tone": "nötr",
+      "why_important": "Yazılım güvenliğinde yeni bir yaklaşım sunuyor.",
+      "bias_score": 3
+    },
+    {
+      "id": "oyun_51",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Like a Dragon patronu hayranları üzgün olduğu için özür diledi, ancak seri 'büyümüş erkekler' için oyun yapmaya devam edecek",
+      "source": "Eurogamer",
+      "link": "https://www.eurogamer.net/like-a-dragon-yokoyama-apology-female-fans",
+      "nid": "7689e6831e",
+      "pubDate": "2026-12-20T11:57:30+00:00",
+      "image": "https://assetsio.gnwcdn.com/like-a-dragon-infinite-wealth-ichiban-celebrating-passing-exam.jpg?width=690&quality=85&format=jpg&auto=webp",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Like a Dragon serisinin başkanı, kadın oyunculara yönelik tartışmalı açıklamaları için özür diledi ve serinin hâlâ yetişkin erkek oyunculara yönelik olacağını belirtti.",
+      "title_en": "Like a Dragon boss says he's \"truly sorry\" for upsetting fans, but the series will keep making games for \"grown men\"",
+      "score": 7,
+      "tone": "negatif",
+      "why_important": "Oyun topluluğunda cinsiyet eşitliği tartışmalarını yansıtıyor.",
+      "bias_score": 5,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.eurogamer.net/like-a-dragon-yokoyama-apology-female-fans"
+        ]
       }
     },
     {
-      "id": "ekonomi_10",
+      "id": "gundem_57",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Kızılırmak Deltası'nda kızıl tilkiler görüntülendi",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/gundem/kizilirmak-deltasinda-kizil-tilkiler-goruntulendi/4165112",
+      "nid": "8c3a364ed3",
+      "pubDate": "2026-12-20T11:45:17+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/20/thumbs_b_c_a9bf6e0ac0d744b891558a06eeb7a9c2.jpg",
+      "owner": "Kamu",
+      "summary": "Kızılırmak Deltası Kuş Cenneti'nde kızıl tilkiler fotoğraflandı; bölgedeki ekosistemde avcı ve dengeleyici rol oynuyorlar.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Biyoçeşitlilik ve ekosistem sağlığına dair bilgi verir.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:50+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/gundem/kizilirmak-deltasinda-kizil-tilkiler-goruntulendi/4165112"
+        ]
+      }
+    },
+    {
+      "id": "teknoloji_28",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "TeamSpeak 3 destek sonu tarihi belli oldu",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/teamspeak-3-destek-sonu-tarihi",
+      "nid": "bf66460f73",
+      "pubDate": "2026-12-20T11:34:41+00:00",
+      "image": "https://ares.shiftdelete.net/static/img/content/26-12/20/teamspeak-oyuncu-bilgisayar-kapak-2012.jpg",
+      "owner": "Özel",
+      "summary": "TeamSpeak 3'ün destek süresi sona eriyor; şirket Gamer License satışlarını durduracak ve ücretsiz NPL lisanslarını kapatacak. Bunun yerine sınırlı kapasiteli ücretsiz bir TeamSpeak 6 lisansı planlanıyor.",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Popüler ses iletişim platformunun kullanım koşulları ve geleceği hakkında bilgi verir.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:19:03+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/teamspeak-3-destek-sonu-tarihi"
+        ]
+      }
+    },
+    {
+      "id": "ekonomi_13",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "TCMB'den reeskont faizi açıklaması: Reeskont faiz oranı, reeskont kredi faizi değildir",
@@ -1114,9 +1370,6 @@
       "owner": "Özel",
       "summary": "TCMB, 'Herkes İçin Ekonomi' mikro sitesinde yayınladığı videoda reeskont faiz oranının reeskont kredi faizi olmadığını açıklayarak finansal okuryazarlığı artırmayı hedefliyor.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Yanlış anlaşılmaların önüne geçerek finansal kararların daha doğru alınmasını destekler.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1126,7 +1379,10 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/tcmbden-reeskont-faizi-aciklamasi-reeskont-faiz-orani-reeskont-kredi-faizi-degildir-haberi-938699"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yanlış anlaşılmaların önüne geçerek finansal kararların daha doğru alınmasını destekler.",
+      "bias_score": 1
     },
     {
       "id": "yasam_0",
@@ -1141,9 +1397,6 @@
       "owner": "Özel",
       "summary": "Gaziantep’in coğrafi işaretli ancak unutulmaya yüz tutan Simit kebabı, geleneksel tarif ve malzemelerle hazırlanıyor ve kültürel mirasın korunması gerektiğini hatırlatıyor.",
       "score": 6,
-      "tone": "pozitif",
-      "why_important": "Yerel mutfakların sürdürülebilirliği kültürel kimliği korur.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1153,51 +1406,24 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-gaziantepin-unutulmaya-yuz-tutan-lezzeti-simit-kebabi-1756417"
         ]
-      }
-    },
-    {
-      "id": "teknoloji_36",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "HTC Wildfire E9 satışa çıktı, fiyatı belli oldu",
-      "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/htc-wildfire-e9-satisa-cikti-ozellikleri",
-      "nid": "b4f497e9e1",
-      "pubDate": "2026-12-20T06:46:48+00:00",
-      "image": "https://ares.shiftdelete.net/static/img/content/26-12/20/htc-wildfire-serisi-kapak-2012.jpg",
-      "owner": "Özel",
-      "summary": "HTC, Unisoc T7250 işlemcili Wildfire E9 modelini Suudi Arabistan ve Katar'da yaklaşık 155 dolara satışa sundu; 8 GB RAM'li Wildfire E9 Plus da piyasada.",
-      "score": 6,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T08:18:21+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://shiftdelete.net/htc-wildfire-e9-satisa-cikti-ozellikleri"
-        ]
       },
-      "tone": "nötr",
-      "why_important": "Uygun fiyatlı akıllı telefon seçenekleri tüketicileri ilgilendiriyor.",
+      "tone": "pozitif",
+      "why_important": "Yerel mutfakların sürdürülebilirliği kültürel kimliği korur.",
       "bias_score": 1
     },
     {
-      "id": "yasam_20",
+      "id": "yasam_19",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Saç Bakımında “Pre-Wash” Ritüeli",
       "source": "Elle",
       "link": "https://www.elle.com.tr/guzellik/sac/sac-bakiminda-pre-wash-ritueli",
       "nid": "22882608bc",
-      "pubDate": "2026-12-20T11:31:16.704088+00:00",
+      "pubDate": "2026-12-20T12:00:51+00:00",
       "image": "https://i.elle.com.tr/elle/6bdc08f4-adc4-4f6e-9f20-a8a5018e4bda-kapak-1-2.png",
       "owner": "Özel",
       "summary": "Saç yıkamadan önce uygulanan pre-wash ürünleri, saç ve saç derisinin ihtiyaçlarına yönelik besleyici yağ, serum ve nem maskeleri gibi bakım adımlarını içerir.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Saç sağlığı ve bakım rutininin etkinliği artırılabilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1207,10 +1433,40 @@
         "source_urls": [
           "https://www.elle.com.tr/guzellik/sac/sac-bakiminda-pre-wash-ritueli"
         ]
+      },
+      "tone": "nötr",
+      "why_important": "Saç sağlığı ve bakım rutininin etkinliği artırılabilir.",
+      "bias_score": 2
+    },
+    {
+      "id": "teknoloji_27",
+      "cat": "Teknoloji",
+      "catId": "teknoloji",
+      "title": "Lovable nedir, telefona uygulama nasıl yapılır?",
+      "source": "ShiftDelete",
+      "link": "https://shiftdelete.net/lovable-nedir-telefona-uygulama-nasil-yapilir",
+      "nid": "e1acbb3ce2",
+      "pubDate": "2026-12-20T11:53:03+00:00",
+      "image": "https://ares.shiftdelete.net/static/img/content/26-12/20/lovable-ekip-stockholm-kapak-2012.jpg",
+      "owner": "Özel",
+      "summary": "Yapay zeka platformu, tek bir komutla hem macOS hem iOS için uygulama kodu üretebiliyor; ücretsiz planla günde 5 kredi kullanılabiliyor.",
+      "score": 6,
+      "tone": "pozitif",
+      "why_important": "Geliştiricilerin iş akışını hızlandırabilir.",
+      "bias_score": 2,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://shiftdelete.net/lovable-nedir-telefona-uygulama-nasil-yapilir"
+        ]
       }
     },
     {
-      "id": "gundem_56",
+      "id": "gundem_60",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Tekirdağ'da 2 kişinin yaralandığı motosiklet kazası güvenlik kamerasında",
@@ -1222,9 +1478,6 @@
       "owner": "Kamu",
       "summary": "Tekirdağ Çerkezköy'de iki kişi, Cengiz Topel Caddesi'nde bir motosiklet çarpması sonucu yaralandı; birinin durumu hayati tehlike arz ediyor.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Yerel kazalar sağlık hizmetlerine ve yol güvenliğine etkisi gösterir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1234,10 +1487,13 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/tekirdagda-2-kisinin-yaralandigi-motosiklet-kazasi-guvenlik-kamerasinda/4165085"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yerel kazalar sağlık hizmetlerine ve yol güvenliğine etkisi gösterir.",
+      "bias_score": 2
     },
     {
-      "id": "ekonomi_12",
+      "id": "ekonomi_15",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Küresel bankaların 2027 senaryosu: Dolar ilk çeyrekte, euro yılın ikinci yarısında öne çıkacak",
@@ -1249,9 +1505,6 @@
       "owner": "Özel",
       "summary": "35 uluslararası finans kuruluşunun 2027 tahminlerine göre, dolar yılın ilk çeyreğinde zirve yapacak, euro ise ikinci yarıda güç kazanacak.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Döviz kurları küresel ticaret ve yatırım kararlarını yönlendirir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1261,10 +1514,13 @@
         "source_urls": [
           "https://www.ekonomim.com/kuresel-ekonomi/kuresel-bankalarin-2027-senaryosu-dolar-ilk-ceyrekte-euro-yilin-ikinci-yarisinda-one-cikacak-haberi-938700"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Döviz kurları küresel ticaret ve yatırım kararlarını yönlendirir.",
+      "bias_score": 2
     },
     {
-      "id": "oyun_41",
+      "id": "oyun_35",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Dune 3'ün Denis Villeneuve, AI kullanan yönetmenleri yargılamıyor: \"İyi ya da kötü diye bir şey yok\"",
@@ -1276,11 +1532,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Denis Villeneuve, Dune: Part Three filminde AI kullanılmadığını belirterek, diğer yönetmenlerin AI kullanmasını sorun görmediğini ifade etti.",
-      "title_en": "Dune 3's Denis Villeneuve doesn't judge directors for using AI: \"There's no good or bad or anything.\"",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Yapay zekâ ve sinema ilişkisi sektörde tartışma yaratıyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1290,7 +1542,11 @@
         "source_urls": [
           "https://www.gamesradar.com/entertainment/sci-fi-movies/dune-3s-denis-villeneuve-doesnt-judge-directors-for-using-ai-theres-no-good-or-bad-or-anything/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yapay zekâ ve sinema ilişkisi sektörde tartışma yaratıyor.",
+      "bias_score": 2,
+      "title_en": "Dune 3's Denis Villeneuve doesn't judge directors for using AI: \"There's no good or bad or anything.\""
     },
     {
       "id": "oyun_1",
@@ -1305,9 +1561,6 @@
       "owner": "Özel",
       "summary": "Sony, God of War Laufey Collector Box ön‑siparişlerini 2027'de yeni bir alışveriş sistemine geçiş nedeniyle iptal ediyor ve ürünün yeniden satışa sunulacağına dair bir garanti vermiyor.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Koleksiyon severlerin satın alma planları etkileniyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1317,7 +1570,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/god-of-war-laufey-collector-box-on-siparisleri-iptal-ediliyor-haber-265224"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Koleksiyon severlerin satın alma planları etkileniyor.",
+      "bias_score": 2
     },
     {
       "id": "oyun_4",
@@ -1347,6 +1603,35 @@
       "bias_score": 2
     },
     {
+      "id": "oyun_44",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Hitman etkileri vardı, ama 007 First Light tamamen Bond'un kendi casus hikayesi",
+      "source": "Rock Paper Shotgun",
+      "link": "https://www.rockpapershotgun.com/the-hitman-influences-helped-but-007-first-light-was-a-spy-story-all-of-bonds-own",
+      "nid": "a922d3b987",
+      "pubDate": "2026-12-20T12:00:00+00:00",
+      "image": "https://assetsio.gnwcdn.com/007-First-Light-Advent-Calendar-2026-alt.jpg?width=690&quality=85&format=jpg&auto=webp",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "007 First Light, Hitman oyunlarından esinlenmeler taşısa da, tamamen James Bond evrenine özgü bir casus macerası sunuyor.",
+      "title_en": "The Hitman influences helped, but 007 First Light was a spy story all of Bond's own",
+      "score": 6,
+      "tone": "nötr",
+      "why_important": "Popüler oyun serileri arasındaki etkileşimleri gösterir.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.rockpapershotgun.com/the-hitman-influences-helped-but-007-first-light-was-a-spy-story-all-of-bonds-own"
+        ]
+      }
+    },
+    {
       "id": "bilim_8",
       "cat": "Bilim",
       "catId": "bilim",
@@ -1371,33 +1656,6 @@
       },
       "tone": "nötr",
       "why_important": "Kadın liderlerin yükselişi, Orta Asya'daki siyasi dinamikleri değiştiriyor.",
-      "bias_score": 3
-    },
-    {
-      "id": "oyun_13",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "PlayStation Diskleri Bırakırken Fiziksel Medya Satışları Yükseliyor",
-      "source": "Merlin'in Kazanı",
-      "link": "https://www.merlininkazani.com/playstation-diskleri-birakirken-fiziksel-medya-satislari-yukseliyor-haber-265212",
-      "nid": "3fae0e3693",
-      "pubDate": "2026-12-20T02:18:00+00:00",
-      "image": "https://www.merlininkazani.com/social-image/article/265212.jpg",
-      "owner": "Özel",
-      "summary": "Sony, fiziksel PlayStation oyunlarının üretimini durdurma planını açıklamıştı, ancak ABD'deki plak satışları gibi fiziksel medya satışlarının artması, tüketicilerin hâlâ fiziksel ürünlere ilgi gösterdiğini ortaya koyuyor. Bu durum, şirketin tamamen dijital bir stratejiye geçişinin yeniden değerlendirilmesine yol açıyor.",
-      "score": 6,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T03:06:50+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.merlininkazani.com/playstation-diskleri-birakirken-fiziksel-medya-satislari-yukseliyor-haber-265212"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Fiziksel medya trendindeki değişim, oyun endüstrisinin dağıtım ve gelir modellerini etkileyebilir.",
       "bias_score": 3
     },
     {
@@ -1428,7 +1686,7 @@
       "bias_score": 5
     },
     {
-      "id": "gundem_55",
+      "id": "gundem_59",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Bakan Fidan: Yakın çevremizden küresel ölçüye yayılan bir alanda ortak refah alanları oluşturmak temel önceliğimiz",
@@ -1440,9 +1698,6 @@
       "owner": "Kamu",
       "summary": "Dışişleri Bakanı Hakan Fidan, yakın çevreden küresel ölçüye yayılan alanda önce güveni inşa etmek, sonra güvenliği tesis etmek, ardından kalıcı barış için ortak refah alanları oluşturmanın temel öncelikleri haline geldiğini belirterek, \"Bu amaç doğrultusunda 2026 yılında…",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1452,10 +1707,11 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/bakan-fidan-yakin-cevremizden-kuresel-olcuye-yayilan-bir-alanda-ortak-refah-alanlari-olusturmak-temel-onceligimiz/4165086"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_2",
+      "id": "teknoloji_3",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Moto G Power (2027) daha iyi özellikler sunacak",
@@ -1467,9 +1723,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Motorola’nın uygun fiyatlı yeni modeli Moto G Power 2027 önümüzdeki ay piyasaya sürülüyor. - Giriş seviyesinde iddialı olan telefon, kumaş dokulu arka kapağı ve 120Hz tazeleme hızlı ekranıyla öne çıkıyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1479,10 +1732,11 @@
         "source_urls": [
           "https://www.donanimhaber.com/moto-g-power-2027-geliyor--214439"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "yasam_21",
+      "id": "yasam_20",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Kreatif Zihinler Kulübü",
@@ -1494,9 +1748,6 @@
       "owner": "Özel",
       "summary": "Röportaj: Lara Mutlu Demet Müftüoğlu Eşeli: Istanbul’74 Kurucu Ortağı, Kreatif Direktör Yaratıcılık sizin için bir yetenek mi, bir refleks mi, yoksa zaman içinde geliştirilebilen bir kas mı? İçgüdüyle başlayan, emekle derinleşen bir şey olduğunu düşünüyorum.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1506,7 +1757,8 @@
         "source_urls": [
           "https://www.elle.com.tr/moda/nasil-giymeli/kreatif-zihinler-kulubu"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "yasam_3",
@@ -1521,9 +1773,6 @@
       "owner": "Özel",
       "summary": "Geceleri soba yakarak nöbet tutuyorlar.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1533,35 +1782,65 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-geceleri-soba-yakarak-nobet-tutuyorlar-gunduz-zamanla-yaris-basliyor-1756411"
         ]
-      }
-    },
-    {
-      "id": "teknoloji_34",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "A101 24 Aralık aktüel ürünleri belli oldu",
-      "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/a101-24-aralik-aktuel-urunleri",
-      "nid": "2f3f49aa0a",
-      "pubDate": "2026-12-20T07:57:04+00:00",
-      "image": "https://ares.shiftdelete.net/static/img/content/26-12/20/a101-24-aralik-philips-dik-supurge-kapak-2012.jpg",
-      "owner": "Özel",
-      "summary": "A101'in Perşembe kataloğunda Samsung ve Hi-Level televizyonlar, Kiwi ısıtıcı fan ve Piranha Bluetooth hoparlör de yer alıyor. Elektrikli araç fiyatları 22.990 TL'den başlıyor.",
-      "score": 5,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T08:17:31+00:00",
-        "method": "extractive-fallback (AI yanıt vermedi)",
-        "source_urls": [
-          "https://shiftdelete.net/a101-24-aralik-aktuel-urunleri"
-        ]
       },
       "tone": "nötr"
     },
     {
-      "id": "gundem_58",
+      "id": "gundem_55",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Karla kaplanan Abant'ta hafta sonu yoğunluğu yaşandı",
+      "source": "Anadolu Ajansı",
+      "link": "https://www.aa.com.tr/tr/gundem/karla-kaplanan-abantta-hafta-sonu-yogunlugu-yasandi/4165125",
+      "nid": "e9622916a3",
+      "pubDate": "2026-12-20T12:06:31+00:00",
+      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/20/thumbs_b_c_ad1f805e4b35740c495ca29b4d96a25e.jpg",
+      "owner": "Kamu",
+      "summary": "Bolu Abant Gölü Milli Parkı'nda 30 cm kar ve buzla kaplı göl, hafta sonu ziyaretçilerine kış manzarası sundu.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Yerel turizm ve doğa etkinlikleri hakkında bilgi verir.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:38+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.aa.com.tr/tr/gundem/karla-kaplanan-abantta-hafta-sonu-yogunlugu-yasandi/4165125"
+        ]
+      }
+    },
+    {
+      "id": "dunya_5",
+      "cat": "Dünya",
+      "catId": "dunya",
+      "title": "İletişim Başkanı Duran'dan şehidimiz için taziye mesajı",
+      "source": "TRT Haber",
+      "link": "https://www.trthaber.com/haber/gundem/iletisim-baskani-durandan-sehidimiz-icin-taziye-mesaji-967237.html",
+      "nid": "edb63240d7",
+      "pubDate": "2026-12-20T11:38:00+00:00",
+      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2422000/burhanettin-duranaa-2423083.jpg",
+      "owner": "Kamu",
+      "summary": "İletişim Başkanı Duran, şehitler için taziye mesajı yayınladı.",
+      "score": 5,
+      "tone": "nötr",
+      "why_important": "Toplumsal dayanışma ve resmi açıklamaları yansıtır.",
+      "bias_score": 1,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:50+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.trthaber.com/haber/gundem/iletisim-baskani-durandan-sehidimiz-icin-taziye-mesaji-967237.html"
+        ]
+      }
+    },
+    {
+      "id": "gundem_62",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Türk Yıldızları, Konya'daki eğitim uçuşunun görüntülerini paylaştı",
@@ -1573,9 +1852,6 @@
       "owner": "Kamu",
       "summary": "Türk Yıldızları, Konya’da gerçekleştirilen eğitim uçuşundan video paylaştı ve kusursuzluk arayışlarını vurguladı.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Askeri eğitim faaliyetleri savunma kapasitesinin gelişimini gösterir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1585,10 +1861,13 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/turk-yildizlari-konyadaki-egitim-ucusunun-goruntulerini-paylasti/4165075"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Askeri eğitim faaliyetleri savunma kapasitesinin gelişimini gösterir.",
+      "bias_score": 1
     },
     {
-      "id": "ekonomi_13",
+      "id": "ekonomi_16",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Borsa İstanbul’da temettü mesaisi: 21-25 Aralık haftasında 6 şirket kâr payı dağıtacak",
@@ -1600,9 +1879,6 @@
       "owner": "Özel",
       "summary": "Borsa İstanbul’da 21‑25 Aralık haftasında altı halka açık şirket nakit temettü dağıtacak, yıl sonu kar payı ödemeleri devam ediyor.",
       "score": 5,
-      "tone": "pozitif",
-      "why_important": "Temettü dağıtımları yatırımcı getirilerini ve piyasa ilgisini artırır.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1612,7 +1888,10 @@
         "source_urls": [
           "https://www.ekonomim.com/foto-galeri/ekonomi/borsa-istanbulda-temettu-mesaisi-21-25-aralik-haftasinda-6-sirket-kar-payi-dagitacak-galeri-938697"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Temettü dağıtımları yatırımcı getirilerini ve piyasa ilgisini artırır.",
+      "bias_score": 1
     },
     {
       "id": "oyun_0",
@@ -1627,9 +1906,6 @@
       "owner": "Özel",
       "summary": "JerKnuts tarafından geliştirilen Starlight moduyla Starfield oyunu, gerçek zamanlı ışın izleme desteği alarak görsel kaliteyi artırdı, ancak performans düşüşü yaşanıyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Mod, oyunculara yeni bir görsel deneyim sunuyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1639,7 +1915,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/starfield-gercek-zamanli-isin-izleme-destegine-sonunda-kavustu-haber-265225"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Mod, oyunculara yeni bir görsel deneyim sunuyor.",
+      "bias_score": 1
     },
     {
       "id": "yasam_2",
@@ -1654,9 +1933,6 @@
       "owner": "Özel",
       "summary": "Ümit Dirik, yöneticilikten ayrılarak Edirne’deki köyüne dönüp hayvancılık yapmaya başladı ve beş yılda koyun sayısını 250’ye çıkardı.",
       "score": 5,
-      "tone": "pozitif",
-      "why_important": "Kariyer değişikliği ve kırsal kalkınma örneği sunuyor.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1666,37 +1942,13 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-yoneticiligi-birakti-koyune-dondu-5-yilda-sayiyi-250ye-cikardi-1756416"
         ]
-      }
-    },
-    {
-      "id": "yasam_22",
-      "cat": "Yaşam",
-      "catId": "yasam",
-      "title": "Styling’in Sonsuz İhtimalleri",
-      "source": "Elle",
-      "link": "https://www.elle.com.tr/moda/nasil-giymeli/stylingin-sonsuz-ihtimalleri",
-      "nid": "f9c30df129",
-      "pubDate": "2026-12-19T18:00:48+00:00",
-      "image": "https://i.elle.com.tr/elle/b0f9e766-4384-4f44-aff4-4e62e9754da7-kapak-4.png",
-      "owner": "Özel",
-      "summary": "Moda dünyasında geçmiş trendlerin yeniden yorumlanması ve beklenmedik desen kombinasyonları, yaratıcılık sınırlarını sorguluyor.",
-      "score": 5,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-19T19:08:39+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.elle.com.tr/moda/nasil-giymeli/stylingin-sonsuz-ihtimalleri"
-        ]
       },
-      "tone": "nötr",
-      "why_important": "Tüketicilerin moda algısını etkileyebilir.",
+      "tone": "pozitif",
+      "why_important": "Kariyer değişikliği ve kırsal kalkınma örneği sunuyor.",
       "bias_score": 1
     },
     {
-      "id": "teknoloji_27",
+      "id": "teknoloji_29",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Konami veri ihlalini doğruladı",
@@ -1708,9 +1960,6 @@
       "owner": "Özel",
       "summary": "Konami, Style mağazasında ad, adres, doğum tarihi ve sipariş geçmişi gibi kişisel bilgilerin sızma riski olduğunu doğruladı; şifre ve kredi kartı bilgilerinin etkilenmediği belirtildi.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Veri güvenliği ihlalleri tüketici güveni ve şirket itibarını etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1720,10 +1969,13 @@
         "source_urls": [
           "https://shiftdelete.net/konami-veri-ihlali-konami-style"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Veri güvenliği ihlalleri tüketici güveni ve şirket itibarını etkiler.",
+      "bias_score": 2
     },
     {
-      "id": "ekonomi_15",
+      "id": "ekonomi_18",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Leonard Trossard Rize maçında yok mu? Leonard Trossard Çaykur Rizespor maçında oynayacak mı?",
@@ -1735,9 +1987,6 @@
       "owner": "Özel",
       "summary": "Leonard Trossard'ın sakatlığı nedeniyle Çaykur Rizespor maçında oynayıp oynayamayacağı merak ediliyor. Beşiktaş'ta forma giyen yıldız oyuncunun durumuyla ilgili net bir açıklama bulunmuyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Takımının kadro planlamasını etkileyebilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1747,7 +1996,10 @@
         "source_urls": [
           "https://www.ekonomim.com/spor/leonard-trossard-rize-macinda-yok-mu-leonard-trossard-caykur-rizespor-macinda-oynayacak-mi-s1-haberi-938695"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Takımının kadro planlamasını etkileyebilir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_2",
@@ -1762,9 +2014,6 @@
       "owner": "Özel",
       "summary": "Hayranlar, klasik Mortal Kombat oyunlarını modern grafiklerle yeniden sunan üç projeyi geliştirmekte; bunlardan biri VistaLargaGames'in Mortal Kombat Platinum'ı indirilebilir durumda.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Klasik oyunların yeni platformlarda erişilebilirliği artıyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1774,7 +2023,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/klasik-mortal-kombat-oyunlari-modern-platformlara-geliyor-haber-265223"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Klasik oyunların yeni platformlarda erişilebilirliği artıyor.",
+      "bias_score": 2
     },
     {
       "id": "bilim_9",
@@ -1831,34 +2083,7 @@
       "bias_score": 2
     },
     {
-      "id": "oyun_14",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "Fallout: New Vegas'ın İlk Görevine Yıllar Sonra Çok Daha İyi Bir Son Eklendi",
-      "source": "Merlin'in Kazanı",
-      "link": "https://www.merlininkazani.com/fallout-new-vegas-in-ilk-gorevine-yillar-sonra-cok-daha-iyi-bir-son-eklendi-haber-265211",
-      "nid": "739edb4ef7",
-      "pubDate": "2026-12-20T02:15:00+00:00",
-      "image": "https://www.merlininkazani.com/social-image/article/265211.jpg",
-      "owner": "Özel",
-      "summary": "Fallout: New Vegas'ın başlangıç görevi Goodsprings için bir mod geliştiricisi, 'I Became The Law' adlı bir güncelleme ile daha fazla seçenek ve sonuç ekledi. Bu ekleme, oyunculara orijinal oyunun sunduğu sınırlı yolların ötesinde yeni bir deneyim sunuyor.",
-      "score": 5,
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T03:06:50+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.merlininkazani.com/fallout-new-vegas-in-ilk-gorevine-yillar-sonra-cok-daha-iyi-bir-son-eklendi-haber-265211"
-        ]
-      },
-      "tone": "nötr",
-      "why_important": "Modifikasyonlar, klasik oyunların ömrünü uzatarak topluluk etkileşimini artırır.",
-      "bias_score": 2
-    },
-    {
-      "id": "yasam_19",
+      "id": "yasam_18",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Çocuk İçin Görsel Takvim Hazırlama Rehberi",
@@ -1885,7 +2110,34 @@
       "bias_score": 2
     },
     {
-      "id": "oyun_26",
+      "id": "gundem_98",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "'Lambaların içinden su akıyor' dedi, darbedildi: Gaziosmanpaşa'da 20 yıllık sızıntı karakolda bitti",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/gundem/lambalarin-icinden-su-akiyor-dedi-darbedildi-gaziosmanpasada-20-yillik-sizinti-karakolda-bitti-43420797",
+      "nid": "0c3e7a132c",
+      "pubDate": "2026-12-20T11:35:04+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27bcee9a08a601f67d44dd.jpg",
+      "owner": "Özel",
+      "summary": "Karadeniz Mahallesi'nde 20 yıldır süren su sızıntısı sorunu, ev sahibi Ayşe Tetik'in iddiasına göre komşusu tarafından darbedilmesiyle gündeme geldi. Tetik, lambaların içinden su gelmesi ve evinin sürekli zarar görmesi nedeniyle yetkililerin müdahalesini talep ediyor.",
+      "score": 5,
+      "tone": "negatif",
+      "why_important": "Yerel altyapı sorunları ve vatandaşların hak arama süreçlerini gösteriyor.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:19:03+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.hurriyet.com.tr/gundem/lambalarin-icinden-su-akiyor-dedi-darbedildi-gaziosmanpasada-20-yillik-sizinti-karakolda-bitti-43420797"
+        ]
+      }
+    },
+    {
+      "id": "oyun_20",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Arrowhead Games, Helldivers 2'deki en sinir bozucu iki sorunu nihayet ele alıyor: 'Bu sistemler kendi ağırlıkları altında çöküyordu'",
@@ -1897,11 +2149,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Arrowhead Games, Helldivers 2'de uzun süredir oyuncuları rahatsız eden strateji atışı ve hellpod yönlendirme sorunlarını, galaktik savaş güncellemesinin ardından çözmeye başladı.",
-      "title_en": "Arrowhead Games is finally addressing Helldivers 2's most annoying pair of problems: 'these systems were starting to crumble under their own weight'",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Oyun deneyimini iyileştiren güncellemeler oyuncu memnuniyetini artırır.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1911,10 +2159,14 @@
         "source_urls": [
           "https://www.pcgamer.com/games/third-person-shooter/arrowhead-games-is-finally-addressing-helldivers-2s-most-annoying-pair-of-problems-these-systems-were-starting-to-crumble-under-their-own-weight/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyun deneyimini iyileştiren güncellemeler oyuncu memnuniyetini artırır.",
+      "bias_score": 3,
+      "title_en": "Arrowhead Games is finally addressing Helldivers 2's most annoying pair of problems: 'these systems were starting to crumble under their own weight'"
     },
     {
-      "id": "oyun_42",
+      "id": "oyun_36",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Avengers: Secret Wars sızıntısı, A Quiet Place'un Noah Jupe'inin gelecek devam filmindeki rolünü doğruluyor",
@@ -1926,11 +2178,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Bir sızıntı, Avengers: Secret Wars filminde A Quiet Place oyuncusu Noah Jupe'in rol alacağını ortaya koydu.",
-      "title_en": "Avengers: Secret Wars leak confirms role of A Quiet Place's Noah Jupe in upcoming sequel",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Hayranların film hakkında spekülasyonlarını şekillendiriyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1940,7 +2188,11 @@
         "source_urls": [
           "https://www.gamesradar.com/entertainment/marvel-movies/avengers-secret-wars-leak-confirms-role-of-a-quiet-places-noah-jupe-in-upcoming-sequel/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Hayranların film hakkında spekülasyonlarını şekillendiriyor.",
+      "bias_score": 3,
+      "title_en": "Avengers: Secret Wars leak confirms role of A Quiet Place's Noah Jupe in upcoming sequel"
     },
     {
       "id": "oyun_3",
@@ -1997,37 +2249,37 @@
       "bias_score": 3
     },
     {
-      "id": "teknoloji_35",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "PSN hesabı canlı destek üzerinden çalındı",
-      "source": "ShiftDelete",
-      "link": "https://shiftdelete.net/psn-hesabi-canli-destek-uzerinden-calindi",
-      "nid": "a682155962",
-      "pubDate": "2026-12-20T07:23:17+00:00",
-      "image": "https://ares.shiftdelete.net/static/img/content/26-12/20/psn-hesabi-ps5-kapak-2012.jpg",
+      "id": "gundem_87",
+      "cat": "Gündem",
+      "catId": "gundem",
+      "title": "Siber polisin dikkati can kurtardı: Canlı yayındaki silahlı müdahalede kurşun kimseye isabet etmedi",
+      "source": "Hürriyet",
+      "link": "https://www.hurriyet.com.tr/gundem/siber-polisin-dikkati-can-kurtardi-canli-yayindaki-silahli-mudahalede-kursun-kimseye-isabet-etmedi-43420788",
+      "nid": "b7768d2970",
+      "pubDate": "2026-12-20T11:15:48+00:00",
+      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27b8519a08a601f67d44c8.jpg",
       "owner": "Özel",
-      "summary": "Bir PlayStation kullanıcısının hesabı, yalnızca kimlik ve işlem numarasıyla destek üzerinden e-posta değişikliği yapılarak çalındı; saldırganın bilgiyi başka bir destek çalışanından almış olabileceği belirtildi.",
-      "score": 5,
+      "summary": "Güncelleme Tarihi: Olay, gece yarısı Okmeydanı Mahallesi Elma Sokak'ta meydana geldi.",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "",
+      "bias_score": null,
       "ai": {
-        "model": "openai/gpt-oss-120b",
+        "model": "extractive",
         "temperature": 0.2,
         "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T08:17:56+00:00",
-        "method": "summary+score+tone+why+bias",
+        "generated_at": "2026-12-20T12:18:27+00:00",
+        "method": "extractive (AI kotası korunuyor)",
         "source_urls": [
-          "https://shiftdelete.net/psn-hesabi-canli-destek-uzerinden-calindi"
+          "https://www.hurriyet.com.tr/gundem/siber-polisin-dikkati-can-kurtardi-canli-yayindaki-silahli-mudahalede-kursun-kimseye-isabet-etmedi-43420788"
         ]
-      },
-      "tone": "negatif",
-      "why_important": "Kullanıcıların çevrimiçi hesap güvenliği risk altındadır.",
-      "bias_score": 4
+      }
     },
     {
-      "id": "ekonomi_16",
+      "id": "ekonomi_19",
       "cat": "Ekonomi",
       "catId": "ekonomi",
-      "title": "Bakan Memişoğlu depremde yaralananların son durumunu hakkına bildi verdi",
+      "title": "Bakan Memişoğlu depremde yaralananların son durumunu hakkında bilgi verdi",
       "source": "Ekonomim",
       "link": "https://www.ekonomim.com/gundem/bakan-memisoglu-depremde-yaralananlarin-son-durumunu-hakkina-bildi-verdi-haberi-938694",
       "nid": "8b8bc9b7a1",
@@ -2036,9 +2288,6 @@
       "owner": "Özel",
       "summary": "Sağlık Bakanı Kemal Memişoğlu, Van&#039;ın Muradiye ilçesinde meydana gelen 5,7 büyüklüğündeki depremde yaralanan beş kişiden ikisinin taburcu edildiğini açıkladı. Hastanede tedavileri devam eden diğer üç kişinin sağlık durumlarının iyi olduğu belirtildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2048,10 +2297,11 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/bakan-memisoglu-depremde-yaralananlarin-son-durumunu-hakkina-bildi-verdi-haberi-938694"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_17",
+      "id": "ekonomi_20",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Özcan Deniz borç ne kadar? Özcan Deniz neden borçlandı?",
@@ -2063,9 +2313,6 @@
       "owner": "Özel",
       "summary": "Özcan Deniz borç ne kadar? Sanat dünyasının sevilen ismi Özcan Deniz borç haberleriyle gündemde.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2075,10 +2322,11 @@
         "source_urls": [
           "https://www.ekonomim.com/magazin/ozcan-deniz-borc-ne-kadar-ozcan-deniz-neden-borclandi-s1-haberi-938693"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_18",
+      "id": "ekonomi_21",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Yılbaşı öncesi hindi satışlarında hareketlilik: Fiyatlar 3 bin 500 liraya çıktı",
@@ -2090,9 +2338,6 @@
       "owner": "Özel",
       "summary": "İstanbul Arnavutköy’de yılbaşı öncesi hindi satışlarında hareketlilik yaşanırken, dişi hindiler 2 bin 500 ila 3 bin 500 lira arasında satılıyor. Yetiştiriciler, yoğun talep nedeniyle hindilerin yaklaşık yüzde 70’inin şimdiden alıcı bulduğunu belirtiyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2102,37 +2347,11 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/yilbasi-oncesi-hindi-satislarinda-hareketlilik-fiyatlar-3-bin-500-liraya-cikti-haberi-938692"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_87",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "'İntihar etti' dedi, elindeki kan izleri ve kurşun delikleri yakalattı: Esenyurt'ta cinayet tutuklaması",
-      "source": "Hürriyet",
-      "link": "https://www.hurriyet.com.tr/gundem/intihar-etti-dedi-elindeki-kan-izleri-ve-kursun-delikleri-yakalatti-esenyurtta-cinayet-tutuklamasi-43420743",
-      "nid": "9ff5771585",
-      "pubDate": "2026-12-20T10:18:49+00:00",
-      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27ab1f9a08a601f67d4489.jpg",
-      "owner": "Özel",
-      "summary": "Güncelleme Tarihi: Olay, dün saat 00.15 sıralarında Gökevler Mahallesi’nde bulunan bir sitede meydana geldi. Edinilen bilgiye göre Dilek S.'nin 'Ev arkadaşım intihar etti' ihbarı üzerine olay yerine sağlık ve polis ekipleri sevk edildi.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.hurriyet.com.tr/gundem/intihar-etti-dedi-elindeki-kan-izleri-ve-kursun-delikleri-yakalatti-esenyurtta-cinayet-tutuklamasi-43420743"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_0",
+      "id": "ekonomi_1",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Wall Street'in büyük hayal kırıklığı: Çin hisseleri",
@@ -2144,9 +2363,6 @@
       "owner": "Özel",
       "summary": "Wall Street'in büyük hayal kırıklığı: Çin hisseleri - JPMorgan, Goldman Sachs ve Morgan Stanley'nin 2026 yılına yüzde 20'ye varan ralli beklentisiyle girdiği Çin borsasında, MSCI China Endeksi yüzde 23, CSI 300 Endeksi ise yüzde 14 değer kaybederek küresel piyasaların en kötü…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2156,10 +2372,11 @@
         "source_urls": [
           "https://www.bloomberght.com/wall-street-in-buyuk-hayal-kirikligi-cin-hisseleri-3798326"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "dunya_11",
+      "id": "dunya_14",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Hamas'tan uluslararası topluma İsrail'in Gazze'deki öldürme politikalarını durdurun çağrısı",
@@ -2171,9 +2388,6 @@
       "owner": "Kamu",
       "summary": "Hamas, \"20 Aralık Uluslararası İnsani Dayanışma Günü\" dolayısıyla yayımladığı açıklamada, İsrail'in Gazze Şeridi'nin yanı sıra işgal altındaki Batı Şeria ve Doğu Kudüs'te sürdürdüğü ihlallere dikkati çekti.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2183,10 +2397,11 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/hamastan-uluslararasi-topluma-israilin-gazzedeki-oldurme-politikalarini-durdurun-cagrisi-967228.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_19",
+      "id": "ekonomi_22",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Yunanistan Dışişleri Bakan Yardımcısı Yannis Loverdos yaşamını yitirdi",
@@ -2198,9 +2413,6 @@
       "owner": "Özel",
       "summary": "Yunanistan Dışişleri Bakan Yardımcısı Yannis Loverdos 67 yaşında hayatını kaybetti.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2210,37 +2422,11 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/yunanistan-disisleri-bakan-yardimcisi-yannis-loverdos-yasamini-yitirdi-haberi-938691"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "gundem_97",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Danimarka'dan Osmaniye'ye uzanan aşk: Otelde başlayan tanışıklık köy düğünüyle taçlandı",
-      "source": "Hürriyet",
-      "link": "https://www.hurriyet.com.tr/gundem/danimarkadan-osmaniyeye-uzanan-ask-otelde-baslayan-tanisiklik-koy-dugunuyle-taclandi-43420733",
-      "nid": "80883aaae9",
-      "pubDate": "2026-12-20T10:03:57+00:00",
-      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27a7599a08a601f67d446b.jpg",
-      "owner": "Özel",
-      "summary": "Güncelleme Tarihi: Antalya'da uzun yıllar turizm sektöründe çalışan Mehmet Anıl Yılmaz, görev yaptığı otelde Danimarka'dan tatil için gelen bir aileyle tanıştı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.hurriyet.com.tr/gundem/danimarkadan-osmaniyeye-uzanan-ask-otelde-baslayan-tanisiklik-koy-dugunuyle-taclandi-43420733"
-        ]
-      }
-    },
-    {
-      "id": "ekonomi_21",
+      "id": "ekonomi_24",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Gürbulak Sınır Kapısı'nda 214 kilo uyuşturucu ele geçirildi",
@@ -2252,9 +2438,6 @@
       "owner": "Özel",
       "summary": "Ağrı&#039;nın Doğubayazıt ilçesindeki Gürbulak Sınır Kapısı&#039;nda, İran&#039;dan Türkiye&#039;ye giriş yapmak üzere gelen bir araçta yapılan kontrollerde 214 kilo 85 gram uyuşturucu madde ele geçirildi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2264,10 +2447,11 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/gurbulak-sinir-kapisinda-214-kilo-uyusturucu-ele-gecirildi-haberi-938689"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_63",
+      "id": "teknoloji_64",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Yurt Dışında da Ekspertiz Var mı?",
@@ -2279,9 +2463,6 @@
       "owner": "Özel",
       "summary": "Kısa cevap: Evet, yurt dışında da bir ekspertiz kültürü var ama işleyiş elbette oldukça farklı. Üstelik pek çok ülkede yasal muayene belgeleriyle bağımsız ekspertiz raporlarının sınırları net şekilde ayrılıyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2291,91 +2472,11 @@
         "source_urls": [
           "https://www.webtekno.com/yurt-disinda-ekspertiz-var-mi-h230609.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_3",
-      "cat": "Teknoloji",
-      "catId": "teknoloji",
-      "title": "Anthropic, Claude'un yapay zekâ geliştirmesini engelleyecek",
-      "source": "DonanımHaber",
-      "link": "https://www.donanimhaber.com/anthropic-claude-un-yapay-zek-gelistirmesini-engelleyecek--214437",
-      "nid": "3dbeec5a1d",
-      "pubDate": "2026-12-20T10:00:00+00:00",
-      "image": "https://www.donanimhaber.com/images/images/haber/214437/1200x675anthropic-claude-un-yapay-zek-gelistirmesini-engelleyecek.jpg",
-      "owner": "Özel",
-      "summary": "Yapay Zeka Özeti: - Anthropic, Claude'un yeni yapay zekâ modelleri geliştirilmesinde kullanılmasını kısıtlıyor. - Yeni önlemler kapsamında model eğitimi, mimari tasarım ve optimizasyon gibi alanlarda Claude kullanıcı desteği engellenecek.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.donanimhaber.com/anthropic-claude-un-yapay-zek-gelistirmesini-engelleyecek--214437"
-        ]
-      }
-    },
-    {
-      "id": "gundem_60",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "İsrail'deki hükümet karşıtı protestolarda 45 gösterici gözaltına alındı, 43 polis yaralandı",
-      "source": "Anadolu Ajansı",
-      "link": "https://www.aa.com.tr/tr/dunya/israildeki-hukumet-karsiti-protestolarda-45-gosterici-gozaltina-alindi-43-polis-yaralandi/4165034",
-      "nid": "b2d157f635",
-      "pubDate": "2026-12-20T09:56:56+00:00",
-      "image": "https://web-cdnprod.aa.com.tr/uploads/Contents/2026/12/20/thumbs_b_c_4f3ddebf0f0517966efcbec585e6038f.jpg",
-      "owner": "Kamu",
-      "summary": "Burak Dağ 20 Aralık 2026•Güncelleme: 20 Aralık 2026 İsrail'de muhalefetin çağrısıyla aşırı sağcı grupların öncülüğünde Başbakan Gadi Eisenkot hükümetine karşı gösteriler düzenleniyor.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.aa.com.tr/tr/dunya/israildeki-hukumet-karsiti-protestolarda-45-gosterici-gozaltina-alindi-43-polis-yaralandi/4165034"
-        ]
-      }
-    },
-    {
-      "id": "gundem_98",
-      "cat": "Gündem",
-      "catId": "gundem",
-      "title": "Adana'da yasa dışı bahis operasyonu: 38 şüpheli tutuklandı",
-      "source": "Hürriyet",
-      "link": "https://www.hurriyet.com.tr/gundem/adanada-yasa-disi-bahis-operasyonu-38-supheli-tutuklandi-43420720",
-      "nid": "ad366424e9",
-      "pubDate": "2026-12-20T09:55:00+00:00",
-      "image": "https://image.hurimg.com/i/hurriyet/90/620x350/6b27a5f55b4c3821c6ceafa2.jpg",
-      "owner": "Özel",
-      "summary": "Güncelleme Tarihi: İl Jandarma Komutanlığı ekipleri, yurt dışından satın alınan yazılımla kurdukları internet sitelerinde yasa dışı bahis oynatarak haksız kazanç elde ettiği belirlenen çeteyi teknik ve fiziki takibe aldı. Çalışmada 56 şüphelinin kimliği belirlendi.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.hurriyet.com.tr/gundem/adanada-yasa-disi-bahis-operasyonu-38-supheli-tutuklandi-43420720"
-        ]
-      }
-    },
-    {
-      "id": "teknoloji_30",
+      "id": "teknoloji_32",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Galaxy S23 FE One UI 9 yerine Aralık yaması aldı",
@@ -2387,9 +2488,6 @@
       "owner": "Özel",
       "summary": "Samsung'un Kore'de dağıttığı yeni paket, telefonu Android 16 tabanlı One UI 8.5 üzerinde tutuyor. Samsung Japonya takvimi ise büyük güncellemeyi Ocak 2027'nin ortasına işaret ediyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2399,10 +2497,11 @@
         "source_urls": [
           "https://shiftdelete.net/galaxy-s23-fe-one-ui-9-aralik-guvenlik-yamasi"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_22",
+      "id": "ekonomi_25",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Otomotiv sektöründen \"Made in EU\" sürecine ilişkin ortak açıklama",
@@ -2414,9 +2513,6 @@
       "owner": "Özel",
       "summary": "OİB, OSD ve TAYSAD, &quot;Made in EU&quot; sürecinde kamu ve özel sektör arasındaki koordinasyonun önemine dikkat çekerek, düzenlemenin Gümrük Birliği&#039;nin ruhuna ve mevcut ekonomik bütünleşmeye uygun şekilde şekillenmesi için çalışmalarını kararlılıkla sürdüreceklerini…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2426,10 +2522,11 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/otomotiv-sektorunden-made-in-eu-surecine-iliskin-ortak-aciklama-haberi-938688"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "dunya_13",
+      "id": "dunya_16",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Rize'de korkutan heyelan kamerada",
@@ -2441,9 +2538,6 @@
       "owner": "Kamu",
       "summary": "10.3ºC Ankara - Adana - Adıyaman - Afyonkarahisar - Ağrı - Aksaray - Amasya - Ankara - Antalya - Ardahan - Artvin - Aydın - Balıkesir - Bartın - Batman - Bayburt - Bilecik - Bingöl - Bitlis - Bolu - Burdur - Bursa - Çanakkale - Çankırı - Çorum - Denizli - Diyarbakır - Düzce -…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2453,10 +2547,11 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/rizede-korkutan-heyelan-kamerada-967226.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_23",
+      "id": "ekonomi_26",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Avrasya Tüneli ülke ekonomisine 3,1 milyar dolar kazandırdı",
@@ -2465,22 +2560,9 @@
       "nid": "b79a43f8bf",
       "pubDate": "2026-12-20T09:40:00+00:00",
       "image": "https://img.ekonomim.com/storage/files/images/2025/01/13/avrasya-tuneli-ucretlerine-zam-geldi-rr0s_cover.jpg",
-      "other_sources": [
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/ekonomi/avrasya-tunelinden-ulke-ekonomisine-31-milyar-dolarlik-katki-967221.html",
-          "pubDate": "2026-12-20T08:47:00+00:00",
-          "title": "Avrasya Tüneli'nden ülke ekonomisine 3,1 milyar dolarlık katkı",
-          "owner": "Kamu"
-        }
-      ],
-      "event_count": 2,
       "owner": "Özel",
       "summary": "Ulaştırma ve Altyapı Bakanı Abdulkadir Uraloğlu, İstanbul&#039;un Avrupa ve Anadolu yakalarını birbirine bağlayan Avrasya Tüneli&#039;nin 10 yılda ülke ekonomisine 3,1 milyar dolarlık katkı sağladığını bildirdi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2490,10 +2572,11 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/avrasya-tuneli-ulke-ekonomisine-31-milyar-dolar-kazandirdi-haberi-938687"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_4",
+      "id": "teknoloji_5",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "A101 marketler brandalı moped satacak",
@@ -2502,12 +2585,20 @@
       "nid": "3cd897a448",
       "pubDate": "2026-12-20T09:30:00+00:00",
       "image": "https://www.donanimhaber.com/images/images/haber/214435/1200x67524-aralik-a101-aktuel-katalogunda-neler-var.jpg",
+      "other_sources": [
+        {
+          "source": "ShiftDelete",
+          "link": "https://shiftdelete.net/a101-24-aralik-aktuel-urunleri",
+          "pubDate": "2026-12-20T07:57:04+00:00",
+          "title": "A101 24 Aralık aktüel ürünleri belli oldu",
+          "owner": "Özel"
+        }
+      ],
+      "event_count": 2,
+      "event_title": "A101 market haberleri",
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - A101, 24 Aralık kataloğunda akıllı televizyondan kulaklığa kadar birçok teknolojik ürünü tüketicilerle buluşturuyor. - Öne çıkan ürünlerden brandalı Apec elektrikli moped, 36 kilometre menzili ve geri sürüş moduyla 54 bin 990 liradan satılacak.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2517,10 +2608,11 @@
         "source_urls": [
           "https://www.donanimhaber.com/24-aralik-a101-aktuel-katalogunda-neler-var--214435"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "dunya_14",
+      "id": "dunya_17",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Cihannüma Kasrı yaklaşık 1,5 asır sonra yeniden Edirne silüetinde",
@@ -2532,9 +2624,6 @@
       "owner": "Kamu",
       "summary": "Tunca Nehri kıyısındaki Sarayiçi mevkisinde Sultan 2. Murad döneminde 1450'de yapımına başlanan Edirne Sarayı (Saray-ı Cedid-i Amire), Fatih Sultan Mehmet döneminde tamamlandı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2544,10 +2633,11 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/cihannuma-kasri-yaklasik-15-asir-sonra-yeniden-edirne-siluetinde-967225.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_24",
+      "id": "ekonomi_27",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Süper Lig'de günün VAR hakemleri belli oldu",
@@ -2559,9 +2649,6 @@
       "owner": "Özel",
       "summary": "Süper Lig&#039;in 16. haftasında bugün oynanacak üç karşılaşmanın VAR hakemleri açıklandı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2571,10 +2658,11 @@
         "source_urls": [
           "https://www.ekonomim.com/spor/super-ligde-gunun-var-hakemleri-belli-oldu-haberi-938684"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_1",
+      "id": "ekonomi_2",
       "cat": "Ekonomi",
       "catId": "ekonomi",
       "title": "Otomotiv sektöründen 'Made in Europe' için koordinasyon mesajı",
@@ -2586,9 +2674,6 @@
       "owner": "Özel",
       "summary": "Otomotiv sektöründen 'Made in Europe' için koordinasyon mesajı - Otomotiv Endüstrisi İhracatçıları Birliği (OİB), Otomotiv Sanayii Derneği (OSD) ve Taşıt Araçları Tedarik Sanayicileri Derneği'nin (TAYSAD) ortak açıklamasında, kamu ve özel sektör arasındaki güçlü koordinasyonun…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2598,37 +2683,11 @@
         "source_urls": [
           "https://www.bloomberght.com/otomotiv-sektorunden-made-in-europe-icin-koordinasyon-mesaji-3798325"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_25",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Küba-ABD geriliminde tansiyon yükseliyor: Diaz-Canel'den işgal uyarısı",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/dunya/kuba-abd-geriliminde-tansiyon-yukseliyor-diaz-canelden-isgal-uyarisi-haberi-938686",
-      "nid": "7ede356a10",
-      "pubDate": "2026-12-20T09:20:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/12/20/kuba-abd-geriliminde-tansiyon-yukseliyor-diaz-canelden-isgal-uyarisi-caod_cover.jpg",
-      "owner": "Özel",
-      "summary": "Küba Devlet Başkanı Miguel Diaz-Canel, ABD&#039;nin olası askeri müdahalesine karşı savunma hazırlıklarının güçlendirildiğini belirterek, ülkesine yönelik herhangi bir işgal girişiminin ağır bir karşılıkla sonuçlanacağını ve Küba&#039;nın işgalciler için &quot;yeryüzünde…",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/dunya/kuba-abd-geriliminde-tansiyon-yukseliyor-diaz-canelden-isgal-uyarisi-haberi-938686"
-        ]
-      }
-    },
-    {
-      "id": "teknoloji_31",
+      "id": "teknoloji_33",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Amerika Dışişleri Bakanlığı sistemlerini kapattı",
@@ -2640,9 +2699,6 @@
       "owner": "Özel",
       "summary": "Bakanlığın siber olay ekibi incelemeyi sürdürürken etkilenen sistemler kapalı kalacak. Gelişme, NASA'dan Adalet Bakanlığı'na uzanan Microsoft IIS kaynaklı saldırı dalgasının ortasında geldi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2652,47 +2708,11 @@
         "source_urls": [
           "https://shiftdelete.net/abd-disisleri-bakanligi-sistemleri-kapatti-siber-saldiri"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_26",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Öğrenci affıyla 443 bin 869 kişi yeniden üniversiteli oldu",
-      "source": "Ekonomim",
-      "link": "https://www.ekonomim.com/gundem/ogrenci-affiyla-443-bin-869-kisi-yeniden-universiteli-oldu-haberi-938683",
-      "nid": "8226b89440",
-      "pubDate": "2026-12-20T09:08:00+00:00",
-      "image": "https://img.ekonomim.com/storage/files/images/2026/06/24/ogrenci-affi-geliyor-universiteye-geri-donus-basliyor-ye8l_cover.jpg",
-      "other_sources": [
-        {
-          "source": "TRT Haber",
-          "link": "https://www.trthaber.com/haber/egitim/ogrenci-affiyla-443-bin-869-kisi-yeniden-universiteli-oldu-967224.html",
-          "pubDate": "2026-12-20T09:24:00+00:00",
-          "title": "Öğrenci affıyla 443 bin 869 kişi yeniden üniversiteli oldu",
-          "owner": "Kamu"
-        }
-      ],
-      "event_count": 2,
-      "owner": "Özel",
-      "summary": "Öğrenci affından yararlanan 443 bin 869 kişi, yarım kalan eğitimlerini tamamlamak için üniversiteye döndü.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.ekonomim.com/gundem/ogrenci-affiyla-443-bin-869-kisi-yeniden-universiteli-oldu-haberi-938683"
-        ]
-      }
-    },
-    {
-      "id": "dunya_16",
+      "id": "dunya_19",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Katil İsrail'in Gazze'ye düzenlediği saldırılarda 11 Filistinli daha hayatını kaybetti",
@@ -2704,9 +2724,6 @@
       "owner": "Kamu",
       "summary": "Gazze'deki Sağlık Bakanlığından yapılan açıklamada, İsrail'in Ekim 2023'ten bu yana Gazze Şeridi'ne düzenlediği saldırılarda yaşanan can kayıplarına ilişkin güncel veriler paylaşıldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2716,10 +2733,11 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/katil-israilin-gazzeye-duzenledigi-saldirilarda-11-filistinli-daha-hayatini-kaybetti-967223.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_5",
+      "id": "teknoloji_6",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Televizyon Tavsiyeleri - Aralık 2026",
@@ -2731,9 +2749,6 @@
       "owner": "Özel",
       "summary": "Televizyon tavsiyeleri serisinin yeni bölümünde görüntü, panel ve ses kalitesi gibi kriterlere göre sizin için Aralık ayında satın alabileceğiniz fiyat/performans olarak aklımıza yatan televizyon modellerinden bahsettik.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2743,37 +2758,11 @@
         "source_urls": [
           "https://www.donanimhaber.com/televizyon-tavsiyeleri--214438"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "ekonomi_2",
-      "cat": "Ekonomi",
-      "catId": "ekonomi",
-      "title": "Pezeşkiyan'dan petrol için alternatif rota çıkışı",
-      "source": "Bloomberg HT",
-      "link": "https://www.bloomberght.com/pezeskiyan-dan-petrol-icin-alternatif-rota-cikisi-3798324",
-      "nid": "939ad10eea",
-      "pubDate": "2026-12-20T08:56:09+00:00",
-      "image": "https://geoim.bloomberght.com/l/2026/12/20/ver1797756996/3798324/jpg/1280x720",
-      "owner": "Özel",
-      "summary": "Pezeşkiyan'dan petrol için alternatif rota çıkışı - İran Cumhurbaşkanı Mesud Pezeşkiyan \"Petrol ihracatı engellenirse alternatif güzergahlardan ihracatı sürdüreceğiz\" ifadelerini kullandı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.bloomberght.com/pezeskiyan-dan-petrol-icin-alternatif-rota-cikisi-3798324"
-        ]
-      }
-    },
-    {
-      "id": "dunya_17",
+      "id": "dunya_20",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "64 ilde dondurucu gece: Göle'de sıcaklık eksi 31 dereceye indi",
@@ -2785,9 +2774,6 @@
       "owner": "Kamu",
       "summary": "Meteoroloji Genel Müdürlüğü verilerinden derlenen bilgilere göre, dün saat 21.00 ile bugün saat 06.00 arasında yurt genelindeki 1789 meteoroloji istasyonunun 793'ünde termometreler sıfırın altını gösterdi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2797,10 +2783,11 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/64-ilde-dondurucu-gece-golede-sicaklik-eksi-31-dereceye-indi-967222.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_32",
+      "id": "teknoloji_34",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Steam Kış İndirimi'nde 5 büyük oyun ucuzladı",
@@ -2812,9 +2799,6 @@
       "owner": "Özel",
       "summary": "Baldur's Gate 3, It Takes Two, Kingdom Come: Deliverance II, Cyberpunk 2077 ve Red Dead Redemption 2'nin beşi birden Steam Türkiye'de yaklaşık 3.736 TL'ye alınabiliyor. İndirim 4 Ocak 2027'de bitiyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2824,12 +2808,13 @@
         "source_urls": [
           "https://shiftdelete.net/steam-kis-indirimi-5-buyuk-oyun-2026"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "dunya_19",
-      "cat": "Dünya",
-      "catId": "dunya",
+      "id": "yasam_14",
+      "cat": "Yaşam",
+      "catId": "yasam",
       "title": "Kafatasında sıvı birikmesi olan Gazzeli Emel Ebu Arar yarın İstanbul'da ameliyat olacak",
       "source": "TRT Haber",
       "link": "https://www.trthaber.com/haber/saglik/kafatasinda-sivi-birikmesi-olan-gazzeli-emel-ebu-arar-yarin-istanbulda-ameliyat-olacak-967220.html",
@@ -2839,9 +2824,6 @@
       "owner": "Kamu",
       "summary": "Bakan Memişoğlu, 15 Aralık'tan beri Başakşehir Çam ve Sakura Şehir Hastanesi'nde tedavisi devam eden bebeğe ilişkin, Türkiye'nin, sadece kendi ülkesindeki insanlara değil şifa ihtiyacı olan mazlumlara her zaman elini uzatan iyilik medeniyetinin bir temsilcisi olarak her yere…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2851,7 +2833,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/saglik/kafatasinda-sivi-birikmesi-olan-gazzeli-emel-ebu-arar-yarin-istanbulda-ameliyat-olacak-967220.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "yasam_4",
@@ -2866,9 +2849,6 @@
       "owner": "Özel",
       "summary": "Bakan Ersoy, 66 ülkede eğitim faaliyetleri yürüten Türkiye Maarif Vakfı'nı tebrik etti 20.12.2026 11:37 Kültür ve Turizm Bakanı Mehmet Nuri Ersoy, Türkiye Maarif Vakfı'nın İstanbul’daki genel merkezini ziyaret ederek Mütevelli Heyeti ve Yönetim Kurulu Başkanı Mahmut Mustafa…",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2878,10 +2858,11 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-bakan-ersoy-66-ulkede-egitim-faaliyetleri-yuruten-turkiye-maarif-vakfini-tebrik-etti-1756397"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "teknoloji_33",
+      "id": "teknoloji_35",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Google AI Studio nedir, nasıl kullanılır?",
@@ -2893,9 +2874,6 @@
       "owner": "Özel",
       "summary": "Gemini Helium ve Hydrogen ücretsiz katmanda açık, Türkiye'den de erişim var. Platformda API anahtarı alabilir, yazarak web ve Android uygulaması oluşturabilirsiniz.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2905,37 +2883,11 @@
         "source_urls": [
           "https://shiftdelete.net/google-ai-studio-nedir-nasil-kullanilir"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
-      "id": "dunya_20",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "4 ülkenin kırmızı bültenle aradığı 5 şüpheli İstanbul'da yakalandı",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/gundem/4-ulkenin-kirmizi-bultenle-aradigi-5-supheli-istanbulda-yakalandi-967219.html",
-      "nid": "b7c098a3ed",
-      "pubDate": "2026-12-20T08:32:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2512000/kirmizi-bulten-supheliler-2512082.jpg",
-      "owner": "Kamu",
-      "summary": "İçişleri Bakanlığı, Emniyet Genel Müdürlüğü İstihbarat Başkanlığı, Interpol-Europol Daire Başkanlığı, Göçmen Kaçakçılığıyla Mücadele ve Hudut Kapıları Daire Başkanlığı ve İstanbul İl Emniyet Müdürlüğünün koordinasyonunda yürütülen çalışmalar sonunda; Rusya, Türkmenistan,…",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.trthaber.com/haber/gundem/4-ulkenin-kirmizi-bultenle-aradigi-5-supheli-istanbulda-yakalandi-967219.html"
-        ]
-      }
-    },
-    {
-      "id": "teknoloji_6",
+      "id": "teknoloji_7",
       "cat": "Teknoloji",
       "catId": "teknoloji",
       "title": "Sony, Playstation 6 teknolojisini patentledi: Nvidia'ya yaklaşıyor",
@@ -2947,9 +2899,6 @@
       "owner": "Özel",
       "summary": "Yapay Zeka Özeti: - Sony, PlayStation 6 için heyecan verici bir grafik patentine imza attı. - Alınan patent, konsoldaki küçük bir yapay zeka modeli ile buluttaki güçlü bir altyapıyı birleştiriyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2959,7 +2908,8 @@
         "source_urls": [
           "https://www.donanimhaber.com/sony-playstation-6-teknolojisini-patentledi-iste-detaylar--214434"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "yasam_7",
@@ -2974,9 +2924,6 @@
       "owner": "Özel",
       "summary": "Çizgi film izliyor, biberonla süt içiyor. Çok sayıda teklif aldı ama satmıyor 20.12.2026 08:59 Son Güncelleme: 20.12.2026 11:27 Hatay'da hayvancılıkla uğraşan İbrahim Harbelioğlu'nun bir ay önce dünyaya gelen buzağısı, sevimli ve hareketli davranışlarıyla çiftliğin maskotu oldu.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2986,34 +2933,8 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-cizgi-film-izliyor-biberonla-sut-iciyor-cok-sayida-teklif-aldi-ama-satmiyor-1756372"
         ]
-      }
-    },
-    {
-      "id": "dunya_21",
-      "cat": "Dünya",
-      "catId": "dunya",
-      "title": "Dünyanın ilk hibrit itkili füze sistemi F1",
-      "source": "TRT Haber",
-      "link": "https://www.trthaber.com/haber/savunma/dunyanin-ilk-hibrit-itkili-fuze-sistemi-f1-967218.html",
-      "nid": "bc92dccc2d",
-      "pubDate": "2026-12-20T08:26:00+00:00",
-      "image": "https://trthaberstatic.cdn.wp.trt.com.tr/resimler/2512000/deltav-fuze-2512083.jpg",
-      "owner": "Kamu",
-      "summary": "Savunma Sanayii Başkanı Haluk Görgün, \"dünyanın ilk hibrit itkili füze sistemi\" olarak nitelendirdiği F1'in uçuşlu testlerinin başarıyla sürdüğünü bildirdi. Görgün, sosyal medya hesabından, dünyanın ilk hibrit itkili füze sistemi F1'e ilişkin paylaşım yaptı.",
-      "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
-      "ai": {
-        "model": "extractive",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-20T11:32:22+00:00",
-        "method": "extractive (AI kotası korunuyor)",
-        "source_urls": [
-          "https://www.trthaber.com/haber/savunma/dunyanin-ilk-hibrit-itkili-fuze-sistemi-f1-967218.html"
-        ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "yasam_5",
@@ -3028,9 +2949,6 @@
       "owner": "Özel",
       "summary": "Özcan Deniz: Borç batağı içindeyim, 30 yıllık birikimimi kaybettim 20.12.2026 11:19 Şarkıcı ve oyuncu Özcan Deniz 30 yıllık birikimini kaybettiğini belirterek borçlarını ödemekte zorlandığını söyledi.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -3040,7 +2958,8 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-ozcan-deniz-borc-batagi-icindeyim-30-yillik-birikimimi-kaybettim-1756394"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "oyun_9",
@@ -3118,7 +3037,7 @@
       "tone": "nötr"
     },
     {
-      "id": "yasam_16",
+      "id": "yasam_15",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Ambulans helikopter 12 yaşındaki çocuk için havalandı",
@@ -3155,9 +3074,6 @@
       "owner": "Özel",
       "summary": "Mehmet Anıl Yılmaz, Antalya’da turizm sektöründe çalışırken tanıştığı Danimarkalı Cecilie ile evlendi ve Osmaniye’ye taşındı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "Kültürlerarası evlilikler toplumsal çeşitliliği gösterir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3167,10 +3083,13 @@
         "source_urls": [
           "https://www.ntv.com.tr/yasam/galeri-danimarkadan-osmaniyeye-uzanan-ask-calisirken-tanistilar-evlendiler-1756418"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kültürlerarası evlilikler toplumsal çeşitliliği gösterir.",
+      "bias_score": 1
     },
     {
-      "id": "yasam_17",
+      "id": "yasam_16",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Çocuğun Yaptığı Resimleri Saklamak İçin Sade Arşiv",
@@ -3197,7 +3116,7 @@
       "bias_score": 1
     },
     {
-      "id": "yasam_18",
+      "id": "yasam_17",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Çocuk Beslenme Çantası İçin Hazırlık Düzeni",
@@ -3224,7 +3143,7 @@
       "bias_score": 1
     },
     {
-      "id": "gundem_57",
+      "id": "gundem_61",
       "cat": "Gündem",
       "catId": "gundem",
       "title": "Palandöken'de gece kayağı yapan mühendisin tavşana çarpıp düştüğü anlar kamerada",
@@ -3236,9 +3155,6 @@
       "owner": "Kamu",
       "summary": "Erzurum Palandöken Kayak Merkezi'nde gece kayağı yapan bir mühendis, pistte bir tavşana çarpıp kayarak yaklaşık 30 metre sürüklendi; olay kamera kayıtlarına yansıdı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "Kayak güvenliği ve hayvan-çevre etkileşimleri hakkında farkındalık yaratır.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3248,7 +3164,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/palandokende-gece-kayagi-yapan-muhendisin-tavsana-carpip-dustugu-anlar-kamerada/4165080"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kayak güvenliği ve hayvan-çevre etkileşimleri hakkında farkındalık yaratır.",
+      "bias_score": 2
     },
     {
       "id": "bilim_6",
@@ -3278,7 +3197,36 @@
       "bias_score": 2
     },
     {
-      "id": "yasam_24",
+      "id": "oyun_33",
+      "cat": "Oyun",
+      "catId": "oyun",
+      "title": "Boyle, 28 Years Later 3'ten önce bir boşluk olacağını bekliyor",
+      "source": "GamesRadar",
+      "link": "https://www.gamesradar.com/entertainment/horror-movies/danny-boyle-thinks-studio-are-cautious-about-the-timing-of-28-years-later-3/",
+      "nid": "b41423feb8",
+      "pubDate": "2026-12-20T11:37:06+00:00",
+      "image": "https://cdn.mos.cms.futurecdn.net/ebkvSzhGJybsSsPyFdqZjS-1920-80.jpg",
+      "lang": "en",
+      "owner": "Özel",
+      "summary": "Danny Boyle, 28 Years Later serisinin üçüncü bölümü için Alex Garland'ın senaryosunu övdü ve Sony'nin projeyi henüz yayınlamadığını belirtti.",
+      "title_en": "Boyle expects \"a bit of a gap\" before 28 Years Later 3 after what may have been a Bone Temple misstep",
+      "score": 4,
+      "tone": "nötr",
+      "why_important": "Popüler bir film serisinin geleceği hakkında bilgi verir.",
+      "bias_score": 3,
+      "ai": {
+        "model": "openai/gpt-oss-120b",
+        "temperature": 0.2,
+        "prompt_version": "v1.3",
+        "generated_at": "2026-12-20T12:18:50+00:00",
+        "method": "summary+score+tone+why+bias",
+        "source_urls": [
+          "https://www.gamesradar.com/entertainment/horror-movies/danny-boyle-thinks-studio-are-cautious-about-the-timing-of-28-years-later-3/"
+        ]
+      }
+    },
+    {
+      "id": "yasam_21",
       "cat": "Yaşam",
       "catId": "yasam",
       "title": "Hedef teknoloji ve bilimde dünya lideri olmak",
@@ -3332,7 +3280,7 @@
       "bias_score": 4
     },
     {
-      "id": "oyun_40",
+      "id": "oyun_34",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Scarlett Johansson, Robert Pattinson ile Batman II'de birlikte çalışmanın uzun zamandır beklenen bir şey olduğunu söyledi",
@@ -3344,11 +3292,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Scarlett Johansson, The Batman Part II filminde Robert Pattinson ile çalışmaktan heyecan duyduğunu belirtti. Johansson, Pattinson'ın yoğun programına rağmen birlikte çalışmanın uzun zamandır beklenen bir iş birliği olduğunu vurguladı.",
-      "title_en": "Scarlett Johansson says Robert Pattinson Batman II team-up was long overdue",
       "score": 4,
-      "tone": "pozitif",
-      "why_important": "Hayranların film beklentilerini şekillendiriyor.",
-      "bias_score": 5,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3358,10 +3302,14 @@
         "source_urls": [
           "https://www.gamesradar.com/entertainment/dc-movies/scarlett-johansson-says-robert-pattinson-batman-ii-team-up-was-long-overdue/"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Hayranların film beklentilerini şekillendiriyor.",
+      "bias_score": 5,
+      "title_en": "Scarlett Johansson says Robert Pattinson Batman II team-up was long overdue"
     },
     {
-      "id": "dunya_8",
+      "id": "dunya_11",
       "cat": "Dünya",
       "catId": "dunya",
       "title": "Karda piknik yapmaya giden grup mahsur kaldı",
@@ -3373,9 +3321,6 @@
       "owner": "Kamu",
       "summary": "Karda piknik yapmaya giden bir grup, hava koşulları nedeniyle mahsur kaldı. Grup, soğuk hava ve zor ulaşım koşullarıyla karşı karşıya kaldı.",
       "score": 3,
-      "tone": "negatif",
-      "why_important": "Acil durum planlaması ve hava koşullarının riskleri hatırlatıyor.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3385,10 +3330,13 @@
         "source_urls": [
           "https://www.trthaber.com/haber/turkiye/karda-piknik-yapmaya-giden-grup-mahsur-kaldi-967231.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Acil durum planlaması ve hava koşullarının riskleri hatırlatıyor.",
+      "bias_score": 2
     },
     {
-      "id": "oyun_51",
+      "id": "oyun_45",
       "cat": "Oyun",
       "catId": "oyun",
       "title": "Pazar Günleri Gazeteleri",
@@ -3400,11 +3348,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Yazar, tatil döneminde diğer yazarları kıskançlık ve öfke ile eleştirerek duygusal bir monolog sunuyor.",
-      "title_en": "The Sunday Papers",
       "score": 3,
-      "tone": "negatif",
-      "why_important": "Yazının duygusal tonu medya eleştirisi açısından ilgi çekicidir.",
-      "bias_score": 7,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3414,7 +3358,11 @@
         "source_urls": [
           "https://www.rockpapershotgun.com/the-sunday-papers-841"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Yazının duygusal tonu medya eleştirisi açısından ilgi çekicidir.",
+      "bias_score": 7,
+      "title_en": "The Sunday Papers"
     }
   ],
   "sources": [
@@ -3429,7 +3377,7 @@
     {
       "source": "Anadolu Ajansı",
       "owner": "Kamu",
-      "n": 76,
+      "n": 78,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3445,7 +3393,7 @@
     {
       "source": "GamesRadar",
       "owner": "Özel",
-      "n": 53,
+      "n": 54,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3469,14 +3417,6 @@
     {
       "source": "Merlin'in Kazanı",
       "owner": "Özel",
-      "n": 19,
-      "bait": 0,
-      "rate": 0.0,
-      "flag": false
-    },
-    {
-      "source": "Hürriyet",
-      "owner": "Özel",
       "n": 16,
       "bait": 0,
       "rate": 0.0,
@@ -3485,7 +3425,15 @@
     {
       "source": "Rock Paper Shotgun",
       "owner": "Özel",
-      "n": 14,
+      "n": 15,
+      "bait": 0,
+      "rate": 0.0,
+      "flag": false
+    },
+    {
+      "source": "Eurogamer",
+      "owner": "Özel",
+      "n": 12,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3494,14 +3442,6 @@
       "source": "Webtekno",
       "owner": "Özel",
       "n": 12,
-      "bait": 0,
-      "rate": 0.0,
-      "flag": false
-    },
-    {
-      "source": "Eurogamer",
-      "owner": "Özel",
-      "n": 11,
       "bait": 0,
       "rate": 0.0,
       "flag": false
@@ -3541,7 +3481,7 @@
     {
       "source": "BBC Türkçe",
       "owner": "Uluslararası",
-      "n": 79,
+      "n": 78,
       "bait": 1,
       "rate": 0.013,
       "flag": false
@@ -3565,9 +3505,17 @@
     {
       "source": "Elle",
       "owner": "Özel",
-      "n": 22,
+      "n": 21,
       "bait": 1,
-      "rate": 0.045,
+      "rate": 0.048,
+      "flag": false
+    },
+    {
+      "source": "Hürriyet",
+      "owner": "Özel",
+      "n": 16,
+      "bait": 1,
+      "rate": 0.062,
       "flag": false
     },
     {
@@ -3581,9 +3529,9 @@
     {
       "source": "NTV",
       "owner": "Özel",
-      "n": 98,
+      "n": 99,
       "bait": 26,
-      "rate": 0.265,
+      "rate": 0.263,
       "flag": true
     }
   ],
@@ -4029,20 +3977,24 @@
       ]
     },
     "2026-12-20": {
-      "PC Gamer": [
+      "Rock Paper Shotgun": [
+        2,
+        0
+      ],
+      "Eurogamer": [
         1,
         0
       ],
       "GamesRadar": [
-        3,
+        4,
         0
       ],
-      "Rock Paper Shotgun": [
+      "PC Gamer": [
         1,
         0
       ],
       "Merlin'in Kazanı": [
-        15,
+        12,
         0
       ],
       "DonanımHaber": [
@@ -4058,19 +4010,19 @@
         0
       ],
       "NTV": [
-        14,
+        15,
         4
       ],
       "BBC Türkçe": [
-        10,
-        0
-      ],
-      "Ekonomim": [
-        17,
+        9,
         0
       ],
       "Bloomberg HT": [
         3,
+        0
+      ],
+      "Ekonomim": [
+        17,
         0
       ],
       "TRT Haber": [
@@ -4078,7 +4030,7 @@
         0
       ],
       "Elle": [
-        3,
+        2,
         0
       ],
       "Hamileyim": [
@@ -4090,17 +4042,17 @@
         0
       ],
       "Anadolu Ajansı": [
-        6,
+        8,
         0
       ],
       "Hürriyet": [
         5,
-        0
+        1
       ]
     }
   },
   "weather": {
-    "temp": 14.9,
+    "temp": 14.8,
     "desc": "Az bulutlu",
     "city": "Çorlu"
   },
@@ -4154,18 +4106,18 @@
       "change_pct": -0.96
     },
     "market_open": false,
-    "updated_at": "14:33"
+    "updated_at": "15:19"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 2388038,
-      "change_pct": -1.610609406099731
+      "price": 2387314,
+      "change_pct": -1.5208710835786141
     },
     {
       "label": "Ethereum",
-      "price": 79616,
-      "change_pct": -1.2421122623079648
+      "price": 79709,
+      "change_pct": -0.801664088700816
     }
   ],
   "stocks": [
