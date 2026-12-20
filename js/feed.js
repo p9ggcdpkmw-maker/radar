@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=189';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=189';
-import {CATS,FV,MT,ORDER,S,SC} from './state.js?v=189';
-import {statAdd} from './stats.js?v=189';
+import {G,H} from './state.js?v=193';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=193';
+import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=193';
+import {statAdd} from './stats.js?v=193';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -74,6 +74,8 @@ if(S.biasOff)a=a.filter(function(n){return !(Number(n.bias_score)>=7)});
 if(S.calm)a=a.filter(function(n){return n.tone!=='negatif'});
 if(S.hideSrc.length)a=a.filter(function(n){return S.hideSrc.indexOf(n.source)<0});
 if(S.h12){var t=Date.now()-432e5;a=a.filter(function(n){return new Date(n.pubDate).getTime()>t})}
+// Susturulan kelimeler (kişiselleştirme): başlık ya da özette geçen haber gizlenir
+if(LY.mute&&LY.mute.length){var ws=LY.mute.map(function(x){return String(x).toLocaleLowerCase('tr')});a=a.filter(function(n){var t=((n.title_tr||'')+' '+(n.title||'')+' '+(n.summary||'')).toLocaleLowerCase('tr');return !ws.some(function(w){return t.indexOf(w)>=0})})}
 return a}
 export function homeNews(){return userRules(hideRules(G.NEWS))}
 function filtered(){var a=G.NEWS;
@@ -138,7 +140,7 @@ $('#savedSub').textContent=S.savedSet.size+' kayıt · '+a.length+' tanesi günc
 if(!S.savedSet.size){$('#savedGrid').innerHTML='<div class="empty"><b>📌</b><p>Henüz kayıt yok. Bir haberin altındaki 📌 düğmesine bas, burada birikir.</p></div>';return}
 paintGrid($('#savedGrid'),a,0)}
 export function renderCats(){var co={};G.NEWS.forEach(function(n){co[n.catId]=(co[n.catId]||0)+1});
-$('#cats').innerHTML=ORDER.map(function(k){var c=k==='all'?{l:'Senin İçin',i:'✨',c:'var(--pri)'}:CATS[k],n=k==='all'?G.NEWS.length:k==='burc'?(G.HORO&&G.HORO.signs?G.HORO.signs.length:0):(co[k]||0);
+$('#cats').innerHTML=(LY.cats&&LY.cats.o?['all'].concat(lyOrd('cats')):ORDER).map(function(k){var c=k==='all'?{l:'Senin İçin',i:'✨',c:'var(--pri)'}:CATS[k],n=k==='all'?G.NEWS.length:k==='burc'?(G.HORO&&G.HORO.signs?G.HORO.signs.length:0):(co[k]||0);
 return '<div class="cat'+(S.cat===k&&!S.saved?' on':'')+'" role="button" tabindex="0" data-cat="'+k+'" style="--cc:'+c.c+'"><span class="cic">'+(c.i||'•')+'</span>'+c.l+'<b>'+n+'</b></div>'}).join('');
 requestAnimationFrame(catArrows)}
 // Yatay şeritlerde (kategoriler, canlı maçlar) taşma varsa ‹ › okları göster.

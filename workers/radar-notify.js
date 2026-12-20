@@ -197,7 +197,7 @@ if(TG_RATE.size>2000){for(const[k,v]of TG_RATE){if(!v.some(x=>now-x<60000))TG_RA
 // ===== Anonim günlük kullanım ölçümü =====
 // İstemci (rastgele kimlik, kişisel veri yok) bu cihazda toplanan günlük sayaçları presence sinyaliyle gönderir. Anahtar u:<TR günü>:<kimlik>,
 // değer "1", veri KV metadata'sında (≤1 KB): tek KV.list ile hepsi okunur. Yazma sıklığı eski presence ile aynı (kimlik başına ≤8 dk'da bir).
-const U_FT=["th","se","ls","sh","sv","rp","mp","cv","nm","hv","et","ks","rm","ts"];
+const U_FT=["th","se","ls","sh","sv","rp","mp","cv","nm","hv","et","ks","rm","ts","ed"];
 const U_TABS=["feed","market","radio","scores","saved","menu","home"],U_CATS=["gundem","ekonomi","teknoloji","bilim","dunya","yasam","oyun","burc"];
 function uDay(ms){return new Date((ms||Date.now())+3*36e5).toISOString().slice(0,10).replace(/-/g,"")}
 function unum(v,max){v=Math.floor(+v);return isFinite(v)&&v>0?Math.min(v,max):0}
@@ -211,7 +211,12 @@ o.fl=/^[hfmrsku]{1,40}$/.test(String(st.fl||""))?String(st.fl):"";
 o.rf=/^(dr|gg|se|tg|tw|fb|ig|wa|yt|rd|li|ot)$/.test(String(st.rf||""))?String(st.rf):"";
 const src={};if(st.src&&typeof st.src==="object")Object.keys(st.src).slice(0,6).forEach(k=>{const n=String(k).replace(/[^\wğüşıöçĞÜŞİÖÇ .\-]/g,"").slice(0,18).trim(),v=unum(st.src[k],5000);if(n&&v)src[n]=v});o.src=src;
 const ft={};if(st.ft&&typeof st.ft==="object")U_FT.forEach(k=>{const v=unum(st.ft[k],5000);if(v)ft[k]=v});o.ft=ft;
-o.dys=unum(st.dys,31);o.ld=/^\d{8}$/.test(String(st.ld||""))?String(st.ld):"";return o}
+o.dys=unum(st.dys,31);o.ld=/^\d{8}$/.test(String(st.ld||""))?String(st.ld):"";
+if(Object.prototype.hasOwnProperty.call(st,"ly"))o.lyr=1;   // istemci özeti gönderdi (boşsa = ayarlar sıfırlandı)
+// kişiselleştirme özeti: yalnız küçük harf kodları (hangi sekme/bölüm kapalı), sayılar ve profil harfi
+if(st.ly&&typeof st.ly==="object"){const ly={};["t","hs","hb","hc","mr","tl","nt","nc","wg","fg"].forEach(k=>{const v=String(st.ly[k]||"");if(/^[a-z]{1,10}$/.test(v))ly[k]=v});
+const sl=+st.ly.sl;if(sl===3||sl===8)ly.sl=sl;const mw=unum(st.ly.mw,20);if(mw)ly.mw=mw;if(/^[a-z]$/.test(String(st.ly.p||"")))ly.p=String(st.ly.p);if(Object.keys(ly).length)o.ly=ly}
+return o}
 function mergeStat(a,b){const o={};["sec","ses","op","rd","sv","lt","pd"].forEach(k=>o[k]=Math.max(a[k]||0,b[k]||0));o.h=(a.h||0)|(b.h||0);
 o.tab={};U_TABS.forEach(k=>{const v=Math.max(a.tab&&a.tab[k]||0,b.tab&&b.tab[k]||0);if(v)o.tab[k]=v});
 o.cat={};U_CATS.forEach(k=>{const v=Math.max(a.cat&&a.cat[k]||0,b.cat&&b.cat[k]||0);if(v)o.cat[k]=v});
@@ -219,13 +224,13 @@ o.fd=(a.fd&&b.fd)?(a.fd<b.fd?a.fd:b.fd):(a.fd||b.fd||"");o.dv=b.dv||a.dv;
 o.ss=((b.ss||[]).length>=(a.ss||[]).length?b.ss:a.ss)||[];o.fl=((b.fl||"").length>=(a.fl||"").length?b.fl:a.fl)||"";o.rf=a.rf||b.rf||"";
 o.src={};[a.src||{},b.src||{}].forEach(x=>Object.keys(x).forEach(k=>{o.src[k]=Math.max(o.src[k]||0,x[k])}));
 o.ft={};U_FT.forEach(k=>{const v=Math.max(a.ft&&a.ft[k]||0,b.ft&&b.ft[k]||0);if(v)o.ft[k]=v});
-o.dys=Math.max(a.dys||0,b.dys||0);o.ld=a.ld||b.ld||"";o.c=a.c||b.c||"";return o}
+o.dys=Math.max(a.dys||0,b.dys||0);o.ld=a.ld||b.ld||"";o.c=a.c||b.c||"";o.ly=b.lyr?b.ly:(b.ly||a.ly);if(!o.ly)delete o.ly;return o}
 async function presWrite(env,id,st,country){const KV=env.RADAR_KV,key="u:"+uDay()+":"+id;let old=null;
 try{const r=await KV.getWithMetadata(key);old=r&&r.metadata}catch(e){}
-const nw=cleanStat(st);const m=old&&old.t?mergeStat(old,nw):nw;m.t=Date.now();
+const nw=cleanStat(st);const m=old&&old.t?mergeStat(old,nw):nw;delete m.lyr;m.t=Date.now();
 if(/^[A-Z]{2}$/.test(String(country||"")))m.c=String(country);else if(old&&old.c)m.c=old.c;
 // KV metadata sınırı 1 KB: sığmazsa en az değerli alanları sırayla at
-for(const k of ["src","cat","ft","fl"]){if(JSON.stringify(m).length<=950)break;m[k]=k==="fl"?"":{}}
+for(const k of ["src","cat","ft","fl","ly"]){if(JSON.stringify(m).length<=950)break;if(k==="ly")delete m.ly;else m[k]=k==="fl"?"":{}}
 await KV.put(key,"1",{expirationTtl:35*86400,metadata:m})}
 async function getMarks(KV){try{const m=JSON.parse(await KV.get("adm:marks")||"{}");return m&&typeof m==="object"?m:{}}catch(e){return{}}}
 async function dayUsersRaw(KV,day){const out=[];let cur,pg=0;

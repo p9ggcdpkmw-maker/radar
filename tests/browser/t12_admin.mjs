@@ -14,6 +14,7 @@ const dy = (i, v) => { const d = new Date(Date.UTC(2026, 11, 4) - (13 - i) * 864
 const STATS2 = {day: '20261204', health: {}, hist: [], days: Array.from({length: 14}, (_, i) => dy(i, i % 4)), users: [
   {id: 'rich0001', sec: 640, ses: 2, op: 5, rd: 3, tab: {home: 100, feed: 400, market: 140}, h: 1 << 20, dv: 'm', mark: '', fd: '20261201', dys: 3, ld: '20261203', rf: 'gg', c: 'TR', fl: 'hffmf', ss: [300, 340],
     src: {'BBC Türkçe': 3, '<img src=x onerror=window.__pwn2=1>': 1}, ft: {th: 2, ls: 1, sh: 1}},
+  {id: 'rich0003', sec: 30, ses: 1, op: 0, tab: {home: 30}, h: 1, dv: 'm', mark: '', fd: '20261204', dys: 1, ft: {ed: 2}, ly: {t: 'mr', hs: 'c', mr: 'cu', fg: 'b', mw: 2, p: 'd'}},
   {id: 'rich0002', sec: 90, ses: 1, op: 1, tab: {home: 90}, h: 1 << 9, dv: 'd', mark: '', fd: '20261204', dys: 1, ld: '', rf: 'dr', c: 'DE', fl: 'hk', ss: [90], src: {'BBC Türkçe': 1}, ft: {ks: 1}}]};
 
 const LS_KEY = {radar_admin: KEY};
@@ -79,7 +80,7 @@ const MAIN = [{
       const need = async (sec, keys) => { await tab(page, sec); const t = await page.locator('#admBody').textContent(); for (const k of keys) expect(t.includes(k), `eksik (${sec}): ${k} · ${t.slice(0, 80)}`); };
       await need('ozet', ['Trafik yorumu', 'Analizi dışa aktar']);
       await need('trafik', ['Son 14 gün', 'Nereden geldiler', 'Google', 'Ülke', 'Dönüş', 'Dün de gelenler', 'Nereden başladılar', 'Ana Sayfa → Tarama']);
-      await need('icerik', ['En çok açılan kaynaklar', 'BBC Türkçe', 'Özellik kullanımı', 'Tema değiştirdi', 'Herkesten gizlenen haberler (1)', 'gizli-haber', 'Duyuru bandı']);
+      await need('icerik', ['Kişiselleştirme (bugün)', 'Kişiselleştiren', '1 / 3', 'Kapatılan sekmeler', 'Nabız', 'Dalga', 'Kapatılan piyasa satırları', 'Bitcoin', 'Dolar', 'Günün Analizi kapalı', 'Sade', 'En çok açılan kaynaklar', 'BBC Türkçe', 'Özellik kullanımı', 'Tema değiştirdi', 'Herkesten gizlenen haberler (1)', 'gizli-haber', 'Duyuru bandı']);
       await need('ziyaret', ['DE', 'İz: Ana Sayfa → Tarama', '2 oturum (300 sn, 340 sn)']);
       expect(await page.locator('#admBody img').count() === 0 && await page.evaluate(() => !window.__pwn2), 'kaynak adındaki HTML işlendi (XSS)');
       await tab(page, 'ozet');
@@ -90,7 +91,7 @@ const MAIN = [{
       expect(!/rich0001|rich0002/.test(md), 'md raporunda kimlik var');
       [dl] = await Promise.all([page.waitForEvent('download'), page.locator('[data-adm-exp="json"]').click()]);
       const js = JSON.parse(await rd(dl));
-      expect(js.ozet.ziyaretci === 2 && js.son_14_gun.length === 14 && js.ziyaretciler[0].etiket === 'Ziyaretçi A' && !JSON.stringify(js).match(/rich000/), 'json eksik/kimlikli');
+      expect(js.ozet.ziyaretci === 3 && js.kisisellestirme && js.kisisellestirme.kisisellestiren === 1 && js.son_14_gun.length === 14 && js.ziyaretciler[0].etiket === 'Ziyaretçi A' && !JSON.stringify(js).match(/rich000/), 'json eksik/kimlikli');
     });
   }
 }, {

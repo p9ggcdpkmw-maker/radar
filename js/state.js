@@ -1,10 +1,19 @@
 /* RADAR — js/state.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {LAT,LON,LS,esc,toast} from './util.js?v=189';
+import {LAT,LON,LS,esc,toast} from './util.js?v=193';
 // Paylaşılan durum: G (yeniden atanan değişkenler), H (alt katmanların çağırdığı üst katman fonksiyonları)
 export const G={},H={};
 /* ================= KATEGORİLER ================= */
 export var CATS={gundem:{l:'Gündem',i:'📰',c:'#64748B'},ekonomi:{l:'Ekonomi',i:'💹',c:'#F5A524'},teknoloji:{l:'Teknoloji',i:'💻',c:'#3B82F6'},bilim:{l:'Bilim',i:'🔬',c:'#16C784'},dunya:{l:'Dünya',i:'🌍',c:'#8B5CF6'},oyun:{l:'Oyun',i:'🎮',c:'#EC4899'},yasam:{l:'Yaşam',i:'🌿',c:'#14B8A6'},burc:{l:'Burçlar',i:'♈',c:'#A855F7'},sanat:{l:'Sanat',c:'#F97316'},doga:{l:'Doğa',c:'#84CC16'}};
 export var ORDER=['all','gundem','ekonomi','teknoloji','bilim','dunya','yasam','oyun','burc'];
+/* Kişiselleştirme (LS radar_layout): yalnız varsayılandan farklı olanlar saklanır. Liste ayarı = {o:sıra, off:[kapalılar]}; eksik/bilinmeyen anahtar güvenle yok sayılır. */
+export var LY=LS.g('radar_layout',null);if(!LY||typeof LY!=='object'||Array.isArray(LY))LY={};
+export var LYD={tabs:['home','feed','market','radio','scores','saved'],top:['cards','live','news'],bot:['market','tools'],cards:['pray','eq','wx'],mk:['bist','usd','eur','gold','btc','eth'],tl:['evt','calc','burc','map','kasa'],
+ cats:ORDER.filter(function(k){return k!=='all'}),nbTabs:['stocks','crypto','heat'],nbCards:['vl','alert','prim','conv','pf'],wg:['wx','pray','air','eq','tr']};
+export function lySet(o){LY=o&&typeof o==='object'?o:{};LS.s('radar_layout',LY)}
+export function lySave(){LS.s('radar_layout',LY)}
+export function lyOff(g,k){var c=LY[g];return !!(c&&Array.isArray(c.off)&&c.off.indexOf(k)>=0)}
+export function lyOrd(g){var d=LYD[g],c=LY[g]||{},o=(Array.isArray(c.o)?c.o:[]).filter(function(k,i,a){return d.indexOf(k)>=0&&a.indexOf(k)===i});d.forEach(function(k){if(o.indexOf(k)<0)o.push(k)});return o}
+export function lyVis(g){return lyOrd(g).filter(function(k){return !lyOff(g,k)})}
 var WC={0:['Açık','☀️'],1:['Az bulutlu','🌤️'],2:['Parçalı bulutlu','⛅'],3:['Kapalı','☁️'],45:['Sisli','🌫️'],48:['Kırağı','🌫️'],51:['Hafif çisenti','🌦️'],53:['Çisenti','🌦️'],55:['Yoğun çisenti','🌧️'],61:['Hafif yağmur','🌦️'],63:['Yağmur','🌧️'],65:['Şiddetli yağmur','⛈️'],66:['Dondurucu yağmur','🌧️'],67:['Dondurucu yağmur','🌧️'],71:['Hafif kar','🌨️'],73:['Kar','🌨️'],75:['Yoğun kar','❄️'],77:['Kar taneleri','❄️'],80:['Sağanak','🌦️'],81:['Sağanak','🌧️'],82:['Şiddetli sağanak','⛈️'],85:['Kar sağanağı','🌨️'],86:['Kar sağanağı','🌨️'],95:['Gök gürültülü','⛈️'],96:['Dolu','⛈️'],99:['Şiddetli dolu','⛈️']};
 export var wx=function(c){return WC[c]||['Bilinmiyor','🌡️']};
 export var GOLD=[['Gram Altın',1,'24 ayar · 1 g','calc'],['Çeyrek Altın',1.603,'22 ayar · saf karşılığı','calc'],['Yarım Altın',3.206,'22 ayar · saf karşılığı','calc'],['Tam Altın',6.412,'22 ayar · saf karşılığı','calc'],['Cumhuriyet Altını',6.611,'22 ayar · saf karşılığı','calc'],['Ata Altın',6.611,'22 ayar · saf karşılığı','calc'],['Ons Altın',31.1035,'31,1035 g · saf','ons'],['Ons Gümüş',0,'ons · saf','silver'],['22 Ayar Bilezik',0.916,'1 g · 22 ayar','calc']];

@@ -2,7 +2,7 @@
    Sayaçlar bu cihazda tutulur (LS radar_stat, günlük); presence sinyaliyle (10 dk) ve sekme kapanırken radar-notify'a gider.
    Kimlik: rastgele cihaz kimliği (radar_pres_id). Ad, e-posta, IP, konum, okunan içerik başlıkları toplanmaz; yalnız süre, sayılar, sekme ve kategori adları.
    Kapatma: Araçlar → Verilerim → "Anonim kullanım ölçümü" ya da tarayıcının "Do Not Track" ayarı. */
-import {LS} from './util.js?v=189';
+import {LS} from './util.js?v=193';
 var KEY='radar_stat',lastAct=Date.now(),view='feed';
 function trDay(){return new Date(Date.now()+3*36e5).toISOString().slice(0,10).replace(/-/g,'')}
 function trHour(){return new Date(Date.now()+3*36e5).getUTCHours()}
@@ -18,12 +18,21 @@ function refCat(){var q=new URLSearchParams(location.search),u=(q.get('utm_sourc
 var t=u||h;if(!t||h===location.hostname)return 'dr';
 var M=[['google','gg'],['bing','se'],['yandex','se'],['duckduckgo','se'],['yahoo','se'],['t.me','tg'],['telegram','tg'],['twitter','tw'],['t.co','tw'],['x.com','tw'],['facebook','fb'],['fb.','fb'],['instagram','ig'],['whatsapp','wa'],['youtube','yt'],['reddit','rd'],['linkedin','li']];
 for(var i=0;i<M.length;i++)if(t.indexOf(M[i][0])>=0)return M[i][1];return 'ot'}
+/* kişiselleştirme özeti (LS radar_layout → harf kodları; ayar içeriği/kelimeler gönderilmez, yalnız hangi bölümlerin kapalı olduğu) */
+function layoutStat(){var L=LS.g('radar_layout',null);if(!L||typeof L!=='object')return null;
+function off(g,M){var c=L[g],o=c&&Array.isArray(c.off)?c.off:[];return o.map(function(k){return M[k]||''}).join('')}
+function ord(g){return L[g]&&Array.isArray(L[g].o)&&L[g].o.length?1:0}
+var o={t:off('tabs',{home:'h',feed:'f',market:'m',radio:'r',scores:'s',saved:'k'}),hs:off('top',{cards:'c',live:'l',news:'n'}),hb:off('bot',{market:'m',tools:'t'}),hc:off('cards',{pray:'p',eq:'e',wx:'w'}),
+mr:off('mk',{bist:'b',usd:'u',eur:'e',gold:'g',btc:'c',eth:'h'}),tl:off('tl',{evt:'e',calc:'c',burc:'b',map:'m',kasa:'k'}),nt:off('nbTabs',{stocks:'s',crypto:'c',heat:'h'}),nc:off('nbCards',{vl:'v',alert:'a',prim:'p',conv:'c',pf:'f'}),wg:off('wg',{wx:'w',pray:'p',air:'a',eq:'e',tr:'t'}),
+fg:(L.noRadio?'r':'')+(L.noBrief?'b':'')+(ord('cats')?'o':'')+(ord('top')?'t':'')+(ord('bot')?'u':'')+(ord('mk')?'v':'')+(ord('tl')?'x':'')+(ord('cards')?'k':'')};
+if(L.slides===3||L.slides===8)o.sl=L.slides;if(Array.isArray(L.mute)&&L.mute.length)o.mw=Math.min(20,L.mute.length);if(L.p)o.p=String(L.p).charAt(0);
+Object.keys(o).forEach(function(k){if(!o[k])delete o[k]});return Object.keys(o).length?o:null}
 export function statPayload(){if(!statOn())return null;var s=load();
 var src=s.src||{},top=Object.keys(src).sort(function(a,b){return src[b]-src[a]}).slice(0,6),ts={};top.forEach(function(k){ts[k]=src[k]});
 return {sec:s.sec,ses:s.ses,op:s.op,rd:s.rd,sv:s.sv,lt:s.lt,pd:s.pd,tab:s.tab,cat:s.cat,h:s.h,fd:LS.g('radar_first_day',trDay()),dv:matchMedia('(max-width:900px)').matches?'m':'d',
-ss:s.ss||[],fl:s.fl||'',src:ts,ft:s.ft||{},rf:s.rf||'',dys:LS.g('radar_days',[]).length,ld:LS.g('radar_prev_day','')}}
+ss:s.ss||[],fl:s.fl||'',src:ts,ft:s.ft||{},rf:s.rf||'',dys:LS.g('radar_days',[]).length,ld:LS.g('radar_prev_day',''),ly:layoutStat()}}
 /* özellik kullanımı: tek tıklama dinleyicisi; yalnız özellik anahtarı sayılır */
-var FT=[['#btnTheme,#btnThemeM,[data-theme]','th'],['#btnPalette,#btnPaletteM,[data-openpal]','se'],['#nSpeak,#briefSpeak','ls'],['#nShare','sh'],['#nSave,[data-save]','sv'],['.rsp,#plToggle,[data-rn]','rp'],['[data-hmap],[data-openmap]','mp'],['[data-hmod="mCalc"]','cv'],['[data-hmod="mPray"]','nm'],['[data-hmod="mWx"]','hv'],['[data-hmod="mEvt"]','et'],['[data-hn="saved"]','ks'],['#nRead','rm'],['#nFollowSrc,#nHideSrc','ts']];
+var FT=[['#btnTheme,#btnThemeM,[data-theme]','th'],['#btnPalette,#btnPaletteM,[data-openpal]','se'],['#nSpeak,#briefSpeak','ls'],['#nShare','sh'],['#nSave,[data-save]','sv'],['.rsp,#plToggle,[data-rn]','rp'],['[data-hmap],[data-openmap]','mp'],['[data-hmod="mCalc"]','cv'],['[data-hmod="mPray"]','nm'],['[data-hmod="mWx"]','hv'],['[data-hmod="mEvt"]','et'],['[data-hn="saved"]','ks'],['#nRead','rm'],['[data-ly-open]','ed'],['#nFollowSrc,#nHideSrc','ts']];
 document.addEventListener('click',function(e){if(!statOn()||!e.target.closest)return;
 for(var i=0;i<FT.length;i++)if(e.target.closest(FT[i][0])){var s=load();s.ft=s.ft||{};s.ft[FT[i][1]]=(s.ft[FT[i][1]]||0)+1;LS.s(KEY,s);return}},true)
 /* ilk ziyaret günü + oturum sayımı (30 dk'dan uzun boşluktan sonra yeni oturum) */

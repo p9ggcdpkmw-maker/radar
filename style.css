@@ -1146,3 +1146,37 @@ body.pvn .player #plClose{width:34px;height:34px;margin-left:4px}
 body.pvn .player .plx .hi,body.pvn .player .plb .hi{width:21px;height:21px}
 body.pvn .player #plClose .hi{width:15px;height:15px}
 .seg button .hi:only-child{margin-right:0}
+
+/* ===== Kişiselleştirme (js/layout.js): kapatılan şeyler gizlenir, silinmez ===== */
+body.lyx-tab-home .nav-i[data-view="home"],body.lyx-tab-home .tb[data-view="home"],body.lyx-tab-home .tbn[data-view="home"],body.lyx-tab-home [data-hn="home"]{display:none!important}
+body.lyx-tab-feed .nav-i[data-view="feed"],body.lyx-tab-feed .tb[data-view="feed"],body.lyx-tab-feed .tbn[data-view="feed"],body.lyx-tab-feed [data-hn="feed"]{display:none!important}
+body.lyx-tab-market .nav-i[data-view="market"],body.lyx-tab-market .tb[data-view="market"],body.lyx-tab-market .tbn[data-view="market"],body.lyx-tab-market [data-hn="market"]{display:none!important}
+body.lyx-tab-radio .nav-i[data-view="radio"],body.lyx-tab-radio .tb[data-view="radio"],body.lyx-tab-radio .tbn[data-view="radio"],body.lyx-tab-radio [data-hn="radio"]{display:none!important}
+body.lyx-tab-scores .nav-i[data-view="scores"],body.lyx-tab-scores .tb[data-view="scores"],body.lyx-tab-scores [data-hn="scores"]{display:none!important}
+body.lyx-tab-saved .nav-i[data-view="saved"],body.lyx-tab-saved .tb[data-view="saved"],body.lyx-tab-saved .tbn[data-view="saved"],body.lyx-tab-saved [data-hn="saved"]{display:none!important}
+body.lyx-tab-live .tbn[data-view="scores"]{display:none!important}
+body.lyx-nbTabs-stocks #mkTabs [data-m="stocks"]{display:none!important}
+body.lyx-nbTabs-crypto #mkTabs [data-m="crypto"]{display:none!important}
+body.lyx-nbTabs-heat #mkTabs [data-m="heat"]{display:none!important}
+body.lyx-nbCards-vl [data-lyk="vl"]{display:none!important}
+body.lyx-nbCards-alert [data-lyk="alert"]{display:none!important}
+body.lyx-nbCards-prim [data-lyk="prim"]{display:none!important}
+body.lyx-nbCards-conv [data-lyk="conv"]{display:none!important}
+body.lyx-nbCards-pf [data-lyk="pf"]{display:none!important}
+body.lyx-wg-wx [data-lyk="wx"]{display:none!important}
+body.lyx-wg-pray [data-lyk="pray"]{display:none!important}
+body.lyx-wg-air [data-lyk="air"]{display:none!important}
+body.lyx-wg-eq [data-lyk="eq"]{display:none!important}
+body.lyx-wg-tr [data-lyk="tr"]{display:none!important}
+body.lyx-nobrief #brief{display:none!important}
+#v-home [hidden]{display:none!important}
+.hedit{display:block;margin:16px auto 0;border:1px solid var(--ln2);background:var(--sf);color:var(--ink2);border-radius:99px;padding:9px 16px;font:700 12px var(--sans);cursor:pointer}
+body.pvn .hedit{border-color:var(--hl);background:var(--hpb);color:var(--hs)}
+#lyBody .lyr .lyc{display:inline-flex;align-items:center;gap:6px}
+#lyBody .lyb{width:34px;height:34px;border-radius:50%;border:1px solid var(--ln2);background:var(--sf);color:var(--ink);font:800 15px var(--sans);cursor:pointer;padding:0}
+#lyBody .lyc small{color:var(--ink3);font-weight:700}
+#lyBody .lyp{display:flex;gap:6px;flex-wrap:wrap}
+#lyBody .lych{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+#lyBody details.cp{margin-bottom:10px}
+#lyBody .ta{width:100%;box-sizing:border-box}
+#v-home>.hedit{grid-column:1/-1;justify-self:center}

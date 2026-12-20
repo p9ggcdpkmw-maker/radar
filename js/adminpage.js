@@ -1,6 +1,6 @@
 /* RADAR — js/adminpage.js: yönetici paneli (admin.html), siteden bağımsız ayrı sayfa. Anahtar (ADMIN_KEY) yalnız bu cihazda (LS radar_admin), her istekte x-admin-key başlığıyla gider.
    Bölümler (alt sekmeler): Özet · Trafik · Ziyaretçiler · İçerik · Sistem. Kullanıcı verisi yalnız esc() ile basılır. Siteye yalnız util.js'i paylaşır. */
-import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=189';
+import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=193';
 (function(){var m='auto';try{m=JSON.parse(localStorage.getItem('radar_theme_mode')||'"auto"')}catch(e){}var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',m==='sepia'?'sepia':dark?'dark':'light')})();
 var KEY='radar_admin',TAB={home:'🏠 Ana Sayfa',feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var SECS=[['ozet','📊 Özet'],['trafik','📈 Trafik'],['ziyaret','👥 Ziyaretçiler'],['icerik','📰 İçerik'],['sistem','🛠 Sistem']];
@@ -8,7 +8,7 @@ var DATA=null,OVR=null,PID=LS.g('radar_pres_id',''),SEC=SECS.some(function(x){re
 
 var TC={h:'🏠 Ana Sayfa',f:'📰 Tarama',m:'📈 Nabız',r:'📻 Dalga',s:'⚽ Saha',k:'🔖 Kasa',u:'🧰 Araçlar'},
 RF={dr:'Doğrudan / uygulama',gg:'Google',se:'Diğer arama',tg:'Telegram',tw:'X / Twitter',fb:'Facebook',ig:'Instagram',wa:'WhatsApp',yt:'YouTube',rd:'Reddit',li:'LinkedIn',ot:'Diğer site'},
-FT={th:'Tema değiştirdi',se:'Arama açtı',ls:'Haberi dinledi',sh:'Paylaştı',sv:'Kaydetti',rp:'Radyo çaldı',mp:'Site haritası',cv:'Çevirici',nm:'Namaz',hv:'Hava',et:'Etkinlik',ks:'Kasa',rm:'Okuma modu',ts:'Kaynak takip/gizle'};
+FT={th:'Tema değiştirdi',se:'Arama açtı',ls:'Haberi dinledi',sh:'Paylaştı',sv:'Kaydetti',rp:'Radyo çaldı',mp:'Site haritası',cv:'Çevirici',nm:'Namaz',hv:'Hava',et:'Etkinlik',ks:'Kasa',rm:'Okuma modu',ts:'Kaynak takip/gizle',ed:'Görünüm düzenleme ekranı'};
 function dk(s){return Math.round((s||0)/60)}
 function call(path,body){return fetch(NOTIFY_URL+'/admin/'+path,{method:'POST',headers:{'x-admin-key':LS.raw(KEY)||'','content-type':'text/plain'},body:JSON.stringify(body||{})})
 .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw{status:r.status,msg:j.error||'hata'};return j})})}
@@ -39,8 +39,8 @@ var dys=tally(vs,function(u){var y=u.dys||0;return y?(y<2?'1 gün':y<4?'2–3 g�
 return {olusturulma:new Date().toISOString(),gun:d.day,
 ozet:{ziyaretci:n,toplam_sn:sum('sec'),ort_kalis_sn:n?Math.round(sum('sec')/n):0,oturum:sum('ses'),acilan_haber:sum('op'),okunan_haber:sum('rd'),kaydedilen:sum('sv'),sonra_oku:sum('lt'),yeni:vs.filter(function(u){return u.fd===d.day}).length,donen:vs.filter(function(u){return u.fd!==d.day}).length,mobil:vs.filter(function(u){return u.dv==='m'}).length,pc:vs.filter(function(u){return u.dv!=='m'}).length},
 yorum:insights(vs,days),son_14_gun:days,gelis_kaynagi_14gun:nm(rf,RF),ulke_14gun:cc,bugun_donus:dys,bugun_baslangic:nm(tally(vs,function(u){return u.fl?u.fl[0]:null}),TC),bugun_gecisler:topPairs(vs).reduce(function(o,p){o[p[0]]=p[1];return o},{}),
-bugun_sekme_sn:tb,bugun_saatler_TR:hc,bugun_haber_kaynaklari:sc,bugun_ozellikler:ft,
-ziyaretciler:us.slice(0,100).map(function(u,j){return {etiket:u.mark==='me'?'Sen':'Ziyaretçi '+String.fromCharCode(65+j%26),cihaz:u.dv==='m'?'mobil':'pc',ulke:u.c||'',yeni:u.fd===d.day,gun_sayisi:u.dys||1,gelis:RF[u.rf]||'',sure_sn:u.sec||0,oturum_sn:u.ss||[],haber:u.op||0,iz:flowTxt(u.fl),sekme_sn:u.tab||{},kaynaklar:u.src||{},ozellikler:nm(u.ft||{},FT)}})}}
+bugun_sekme_sn:tb,bugun_saatler_TR:hc,bugun_haber_kaynaklari:sc,bugun_ozellikler:ft,kisisellestirme:lyStat(vs),
+ziyaretciler:us.slice(0,100).map(function(u,j){return {duzen:u.ly||null,etiket:u.mark==='me'?'Sen':'Ziyaretçi '+String.fromCharCode(65+j%26),cihaz:u.dv==='m'?'mobil':'pc',ulke:u.c||'',yeni:u.fd===d.day,gun_sayisi:u.dys||1,gelis:RF[u.rf]||'',sure_sn:u.sec||0,oturum_sn:u.ss||[],haber:u.op||0,iz:flowTxt(u.fl),sekme_sn:u.tab||{},kaynaklar:u.src||{},ozellikler:nm(u.ft||{},FT)}})}}
 function exportMd(E){var L=['# RADAR kullanım raporu — '+E.gun,'','_Anonim ölçüm; kimlik yok. Oluşturulma: '+E.olusturulma+'_','','## Bugün'],o=E.ozet,kv=function(t){var k=Object.keys(t).sort(function(a,b){return t[b]-t[a]});return k.length?k.map(function(x){return '- '+x+': '+t[x]}):['- (veri yok)']};
 L.push('- Ziyaretçi: '+o.ziyaretci+' (yeni '+o.yeni+' / dönen '+o.donen+', mobil '+o.mobil+' / PC '+o.pc+')','- Toplam etkin süre: '+Math.round(o.toplam_sn/60)+' dk, ortalama kalış '+Math.round(o.ort_kalis_sn)+' sn, oturum '+o.oturum,'- Açılan haber '+o.acilan_haber+', okunan '+o.okunan_haber+', kaydedilen '+o.kaydedilen+', sonra oku '+o.sonra_oku,'','## Yorum');
 E.yorum.forEach(function(x){L.push('- '+x)});
@@ -49,6 +49,7 @@ L.push('','## Nereden geldiler (14 gün)');kv(E.gelis_kaynagi_14gun).forEach(fun
 L.push('','## Dönüş (bugünkü ziyaretçiler son 30 günde kaç gün gelmiş)');kv(E.bugun_donus).forEach(function(x){L.push(x)});
 L.push('','## Nereden başladılar');kv(E.bugun_baslangic).forEach(function(x){L.push(x)});L.push('','## Geçişler');kv(E.bugun_gecisler).forEach(function(x){L.push(x)});
 L.push('','## Sekme süresi (sn)');kv(E.bugun_sekme_sn).forEach(function(x){L.push(x)});L.push('','## Açılan haber kaynakları');kv(E.bugun_haber_kaynaklari).forEach(function(x){L.push(x)});L.push('','## Özellik kullanımı');kv(E.bugun_ozellikler).forEach(function(x){L.push(x)});
+var K=E.kisisellestirme;if(K){L.push('','## Kişiselleştirme','- Kişiselleştiren: '+K.kisisellestiren+' / '+K.kisi+', düzenleme ekranını açan: '+K.duzenleme_ekrani_acan+', kelime susturan: '+K.kelime_susturan);Object.keys(K.alanlar).forEach(function(a){var t=K.alanlar[a];if(Object.keys(t).length)L.push('- '+a+': '+Object.keys(t).map(function(x){return x+' '+t[x]}).join(', '))})}
 L.push('','## Saat saat (TR, kişi)','- '+E.bugun_saatler_TR.map(function(v,i){return ('0'+i).slice(-2)+':'+v}).join(' '));
 L.push('','## Ziyaretçiler');E.ziyaretciler.forEach(function(u){L.push('- **'+u.etiket+'** · '+u.cihaz+(u.ulke?' · '+u.ulke:'')+' · '+(u.yeni?'yeni':'dönen')+' · '+u.gun_sayisi+' gün geldi'+(u.gelis?' · '+u.gelis:'')+' · '+u.sure_sn+' sn · oturum ['+u.oturum_sn.join(', ')+'] · '+u.haber+' haber'+(u.iz?' · iz: '+u.iz:'')+(Object.keys(u.kaynaklar).length?' · kaynak: '+JSON.stringify(u.kaynaklar):'')+(Object.keys(u.ozellikler).length?' · yaptığı: '+JSON.stringify(u.ozellikler):''))});
 return L.join('\n')}
@@ -89,13 +90,25 @@ tbs=Object.keys(u.tab||{}).sort(function(a,b){return u.tab[b]-u.tab[a]}).map(fun
 h+='<div class="adm-r'+(u.mark==='skip'?' off':'')+'" style="flex-wrap:wrap"><span class="g">'+lbl+' <small>'+(u.dv==='m'?'📱':'🖥')+' '+(u.c?esc(u.c)+' · ':'')+id.slice(0,4)+'</small></span><span class="v">'+u.sec+' sn ('+dk(u.sec)+' dk) · '+(u.op||0)+' haber</span>'
 +(u.mark?'<button data-adm="" data-id="'+id+'">Geri al</button>':'<button data-adm="me" data-id="'+id+'">Ben</button><button data-adm="skip" data-id="'+id+'">Yok say</button>')
 +'<small class="adm-m" style="flex:0 0 100%;margin:2px 0 0">'+(u.fd===d.day?'yeni':'dönen')+' · '+(u.dys||1)+' gün geldi'+(u.rf?' · '+esc(RF[u.rf]||u.rf):'')+' · '+(u.ses||1)+' oturum'+((u.ss||[]).length?' ('+u.ss.map(function(x){return x+' sn'}).join(', ')+')':'')
-+(u.fl?'<br>İz: '+esc(flowTxt(u.fl)):'')+(tbs?'<br>Sekme: '+tbs:'')+(sr?'<br>Kaynak: '+sr:'')+(ft2?'<br>Yaptıkları: '+ft2:'')+'</small></div>'});
++(u.fl?'<br>İz: '+esc(flowTxt(u.fl)):'')+(tbs?'<br>Sekme: '+tbs:'')+(sr?'<br>Kaynak: '+sr:'')+(ft2?'<br>Yaptıkları: '+ft2:'')+(u.ly?'<br>Düzen: '+lyLine(u):'')+'</small></div>'});
 if(us.length>60)h+='<p class="adm-m">… +'+(us.length-60)+' kişi daha</p>';
 return h+'</div>'}
 function ovrList(t,arr,op){return arr&&arr.length?arr.map(function(v){var s=String(v);return '<div class="adm-r"><span class="g" style="word-break:break-all">'+esc(s.length>70?s.slice(0,34)+'…'+s.slice(-30):s)+'</span><button data-ovr-op="'+op+'" data-v="'+esc(s)+'">Geri al</button></div>'}).join(''):'<p class="adm-m">Yok.</p>'}
+/* kişiselleştirme istatistiği: istemci özeti (ly) harf kodlarından */
+var LYN={t:{h:'Ana Sayfa',f:'Tarama',m:'Nabız',r:'Dalga',s:'Saha',k:'Kasa'},hs:{c:'Bilgi kartları',l:'Canlı Takip',n:'Gündem kaydırıcısı'},hb:{m:'Piyasalar kutusu',t:'Diğer Araçlar kutusu'},hc:{p:'Namaz kartı',e:'Deprem kartı',w:'Hava kartı'},
+mr:{b:'BIST 100',u:'Dolar',e:'Euro',g:'Altın',c:'Bitcoin',h:'Ethereum'},tl:{e:'Etkinlikler',c:'Çevirici',b:'Burçlar',m:'Keşfet',k:'Kasa kısayolu'},nt:{s:'Hisseler',c:'Kripto',h:'Isı Haritası'},nc:{v:'Varlıklarım',a:'Piyasa uyarısı',p:'Kuyumcu primi',c:'Çevirici',f:'Portföyüm'},
+wg:{w:'Hava',p:'Namaz',a:'Hava Kalitesi',e:'Son Depremler',t:'Çeviri'},fg:{r:'Radyo kartı kapalı',b:'Günün Analizi kapalı',o:'Kategori sırası değişti',t:'Ana Sayfa üst sırası',u:'Ana Sayfa alt sırası',v:'Piyasa satır sırası',x:'Kısayol sırası',k:'Bilgi kartı sırası'},p:{h:'Haber',p:'Piyasa',s:'Spor',d:'Sade'}};
+var LYT=[['t','Kapatılan sekmeler'],['hs','Gizlenen Ana Sayfa bölümleri'],['hb','Gizlenen Ana Sayfa kutuları'],['hc','Kapatılan bilgi kartları'],['mr','Kapatılan piyasa satırları'],['tl','Kapatılan araç kısayolları'],['nt','Kapatılan Nabız sekmeleri'],['nc','Kapatılan Nabız kartları'],['wg','Kapatılan Araçlar kartları'],['fg','Diğer değişiklikler'],['p','Hazır profil']];
+function lyStat(vs){var cu=vs.filter(function(u){return u.ly}),o={kisi:vs.length,kisisellestiren:cu.length,duzenleme_ekrani_acan:vs.filter(function(u){return u.ft&&u.ft.ed}).length,alanlar:{}};
+LYT.forEach(function(x){var t={};cu.forEach(function(u){var v=u.ly[x[0]];if(!v)return;String(v).split('').forEach(function(c){var n=LYN[x[0]][c]||c;t[n]=(t[n]||0)+1})});o.alanlar[x[1]]=t});
+var sl={},mw=0;cu.forEach(function(u){if(u.ly.sl)sl[u.ly.sl+' haber']=(sl[u.ly.sl+' haber']||0)+1;if(u.ly.mw)mw++});o.alanlar['Kaydırıcı haber sayısı']=sl;o.kelime_susturan=mw;return o}
+function lyLine(u){if(!u.ly)return '';return LYT.map(function(x){var v=u.ly[x[0]];return v?esc(x[1])+': '+String(v).split('').map(function(c){return esc(LYN[x[0]][c]||c)}).join(', '):''}).filter(Boolean).join(' · ')+(u.ly.sl?' · kaydırıcı '+u.ly.sl:'')+(u.ly.mw?' · '+u.ly.mw+' kelime susturdu':'')}
+function lyCard(vs){var L=lyStat(vs),h='<div class="adm-r"><span class="g">Kişiselleştiren</span><span class="v">'+L.kisisellestiren+' / '+L.kisi+(L.kisi?' (%'+Math.round(L.kisisellestiren/L.kisi*100)+')':'')+'</span></div><div class="adm-r"><span class="g">Düzenleme ekranını açan</span><span class="v">'+L.duzenleme_ekrani_acan+'</span></div><div class="adm-r"><span class="g">Kelime susturan</span><span class="v">'+L.kelime_susturan+'</span></div>';
+Object.keys(L.alanlar).forEach(function(k){var t=L.alanlar[k];if(Object.keys(t).length)h+='<h3 style="margin-top:10px">'+esc(k)+'</h3>'+hbars(t,null,8)});
+if(!L.kisisellestiren)h+='<p class="adm-m">Henüz kimse bir şeyi kapatmadı/sıralamadı. Veri yeni özellikle birlikte birikmeye başlar.</p>';return h}
 function secIcerik(C){var vs=C.vs,sc={},ft={},o=OVR||{hide:[],pin:[],src:[]};
 vs.forEach(function(u){Object.keys(u.src||{}).forEach(function(k){sc[k]=(sc[k]||0)+u.src[k]});Object.keys(u.ft||{}).forEach(function(k){ft[k]=(ft[k]||0)+u.ft[k]})});
-return '<div class="admgrid">'+card('📰 En çok açılan kaynaklar (bugün)',hbars(sc,null,10))+card('🧩 Özellik kullanımı (bugün, tıklama)',hbars(ft,FT,12))
+return '<div class="admgrid">'+card('🎛 Kişiselleştirme (bugün)',lyCard(vs))+card('📰 En çok açılan kaynaklar (bugün)',hbars(sc,null,10))+card('🧩 Özellik kullanımı (bugün, tıklama)',hbars(ft,FT,12))
 +card('🙈 Herkesten gizlenen haberler ('+o.hide.length+')',ovrList('',o.hide,'unhide'))+card('📌 Sabitlenen haberler ('+o.pin.length+')',ovrList('',o.pin,'unpin'))+card('🚫 Gizlenen kaynaklar ('+o.src.length+')',ovrList('',o.src,'ushsrc'))
 +card('📢 Duyuru bandı (sitenin en üstünde)','<input id="admAnnTx" maxlength="200" placeholder="Örn. Bazı kaynaklar geç güncelleniyor" class="adm-in"><div class="adm-r" style="border:0"><select id="admAnnHr" class="adm-in" style="width:auto"><option value="6">6 saat</option><option value="24" selected>24 saat</option><option value="72">3 gün</option></select><button data-ann="set">Yayınla</button><button data-ann="clear">Kaldır</button></div>')+'</div>'}
 function secSistem(C){var hl=C.d.health||{},nw=hl.news;

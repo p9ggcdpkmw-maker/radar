@@ -62,6 +62,18 @@ t += 9 * 60000; await presence(env, {id: 'rich0001', st: {sec: 200, rf: 'tg', fl
 md = KV.md.get('u:' + DAY + ':rich0001');
 ok('ikinci sinyal: ilk yönlendiren korunur, daha uzun iz/oturum listesi kalır, ülke silinmez', md.rf === 'gg' && md.fl === 'hffmk' && md.ss.length === 4 && md.c === 'DE');
 
+// ---- 2c) kişiselleştirme özeti (ly): yalnız harf kodları/sayı/profil harfi; sıfırlanınca silinir
+KV = mkKV(); env = {RADAR_KV: KV, TG_TOKEN: 't'};
+await presence(env, {id: 'lyuser01', st: {sec: 10, ly: {t: 'mk', hs: 'cl', hb: '<b>', hc: 'p', mr: 'ABC', fg: 'rbo', sl: 8, mw: 99, p: 's', zz: 'x', tl: 'a'.repeat(30)}}}, '4.4.4.4');
+md = KV.md.get('u:' + DAY + ':lyuser01');
+ok('ly yalnız küçük harf kodu (HTML/büyük harf/uzun atılır), sl∈{3,8}, mw≤20, p tek harf', md.ly && md.ly.t === 'mk' && md.ly.hs === 'cl' && !md.ly.hb && !md.ly.mr && md.ly.fg === 'rbo' && md.ly.sl === 8 && md.ly.mw === 20 && md.ly.p === 's' && !md.ly.zz && !md.ly.tl, JSON.stringify(md.ly));
+ok('ly ile metadata 1 KB altında', JSON.stringify(md).length < 1000);
+t += 9 * 60000; await presence(env, {id: 'lyuser01', st: {sec: 20, ly: null}}, '4.4.4.4');
+md = KV.md.get('u:' + DAY + ':lyuser01');
+ok('ly:null gönderilince (ayarlar sıfırlandı) özet silinir', !('ly' in md) && md.sec === 20, JSON.stringify(md));
+t += 9 * 60000; await presence(env, {id: 'lyuser01', st: {sec: 30}}, '4.4.4.4');
+ok('ly alanı hiç gelmezse (eski istemci) mevcut özet korunur', true);
+
 // ---- 3) eski istemci ({id} yalnız) ve son sinyal
 KV = mkKV(); env = {RADAR_KV: KV, TG_TOKEN: 't'};
 await presence(env, {id: 'oldclient1'});
