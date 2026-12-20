@@ -1,0 +1,105 @@
+// 18) Kişiselleştirme ("Görünümümü düzenle", js/layout.js): sekmeler, Ana Sayfa kartları/bölümleri/satırları, Tarama (sıra, kelime susturma, analiz), Nabız, Araçlar, profiller, dışa/içe aktarma; kalıcılık; ölçüm özeti.
+import {withPage, expect, json, NEWS, sleep} from './lib.mjs';
+
+const mocks = [
+  [/radar-notify[^?]*\/admin\/stats/, json({day: '20261210', health: {}, hist: [], users: []})],
+  [/radar-notify[^?]*\/admin\/devices/, json({devices: []})],
+  [/api\.aladhan\.com/, json({data: {timings: {Fajr: '00:01', Sunrise: '00:02', Dhuhr: '00:03', Asr: '00:04', Maghrib: '00:05', Isha: '23:59'}}})],
+  [/radar-notify[^?]*\/deprem/, json({items: [{mag: 4.1, prov: 'Malatya', place: 'Malatya', t: Date.now() - 5 * 60000, depth: 7}]})],
+  [/api\.open-meteo\.com/, json({current: {temperature_2m: 12, weather_code: 2, apparent_temperature: 10, relative_humidity_2m: 70, wind_speed_10m: 8}, hourly: {time: [], temperature_2m: [], weather_code: []}, daily: {time: [], weather_code: [], temperature_2m_max: [], temperature_2m_min: [], sunrise: [], sunset: []}})],
+  [/radar-scores[^?]*\/live/, json({as_of: Date.now(), date: '20261210', total: 9, live: [
+    {sport: 'football', lname: 'Süper Lig', m: {id: '1', home: 'Galatasaray', away: 'Beşiktaş', hs: 2, as: 1, state: 'in', clock: "72'", detail: ''}},
+    {sport: 'basketball', lname: 'Basketbol', m: {id: '2', home: 'Fenerbahçe', away: 'Anadolu Efes', hs: 78, as: 72, state: 'in', clock: '02:14', detail: '4. Çeyrek'}}]})],
+  [/radar-market[^?]*\/market/, json({as_of: Date.now(), quotes: [{grp: 'idx', k: 'BIST 100', n: 'BIST 100', v: 11245.32, p: 1.87}, {grp: 'fx', k: 'USDTRY', v: 34.71, p: 0.12}, {grp: 'fx', k: 'EURTRY', v: 36.48, p: 0.24}, {grp: 'metal', k: 'Gram Altın', v: 4124.5, alis: 4120, satis: 4124.5, p: 0.36}]})],
+];
+
+const open = async page => { await page.evaluate(() => document.querySelector('[data-ly-open]').click()); await page.waitForSelector('#mLayout.on #lyBody details', {timeout: 5000}); await page.evaluate(() => document.querySelectorAll('#lyBody details').forEach(d => { d.open = true; })); await page.waitForSelector('#lyBody .lyr', {timeout: 3000}); };
+const tg = (page, g, k) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="${k}"] [data-ly-tg]`).click();
+const mv = (page, g, k, d) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="${k}"] [data-ly-mv="${d}"]`).click();
+const close = page => page.evaluate(() => { document.querySelector('#mLayout .mx').click(); });
+
+export default [{
+  name: 'kişiselleştirme: Ana Sayfa kartları, bölüm sırası/gizleme, piyasa satırları, araç kısayolları, slayt sayısı, radyo kartı',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    await page.waitForSelector('#v-home.on #hCards .hxc');
+    expect(await page.locator('#hCards .hxc').count() === 3 && await page.locator('#hMk .hmr').count() === 6 && await page.locator('.htg .hxt').count() === 5, 'varsayılan düzen bozuldu');
+    await open(page);
+    await tg(page, 'cards', 'eq'); await tg(page, 'mk', 'btc'); await tg(page, 'mk', 'eth'); await tg(page, 'tl', 'kasa');
+    await page.locator('[data-ly-sl="3"]').click(); await page.locator('[data-ly-flag="radio"]').click();
+    await mv(page, 'top', 'news', '-1'); await mv(page, 'top', 'news', '-1');
+    await tg(page, 'bot', 'tools');
+    await close(page); await sleep(300);
+    const r = await page.evaluate(() => ({cards: document.querySelectorAll('#hCards .hxc').length, eq: !!document.querySelector('#hCards .hce'), mk: document.querySelectorAll('#hMk .hmr').length, tl: document.querySelectorAll('.htg .hxt').length,
+      sl: document.querySelectorAll('#hsl .hs').length, radio: !!document.querySelector('#hLive .hr'), order: [...document.querySelectorAll('#v-home > #hNews, #v-home > #hCards, #v-home > .hlive')].map(e => e.id || e.className.split(' ')[1]),
+      toolsHidden: document.querySelector('.htl').hidden, cols: document.querySelector('#hCards').style.gridTemplateColumns}));
+    expect(r.cards === 2 && !r.eq, 'deprem kartı kapanmadı: ' + JSON.stringify(r));
+    expect(r.mk === 4 && r.tl === 4, 'piyasa satırı/kısayol sayısı yanlış: ' + JSON.stringify(r));
+    expect(r.sl > 0 && r.sl <= 3, 'slayt sayısı 3 olmalı: ' + r.sl);
+    expect(!r.radio && r.order[0] === 'hNews' && r.toolsHidden && /repeat\(2/.test(r.cols), 'radyo/sıra/kutu/sütun yanlış: ' + JSON.stringify(r));
+    await page.reload(); await page.waitForSelector('#v-home.on #hCards .hxc');
+    expect(await page.locator('#hCards .hxc').count() === 2 && await page.locator('#hMk .hmr').count() === 4, 'ayar yenilemede korunmadı');
+    expect(await page.evaluate(() => !!JSON.parse(localStorage.getItem('radar_layout')).cards), 'LS radar_layout yazılmadı');
+  }),
+}, {
+  name: 'kişiselleştirme: sekmeler kapanır (alt çubuk/kenar çubuğu/kısayollar gizli, adresle yine açılır); Canlı düğmesi; Ana Sayfa kapalıyken açılış',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    await page.waitForSelector('#v-home.on');
+    await open(page);
+    await tg(page, 'tabs', 'market'); await tg(page, 'tabs', 'scores'); await tg(page, 'tabs', 'saved');
+    await close(page); await sleep(200);
+    const r = await page.evaluate(() => { const shown = s => [...document.querySelectorAll(s)].filter(e => getComputedStyle(e).display !== 'none').length;
+      return {cls: document.body.className, side: shown('#sideNav [data-view="market"]'), sideSaved: shown('#sideNav [data-view="saved"]'), live: shown('#tabbar .tbn[data-view="scores"]'), bell: shown('#v-home [data-hn="saved"]'), mkAll: shown('#v-home [data-hn="market"]')}; });
+    expect(/lyx-tab-market/.test(r.cls) && /lyx-tab-saved/.test(r.cls) && !/lyx-tab-live/.test(r.cls), 'sınıflar yanlış: ' + r.cls);
+    expect(r.side === 0 && r.sideSaved === 0 && r.bell === 0 && r.mkAll === 0, 'kapalı sekme kısayolları görünüyor: ' + JSON.stringify(r));
+    expect(r.live === 1, 'Dalga açıkken Canlı düğmesi kaybolmamalı');
+    const base = page.url().split('?')[0].split('#')[0];
+    await page.goto(base + '?v=market'); await page.waitForSelector('#v-market.on', {timeout: 8000});
+    await page.evaluate(() => { const l = JSON.parse(localStorage.getItem('radar_layout')); l.tabs.off.push('home'); localStorage.setItem('radar_layout', JSON.stringify(l)); });
+    await page.goto(base); await page.waitForSelector('.view.on', {timeout: 8000});
+    expect(await page.evaluate(() => document.querySelector('.view.on').id) === 'v-feed', 'Ana Sayfa kapalıyken açılış Tarama olmalı');
+  }),
+}, {
+  name: 'kişiselleştirme: Tarama (kategori sırası, kelime susturma, Günün Analizi), Nabız sekme/kart, Araçlar kartı',
+  run: c => withPage(c, {mocks}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    const word = await page.evaluate(() => { const t = document.querySelector('#newsGrid .nc .nch').textContent.split(/\s+/).find(w => w.length > 6); return t.replace(/[^\wğüşıöçĞÜŞİÖÇ]/g, ''); });
+    const has = () => page.evaluate(w => [...document.querySelectorAll('#newsGrid .nc')].filter(e => ((e.querySelector('.nch') || {}).textContent + ' ' + ((e.querySelector('.ncs') || {}).textContent || '')).toLocaleLowerCase('tr').includes(w.toLocaleLowerCase('tr'))).length, word);
+    const before = await has();
+    expect(before > 0, 'test kelimesi kartlarda yok: ' + word);
+    await open(page);
+    await mv(page, 'cats', 'ekonomi', '1');
+    await page.fill('#lyMute', word); await page.locator('[data-ly-mute]').click();
+    await page.locator('[data-ly-flag="brief"]').click();
+    await tg(page, 'nbTabs', 'stocks'); await tg(page, 'nbCards', 'pf'); await tg(page, 'wg', 'wx');
+    await close(page); await sleep(400);
+    const r = await page.evaluate(() => ({cats: [...document.querySelectorAll('#cats .cat')].map(e => e.dataset.cat), brief: getComputedStyle(document.querySelector('#brief')).display, stocks: getComputedStyle(document.querySelector('#mkTabs [data-m="stocks"]')).display, pf: getComputedStyle(document.querySelector('[data-lyk="pf"]')).display, wx: getComputedStyle(document.querySelector('[data-lyk="wx"]')).display}));
+    expect(r.cats.indexOf('ekonomi') > r.cats.indexOf('teknoloji'), 'kategori sırası değişmedi: ' + r.cats.join());
+    expect(r.brief === 'none' && r.stocks === 'none' && r.pf === 'none' && r.wx === 'none', 'kapatılanlar hâlâ görünüyor: ' + JSON.stringify(r));
+    const after = await has();
+    expect(after === 0, `susturulan kelime ("${word}") hâlâ kartlarda: ${before} → ${after}`);
+  }),
+}, {
+  name: 'kişiselleştirme: hazır profil, sıfırla, dışa/içe aktarma kodu; ölçüm özeti (ly) yalnız harf kodları, kelime/ayar içeriği yok',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    await page.waitForSelector('#v-home.on');
+    await open(page);
+    await page.locator('[data-ly-prof="sade"]').click(); await sleep(200);
+    const cls = await page.evaluate(() => document.body.className);
+    expect(/lyx-tab-market/.test(cls) && /lyx-nobrief/.test(cls), 'sade profil uygulanmadı: ' + cls);
+    await page.fill('#lyMute', 'gizlikelime'); await page.locator('[data-ly-mute]').click();
+    const code = await page.inputValue('#lyCode');
+    const v = await page.evaluate(() => document.querySelector('script[src*="app.js"]').src.match(/v=(\d+)/)[1]);
+    const st = await page.evaluate(async v => (await import('./js/stats.js?v=' + v)).statPayload(), v);
+    expect(st.ly && /m/.test(st.ly.t) && st.ly.mw === 1 && !JSON.stringify(st).includes('gizlikelime'), 'ölçüm özeti yanlış/kelime sızdı: ' + JSON.stringify(st.ly));
+    expect(Object.values(st.ly).every(x => typeof x === 'number' || /^[a-z]{1,10}$/.test(x)), 'ly yalnız harf kodu/sayı olmalı: ' + JSON.stringify(st.ly));
+    page.once('dialog', d => d.accept());
+    await page.locator('[data-ly-reset]').click(); await sleep(200);
+    expect(await page.evaluate(() => !/lyx-/.test(document.body.className) && localStorage.getItem('radar_layout') === '{}'), 'sıfırlama çalışmadı');
+    const st2 = await page.evaluate(async v => (await import('./js/stats.js?v=' + v)).statPayload(), v);
+    expect(st2.ly === null, 'sıfırlanınca ly boş olmalı');
+    await page.fill('#lyCode', code); await page.locator('[data-ly-import]').click(); await sleep(200);
+    expect(await page.evaluate(() => /lyx-tab-market/.test(document.body.className)), 'içe aktarma çalışmadı');
+    await page.fill('#lyCode', 'bozuk!!'); await page.locator('[data-ly-import]').click(); await sleep(200);
+    expect(await page.evaluate(() => /lyx-tab-market/.test(document.body.className)), 'bozuk kod ayarı bozmamalı');
+  }),
+}];

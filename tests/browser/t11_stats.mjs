@@ -4,7 +4,7 @@ import {withPage, view, expect, sleep, json} from './lib.mjs';
 const TEST_BEAT = () => { window.__RADAR_TEST_BEAT = 1; };           // localhost'ta da presence/ölçüm gönderilsin
 const MOCKS = [[/radar-notify[^?]*\/presence/, json({ok: true, n: 2})]];
 const ALLOWED = ['id', 'st', 'fin'];
-const ST_KEYS = ['sec', 'ses', 'op', 'rd', 'sv', 'lt', 'pd', 'tab', 'cat', 'h', 'fd', 'dv', 'ss', 'fl', 'src', 'ft', 'rf', 'dys', 'ld'];
+const ST_KEYS = ['sec', 'ses', 'op', 'rd', 'sv', 'lt', 'pd', 'tab', 'cat', 'h', 'fd', 'dv', 'ss', 'fl', 'src', 'ft', 'rf', 'dys', 'ld', 'ly'];
 const bodies = calls => calls.filter(c => /\/presence/.test(c.url) && c.method === 'POST').map(c => { try { return JSON.parse(c.body); } catch (e) { return null; } }).filter(Boolean);
 const stat = page => page.evaluate(() => JSON.parse(localStorage.getItem('radar_stat') || 'null'));
 

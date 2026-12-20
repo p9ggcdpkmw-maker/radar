@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=189';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=189';
-import {CATS,LV,MT,S,STATIONS} from './state.js?v=189';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=189';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=189';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=189';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=189';
+import {G,H} from './state.js?v=193';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=193';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=193';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=193';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=193';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=193';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=193';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -18,9 +18,10 @@ function setHTML(sel,h){var b=$(sel);if(b&&b._h!==h){b.innerHTML=h;b._h=h}}
 
 function cards(){var p=prayNext(),q=eqs(),w=G.WXN,left=p&&p.left!=null?(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk'):'yarın';
  var big=q&&q.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*36e5})[0],e=big||(q&&q[0]);
- return '<button class="hxc hcn" data-hmod="mPray">'+ico('mosque','hic')+'<span class="hct">Namaz Vakitleri</span><b class="hcv">'+(p?esc(p.h):'—')+'</b><span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span></button>'+
- '<button class="hxc hce'+(big?' warn':'')+'" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>'+
- '<button class="hxc hcw" data-hmod="mWx">'+ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span><b class="hcv">'+(w?w.t+'°C':'—')+'</b><span class="hcs">'+esc(w?w.d:w===false?'veri alınamadı':'yükleniyor')+'</span><span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span></button>'}
+ var M={pray:'<button class="hxc hcn" data-hmod="mPray">'+ico('mosque','hic')+'<span class="hct">Namaz Vakitleri</span><b class="hcv">'+(p?esc(p.h):'—')+'</b><span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span></button>',
+ eq:'<button class="hxc hce'+(big?' warn':'')+'" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>',
+ wx:'<button class="hxc hcw" data-hmod="mWx">'+ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span><b class="hcv">'+(w?w.t+'°C':'—')+'</b><span class="hcs">'+esc(w?w.d:w===false?'veri alınamadı':'yükleniyor')+'</span><span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span></button>'};
+ return lyVis('cards').map(function(k){return M[k]}).join('')}
 
 function crest(n){var t=String(n||'?').trim().split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toLocaleUpperCase('tr');return '<i class="hcr">'+esc(t)+'</i>'}
 function match(x){var m=x.m,sp=x.sport;
@@ -34,12 +35,12 @@ function live(){var src=liveSrc(),L=src?src.live.slice():[],o={football:0,basket
  if(!h)h='<button class="hm hme" data-hn="scores"><span class="hmh">'+ico('football')+'<em>Saha</em></span><span class="hmb"><b class="hms sm">'+(src?'Canlı maç yok':LV.err?'Skor verisi alınamadı':'Skorlar yükleniyor…')+'</b></span><span class="hmf">'+(src&&src.tot?'Bugün '+src.tot+' maç ›':'Sonuçlar ›')+'</span></button>';
  var a=$('#audio'),pl=a&&!a.paused,st=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:'Canlı Yayın',bars='';
  for(var i=0;i<26;i++)bars+='<s style="--i:'+i+';height:'+(18+Math.abs(Math.sin(i*1.7)*70))+'%"></s>';
- return h+'<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>'}
+ return h+(LY.noRadio?'':'<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>')}
 
-function tabs(){var al=homeNews(),t=TORD.filter(function(k){return al.some(function(n){return n.catId===k})});return t.length?t:['gundem']}
+function tabs(){var al=homeNews(),to=LY.cats&&LY.cats.o?lyOrd('cats').filter(function(k){return TORD.indexOf(k)>=0}):TORD,t=to.filter(function(k){return al.some(function(n){return n.catId===k})});return t.length?t:['gundem']}
 function newsItems(){var all=homeNews(),a=all.filter(function(n){return n.catId===HS.tab});if(!a.length)a=all.slice();var pin=(G.OVR&&G.OVR.pin)||[],pn=function(n){return pin.indexOf(n.link)>=0?1:0};
  a.sort(function(x,y){return (pn(y)-pn(x))||(+y.score||0)-(+x.score||0)||String(y.pubDate).localeCompare(String(x.pubDate))});
- var top=a.slice(0,8),im=top.filter(function(n){return n.image});return im.concat(top.filter(function(n){return !n.image})).slice(0,5)}
+ var nsl=Math.min(10,Math.max(3,+LY.slides||5)),top=a.slice(0,nsl+3),im=top.filter(function(n){return n.image});return im.concat(top.filter(function(n){return !n.image})).slice(0,nsl)}
 function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var it=newsItems(),tb=tl.map(function(k){return '<button class="hnt'+(HS.tab===k?' on':'')+'" data-ht="'+k+'">'+esc((CATS[k]||{l:k}).l)+'</button>'}).join('');
  var sl=it.map(function(n){var c=CATS[n.catId]||{l:'Haber'},age=(Date.now()-new Date(n.pubDate).getTime())/36e5,hot=age<3&&(+n.score||0)>=7;
   return '<article class="hs" data-hl="'+esc(n.link)+'" role="button" tabindex="0">'+(n.image?'<img src="'+esc(n.image)+'" alt="" decoding="async" referrerpolicy="no-referrer" data-ef="rm">':'')+'<div class="hxg"></div><div class="hst"><span class="htag'+(hot?' hot':'')+'">'+(hot?'SON DAKİKA':esc(c.l).toLocaleUpperCase('tr'))+'</span><h3>'+esc(n.title||'')+'</h3><p>'+esc(n.summary||'')+'</p></div></article>'}).join('');
@@ -50,13 +51,23 @@ function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var it=new
 function mrow(l,v,p,d){return '<div class="hmr"><span>'+l+'</span><b>'+(v!=null&&isFinite(v)?nf(v,d==null?2:d):'—')+'</b><em class="'+(p==null?'fl':cls(p))+'">'+(p==null?'':arw(p)+' '+pct(p).replace('+','').replace('−',''))+'</em></div>'}
 function market(){var q=null;wkAll().forEach(function(x){if(x.k==='BIST 100'||x.k==='XU100')q=x});var b=G.ST&&G.ST.filter(function(s){return s.label==='BIST 100'})[0],
  u=findFx('USDTRY'),e=findFx('EURTRY'),g=gramBase(),mk=G.MK||{};
- return mrow('BIST 100',q?q.v:b&&b.price,q?q.p:b&&b.change_pct)+mrow('Dolar',u?u.v:mk.usdtry,u?u.p:null)+mrow('Euro',e?e.v:mk.eurtry,e?e.p:null)+mrow('Altın',g.v,g.p)+crow('Bitcoin','BTCTRY',0)+crow('Ethereum','ETHTRY',1)}
+ var M={bist:function(){return mrow('BIST 100',q?q.v:b&&b.price,q?q.p:b&&b.change_pct)},usd:function(){return mrow('Dolar',u?u.v:mk.usdtry,u?u.p:null)},eur:function(){return mrow('Euro',e?e.v:mk.eurtry,e?e.p:null)},gold:function(){return mrow('Altın',g.v,g.p)},btc:function(){return crow('Bitcoin','BTCTRY',0)},eth:function(){return crow('Ethereum','ETHTRY',1)}};
+ return lyVis('mk').map(function(k){return M[k]()}).join('')||'<p class="hnone">Satır seçilmedi</p>'}
 function crow(l,sy,i){var c=MT.live[sy]||MT.bin.filter(function(x){return x.sym===sy})[0],f=G.CR&&G.CR[i];return mrow(l,c?c.v:f&&f.price,c?c.p:f&&f.change_pct,0)}
 
 function tool(i,t,a){return '<button class="hxt" '+a+'>'+ico(i)+'<span>'+t+'</span></button>'}
-function tools(){return tool('cal','Etkinlikler','data-hmod="mEvt"')+tool('calc','Çevirici','data-hmod="mCalc"')+tool('star','Burçlar','data-hcat="burc"')+tool('compass','Keşfet','data-hmap')+tool('box','Kasa · kayıtlarım','data-hn="saved" data-w="1"')}
+function tools(){var M={evt:function(){return tool('cal','Etkinlikler','data-hmod="mEvt"')},calc:function(){return tool('calc','Çevirici','data-hmod="mCalc"')},burc:function(){return tool('star','Burçlar','data-hcat="burc"')},map:function(){return tool('compass','Keşfet','data-hmap')},kasa:function(){return tool('box','Kasa · kayıtlarım','data-hn="saved" data-w="1"')}};
+ return lyVis('tl').map(function(k){return M[k]()}).join('')||'<p class="hnone">Kısayol seçilmedi</p>'}
 
-function render(){if(!HS.on||!$('#v-home'))return;
+/* kişiselleştirme: bölümleri yeniden sırala/gizle (DOM sırası, imza değişmedikçe dokunmaz) */
+function lyApply(){var v=$('#v-home');if(!v)return;var hr=v.querySelector('.hrow2');if(!hr)return;
+ var sig=lyOrd('top').join()+'|'+lyOrd('bot').join(),m={cards:$('#hCards'),live:v.querySelector('.hlive'),news:$('#hNews')},b={market:v.querySelector('.hmk'),tools:v.querySelector('.htl')};
+ if(HS.lysig!==sig){HS.lysig=sig;lyOrd('top').forEach(function(k){if(m[k])v.insertBefore(m[k],hr)});lyOrd('bot').forEach(function(k){if(b[k])hr.appendChild(b[k])})}
+ Object.keys(m).forEach(function(k){if(m[k])m[k].hidden=lyOff('top',k)});Object.keys(b).forEach(function(k){if(b[k])b[k].hidden=lyOff('bot',k)});
+ hr.hidden=lyOff('bot','market')&&lyOff('bot','tools');
+ var nc=lyVis('cards').length,hc=$('#hCards');if(hc){hc.style.gridTemplateColumns='repeat('+Math.max(1,nc)+',minmax(0,1fr))';if(!nc)hc.hidden=true}}
+H.homeLy=function(){HS.lysig='';if(HS.on)render()};
+function render(){if(!HS.on||!$('#v-home'))return;lyApply();setHTML('.htg',tools());
  var ts=$('#hnts'),sx=ts?ts.scrollLeft:0;
  setHTML('#hCards',cards());setHTML('#hLive',live());setHTML('#hMk',market());setHTML('#hNews',newsSec());ts=$('#hnts');if(ts&&sx)ts.scrollLeft=sx;
  var n=S.later.size,bd=$('#hbd');if(bd){bd.textContent=n;bd.hidden=!n}
@@ -78,7 +89,7 @@ function nav(v){var c=(v==='radio')?'scores':v;$$('#tabbar .tbn').forEach(functi
 function click(e){if(HS.on&&e.target.closest('.hlogo')){var tl=$('.tbrand');if(tl)tl.click();return}
  var sv=e.target.closest('#sideNav .nav-i[data-view="home"]');if(sv&&HS.on){H.setView('home');return}
  if(HS.on&&(e.target.closest('.hmod .mx')||e.target.classList.contains('hmod'))){closeM();return}
- var tb=e.target.closest('.tbn');if(tb&&HS.on){H.setView(tb.dataset.view);return}
+ var tb=e.target.closest('.tbn');if(tb&&HS.on){var tv=tb.dataset.view;if(tv==='scores'&&lyOff('tabs','scores')&&!lyOff('tabs','radio'))tv='radio';H.setView(tv);return}
  var t=e.target.closest('[data-hn],[data-hp],[data-hr],[data-hmap],[data-hmod],[data-hcat],[data-ht],[data-hsc],[data-hl],#hhello');if(!t||!HS.on||!t.closest('#v-home,.hlv'))return;
  if(t.dataset.hn){H.setView(t.dataset.hn);return}
  if(t.dataset.hp!=null){openPal();return}
@@ -111,7 +122,7 @@ function build(){if($('#v-home'))return;modBuild();var s=document.createElement(
  '<section class="hsec hlive"><div class="hsh">'+ico('live')+'<h2>CANLI TAKİP</h2><button class="hall" data-hn="scores">Tümünü Gör '+ico('arrow')+'</button></div><div class="hlr" id="hLive"></div></section>'+
  '<section class="hsec hnews" id="hNews"></section>'+
  '<div class="hrow2"><section class="hbox hmk"><div class="hsh">'+ico('chart')+'<h2>PİYASALAR</h2><button class="hall" data-hn="market">Tüm Veriler '+ico('arrow')+'</button></div><div id="hMk"></div></section>'+
- '<section class="hbox htl"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div>';
+ '<section class="hbox htl"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div><button class="hedit" data-ly-open>🎛 Ana Sayfayı düzenle</button>';
  $('#v-feed').parentNode.insertBefore(s,$('#v-feed'));
  var sn=$('#sideNav');if(sn){var ni=document.createElement('button');ni.className='nav-i';ni.dataset.view='home';ni.title='Ana Sayfa';ni.innerHTML='<span>🏠</span>Ana Sayfa';sn.insertBefore(ni,sn.firstChild)}
  var tb=$('#tabbar');[['home','home','Ana Sayfa'],['feed','news','Gündem'],['scores','live','Canlı'],['menu','grid','Araçlar']].forEach(function(t,i){var b=document.createElement('button');b.className='tbn';b.dataset.view=t[0];b.innerHTML=ico(t[1])+t[2];tb.insertBefore(b,tb.children[i])});
