@@ -19,6 +19,29 @@ const mv = (page, g, k, d) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="
 const close = page => page.evaluate(() => { document.querySelector('#mLayout .mx').click(); });
 
 export default [{
+  name: 'kişiselleştirme: her dizilimde satırlar dolu (boşluk/basamak yok); tek küçük kutu şerit; ≤3 kutuda büyütme',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    await page.waitForSelector('#v-home.on #hRadio .hr');
+    const ALL = ['pray', 'eq', 'wx', 'live', 'radio', 'news', 'market', 'tools'];
+    for (const on of [['radio', 'market'], ['pray', 'radio', 'market'], ['pray', 'live', 'radio', 'market'], ['news', 'radio', 'pray', 'market', 'wx'], ['eq', 'news', 'tools'], ALL]) {
+      await page.evaluate(l => localStorage.setItem('radar_layout', JSON.stringify(l)), {boxes: {o: [...on, ...ALL.filter(k => !on.includes(k))], off: ALL.filter(k => !on.includes(k))}});
+      await page.reload(); await page.waitForSelector('#v-home.on [data-bx]', {state: 'attached'}); await page.waitForTimeout(800);
+      const r = await page.evaluate(() => {
+        if (innerWidth > 900) return null; // PC iki sütun: satır kuralı telefon/tablet içindir
+        const boxes = [...document.querySelectorAll('#v-home [data-bx]')].filter(e => e.offsetParent).map(e => { const b = e.getBoundingClientRect(); return {k: e.dataset.bx, l: b.left, r: b.right, t: b.top, b: b.bottom}; });
+        const full = document.querySelector('#v-home .hgrid').parentElement.getBoundingClientRect();
+        const rows = [];
+        boxes.sort((a, b) => a.b - b.b).forEach(x => { const row = rows.find(y => Math.abs(y.b - x.b) <= 2); if (row) row.i.push(x); else rows.push({b: x.b, i: [x]}); });
+        return {bad: rows.filter(y => Math.min(...y.i.map(x => x.l)) > full.left + 2 || Math.max(...y.i.map(x => x.r)) < full.right - 2).map(y => y.i.map(x => x.k).join('+')),
+          az: document.querySelector('#v-home').classList.contains('az'), tasma: document.documentElement.scrollWidth > document.documentElement.clientWidth};
+      });
+      if (!r) return;
+      expect(!r.bad.length, `${on.join('+')}: genişliği doldurmayan satır: ${r.bad.join(' | ')}`);
+      expect(!r.tasma, on.join('+') + ': yatay taşma');
+      expect(r.az === (on.length <= 3), on.join('+') + ': büyütme sınıfı yanlış');
+    }
+  }),
+}, {
   name: 'kişiselleştirme: her kutu tek tek kapanır ve serbestçe sıralanır (radyo, maçlardan bağımsız); gizli kutu boşluk bırakmaz; eski ayar taşınır',
   run: c => withPage(c, {path: '', mocks}, async ({page}) => {
     await page.waitForSelector('#v-home.on #hRadio .hr');
