@@ -1,9 +1,9 @@
 /* RADAR — js/layout.js: kişiselleştirme ("Görünümümü düzenle"). Ayar LS radar_layout (state.js: LY, yalnız varsayılandan farklılar).
    Sekmeleri, Ana Sayfa bölümlerini/kartlarını/satırlarını, Tarama kategori sırasını, Nabız ve Araçlar kartlarını aç-kapat/sırala; hazır profiller; dışa/içe aktarma.
    Kapatılan şey silinmez, yalnız gizlenir (adresle açılan sekme yine açılır). Yönetici ölçümü: js/stats.js layoutStat (kimliksiz özet). */
-import {$, $$, esc, toast} from './util.js?v=203';
-import {CATS, H, LY, LYD, MT, S, lyMigrate, lyOff, lyOrd, lySet, lySave} from './state.js?v=203';
-import {openM, renderCats, renderFeed} from './feed.js?v=203';
+import {$, $$, esc, toast} from './util.js?v=204';
+import {CATS, H, LY, LYD, MT, S, lyMigrate, lyOff, lyOrd, lySet, lySave} from './state.js?v=204';
+import {openM, renderCats, renderFeed} from './feed.js?v=204';
 
 var NAME = {
   tabs: {home: 'Ana Sayfa', feed: 'Tarama (Gündem)', market: 'Nabız (piyasa)', radio: 'Dalga (radyo)', scores: 'Saha (skor)', saved: 'Kasa'},
@@ -14,6 +14,8 @@ var NAME = {
   nbCards: {vl: 'Varlıklarım', alert: 'Piyasa uyarısı', prim: 'Kuyumcu primi', conv: 'Çevirici', pf: 'Portföyüm'},
   wg: {wx: 'Hava', pray: 'Namaz Vakitleri', air: 'Hava Kalitesi', eq: 'Son Depremler', tr: 'Çeviri'}
 };
+var NOSMALL = {live: 1, news: 1}; // yarım genişlikte sıkışan kutular: yalnız Normal / Büyük
+var SZ = {s: 'Küçük', n: 'Normal', b: 'Büyük'};
 function nm(g, k) { return g === 'cats' ? (CATS[k] ? (CATS[k].i || '') + ' ' + CATS[k].l : k) : (NAME[g] || {})[k] || k; }
 
 /* hazır profiller: yalnız kapatılanlar/sıra; ek ayarlar (susturulan kelimeler) korunur */
@@ -48,6 +50,7 @@ function clean(o) {
     if (isA(c.off)) { var off = c.off.filter(function (k, i, a) { return d.indexOf(k) >= 0 && a.indexOf(k) === i; }); if (off.length) out.off = off; }
     if (out.o || out.off) r[g] = out;
   });
+  if (o.sz && typeof o.sz === 'object') { var sz = {}; LYD.boxes.forEach(function (k) { var x = o.sz[k]; if (x === 'b' || (x === 's' && !NOSMALL[k])) sz[k] = x; }); if (Object.keys(sz).length) r.sz = sz; }
   if (o.noBrief) r.noBrief = 1;
   var sl = +o.slides; if (sl === 3 || sl === 8) r.slides = sl;
   if (isA(o.mute)) { var m = o.mute.map(function (x) { return String(x).trim().slice(0, 30); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 20); if (m.length) r.mute = m; }
@@ -65,6 +68,7 @@ function setList(g, fn) { var c = LY[g] || (LY[g] = {}); fn(c); if (!(c.o && c.o
 function listRow(g, k, opt) {
   var on = !lyOff(g, k), id = g + '·' + k;
   return '<div class="row lyr" data-g="' + g + '" data-k="' + k + '"><span>' + esc(nm(g, k)) + '</span><span class="lyc">'
+    + (opt.size ? '<button class="lyz' + ((LY.sz || {})[k] ? ' on' : '') + '" data-ly-size aria-label="' + esc(nm(g, k)) + ' boyutu">' + SZ[(LY.sz || {})[k] || 'n'] + '</button>' : '')
     + (opt.move ? '<button class="lyb" data-ly-mv="-1" aria-label="' + esc(nm(g, k)) + ' yukarı">↑</button><button class="lyb" data-ly-mv="1" aria-label="' + esc(nm(g, k)) + ' aşağı">↓</button>' : '')
     + (opt.toggle === false ? '' : '<button class="sw' + (on ? ' on' : '') + '" data-ly-tg aria-label="' + esc(nm(g, k)) + (on ? ' açık' : ' kapalı') + '" title="' + id + '"></button>') + '</span></div>';
 }
@@ -80,7 +84,7 @@ function draw() {
   b.innerHTML =
     box('✨ Hazır profiller', '<p class="hint">Tek dokunuşla düzen kurar (susturulan kelimelerin korunur). Sonra ince ayar yapabilirsin.</p><div class="lyp">' + Object.keys(PROF).map(function (k) { return '<button class="btn gh' + (LY.p === k ? ' pri' : '') + '" data-ly-prof="' + k + '">' + PROF[k].label + '</button>'; }).join('') + '</div><button class="btn gh w" data-ly-reset style="margin-top:8px">↺ Hepsini varsayılana döndür</button>', true)
     + box('🧭 Sekmeler', '<p class="hint">Kapalı sekme menülerden kalkar. Araçlar her zaman açık kalır (ayarlara dönüş yolu).</p>' + listBox('tabs') + '<div class="row"><span>Araçlar &amp; Ayarlar</span><span class="lyc"><small>kilitli</small></span></div>')
-    + box('🏠 Ana Sayfa · kutular', '<p class="hint">Her kutuyu ayrı ayrı aç/kapat, oklarla istediğin sıraya koy. Yan yana sığanlar aynı satıra gelir (PC’de Piyasalar ve Diğer Araçlar sağ sütunda kalır).</p>' + listBox('boxes', {move: 1}), true)
+    + box('🏠 Ana Sayfa · kutular', '<p class="hint">Her kutuyu ayrı ayrı aç/kapat, oklarla istediğin sıraya koy. Yan yana sığanlar aynı satıra gelir (PC’de Piyasalar ve Diğer Araçlar sağ sütunda kalır). Boyut düğmesi: Küçük / Normal / Büyük.</p>' + listBox('boxes', {move: 1, size: 1}), true)
     + box('🏠 Ana Sayfa · Piyasalar satırları', listBox('mk', {move: 1}))
     + box('🏠 Ana Sayfa · Diğer Araçlar kısayolları', listBox('tl', {move: 1}))
     + box('🏠 Ana Sayfa · Gündem kaydırıcısı', '<div class="row"><span>Haber sayısı</span><div class="seg sm" id="lySl">' + [3, 5, 8].map(function (n) { return '<button data-ly-sl="' + n + '"' + (sl === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div></div>')
@@ -106,6 +110,12 @@ function onClick(e) {
     var g = row.dataset.g, k = row.dataset.k, o = lyOrd(g), i = o.indexOf(k), j = i + (+el.dataset.lyMv);
     if (j < 0 || j >= o.length) return;
     o.splice(i, 1); o.splice(j, 0, k); setList(g, function (c) { c.o = o; }); commit(g !== 'cats' ? true : false); return;
+  }
+  if (row && t.closest('[data-ly-size]')) {
+    var k3 = row.dataset.k, sz = LY.sz || {}, seq = NOSMALL[k3] ? ['n', 'b'] : ['n', 's', 'b'], nx3 = seq[(seq.indexOf(sz[k3] || 'n') + 1) % seq.length];
+    if (nx3 === 'n') delete sz[k3]; else sz[k3] = nx3;
+    if (Object.keys(sz).length) LY.sz = sz; else delete LY.sz;
+    delete LY.p; commit(true); return;
   }
   if (row && t.closest('[data-ly-tg]')) {
     var g2 = row.dataset.g, k2 = row.dataset.k;

@@ -19,6 +19,27 @@ const mv = (page, g, k, d) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="
 const close = page => page.evaluate(() => { document.querySelector('#mLayout .mx').click(); });
 
 export default [{
+  name: 'kişiselleştirme: kutu boyutu Küçük / Normal / Büyük (düğme döner, kalıcı; Gündem ve maçlarda Küçük yok)',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    await page.waitForSelector('#v-home.on #hRadio .hr');
+    const size = k => page.locator(`#lyBody .lyr[data-g="boxes"][data-k="${k}"] [data-ly-size]`);
+    const box = k => page.evaluate(k => { const e = document.querySelector(`#v-home [data-bx="${k}"]`), r = e.getBoundingClientRect(), w = document.querySelector('#v-home .hgrid').parentElement.getBoundingClientRect(); return {h: Math.round(r.height), w: Math.round(r.width), tam: w.width, sz: (JSON.parse(localStorage.getItem('radar_layout') || '{}').sz || {})[k] || 'n'}; }, k);
+    const n = await box('wx');
+    await open(page); await size('wx').click(); await close(page); await sleep(200);
+    const s = await box('wx');
+    expect(s.sz === 's' && s.h < n.h - 15, 'küçük kutu alçalmadı: ' + JSON.stringify([n, s]));
+    await open(page); await size('wx').click(); expect((await size('wx').textContent()) === 'Büyük', 'düğme Büyük yazmalı'); await close(page); await sleep(200);
+    const b = await box('wx');
+    expect(b.sz === 'b' && b.h > n.h + 20, 'büyük kutu büyümedi: ' + JSON.stringify([n, b]));
+    if (await page.evaluate(() => innerWidth <= 900)) expect(b.w >= b.tam - 2, 'büyük kutu satırı doldurmuyor: ' + JSON.stringify(b));
+    await open(page); await size('news').click(); expect((await size('news').textContent()) === 'Büyük', 'Gündem: Normal sonrası Büyük'); await size('news').click(); expect((await size('news').textContent()) === 'Normal', 'Gündem: Küçük olmamalı'); await size('wx').click(); await close(page);
+    expect((await box('wx')).sz === 'n', 'üçüncü dokunuş Normal’e dönmeli');
+    for (const k of ['pray', 'eq', 'wx', 'radio', 'market', 'tools']) { await open(page); await size(k).click(); await close(page); }
+    await page.reload(); await page.waitForSelector('#v-home.on #hRadio .hr'); await sleep(500);
+    const r = await page.evaluate(() => ({zs: document.querySelectorAll('#v-home .zs').length, tasma: document.documentElement.scrollWidth > document.documentElement.clientWidth}));
+    expect(r.zs === 6 && !r.tasma, 'küçük boylar kalıcı/taşmasız değil: ' + JSON.stringify(r));
+  }),
+}, {
   name: 'kişiselleştirme: her dizilimde satırlar dolu (boşluk/basamak yok); tek küçük kutu şerit; ≤3 kutuda büyütme',
   run: c => withPage(c, {path: '', mocks}, async ({page}) => {
     await page.waitForSelector('#v-home.on #hRadio .hr');
