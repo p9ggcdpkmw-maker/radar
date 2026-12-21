@@ -1,8 +1,8 @@
 /* RADAR — js/market.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=193';
-import {$,$$,LS,MKT_URL,TZ,arw,clamp,cls,esc,fmtC,jget,nf,normK,pct,price,redrawSparks,spark,toast,vol} from './util.js?v=193';
-import {BIST_SET,GOLD,MT,S,US_SET,VL,VLK} from './state.js?v=193';
-import {loadArch,openM} from './feed.js?v=193';
+import {G,H} from './state.js?v=195';
+import {$,$$,LS,MKT_URL,TZ,arw,clamp,cls,esc,fmtC,jget,nf,normK,pct,price,redrawSparks,spark,toast,vol} from './util.js?v=195';
+import {BIST_SET,GOLD,MT,S,US_SET,VL,VLK} from './state.js?v=195';
+import {loadArch,openM} from './feed.js?v=195';
 function rebuildHist(){G.HIST={};if(!G.ARCH)return;
 G.ARCH.forEach(function(a){var d=a.data,push=function(k,v){if(v==null||!isFinite(v))return;(G.HIST[k]=G.HIST[k]||[]).push({t:a.date,v:Number(v)})};
 if(d.market){push('USD/TRY',d.market.usdtry);push('EUR/TRY',d.market.eurtry);push('Gram Altın',d.market.gold_gram_try)}
@@ -136,7 +136,7 @@ if(MT.detail===sym){$('#cPrice').textContent=fmtC(v)+(sym.slice(-3)==='TRY'?' �
 var cc=$('#cChg');if(cc&&p!=null)cc.innerHTML='<span class="pill '+cls(p)+'">'+arw(p)+' '+pct(p)+'</span> <span style="color:var(--ink3)">24 saat</span>';
 spark($('#cSpark'),MT.ticks[sym])}
 if(S.alert&&p!=null&&Math.abs(p)>=S.th){var key=sym+Math.sign(p);if(!MT.alr[key]){MT.alr[key]=1;notify({n:sym,p:p,v:v})}}}
-function notify(r){toast('🔔 '+esc(r.n)+' '+pct(r.p)+' · '+fmtC(r.v),'warn');
+function notify(r){toast('🔔 '+(r.n)+' '+pct(r.p)+' · '+fmtC(r.v),'warn');
 try{if('Notification'in window&&Notification.permission==='granted')new Notification('RADAR · '+r.n,{body:pct(r.p),icon:'icon-192.png'})}catch(e){}}
 function hlBar(v,lo,hi){if(!isFinite(lo)||!isFinite(hi)||hi<=lo)return'';
 var p=clamp((v-lo)/(hi-lo)*100,0,100);

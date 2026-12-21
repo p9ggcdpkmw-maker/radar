@@ -1,8 +1,8 @@
 /* RADAR — js/scores.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {H} from './state.js?v=193';
-import {$,$$,LIVE_URL,LS,SCORES_URL,copyTxt,errTR,esc,hhmm,jget,normK,toast} from './util.js?v=193';
-import {LV,SC,SPE} from './state.js?v=193';
-import {fvSyncTeam,openM,rowArrows} from './feed.js?v=193';
+import {H} from './state.js?v=195';
+import {$,$$,LIVE_URL,LS,SCORES_URL,copyTxt,errTR,esc,hhmm,jget,normK,toast} from './util.js?v=195';
+import {LV,SC,SPE} from './state.js?v=195';
+import {fvSyncTeam,openM,rowArrows} from './feed.js?v=195';
 function scPad(n){return (n<10?'0':'')+n}
 export function scKey(d){return ''+d.getFullYear()+scPad(d.getMonth()+1)+scPad(d.getDate())}
 function scToInput(k){return k.slice(0,4)+'-'+k.slice(4,6)+'-'+k.slice(6,8)}
@@ -191,9 +191,9 @@ export function scheduleReminders(){var R=LS.g('radar_remind',{}),now=Date.now()
 Object.keys(R).forEach(function(k){var rec=R[k];if(!rec)return;var fire=rec.at-900000;
 if(fire<now-60000){delete R[k];LS.s('radar_remind',R);return}
 if(window._remH[k])return;
-if(fire<=now){window._remH[k]=1;toast('🔔 Başlamak üzere: '+esc(rec.label));
+if(fire<=now){window._remH[k]=1;toast('🔔 Başlamak üzere: '+(rec.label));
 try{if('Notification'in window&&Notification.permission==='granted')new Notification('RADAR · Maç başlıyor',{body:rec.label})}catch(e){}}
-else window._remH[k]=setTimeout(function(){window._remH[k]=1;toast('🔔 Başlamak üzere: '+esc(rec.label));
+else window._remH[k]=setTimeout(function(){window._remH[k]=1;toast('🔔 Başlamak üzere: '+(rec.label));
 try{if('Notification'in window&&Notification.permission==='granted')new Notification('RADAR · Maç başlıyor',{body:rec.label})}catch(e){}},fire-now)})}
 export function remindSet(){var R=LS.g('radar_remind',{}),k=remindKey();if(!k||!SC.detail)return;
 if(R[k]){delete R[k];toast('🔕 Hatırlatma kaldırıldı')}

@@ -29,9 +29,14 @@ import re, sys
 h = open("index.html", encoding="utf-8").read(); s = open("sw.js", encoding="utf-8").read()
 import glob
 v = set(re.findall(r'(?:style\.css|app\.js)\?v=(\d+)', h)); w = re.findall(r"radar-v(\d+)", s)
-v |= set(re.findall(r"\.js\?v=(\d+)", s))
+v |= set(re.findall(r"\.(?:js|css)\?v=(\d+)", s))
+# Çevrimdışı ilk açılış: sayfanın yüklediği her modül/stil Service Worker kabuğunda olmalı (yönetici modülleri hariç).
+need = ["./app.js", "./style.css"] + ["./" + f for f in glob.glob("js/*.js") if f not in ("js/admin.js", "js/adminpage.js")]
+eksik = [n for n in need if "'" + n + "?v=" not in s]
+if eksik:
+    print(f"HATA sw.js SHELL listesinde eksik: {eksik}"); sys.exit(1)
 for f in ["app.js"] + glob.glob("js/*.js"):
-    v |= set(re.findall(r"""(?:from\s+|import\(\s*)['"][^'"]+\.js\?v=(\d+)""", open(f, encoding="utf-8").read()))
+    v |= set(re.findall(r"""(?:from\s+|import\s*\(\s*|import\s+)['"][^'"]+\.js\?v=(\d+)""", open(f, encoding="utf-8").read()))
 if len(v) != 1 or not w or w[0] not in v:
     print(f"HATA sürüm uyuşmuyor (index/sw/modül importları): {sorted(v)} · sw {w[:1]}"); sys.exit(1)
 print(f"OK   sürüm v{w[0]}")

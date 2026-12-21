@@ -1,5 +1,5 @@
 /* RADAR — js/state.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {LAT,LON,LS,esc,toast} from './util.js?v=193';
+import {LAT,LON,LS,esc,toast} from './util.js?v=195';
 // Paylaşılan durum: G (yeniden atanan değişkenler), H (alt katmanların çağırdığı üst katman fonksiyonları)
 export const G={},H={};
 /* ================= KATEGORİLER ================= */
@@ -57,7 +57,7 @@ cg:null,fng:null,cf:'TRY',cs:'vol',cq:'',clim:100,cfav:new Set(LS.g('radar_cfav'
 stq:'',stSort:'vol',stMkt:'all',stDir:'all',stfav:new Set(LS.g('radar_stfav',[])),
 detail:null,detailKind:null,detailKey:null,alr:{},timer:0,rtest:{},playedOk:new Set(),toastOnce:{},radioAuto:false,testing:false};
 // "Script error." = başka alan adındaki script (hls.js CDN, Safari eklentisi); tarayıcı detayı gizler, gösterilecek bir şey yok.
-window.onerror=function(msg,src){if(/^Script error\.?$/i.test(String(msg))||(src&&src.indexOf(location.origin)!==0))return false;var n=Date.now();if(n-lastErrT>30000){lastErrT=n;try{toast('⚠️ Script hatası: '+esc(String(msg).slice(0,90)),'err')}catch(e){}}return false};
+window.onerror=function(msg,src){if(/^Script error\.?$/i.test(String(msg))||(src&&src.indexOf(location.origin)!==0))return false;var n=Date.now();if(n-lastErrT>30000){lastErrT=n;try{toast('⚠️ Script hatası: '+(String(msg).slice(0,90)),'err')}catch(e){}}return false};
 /* ================= VARLIKLARIM =================
 Girilen miktarlar yalnız bu tarayıcıda (localStorage). Değer = bozdurma: altında kuyumcu alış (truncgil),
 dövizde piyasa kuru (kaynak alış vermiyor; fark binde birkaç). Fiyatı olmayan kalem toplama katılmaz, not düşülür. */
@@ -68,8 +68,8 @@ save:function(a){LS.s('radar_fav_univ',a)},
 has:function(t,id){return FV.all().some(function(x){return x.t===t&&x.id===id})},
 toggle:function(t,id,label){var a=FV.all(),i=-1;
 a.forEach(function(x,k){if(x.t===t&&x.id===id)i=k});
-if(i>=0){a.splice(i,1);toast('☆ Takipten çıkıldı: '+esc(label))}
-else{a.push({t:t,id:id,label:label||id});toast('★ Takibe alındı: '+esc(label))}
+if(i>=0){a.splice(i,1);toast('☆ Takipten çıkıldı: '+(label))}
+else{a.push({t:t,id:id,label:label||id});toast('★ Takibe alındı: '+(label))}
 FV.save(a);H.renderFavUniv();H.fvQueueSync();return i<0},
 del:function(t,id){FV.save(FV.all().filter(function(x){return !(x.t===t&&x.id===id)}));H.renderFavUniv();H.fvQueueSync()}};
 /* ================= SKORLAR ================= */

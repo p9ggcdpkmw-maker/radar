@@ -29,7 +29,7 @@ HEADERS = {
 
 SOURCE_NAMES = {
     "webtekno": "Webtekno", "shiftdelete": "ShiftDelete", "donanimhaber": "DonanımHaber",
-    "webrazzi": "Webrazzi", "chip": "CHIP Online",
+    "webrazzi": "Webrazzi", "chip": "CHIP Online", "evrimagaci": "Evrim Ağacı", "tubitak": "TÜBİTAK Bilim Genç",
     "bbci": "BBC Türkçe", "bbc": "BBC", "ntv": "NTV", "sozcu": "Sözcü", "hurriyet": "Hürriyet",
     "milliyet": "Milliyet", "cnnturk": "CNN Türk", "mhahaber": "MHA Haber", "hamileyim": "Hamileyim", "elle": "Elle",
     "aa": "Anadolu Ajansı", "trthaber": "TRT Haber", "haberturk": "Habertürk", "dw": "DW Türkçe",
@@ -56,7 +56,8 @@ CATEGORIES = [
     # Oyun: GamerPower ücretsiz oyun kampanyaları (API) + oyun haberi RSS'leri (1 Türkçe + 3 İngilizce; İngilizceyi AI Türkçe özetler).
     {"id": "oyun", "label": "Oyun", "api": "gamerpower", "feeds": ["https://www.merlininkazani.com/feed/", "https://www.pcgamer.com/rss/", "https://www.gamesradar.com/rss/", "https://www.rockpapershotgun.com/feed", "https://www.gameinformer.com/rss.xml", "https://www.gamespot.com/feeds/news/", "https://www.eurogamer.net/feed"]},
     {"id": "teknoloji", "label": "Teknoloji", "feeds": ["https://www.donanimhaber.com/rss/tum/", "https://shiftdelete.net/feed", "https://www.webtekno.com/rss.xml", "https://webrazzi.com/feed/"]},
-    {"id": "bilim", "label": "Bilim", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},
+    # Bilim: yalnız bilim kaynakları (genel son dakika beslemesi KOYMA: aynı bağlantı ilk işlenen kategoride kalır). Günde az yazı → 3 günlük pencere.
+    {"id": "bilim", "label": "Bilim", "max_age": 3, "feeds": ["https://evrimagaci.org/rss.xml", "https://www.trthaber.com/bilim_teknoloji_articles.rss", "https://bilimgenc.tubitak.gov.tr/rss.xml"]},
     {"id": "ekonomi", "label": "Ekonomi", "feeds": ["https://www.bloomberght.com/rss", "https://www.ekonomim.com/rss"]},
     {"id": "dunya", "label": "Dünya", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.trthaber.com/sondakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},
     {"id": "yasam", "label": "Yaşam", "feeds": ["https://www.ntv.com.tr/yasam.rss", "https://www.ntv.com.tr/saglik.rss", "https://www.trthaber.com/saglik_articles.rss", "https://www.hamileyim.net/feed", "https://www.elle.com.tr/rss", "https://www.haberturk.com/rss/kategori/saglik.xml"]},

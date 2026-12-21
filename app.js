@@ -1,16 +1,16 @@
 /* RADAR — app.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './js/state.js?v=193';
-import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,copyTxt,esc,hhmm,jget,jpost,pv,redrawSparks,toast} from './js/util.js?v=193';
-import {BD_USER,CATS,FV,LANGS,MT,S,SC,STATIONS,lyOff} from './js/state.js?v=193';
-import {DL_LIST,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=193';
-import {binLoad,cgLoad,cgMktLoad,fngLoad,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkLoad,wsSet} from './js/market.js?v=193';
-import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=193';
-import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=193';
-import {converterCalc,eqLoad,openEq,prayLoad,renderDay,widgets} from './js/tools.js?v=193';
-import {statPayload,statView} from './js/stats.js?v=193';
-import {applyLayout} from './js/layout.js?v=193';
-import './js/home.js?v=127';
-import {applyTheme,doTranslate,exportCSV,exportSaved,mq,renderAbout,renderPrefs,renderSources,setTheme,togglePref} from './js/settings.js?v=193';
+import {G,H} from './js/state.js?v=195';
+import {$,$$,CLEAN_URL,LS,NOTIFY_URL,PROXY,copyTxt,esc,hhmm,jget,jpost,pv,redrawSparks,toast} from './js/util.js?v=195';
+import {BD_USER,CATS,FV,LANGS,MT,S,SC,STATIONS,lyOff} from './js/state.js?v=195';
+import {DL_LIST,ask,briefItems,catArrows,clearFilters,closeM,closePal,fillVoices,findNews,fvBind,fvPush,hidePop,loadData,maybeMore,openMap,openNews,openPal,palFill,palMove,renderBrief,renderCats,renderFavUniv,renderFeed,renderLater,renderSaved,renderUsage,rowArrows,showAI,speak,stopSpeak,toggleLater,toggleLike,toggleSave,trackUsage,updateNSave} from './js/feed.js?v=195';
+import {binLoad,cgLoad,cgMktLoad,fngLoad,heatCoins,mkEnter,mkLeave,mkTickers,openCoin,openHist,openStock,pfLoad,pfSave,renderFav,renderMarket,renderPf,renderRail,renderVL,sentiment,stPool,treemap,vlHas,wkLoad,wsSet} from './js/market.js?v=195';
+import {liveLoad,mtIcs,mtShare,remindSet,renderScTeam,renderScores,scEnter,scFromInput,scInit,scKey,scLoad,scOpen,scShift,scToggleFav,scheduleReminders} from './js/scores.js?v=195';
+import {buildStations,citySet,cleanupAttempt,destroyHls,hideBad,measure,plSync,play,reallyPlaying,renderHealth,renderRadio,renderRecent,showHidden,stationStep,testAll} from './js/radio.js?v=195';
+import {converterCalc,eqLoad,openEq,prayLoad,renderDay,widgets} from './js/tools.js?v=195';
+import {statPayload,statView} from './js/stats.js?v=195';
+import {applyLayout} from './js/layout.js?v=195';
+import './js/home.js?v=195';
+import {applyTheme,doTranslate,exportCSV,exportSaved,mq,renderAbout,renderPrefs,renderSources,setTheme,togglePref} from './js/settings.js?v=195';
 /* ================= NAV / URL ================= */
 function setView(v){if(v==='home'&&!$('#v-home'))v='feed';S.view=v;LS.s('radar_view',v);statView(v);
 $$('.view').forEach(function(s){s.classList.toggle('on',s.id==='v-'+v)});
@@ -114,21 +114,21 @@ $('#nlSub').addEventListener('click',function(){
 var email=$('#nlEmail').value.trim();
 if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){toast('Geçerli email gir','warn');return}
 var fd=new URLSearchParams();fd.append('email',email);
-fetch('https://buttondown.com/api/emails/embed-subscribe/'+BD_USER,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);toast('✅ Abone olundu: '+esc(email));$('#nlEmail').value=''}).catch(function(){toast('Abonelik başarısız','err')});
+fetch('https://buttondown.com/api/emails/embed-subscribe/'+BD_USER,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:fd.toString()}).then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);toast('✅ Abone olundu: '+(email));$('#nlEmail').value=''}).catch(function(){toast('Abonelik başarısız','err')});
 });
 $('#pfAdd').addEventListener('click',function(){
 var kind=$('#pfKind').value,raw=$('#pfSym').value.trim().toLocaleUpperCase('tr'),amt=Number($('#pfAmt').value),buy=Number($('#pfBuy').value);
 if(!raw||!isFinite(amt)||amt<=0||!isFinite(buy)||buy<=0){toast('Sembol, adet ve alış fiyatı gir','warn');return}
 var sym=raw,cur='₺';
 if(kind==='coin'){var m=MT.bin.filter(function(x){return (x.sym===raw||x.base===raw)&&x.quote==='TRY'})[0]||MT.bin.filter(function(x){return x.sym===raw||x.base===raw})[0];
-if(!m){toast('Coin bulunamadı: '+esc(raw)+' (örn. BTC, ETH)','warn');return}
+if(!m){toast('Coin bulunamadı: '+(raw)+' (örn. BTC, ETH)','warn');return}
 sym=m.sym;cur=m.quote==='TRY'?'₺':'$'}else{
 var q=stPool().filter(function(x){return x.k===raw||x.disp===raw})[0];
-if(!q){toast('Hisse bulunamadı: '+esc(raw)+' (örn. THYAO, AAPL)','warn');return}
+if(!q){toast('Hisse bulunamadı: '+(raw)+' (örn. THYAO, AAPL)','warn');return}
 sym=q.k;cur=q.grp==='bist'?'₺':'$'}
 var a=pfLoad();a.push({kind:kind,sym:sym,amt:amt,buy:buy,cur:cur});pfSave(a);
 $('#pfSym').value='';$('#pfAmt').value='';$('#pfBuy').value='';
-renderPf();toast('💼 Eklendi: '+esc(sym))});
+renderPf();toast('💼 Eklendi: '+(sym))});
 $('#goldPrim').addEventListener('input',function(e){G.GPRIM=Number(e.target.value);$('#gpVal').textContent='%'+G.GPRIM;LS.s('radar_gold_prim',G.GPRIM);if(MT.tab==='fx')renderMarket()});
 $('#stq').addEventListener('input',function(e){MT.stq=e.target.value;renderMarket()});
 $$('#stmSeg button').forEach(function(b){b.addEventListener('click',function(){MT.stMkt=b.dataset.m;renderMarket()})});
@@ -371,7 +371,7 @@ e.hidden=false;var h='<span class="pav"></span><b>'+n+'</b><small>çevrimiçi</s
 // Yerel test (localhost) çevrimiçi sayısını şişirmesin: otomatik testler her pencerede yeni ziyaretçi sayılıyordu.
 var PRES_LOCAL=/^(localhost|127\.0\.0\.1|0\.0\.0\.0)$/.test(location.hostname);
 var ADM0=location.hash==='#admin';
-function admLoad(){return import('./js/admin.js?v=193')}
+function admLoad(){return import('./js/admin.js?v=195')}
 function admGo(){admLoad().then(function(m){m.adminOpen(PRES_ID)})}
 function admHash(){if(ADM0||location.hash==='#admin'){ADM0=false;history.replaceState(null,'',location.pathname+location.search);admGo()}}
 if(LS.raw('radar_admin')&&LS.g('radar_admin_on',0)===1)admLoad().then(function(m){m.adminInit(PRES_ID)});

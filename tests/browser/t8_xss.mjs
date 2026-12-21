@@ -29,6 +29,12 @@ export default [{
     await page.waitForSelector('#mNews.on');
     await sleep(300);
     await clean(page, dialogs, 'haber modalı');
+    // kaynağı gizle bildirimi: kaynak adı dış veriden gelir, HTML olarak yorumlanmamalı
+    await page.evaluate(() => document.querySelector('#nHideSrc').click());
+    await page.waitForFunction(() => document.querySelector('#toasts').textContent.includes('gizlendi'), null, {timeout: 5000});
+    expect(await page.locator('#toasts img').count() === 0, 'kaynak adı bildirimde HTML olarak işlendi');
+    await clean(page, dialogs, 'kaynak gizleme bildirimi');
+    await page.evaluate(() => document.querySelector('#nHideSrc').click());
     await page.keyboard.press('Escape');
     await view(page, 'scores');
     await page.waitForSelector('#scList .scm', {timeout: 8000});

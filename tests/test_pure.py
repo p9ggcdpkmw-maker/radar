@@ -142,3 +142,11 @@ def test_main_exits_cleanly_without_keys(monkeypatch, capsys):
         pipeline.main()
     assert e.value.code == 1
     assert "Hiçbir API anahtarı bulunamadı" in capsys.readouterr().err
+
+
+def test_bilim_beslemeleri_genel_kategorilerle_paylasilmaz():
+    """Aynı besleme iki kategoride olursa haber ilk işlenende kalır; Bilim genel haberle dolmuştu."""
+    from radar.config import CATEGORIES
+    bilim = next(c for c in CATEGORIES if c["id"] == "bilim")
+    diger = {f for c in CATEGORIES if c["id"] != "bilim" for f in c.get("feeds", [])}
+    assert not set(bilim["feeds"]) & diger
