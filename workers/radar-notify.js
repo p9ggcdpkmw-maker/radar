@@ -325,6 +325,16 @@ if(typeof val!=="string"||!val||val.length>(M[0]==="src"?80:400)||(M[0]!=="src"&
 const k=M[0];o[k]=o[k].filter(x=>x!==val);if(M[1])o[k].push(val);o[k]=o[k].slice(-OVR_CAP[k]);return true}
 let ANN={t:0,v:{}};
 async function annGet(KV){if(Date.now()-ANN.t<60000)return ANN.v;let v={};try{const r=JSON.parse(await KV.get("adm:ann")||"null");if(r&&r.text&&(!r.exp||r.exp>Date.now()))v={text:String(r.text),id:r.id}}catch(e){}ANN={t:Date.now(),v};return v}
+// /pair her çağrıda KV'ye yazar: IP başına saatte 10, isolate başına günde 200 (kota tüketme saldırısına karşı).
+const PAIR_IP=new Map();let PAIR_DAY={d:"",n:0};
+function pairOk(req){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now(),d=new Date(now).toISOString().slice(0,10);
+if(PAIR_DAY.d!==d)PAIR_DAY={d,n:0};let r=PAIR_IP.get(ip);if(!r||now-r.t>3600e3){r={t:now,n:0};PAIR_IP.set(ip,r)}
+if(PAIR_IP.size>1000){for(const[k,v]of PAIR_IP){if(now-v.t>3600e3)PAIR_IP.delete(k)}}
+if(r.n>=10||PAIR_DAY.n>=200)return false;r.n++;PAIR_DAY.n++;return true}
+let WD={t:0,v:null};
+// /sil ve /kopar: sohbete ait eşleşme kodları da silinir; kalırsa sitedeki senkron favorileri geri yazar.
+async function unlinkCodes(KV,chat){let cur,pg=0;
+do{const l=await KV.list({prefix:"chatof:",cursor:cur});for(const k of(l.keys||[])){if(await KV.get(k.name)===chat)await KV.delete(k.name)}cur=l.list_complete?undefined:l.cursor}while(cur&&++pg<5)}
 const PRES_IP=new Map();
 function presIpOk(req,id){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now();let r=PRES_IP.get(ip);
 if(!r||now-r.t>3600e3){r={t:now,ids:new Set()};PRES_IP.set(ip,r)}
@@ -378,13 +388,16 @@ if(url.pathname==="/presence")return json({n:await presN(env)});
 if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()});
 // Yedek plan kontrolü: anahtar var mı ve GitHub kabul ediyor mu (yalnız okuma; botu başlatmaz, anahtarı göstermez).
 if(url.pathname==="/wd"){if(!env.GH_TOKEN)return json({token:false});
+if(WD.v&&Date.now()-WD.t<60000)return json(WD.v);   // herkese açık uç: GitHub API en çok dakikada bir
+WD={t:Date.now(),v:{token:true,github:0,ok:false,last:null}};
 const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify"}}).catch(()=>null);
-return json({token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last")})}
+WD={t:Date.now(),v:{token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last")}};return json(WD.v)}
 // Tarama ağır ve bildirim gönderir: dışarıdan çağrı yalnız SCAN_KEY secret'ı tanımlı ve başlık eşleşirse (yoksa uç yok sayılır).
 if(url.pathname==="/scan"){if(!env.SCAN_KEY||req.headers.get("x-scan-key")!==env.SCAN_KEY)return json({error:"yok"},404);await scan(env);return json({ok:true,scanned:true})}
 if(url.pathname==="/pair"&&req.method==="POST"){
 const d=await readJson(req);
 if(!d||!CODE_RE.test(String(d.code||"")))return json({error:"code gerekli"},400);
+if(!pairOk(req))return json({error:"cok fazla deneme"},429);
 await KV.put("pend:"+d.code,JSON.stringify({favs:cleanFavs(d.favs),ts:Date.now()}),{expirationTtl:900});
 return json({ok:true});}
 if(url.pathname==="/fav"&&req.method==="POST"){
@@ -451,7 +464,7 @@ if(text==="/deprem"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.eq=
 await send(s.eq?"🌍 Deprem uyarısı AÇIK: Türkiye ve çevresinde 4.0+ deprem olunca hemen haber vereceğim (AFAD).":"🔕 Deprem uyarısı kapalı. Açmak için /deprem");return new Response("ok")}
 if(text==="/sessiz"){const s=JSON.parse((await KV.get("set:"+chat))||"{}");s.quiet=!s.quiet;await KV.put("set:"+chat,JSON.stringify(s));
 await send(s.quiet?"🌙 Sessiz saat AÇIK: 23:00-08:00 arası bildirim yok.":"🔔 Sessiz saat kapalı.");return new Response("ok")}
-if(text==="/kopar"||text==="/sil"){if(text==="/sil")await KV.delete("alarm:"+chat);await KV.delete("favs:"+chat);await KV.delete("chat:"+chat);await KV.delete("set:"+chat);
+if(text==="/kopar"||text==="/sil"){if(text==="/sil")await KV.delete("alarm:"+chat);await KV.delete("favs:"+chat);await KV.delete("chat:"+chat);await KV.delete("set:"+chat);for(const p of["ezs:","queue:","qsince:"])await KV.delete(p+chat);await unlinkCodes(KV,chat);
 await send(text==="/sil"?"🗑 Tüm RADAR verilerin silindi.":"🔌 Bağlantı koparıldı; bildirim gelmeyecek.");return new Response("ok")}
 if(text==="/yardim"||text==="/help"){await send("🤖 RADAR komutları:\n⭐ /favoriler · takip listemi göster\n📬 /ozet · anında → 30 dk → günde 2 kez\n🌍 /deprem · 4.0+ deprem uyarısı aç/kapat\n🕌 /ezan Şehir · ezan vaktinde bildirim (kapatmak: /ezan)\n🌙 /sessiz · 23:00-08:00 sustur/aç\n⏸️ /durdur · bildirimleri durdur\n▶️ /devam · bildirimleri aç\n🔌 /kopar · bağlantıyı kes\n🗑️ /sil · tüm RADAR verimi sil\n🔔 /alarm gram 6000 · fiyat alarmı kur\n📋 /alarmlar · alarmları göster · /alarmsil 2\n📲 /start KOD · siteden yeni kodla bağlan");return new Response("ok")}
 if(text==="/test"){await fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:chat,text:"🧪 RADAR test bildirimi: bağlantı, KV ve butonlar çalışıyor.",reply_markup:{inline_keyboard:[[{text:"📡 RADAR'ı aç",url:SITE}]]}})});return new Response("ok")}

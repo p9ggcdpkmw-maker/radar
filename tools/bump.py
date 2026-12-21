@@ -11,7 +11,7 @@ cur = max(int(x) for x in re.findall(r'(?:style\.css|app\.js)\?v=(\d+)', h) + re
 new = cur + 1
 h = re.sub(r'((?:style\.css|app\.js)\?v=)\d+', rf"\g<1>{new}", h)
 s = re.sub(r"radar-v\d+", f"radar-v{new}", s)
-s = re.sub(r"(\.js\?v=)\d+", rf"\g<1>{new}", s)
+s = re.sub(r"(\.(?:js|css)\?v=)\d+", rf"\g<1>{new}", s)
 open("index.html", "w", encoding="utf-8").write(h)
 open("sw.js", "w", encoding="utf-8").write(s)
 if os.path.exists("admin.html"):
@@ -20,7 +20,7 @@ if os.path.exists("admin.html"):
     open("admin.html", "w", encoding="utf-8").write(a)
 for f in ["app.js"] + sorted(glob.glob("js/*.js")):
     t = open(f, encoding="utf-8").read()
-    t2 = re.sub(r"""((?:from\s+|import\(\s*)['"][^'"]+\.js\?v=)\d+""", rf"\g<1>{new}", t)
+    t2 = re.sub(r"""((?:from\s+|import\s*\(\s*|import\s+)['"][^'"]+\.js\?v=)\d+""", rf"\g<1>{new}", t)
     if t2 != t:
         open(f, "w", encoding="utf-8").write(t2)
 print(f"v{cur} -> v{new}")

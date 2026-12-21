@@ -1,7 +1,7 @@
 /* RADAR — js/radio.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=193';
-import {$,LS,PROXY,esc,ico,jget,toast} from './util.js?v=193';
-import {BASE,EXTRA,MT,OFF,S,STATIONS} from './state.js?v=193';
+import {G,H} from './state.js?v=195';
+import {$,LS,PROXY,esc,ico,jget,toast} from './util.js?v=195';
+import {BASE,EXTRA,MT,OFF,S,STATIONS} from './state.js?v=195';
 /* ================= RADYO ================= */
 export function buildStations(){STATIONS.length=0;
 BASE.forEach(function(s){if(!OFF.has(s.n))STATIONS.push(s)});
@@ -58,7 +58,7 @@ if(!MT.playedOk.has(s.n))MT.rtest[s.n]='bad';
 $('#plState').textContent='açılamadı ('+s.urls.length+' mirror denendi)';
 var now=Date.now();
 if(!MT.toastOnce[s.n]||now-MT.toastOnce[s.n]>600000){MT.toastOnce[s.n]=now;
-toast('⚠️ '+esc(s.n)+' şu an açılamadı — tüm mirrorlar denendi','err')}
+toast('⚠️ '+(s.n)+' şu an açılamadı — tüm mirrorlar denendi','err')}
 renderRadio();renderHealth()}
 export function play(i){var a=$('#audio'),s=STATIONS[i];if(!s)return;
 if(G.curSt===i&&!a.paused){a.pause();return}
@@ -97,7 +97,7 @@ function pushRecent(n){var r=LS.g('radar_radio_recent',[]);r=[n].concat(r.filter
 export function renderRecent(){var r=LS.g('radar_radio_recent',[]),box=$('#recentRow');if(!box)return;
 if(!r.length){box.innerHTML='';box.style.display='none';return}
 box.style.display='';box.innerHTML='<span style="font:900 10px var(--sans);letter-spacing:1.2px;color:var(--ink3);align-self:center">SON:</span>'+r.map(function(n){return '<div class="trend" role="button" tabindex="0" data-rn="'+esc(n)+'">📻 '+esc(n)+'</div>'}).join('')}
-export function stationStep(d){if(!STATIONS.length)return;var i=G.curSt<0?(d>0?0:STATIONS.length-1):(G.curSt+d+STATIONS.length)%STATIONS.length;play(i);toast('📻 '+esc(STATIONS[i].n))}
+export function stationStep(d){if(!STATIONS.length)return;var i=G.curSt<0?(d>0?0:STATIONS.length-1):(G.curSt+d+STATIONS.length)%STATIONS.length;play(i);toast('📻 '+(STATIONS[i].n))}
 function mediaSync(s){if(!('mediaSession'in navigator))return;try{
 navigator.mediaSession.metadata=new MediaMetadata({title:s.n,artist:'RADAR Radyo · canlı',album:'RADAR',artwork:[{src:'icon-192.png',sizes:'192x192',type:'image/png'},{src:'icon-512.png',sizes:'512x512',type:'image/png'}]});
 navigator.mediaSession.setActionHandler('play',function(){var a=$('#audio');if(G.curSt<0)play(0);else a.play().catch(function(){})});
@@ -118,7 +118,7 @@ export function citySet(){var q=$('#cityIn').value.trim();if(!q)return;
 jget('https://geocoding-api.open-meteo.com/v1/search?name='+encodeURIComponent(q)+'&count=1&language=tr',8000).then(function(d){
 var r=(d.results||[])[0];if(!r){toast('Şehir bulunamadı','warn');return}
 G.CITY={n:r.name,la:r.latitude,lo:r.longitude};LS.s('radar_city',G.CITY);
-$('#cityNow').textContent=G.CITY.n;$('#cityIn').value='';H.widgets();H.prayLoad();toast('📍 '+esc(G.CITY.n))
+$('#cityNow').textContent=G.CITY.n;$('#cityIn').value='';H.widgets();H.prayLoad();toast('📍 '+(G.CITY.n))
 }).catch(function(){toast('Şehir araması başarısız','err')})}
 export function measure(){var tb=$('#tabbar'),pl=$('#player');
 var tH=(tb&&getComputedStyle(tb).display!=='none')?tb.offsetHeight:0;

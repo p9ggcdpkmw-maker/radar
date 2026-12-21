@@ -31,6 +31,21 @@ ok('/pair kısa kod reddedilir', st === 400);
 ok('/pair Türkçe İ içeren kod kabul, liste 300ile sınırlı', st === 200 && JSON.parse(KV.m.get('pend:İ4KX9Z')).favs.length === 300);
 [st] = await call(env, '/pair', 'POST', 'x'.repeat(30000));
 ok('/pair aşırı büyük gövde reddedilir', st === 400);
+for (let i = 0; i < 10; i++) await call(env, '/pair', 'POST', {code: 'KOD' + String(i).padStart(3, '0'), favs: []}, {'cf-connecting-ip': '7.7.7.7'});
+[st] = await call(env, '/pair', 'POST', {code: 'KODFAZLA', favs: []}, {'cf-connecting-ip': '7.7.7.7'});
+ok('/pair aynı IP saatte 10 kayıttan sonra 429 (KV yazılmaz)', st === 429 && !KV.m.has('pend:KODFAZLA'), 'HTTP ' + st);
+// --- /wd: GitHub API dakikada en çok bir kez
+let gh = 0; const f0 = globalThis.fetch; globalThis.fetch = async u => { if (String(u).includes('api.github.com')) gh++; return f0(u); };
+const env4 = {...env, GH_TOKEN: 'x'}; for (let i = 0; i < 5; i++) await call(env4, '/wd', 'GET');
+ok('/wd önbellekli: 5 istek → 1 GitHub çağrısı', gh === 1, 'çağrı ' + gh); globalThis.fetch = f0;
+// --- /sil: eşleşme kodu dahil her şey silinir; sonrasında senkron veriyi geri yazamaz
+const envS = {...env, TG_WEBHOOK_SECRET: 's'};
+for (const [k, v] of [['chat:42', '1'], ['favs:42', '[]'], ['alarm:42', '[]'], ['set:42', '{}'], ['ezs:42', 'x'], ['queue:42', '[]'], ['qsince:42', '1'], ['chatof:SILKOD', '42'], ['chatof:BASKA1', '555']]) KV.m.set(k, v);
+await call(envS, '/tg', 'POST', {message: {chat: {id: 42}, text: '/sil'}}, {'x-telegram-bot-api-secret-token': 's'});
+const kalan = [...KV.m.keys()].filter(k => /:42$/.test(k) || k === 'chatof:SILKOD');
+ok('/sil sohbetin tüm kayıtlarını ve eşleşme kodunu siler, başkasınınkine dokunmaz', !kalan.length && KV.m.get('chatof:BASKA1') === '555', kalan.join(','));
+[st] = await call(env, '/fav', 'POST', {code: 'SILKOD', favs: [{t: 'team', id: '1'}]});
+ok('/sil sonrası senkron reddedilir, veri geri gelmez', st === 404 && !KV.m.has('favs:42'), 'HTTP ' + st);
 // --- /scan
 [st] = await call(env, '/scan', 'GET');
 ok('/scan anahtarsız (SCAN_KEY tanımsız) kapalı', st === 404, 'HTTP ' + st);

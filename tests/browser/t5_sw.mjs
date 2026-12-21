@@ -16,6 +16,34 @@ function copySite() {
 }
 
 export default [{
+  name: 'ilk kurulumdan hemen sonra çevrimdışı açılış: kabukta tüm modüller var, uygulama başlar',
+  run: async ({browser, profile}) => {
+    const dir = copySite();
+    const srv = await serve(dir);
+    const h = await open(browser, profile, {base: srv.url, sw: true, path: ''});
+    const {page} = h;
+    let closed = false;
+    try {
+      await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, {timeout: 15000});
+      // sayfanın istediği her modül/stil, aynı ?v= adresiyle önbellekte olmalı
+      const eksik = await page.evaluate(async () => {
+        const c = await caches.open((await caches.keys())[0]);
+        const urls = performance.getEntriesByType('resource').map(e => e.name).filter(u => u.startsWith(location.origin) && /\.(js|css)\?v=/.test(u) && !/admin/.test(u));
+        const out = [];
+        for (const u of urls) if (!(await c.match(u))) out.push(u.replace(location.origin, ''));
+        return out;
+      });
+      expect(!eksik.length, 'kabukta eksik: ' + eksik.join(', '));
+      await srv.close(); closed = true;
+      await page.reload();
+      await page.waitForSelector('#v-home.on', {timeout: 10000});
+    } finally {
+      await h.close();
+      if (!closed) await srv.close();
+      fs.rmSync(dir, {recursive: true, force: true});
+    }
+  },
+}, {
   name: 'yeni sürüm bandı + Yenile ile devralma',
   run: async ({browser, profile}) => {
     const dir = copySite();

@@ -208,7 +208,7 @@ def fetch_category(cat, cache):
                 if getattr(entry, "published_parsed", None):
                     pub_dt = datetime(*entry.published_parsed[:6], tzinfo=timezone.utc)
                 if pub_dt > now_utc: pub_dt = now_utc  # ileri tarihli girişler üste çıkmasın
-                if (now_utc - pub_dt).total_seconds() > (MAX_AGE_DAYS * 86400): continue
+                if (now_utc - pub_dt).total_seconds() > (cat.get("max_age", MAX_AGE_DAYS) * 86400): continue
                 img = None
                 if getattr(entry, "media_content", None): img = entry.media_content[0].get("url")
                 elif hasattr(entry, "links"):

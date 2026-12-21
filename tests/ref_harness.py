@@ -53,6 +53,7 @@ FEEDS = {
     "https://www.ntv.com.tr/son-dakika.rss": rss("ntv", ["Merkez Bankası faizi sabit tuttu", "Ege'de 4.8 büyüklüğünde deprem"]),
     "https://www.trthaber.com/sondakika.rss": rss("trthaber", ["Merkez Bankası faizi sabit tuttu!", "Kabine toplantısı sona erdi"]),
     "https://www.bloomberght.com/rss": rss("bloomberght", ["Borsa güne yükselişle başladı"]),
+    "https://evrimagaci.org/rss.xml": rss("evrimagaci", ["Teleskop yeni bir gezegen görüntüledi"]),
 }
 GAMES = [{"status": "Active", "open_giveaway_url": "https://gp.example.com/g1", "platforms": "PC, Epic Games Store",
           "title": "Örnek Oyun (Epic Games) Giveaway", "end_date": "2026-12-05 23:59:00", "worth": "$19.99",
