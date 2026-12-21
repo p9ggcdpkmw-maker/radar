@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=204';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=204';
-import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=204';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=204';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=204';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=204';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=204';
+import {G,H} from './state.js?v=205';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=205';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=205';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=205';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=205';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=205';
+import {agoMin,converterCalc,eqs,prayAll,prayNext} from './tools.js?v=205';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -16,12 +16,28 @@ function greet(){var h=new Date().getHours(),g=h<5?'İyi geceler':h<12?'Günayd�
 function dateTxt(){var d=new Date();return d.toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+' • '+d.toLocaleDateString('tr-TR',{weekday:'long'})}
 function setHTML(sel,h){var b=$(sel);if(b&&b._h!==h){b.innerHTML=h;b._h=h}}
 
+/* kutu boyutu: LY.sz (s/b); seçilmemişse telefonda ≤3 kutu açıkken büyük. Küçük = özet, Büyük = ayrıntı (widget) */
+var PH=matchMedia('(max-width:599px)');
+function eff(k){return (LY.sz||{})[k]||(PH.matches&&lyVis('boxes').length<=3?'b':'n')}
+function card(k,cls0,attr,label,body){return '<button class="hxc '+cls0+'" data-bx="'+k+'" '+attr+' aria-label="'+label+'">'+body+'</button>'}
 function cards(){var p=prayNext(),q=eqs(),w=G.WXN,left=p&&p.left!=null?(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk'):'yarın';
  var big=q&&q.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*36e5})[0],e=big||(q&&q[0]);
- var M={pray:'<button class="hxc hcn" data-bx="pray" data-hmod="mPray">'+ico('mosque','hic')+'<span class="hct">Namaz Vakitleri</span><b class="hcv">'+(p?esc(p.h):'—')+'</b><span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span></button>',
- eq:'<button class="hxc hce'+(big?' warn':'')+'" data-bx="eq" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>',
- wx:'<button class="hxc hcw" data-bx="wx" data-hmod="mWx">'+ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span><b class="hcv">'+(w?w.t+'°C':'—')+'</b><span class="hcs">'+esc(w?w.d:w===false?'veri alınamadı':'yükleniyor')+'</span><span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span></button>'};
- return lyVis('boxes').map(function(k){return M[k]||''}).join('')}
+ var qmsg=q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor',wmsg=w===false?'veri alınamadı':'yükleniyor';
+ var M={pray:function(z){var t=ico('mosque','hic'),v='<b class="hcv">'+(p?esc(p.h):'—')+'</b>';
+   if(z==='s')return card('pray','hcn','data-hmod="mPray"','Namaz Vakitleri',t+v+'<span class="hcf">'+(p?esc(p.n)+' · ':'')+esc(left)+'</span>');
+   var all=z==='b'&&prayAll();
+   if(all)return card('pray','hcn','data-hmod="mPray"','Namaz Vakitleri',t+'<span class="hct">Namaz Vakitleri</span><span class="hcs">'+(p?esc(p.n)+' · '+esc(left):'')+'</span><span class="hpr">'+all.map(function(x){return '<span'+(p&&x[0]===p.n?' class="on"':'')+'><i>'+x[0]+'</i><b>'+esc(x[1])+'</b></span>'}).join('')+'</span>');
+   return card('pray','hcn','data-hmod="mPray"','Namaz Vakitleri',t+'<span class="hct">Namaz Vakitleri</span>'+v+'<span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span>')},
+ eq:function(z){var c='hce'+(big?' warn':''),t='<i class="hdot"></i>'+ico('pulse','hic'),v='<b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b>';
+   if(z==='s')return card('eq',c,'data-eq','Deprem Takibi',t+v+'<span class="hcf"><em>'+(e?esc(e.prov||e.place):qmsg)+'</em></span>');
+   if(z==='b'&&q&&q.length)return card('eq',c,'data-eq','Deprem Takibi',t+'<span class="hct">Son Depremler</span><span class="hql">'+q.slice(0,4).map(function(x){return '<span'+(x.mag>=4?' class="on"':'')+'><b>'+x.mag.toFixed(1)+'</b><em>'+esc(x.prov||x.place)+'</em><i>'+esc(agoMin(x.t).replace(' önce',''))+'</i></span>'}).join('')+'</span>');
+   return card('eq',c,'data-eq','Deprem Takibi',t+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span>'+v+'<span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+qmsg+'</em>')+'</span>')},
+ wx:function(z){var v='<b class="hcv">'+(w?w.t+'°C':'—')+'</b>',c='<span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span>';
+   if(z==='s')return card('wx','hcw','data-hmod="mWx"','Hava Durumu',(w?'<span class="hic hwi">'+w.i+'</span>':ico('cloud','hic hicw'))+v+c);
+   var h=ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span>'+v+'<span class="hcs">'+esc(w?w.d:wmsg)+'</span>';
+   if(z==='b'&&w&&w.hr)h+='<span class="hwd">Hissedilen '+w.f+'° · nem %'+w.h+' · rüzgâr '+w.w+' km/s</span><span class="hwh">'+w.hr.map(function(x){return '<span><i>'+x[0]+'</i><em>'+x[1]+'</em><b>'+x[2]+'°</b></span>'}).join('')+'</span>';
+   return card('wx','hcw','data-hmod="mWx"','Hava Durumu',h+c)}};
+ return lyVis('boxes').map(function(k){return M[k]?M[k](eff(k)):''}).join('')}
 
 function crest(n){var t=String(n||'?').trim().split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toLocaleUpperCase('tr');return '<i class="hcr">'+esc(t)+'</i>'}
 function match(x){var m=x.m,sp=x.sport;
@@ -30,55 +46,62 @@ function match(x){var m=x.m,sp=x.sport;
  '<span class="hmf"><i class="hdot"></i>Canlı • '+esc(scClock(m))+'</span></button>'}
 function live(){var src=liveSrc(),L=src?src.live.slice():[],o={football:0,basketball:1,volleyball:2};
  L.sort(function(a,b){return (o[a.sport]||0)-(o[b.sport]||0)});
- var pick=[];L.forEach(function(x){if(!pick.some(function(y){return y.sport===x.sport})&&pick.length<2)pick.push(x)});L.forEach(function(x){if(pick.length<2&&pick.indexOf(x)<0)pick.push(x)});
+ var max=eff('live')==='b'?6:2,pick=[];L.forEach(function(x){if(!pick.some(function(y){return y.sport===x.sport})&&pick.length<max)pick.push(x)});L.forEach(function(x){if(pick.length<max&&pick.indexOf(x)<0)pick.push(x)});
  var h=pick.map(match).join('');
  if(!h)h='<button class="hm hme" data-hn="scores"><span class="hmh">'+ico('football')+'<em>Saha</em></span><span class="hmb"><b class="hms sm">'+(src?'Canlı maç yok':LV.err?'Skor verisi alınamadı':'Skorlar yükleniyor…')+'</b></span><span class="hmf">'+(src&&src.tot?'Bugün '+src.tot+' maç ›':'Sonuçlar ›')+'</span></button>';
  return h}
-function radio(){var a=$('#audio'),pl=a&&!a.paused,st=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:'Canlı Yayın',bars='';
+function radio(){var a=$('#audio'),pl=a&&!a.paused,st=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:'Canlı Yayın',bars='',q='';
+ if(eff('radio')==='b')q='<div class="hrq">'+STATIONS.slice().sort(function(x,y){return (S.fav.has(y.n)?1:0)-(S.fav.has(x.n)?1:0)}).slice(0,4).map(function(x){return '<button data-rn="'+esc(x.n)+'"'+(pl&&x.n===st?' class="on"':'')+'>'+esc(x.n)+'</button>'}).join('')+'</div>';
  for(var i=0;i<26;i++)bars+='<s style="--i:'+i+';height:'+(18+Math.abs(Math.sin(i*1.7)*70))+'%"></s>';
- return '<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>'}
+ return '<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>'+q}
 
 function tabs(){var al=homeNews(),to=LY.cats&&LY.cats.o?lyOrd('cats').filter(function(k){return TORD.indexOf(k)>=0}):TORD,t=to.filter(function(k){return al.some(function(n){return n.catId===k})});return t.length?t:['gundem']}
-function newsItems(){var all=homeNews(),a=all.filter(function(n){return n.catId===HS.tab});if(!a.length)a=all.slice();var pin=(G.OVR&&G.OVR.pin)||[],pn=function(n){return pin.indexOf(n.link)>=0?1:0};
+function newsAll(){var all=homeNews(),a=all.filter(function(n){return n.catId===HS.tab});if(!a.length)a=all.slice();var pin=(G.OVR&&G.OVR.pin)||[],pn=function(n){return pin.indexOf(n.link)>=0?1:0};
  a.sort(function(x,y){return (pn(y)-pn(x))||(+y.score||0)-(+x.score||0)||String(y.pubDate).localeCompare(String(x.pubDate))});
- var nsl=Math.min(10,Math.max(3,+LY.slides||5)),top=a.slice(0,nsl+3),im=top.filter(function(n){return n.image});return im.concat(top.filter(function(n){return !n.image})).slice(0,nsl)}
-function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var it=newsItems(),tb=tl.map(function(k){return '<button class="hnt'+(HS.tab===k?' on':'')+'" data-ht="'+k+'">'+esc((CATS[k]||{l:k}).l)+'</button>'}).join('');
+ return a}
+function newsItems(a){var nsl=Math.min(10,Math.max(3,+LY.slides||5)),top=a.slice(0,nsl+3),im=top.filter(function(n){return n.image});return im.concat(top.filter(function(n){return !n.image})).slice(0,nsl)}
+function newsSec(){var tl=tabs();if(tl.indexOf(HS.tab)<0)HS.tab=tl[0];var all=newsAll(),it=newsItems(all),more=eff('news')==='b'?all.filter(function(n){return it.indexOf(n)<0}).slice(0,4):[],tb=tl.map(function(k){return '<button class="hnt'+(HS.tab===k?' on':'')+'" data-ht="'+k+'">'+esc((CATS[k]||{l:k}).l)+'</button>'}).join('');
  var sl=it.map(function(n){var c=CATS[n.catId]||{l:'Haber'},age=(Date.now()-new Date(n.pubDate).getTime())/36e5,hot=age<3&&(+n.score||0)>=7;
   return '<article class="hs" data-hl="'+esc(n.link)+'" role="button" tabindex="0">'+(n.image?'<img src="'+esc(n.image)+'" alt="" decoding="async" referrerpolicy="no-referrer" data-ef="rm">':'')+'<div class="hxg"></div><div class="hst"><span class="htag'+(hot?' hot':'')+'">'+(hot?'SON DAKİKA':esc(c.l).toLocaleUpperCase('tr'))+'</span><h3>'+esc(n.title||'')+'</h3><p>'+esc(n.summary||'')+'</p></div></article>'}).join('');
  return '<div class="hsh">'+ico('news')+'<h2>GÜNDEM</h2><div class="hnts" id="hnts">'+tb+'</div></div><div class="hsw"><div class="hsl" id="hsl">'+(sl||'<p class="hnone">'+(G.booting?'Haber yükleniyor…':'Haber bulunamadı')+'</p>')+'</div>'+
  (it.length?'<button class="hsn l" data-hsc="-1" aria-label="Önceki haber">'+ico('chevl')+'</button><button class="hsn r" data-hsc="1" aria-label="Sonraki haber">'+ico('chev')+'</button><div class="hsc"><b id="hscn">1 / '+it.length+'</b><button data-hsc="-1" aria-label="Önceki">'+ico('chevl')+'</button><button data-hsc="1" aria-label="Sonraki">'+ico('chev')+'</button></div>':'')+'</div>'+
- '<div class="hdots" id="hdots">'+it.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>'}
+ '<div class="hdots" id="hdots">'+it.map(function(_,i){return '<i'+(i?'':' class="on"')+'></i>'}).join('')+'</div>'+
+ (more.length?'<div class="hnl">'+more.map(function(n){return '<button data-hl="'+esc(n.link)+'"><span>'+esc(n.title||'')+'</span></button>'}).join('')+'</div>':'')}
 
 function mrow(l,v,p,d){return '<div class="hmr"><span>'+l+'</span><b>'+(v!=null&&isFinite(v)?nf(v,d==null?2:d):'—')+'</b><em class="'+(p==null?'fl':cls(p))+'">'+(p==null?'':arw(p)+' '+pct(p).replace('+','').replace('−',''))+'</em></div>'}
 function market(){var q=null;wkAll().forEach(function(x){if(x.k==='BIST 100'||x.k==='XU100')q=x});var b=G.ST&&G.ST.filter(function(s){return s.label==='BIST 100'})[0],
  u=findFx('USDTRY'),e=findFx('EURTRY'),g=gramBase(),mk=G.MK||{};
  var M={bist:function(){return mrow('BIST 100',q?q.v:b&&b.price,q?q.p:b&&b.change_pct)},usd:function(){return mrow('Dolar',u?u.v:mk.usdtry,u?u.p:null)},eur:function(){return mrow('Euro',e?e.v:mk.eurtry,e?e.p:null)},gold:function(){return mrow('Altın',g.v,g.p)},btc:function(){return crow('Bitcoin','BTCTRY',0)},eth:function(){return crow('Ethereum','ETHTRY',1)}};
- return lyVis('mk').map(function(k){return M[k]()}).join('')||'<p class="hnone">Satır seçilmedi</p>'}
+ var z=eff('market'),keys=lyVis('mk');
+ if(z==='s'){var k3=keys.filter(function(k){return k==='usd'||k==='gold'||k==='bist'});keys=k3.length?k3:keys.slice(0,3)}
+ var h=keys.map(function(k){return M[k]()}).join('')||'<p class="hnone">Satır seçilmedi</p>';
+ if(z==='b')h+=movers();
+ return h}
+function movers(){var a=wkAll().filter(function(x){return x.grp==='bist'&&x.p!=null&&isFinite(x.p)}).sort(function(x,y){return y.p-x.p});
+ if(a.length<2)return '';var up=a[0],dn=a[a.length-1];
+ return '<div class="hmv"><div><i>En çok yükselen</i>'+mrow(esc(up.n||up.k),up.v,up.p)+'</div><div><i>En çok düşen</i>'+mrow(esc(dn.n||dn.k),dn.v,dn.p)+'</div></div>'}
 function crow(l,sy,i){var c=MT.live[sy]||MT.bin.filter(function(x){return x.sym===sy})[0],f=G.CR&&G.CR[i];return mrow(l,c?c.v:f&&f.price,c?c.p:f&&f.change_pct,0)}
 
-function tool(i,t,a){return '<button class="hxt" '+a+'>'+ico(i)+'<span>'+t+'</span></button>'}
+function tool(i,t,a){return '<button class="hxt" aria-label="'+t+'" title="'+t+'" '+a+'>'+ico(i)+'<span>'+t+'</span></button>'}
 function tools(){var M={evt:function(){return tool('cal','Etkinlikler','data-hmod="mEvt"')},calc:function(){return tool('calc','Çevirici','data-hmod="mCalc"')},burc:function(){return tool('star','Burçlar','data-hcat="burc"')},map:function(){return tool('compass','Keşfet','data-hmap')},kasa:function(){return tool('box','Kasa · kayıtlarım','data-hn="saved" data-w="1"')}};
  return lyVis('tl').map(function(k){return M[k]()}).join('')||'<p class="hnone">Kısayol seçilmedi</p>'}
 
 /* kişiselleştirme: her kutu (data-bx) tek listeden aç/kapat ve sıra (CSS order). Radyo, maçların hemen ardındaysa yanlarında durur (.pair). */
 function lyApply(){var v=$('#v-home');if(!v)return;var vis=lyVis('boxes');
  lyOrd('boxes').forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;e.style.order=i;e.hidden=lyOff('boxes',k)});
- var sz=LY.sz||{},pair=vis.indexOf('live')>=0&&vis[vis.indexOf('live')+1]==='radio'&&!sz.live&&!sz.radio,l=v.querySelector('.hlive'),r=$('#hRadio'),all=l&&l.querySelector('.hall');
+ var pair=vis.indexOf('live')>=0&&vis[vis.indexOf('live')+1]==='radio'&&eff('live')==='n'&&eff('radio')==='n',l=v.querySelector('.hlive'),r=$('#hRadio'),all=l&&l.querySelector('.hall');
  if(l)l.classList.toggle('pair',pair);if(r)r.classList.toggle('pair',pair);if(all&&all.firstChild)all.firstChild.nodeValue=pair&&innerWidth<=600?'Tümü ':'Tümünü Gör ';
- // düzgün satırlar: art arda aynı boydaki küçük kutular (namaz/deprem/hava/tek radyo) 3'erli bölünür (hn3/hn2/hn1=şerit); Piyasalar ve Araçlar yalnız yan yanaysa yarım.
- // Boyut (LY.sz): s=küçük (zs), b=büyük (tam satır zf + iri zb); seçilmemişse ≤3 kutuda telefonda iri (zb)
+ // düzgün satırlar: art arda aynı boydaki küçük kutular (namaz/deprem/hava/tek radyo) 3'erli bölünür (hn3/hn2/hn1=şerit); Piyasalar ve Araçlar yalnız yan yanaysa yarım; büyük = tam satır (zf)
  var run=[],last,bit=function(){while(run.length){var g=run.splice(0,3);g.forEach(function(e){e.classList.add('hn'+g.length)})}};
- var az=vis.length<=3,big=az&&matchMedia('(max-width:599px)').matches;
  $$('#v-home [data-bx]').forEach(function(e){e.classList.remove('hn1','hn2','hn3','hfull','zs','zb','zf')});
- vis.forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;var z=sz[k],mt=k==='market'||k==='tools';
-  if(z==='s')e.classList.add('zs');else if(z==='b'||(big&&!(k==='radio'&&pair)))e.classList.add('zb');
-  if(z==='b'&&!mt)e.classList.add('zf');
+ vis.forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;var z=eff(k),mt=k==='market'||k==='tools';
+  if(z!=='n')e.classList.add('z'+z);if(z==='b'&&!mt)e.classList.add('zf');
   if(z!=='b'&&(k==='pray'||k==='eq'||k==='wx'||(k==='radio'&&!pair))){if(z!==last)bit();last=z;run.push(e)}else bit();
-  if(mt){var o=k==='market'?'tools':'market';if(z==='b'||sz[o]==='b'||(vis[i-1]!==o&&vis[i+1]!==o))e.classList.add('hfull')}});
- bit();v.classList.toggle('az',az);
+  if(mt){var o=k==='market'?'tools':'market';if(z==='b'||eff(o)==='b'||(vis[i-1]!==o&&vis[i+1]!==o))e.classList.add('hfull')}});
+ bit();v.classList.toggle('az',vis.length<=3);
  var hr=v.querySelector('.hrow2');if(hr)hr.hidden=lyOff('boxes','market')&&lyOff('boxes','tools')}
 H.homeLy=function(){if(HS.on)render()};
-matchMedia('(max-width:599px)').addEventListener('change',function(){if(HS.on&&$('#v-home'))lyApply()});
+PH.addEventListener('change',function(){if(HS.on)render()});
 function render(){if(!HS.on||!$('#v-home'))return;setHTML('.htg',tools());
  var ts=$('#hnts'),sx=ts?ts.scrollLeft:0;
  setHTML('#hCards',cards());setHTML('#hLive',live());setHTML('#hRadio',radio());setHTML('#hMk',market());setHTML('#hNews',newsSec());lyApply();ts=$('#hnts');if(ts&&sx)ts.scrollLeft=sx;
@@ -98,7 +121,8 @@ function nav(v){var c=(v==='radio')?'scores':v;$$('#tabbar .tbn').forEach(functi
  $$('.hlv button').forEach(function(b){b.classList.toggle('on',b.dataset.hn===v)});
  if(!HS.on)return;if(v==='home'){render();if(Date.now()-(MT.wkAsOf||0)>30000)wkLoad().then(render,render);liveLoad(false)}}
 
-function click(e){if(HS.on&&e.target.closest('.hlogo')){var tl=$('.tbrand');if(tl)tl.click();return}
+function click(e){if(HS.on&&e.target.closest('#v-home [data-rn]'))setTimeout(soft,400);
+ if(HS.on&&e.target.closest('.hlogo')){var tl=$('.tbrand');if(tl)tl.click();return}
  var sv=e.target.closest('#sideNav .nav-i[data-view="home"]');if(sv&&HS.on){H.setView('home');return}
  if(HS.on&&(e.target.closest('.hmod .mx')||e.target.classList.contains('hmod'))){closeM();return}
  var tb=e.target.closest('.tbn');if(tb&&HS.on){var tv=tb.dataset.view;if(tv==='scores'&&lyOff('tabs','scores')&&!lyOff('tabs','radio'))tv='radio';H.setView(tv);return}

@@ -1,9 +1,9 @@
 /* RADAR — js/tools.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=204';
-import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=204';
-import {wx} from './state.js?v=204';
-import {closeM,openM} from './feed.js?v=204';
-import {findFx,gramBase} from './market.js?v=204';
+import {G,H} from './state.js?v=205';
+import {$,$$,LS,NOTIFY_URL,TZ,clamp,esc,hhmm,jget,nf} from './util.js?v=205';
+import {wx} from './state.js?v=205';
+import {closeM,openM} from './feed.js?v=205';
+import {findFx,gramBase} from './market.js?v=205';
 /* ================= GÜNLÜK ŞERİT: sıradaki namaz vakti + son deprem =================
 Namaz: aladhan (Diyanet yöntemi, hava şehri). Deprem: AFAD, radar-notify /deprem üzerinden (60 sn önbellek). */
 var PRAY=null,EQS=null,EQ4=false,PMAP=[['İmsak','Fajr'],['Güneş','Sunrise'],['Öğle','Dhuhr'],['İkindi','Asr'],['Akşam','Maghrib'],['Yatsı','Isha']];
@@ -14,6 +14,7 @@ export function prayLoad(){if(PRAY&&PRAY.day===new Date().toDateString()&&PRAY.c
 prayGet().then(function(d){PRAY={t:(d.data&&d.data.timings)||{},city:G.CITY.n,day:new Date().toDateString()};renderDay()},function(){})}
 export function eqLoad(){jget(NOTIFY_URL+'/deprem',10000).then(function(d){EQS=Array.isArray(d.items)?d.items:[];renderDay();renderEqW();if($('#mEq').classList.contains('on'))renderEqList()},function(){if(!EQS){EQS=false;if(H.home)H.home()}})}
 export function eqs(){return EQS}
+export function prayAll(){return PRAY?PMAP.map(function(m){return[m[0],String(PRAY.t[m[1]]||'').slice(0,5)]}):null}
 export function prayNext(){if(!PRAY)return null;var now=new Date(),nm=now.getHours()*60+now.getMinutes();
 for(var i=0;i<PMAP.length;i++){var v=String(PRAY.t[PMAP[i][1]]||'').split(':'),mm=(+v[0])*60+(+v[1]);if(isFinite(mm)&&mm>nm)return{n:PMAP[i][0],h:String(PRAY.t[PMAP[i][1]]).slice(0,5),left:mm-nm}}
 return{n:'İmsak',h:String(PRAY.t.Fajr||'').slice(0,5),left:null}}
@@ -36,7 +37,8 @@ closeM();openEq()});
 function wgb(id){return $('#'+id+' .wgb')}
 export function widgets(retry){var wn=$('#wxName');if(wn)wn.textContent=G.CITY.n;var rb=$('#wxRetry');if(rb)rb.hidden=!retry;
 jget('https://api.open-meteo.com/v1/forecast?latitude='+G.CITY.la+'&longitude='+G.CITY.lo+'&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone='+encodeURIComponent(TZ)+'&forecast_days=7',11000).then(function(d){
-var c=d.current||{},hr=d.hourly||{},dy=d.daily||{},w=wx(c.weather_code);G.WXN={t:Math.round(c.temperature_2m||0),d:w[0],i:w[1],c:G.CITY.n};if(H.home)H.home();
+var c=d.current||{},hr=d.hourly||{},dy=d.daily||{},w=wx(c.weather_code);var nx=[];(hr.time||[]).forEach(function(t,i){if(nx.length<6&&new Date(t).getTime()>=Date.now()-36e5)nx.push([hhmm(t),wx(hr.weather_code[i])[1],Math.round(hr.temperature_2m[i])])});
+G.WXN={t:Math.round(c.temperature_2m||0),d:w[0],i:w[1],c:G.CITY.n,f:Math.round(c.apparent_temperature||0),h:Math.round(c.relative_humidity_2m||0),w:Math.round(c.wind_speed_10m||0),hr:nx};if(H.home)H.home();
 var h='<div class="wgn"><div class="wt">'+Math.round(c.temperature_2m||0)+'°</div><div class="wm"><b>'+w[1]+' '+w[0]+'</b>Hissedilen '+Math.round(c.apparent_temperature||0)+'° · nem %'+Math.round(c.relative_humidity_2m||0)+' · rüzgâr '+Math.round(c.wind_speed_10m||0)+' km/s</div></div>';
 var now=Date.now(),cnt=0,hs='';
 (hr.time||[]).forEach(function(t,i){if(cnt>=12)return;if(new Date(t).getTime()<now-36e5)return;cnt++;

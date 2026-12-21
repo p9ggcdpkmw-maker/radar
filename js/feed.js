@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=204';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=204';
-import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=204';
-import {statAdd} from './stats.js?v=204';
+import {G,H} from './state.js?v=205';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=205';
+import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=205';
+import {statAdd} from './stats.js?v=205';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}

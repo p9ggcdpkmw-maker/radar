@@ -19,6 +19,18 @@ const mv = (page, g, k, d) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="
 const close = page => page.evaluate(() => { document.querySelector('#mLayout .mx').click(); });
 
 export default [{
+  name: 'kişiselleştirme: küçük kutu özet, büyük kutu ayrıntı gösterir (namaz vakitleri, son depremler, saatlik hava, hızlı istasyon, başlık listesi)',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    const set = async sz => { await page.evaluate(s => localStorage.setItem('radar_layout', JSON.stringify({sz: s})), sz); await page.reload(); await page.waitForSelector('#v-home.on #hRadio .hr'); await sleep(900); };
+    const say = () => page.evaluate(() => { const n = q => document.querySelectorAll('#v-home ' + q).length; return {vakit: n('.hpr>span'), deprem: n('.hql>span'), hava: n('.hwd'), ist: n('.hrq button'), baslik: n('.hnl button'), etiket: n('.hxc.zs .hct'), mk: n('.hmk .hmr'), tasma: document.documentElement.scrollWidth > document.documentElement.clientWidth}; });
+    await set({pray: 'b', eq: 'b', wx: 'b', radio: 'b', news: 'b'});
+    const b = await say();
+    expect(b.vakit === 6 && b.deprem >= 1 && b.hava === 1 && b.ist === 4 && b.baslik >= 1 && !b.tasma, 'büyük: ayrıntı eksik: ' + JSON.stringify(b));
+    await set({pray: 's', eq: 's', wx: 's', radio: 's', market: 's'});
+    const s = await say();
+    expect(!s.vakit && !s.deprem && !s.hava && !s.ist && !s.etiket && s.mk === 3 && !s.tasma, 'küçük: özet değil: ' + JSON.stringify(s));
+  }),
+}, {
   name: 'kişiselleştirme: kutu boyutu Küçük / Normal / Büyük (düğme döner, kalıcı; Gündem ve maçlarda Küçük yok)',
   run: c => withPage(c, {path: '', mocks}, async ({page}) => {
     await page.waitForSelector('#v-home.on #hRadio .hr');
