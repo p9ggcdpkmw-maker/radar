@@ -1,9 +1,9 @@
 /* RADAR — js/layout.js: kişiselleştirme ("Görünümümü düzenle"). Ayar LS radar_layout (state.js: LY, yalnız varsayılandan farklılar).
    Sekmeleri, Ana Sayfa bölümlerini/kartlarını/satırlarını, Tarama kategori sırasını, Nabız ve Araçlar kartlarını aç-kapat/sırala; hazır profiller; dışa/içe aktarma.
    Kapatılan şey silinmez, yalnız gizlenir (adresle açılan sekme yine açılır). Yönetici ölçümü: js/stats.js layoutStat (kimliksiz özet). */
-import {$, $$, esc, toast} from './util.js?v=195';
-import {CATS, H, LY, LYD, MT, S, lyOff, lyOrd, lySet, lySave} from './state.js?v=195';
-import {openM, renderCats, renderFeed} from './feed.js?v=195';
+import {$, $$, esc, toast} from './util.js?v=196';
+import {CATS, H, LY, LYD, MT, S, lyOff, lyOrd, lySet, lySave} from './state.js?v=196';
+import {openM, renderCats, renderFeed} from './feed.js?v=196';
 
 var NAME = {
   tabs: {home: 'Ana Sayfa', feed: 'Tarama (Gündem)', market: 'Nabız (piyasa)', radio: 'Dalga (radyo)', scores: 'Saha (skor)', saved: 'Kasa'},

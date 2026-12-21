@@ -7,6 +7,27 @@ const STATS = {day: '20261204', health: {}, hist: [], users: []};
 const mocks = [[/radar-notify[^?]*\/admin\/stats/, json(STATS)], [/radar-notify[^?]*\/admin\/devices/, json({devices: []})]];
 
 export default [{
+  name: 'haber penceresi: aşağı çekince kapanır; kısa çekme ve içerik kaydırılmışken kapanmaz',
+  profiles: ['mobil'],
+  run: c => withPage(c, {mocks}, async ({page}) => {
+    await page.waitForSelector('#newsGrid .nc');
+    const ac = async () => { await page.locator('#newsGrid .nc').first().click(); await page.waitForSelector('#mNews.on'); await page.waitForTimeout(350); };
+    const cek = (dy, ms) => page.evaluate(async ([dy, ms]) => {
+      const el = document.querySelector('#nTitle');
+      const ev = (type, y) => { const t = new Touch({identifier: 1, target: el, clientX: 100, clientY: y}); el.dispatchEvent(new TouchEvent(type, {bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [t], changedTouches: [t]})); };
+      ev('touchstart', 200); for (let i = 1; i <= 4; i++) { await new Promise(r => setTimeout(r, ms / 4)); ev('touchmove', 200 + dy * i / 4); } ev('touchend', 200 + dy);
+    }, [dy, ms]);
+    const acik = () => page.locator('#mNews.on').count();
+    await ac();
+    await cek(60, 500); expect(await acik() === 1, 'kısa ve yavaş çekme kapatmamalı');
+    await page.evaluate(() => { const s = document.querySelector('#mNews .mscr'); s.style.maxHeight = '120px'; s.scrollTop = 40; });
+    await cek(200, 200); expect(await acik() === 1, 'içerik kaydırılmışken kapanmamalı');
+    await page.evaluate(() => { const s = document.querySelector('#mNews .mscr'); s.style.maxHeight = ''; s.scrollTop = 0; });
+    await cek(200, 200); expect(await acik() === 0, 'aşağı çekince kapanmadı');
+    await ac();
+    expect(await page.evaluate(() => !document.querySelector('#mNews .moc').style.transform), 'yeniden açılışta pencere kaymış kaldı');
+  }),
+}, {
   name: 'yeni görünüm herkese açık: sınıflar yönetici anahtarı olmadan da var; Ana Sayfa kuruldu; radar kutusu ve cam çubuğu yok; ⚙️ düğmesi görünmez',
   run: c => withPage(c, {path: ''}, async ({page}) => {
     await page.waitForSelector('#v-home.on');
