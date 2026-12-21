@@ -19,6 +19,18 @@ const mv = (page, g, k, d) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="
 const close = page => page.evaluate(() => { document.querySelector('#mLayout .mx').click(); });
 
 export default [{
+  name: 'kişiselleştirme: Canlı Takip kapanınca radyo kartı kalır; radyo kartı da kapanınca bölüm gizlenir',
+  run: c => withPage(c, {path: '', mocks}, async ({page}) => {
+    await page.waitForSelector('#v-home.on #hLive .hr');
+    const durum = () => page.evaluate(() => ({gizli: document.querySelector('.hlive').hidden, radyo: !!document.querySelector('#hLive .hr'), mac: document.querySelectorAll('#hLive .hm:not(.hr)').length, baslik: document.querySelector('.hlive h2').textContent}));
+    await open(page); await tg(page, 'top', 'live'); await close(page); await sleep(200);
+    let r = await durum();
+    expect(!r.gizli && r.radyo && r.mac === 0 && r.baslik === 'RADYO', 'radyo kartı kalmalı: ' + JSON.stringify(r));
+    await open(page); await page.locator('[data-ly-flag="radio"]').click(); await close(page); await sleep(200);
+    r = await durum();
+    expect(r.gizli, 'radyo da kapalıyken bölüm gizlenmeli: ' + JSON.stringify(r));
+  }),
+}, {
   name: 'kişiselleştirme: Ana Sayfa kartları, bölüm sırası/gizleme, piyasa satırları, araç kısayolları, slayt sayısı, radyo kartı',
   run: c => withPage(c, {path: '', mocks}, async ({page}) => {
     await page.waitForSelector('#v-home.on #hCards .hxc');

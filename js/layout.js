@@ -1,9 +1,9 @@
 /* RADAR — js/layout.js: kişiselleştirme ("Görünümümü düzenle"). Ayar LS radar_layout (state.js: LY, yalnız varsayılandan farklılar).
    Sekmeleri, Ana Sayfa bölümlerini/kartlarını/satırlarını, Tarama kategori sırasını, Nabız ve Araçlar kartlarını aç-kapat/sırala; hazır profiller; dışa/içe aktarma.
    Kapatılan şey silinmez, yalnız gizlenir (adresle açılan sekme yine açılır). Yönetici ölçümü: js/stats.js layoutStat (kimliksiz özet). */
-import {$, $$, esc, toast} from './util.js?v=197';
-import {CATS, H, LY, LYD, MT, S, lyOff, lyOrd, lySet, lySave} from './state.js?v=197';
-import {openM, renderCats, renderFeed} from './feed.js?v=197';
+import {$, $$, esc, toast} from './util.js?v=198';
+import {CATS, H, LY, LYD, MT, S, lyOff, lyOrd, lySet, lySave} from './state.js?v=198';
+import {openM, renderCats, renderFeed} from './feed.js?v=198';
 
 var NAME = {
   tabs: {home: 'Ana Sayfa', feed: 'Tarama (Gündem)', market: 'Nabız (piyasa)', radio: 'Dalga (radyo)', scores: 'Saha (skor)', saved: 'Kasa'},
@@ -83,7 +83,7 @@ function draw() {
     box('✨ Hazır profiller', '<p class="hint">Tek dokunuşla düzen kurar (susturulan kelimelerin korunur). Sonra ince ayar yapabilirsin.</p><div class="lyp">' + Object.keys(PROF).map(function (k) { return '<button class="btn gh' + (LY.p === k ? ' pri' : '') + '" data-ly-prof="' + k + '">' + PROF[k].label + '</button>'; }).join('') + '</div><button class="btn gh w" data-ly-reset style="margin-top:8px">↺ Hepsini varsayılana döndür</button>', true)
     + box('🧭 Sekmeler', '<p class="hint">Kapalı sekme menülerden kalkar. Araçlar her zaman açık kalır (ayarlara dönüş yolu).</p>' + listBox('tabs') + '<div class="row"><span>Araçlar &amp; Ayarlar</span><span class="lyc"><small>kilitli</small></span></div>')
     + box('🏠 Ana Sayfa · bölümler', '<p class="hint">Üst bölümlerin sırası:</p>' + listBox('top', {move: 1}) + '<p class="hint">Alttaki iki kutunun sırası:</p>' + listBox('bot', {move: 1}))
-    + box('🏠 Ana Sayfa · bilgi kartları', listBox('cards', {move: 1}) + sw('radio', !LY.noRadio, 'Canlı Takip’te radyo kartı'))
+    + box('🏠 Ana Sayfa · bilgi kartları', listBox('cards', {move: 1}) + sw('radio', !LY.noRadio, 'Radyo kartı (Canlı Takip kapalıyken de görünür)'))
     + box('🏠 Ana Sayfa · Piyasalar satırları', listBox('mk', {move: 1}))
     + box('🏠 Ana Sayfa · Diğer Araçlar kısayolları', listBox('tl', {move: 1}))
     + box('🏠 Ana Sayfa · Gündem kaydırıcısı', '<div class="row"><span>Haber sayısı</span><div class="seg sm" id="lySl">' + [3, 5, 8].map(function (n) { return '<button data-ly-sl="' + n + '"' + (sl === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div></div>')
