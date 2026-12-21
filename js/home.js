@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=203';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=203';
-import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=203';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=203';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=203';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=203';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=203';
+import {G,H} from './state.js?v=204';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=204';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=204';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=204';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=204';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=204';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=204';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -63,17 +63,22 @@ function tools(){var M={evt:function(){return tool('cal','Etkinlikler','data-hmo
 /* kişiselleştirme: her kutu (data-bx) tek listeden aç/kapat ve sıra (CSS order). Radyo, maçların hemen ardındaysa yanlarında durur (.pair). */
 function lyApply(){var v=$('#v-home');if(!v)return;var vis=lyVis('boxes');
  lyOrd('boxes').forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;e.style.order=i;e.hidden=lyOff('boxes',k)});
- var pair=vis.indexOf('live')>=0&&vis[vis.indexOf('live')+1]==='radio',l=v.querySelector('.hlive'),r=$('#hRadio'),all=l&&l.querySelector('.hall');
+ var sz=LY.sz||{},pair=vis.indexOf('live')>=0&&vis[vis.indexOf('live')+1]==='radio'&&!sz.live&&!sz.radio,l=v.querySelector('.hlive'),r=$('#hRadio'),all=l&&l.querySelector('.hall');
  if(l)l.classList.toggle('pair',pair);if(r)r.classList.toggle('pair',pair);if(all&&all.firstChild)all.firstChild.nodeValue=pair&&innerWidth<=600?'Tümü ':'Tümünü Gör ';
- // düzgün satırlar: art arda küçük kutular (namaz/deprem/hava/tek radyo) 3'erli bölünür (hn3/hn2/hn1=şerit); Piyasalar ve Araçlar yalnız yan yanaysa yarım; ≤3 kutuda büyüt (az)
- var run=[],bit=function(){while(run.length){var g=run.splice(0,3);g.forEach(function(e){e.classList.add('hn'+g.length)})}};
- $$('#v-home [data-bx]').forEach(function(e){e.classList.remove('hn1','hn2','hn3','hfull')});
- vis.forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;
-  if(k==='pray'||k==='eq'||k==='wx'||(k==='radio'&&!pair))run.push(e);else bit();
-  if(k==='market'||k==='tools'){var o=k==='market'?'tools':'market';if(vis[i-1]!==o&&vis[i+1]!==o)e.classList.add('hfull')}});
- bit();v.classList.toggle('az',vis.length<=3);
+ // düzgün satırlar: art arda aynı boydaki küçük kutular (namaz/deprem/hava/tek radyo) 3'erli bölünür (hn3/hn2/hn1=şerit); Piyasalar ve Araçlar yalnız yan yanaysa yarım.
+ // Boyut (LY.sz): s=küçük (zs), b=büyük (tam satır zf + iri zb); seçilmemişse ≤3 kutuda telefonda iri (zb)
+ var run=[],last,bit=function(){while(run.length){var g=run.splice(0,3);g.forEach(function(e){e.classList.add('hn'+g.length)})}};
+ var az=vis.length<=3,big=az&&matchMedia('(max-width:599px)').matches;
+ $$('#v-home [data-bx]').forEach(function(e){e.classList.remove('hn1','hn2','hn3','hfull','zs','zb','zf')});
+ vis.forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;var z=sz[k],mt=k==='market'||k==='tools';
+  if(z==='s')e.classList.add('zs');else if(z==='b'||(big&&!(k==='radio'&&pair)))e.classList.add('zb');
+  if(z==='b'&&!mt)e.classList.add('zf');
+  if(z!=='b'&&(k==='pray'||k==='eq'||k==='wx'||(k==='radio'&&!pair))){if(z!==last)bit();last=z;run.push(e)}else bit();
+  if(mt){var o=k==='market'?'tools':'market';if(z==='b'||sz[o]==='b'||(vis[i-1]!==o&&vis[i+1]!==o))e.classList.add('hfull')}});
+ bit();v.classList.toggle('az',az);
  var hr=v.querySelector('.hrow2');if(hr)hr.hidden=lyOff('boxes','market')&&lyOff('boxes','tools')}
 H.homeLy=function(){if(HS.on)render()};
+matchMedia('(max-width:599px)').addEventListener('change',function(){if(HS.on&&$('#v-home'))lyApply()});
 function render(){if(!HS.on||!$('#v-home'))return;setHTML('.htg',tools());
  var ts=$('#hnts'),sx=ts?ts.scrollLeft:0;
  setHTML('#hCards',cards());setHTML('#hLive',live());setHTML('#hRadio',radio());setHTML('#hMk',market());setHTML('#hNews',newsSec());lyApply();ts=$('#hnts');if(ts&&sx)ts.scrollLeft=sx;

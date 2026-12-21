@@ -1,6 +1,6 @@
 /* RADAR — js/adminpage.js: yönetici paneli (admin.html), siteden bağımsız ayrı sayfa. Anahtar (ADMIN_KEY) yalnız bu cihazda (LS radar_admin), her istekte x-admin-key başlığıyla gider.
    Bölümler (alt sekmeler): Özet · Trafik · Ziyaretçiler · İçerik · Sistem. Kullanıcı verisi yalnız esc() ile basılır. Siteye yalnız util.js'i paylaşır. */
-import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=203';
+import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=204';
 (function(){var m='auto';try{m=JSON.parse(localStorage.getItem('radar_theme_mode')||'"auto"')}catch(e){}var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',m==='sepia'?'sepia':dark?'dark':'light')})();
 var KEY='radar_admin',TAB={home:'🏠 Ana Sayfa',feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var SECS=[['ozet','📊 Özet'],['trafik','📈 Trafik'],['ziyaret','👥 Ziyaretçiler'],['icerik','📰 İçerik'],['sistem','🛠 Sistem']];
@@ -97,7 +97,7 @@ function ovrList(t,arr,op){return arr&&arr.length?arr.map(function(v){var s=Stri
 /* kişiselleştirme istatistiği: istemci özeti (ly) harf kodlarından */
 var LYN={t:{h:'Ana Sayfa',f:'Tarama',m:'Nabız',r:'Dalga',s:'Saha',k:'Kasa'},hs:{l:'Canlı maçlar',r:'Radyo',n:'Gündem kaydırıcısı'},hb:{m:'Piyasalar kutusu',t:'Diğer Araçlar kutusu'},hc:{p:'Namaz kartı',e:'Deprem kartı',w:'Hava kartı'},
 mr:{b:'BIST 100',u:'Dolar',e:'Euro',g:'Altın',c:'Bitcoin',h:'Ethereum'},tl:{e:'Etkinlikler',c:'Çevirici',b:'Burçlar',m:'Keşfet',k:'Kasa kısayolu'},nt:{s:'Hisseler',c:'Kripto',h:'Isı Haritası'},nc:{v:'Varlıklarım',a:'Piyasa uyarısı',p:'Kuyumcu primi',c:'Çevirici',f:'Portföyüm'},
-wg:{w:'Hava',p:'Namaz',a:'Hava Kalitesi',e:'Son Depremler',t:'Çeviri'},fg:{r:'Radyo kartı kapalı',b:'Günün Analizi kapalı',o:'Kategori sırası değişti',t:'Ana Sayfa kutu sırası',v:'Piyasa satır sırası',x:'Kısayol sırası'},p:{h:'Haber',p:'Piyasa',s:'Spor',d:'Sade'}};
+wg:{w:'Hava',p:'Namaz',a:'Hava Kalitesi',e:'Son Depremler',t:'Çeviri'},fg:{r:'Radyo kartı kapalı',b:'Günün Analizi kapalı',o:'Kategori sırası değişti',t:'Ana Sayfa kutu sırası',v:'Piyasa satır sırası',x:'Kısayol sırası',z:'Kutu boyutu değişti'},p:{h:'Haber',p:'Piyasa',s:'Spor',d:'Sade'}};
 var LYT=[['t','Kapatılan sekmeler'],['hs','Gizlenen Ana Sayfa bölümleri'],['hb','Gizlenen Ana Sayfa kutuları'],['hc','Kapatılan bilgi kartları'],['mr','Kapatılan piyasa satırları'],['tl','Kapatılan araç kısayolları'],['nt','Kapatılan Nabız sekmeleri'],['nc','Kapatılan Nabız kartları'],['wg','Kapatılan Araçlar kartları'],['fg','Diğer değişiklikler'],['p','Hazır profil']];
 function lyStat(vs){var cu=vs.filter(function(u){return u.ly}),o={kisi:vs.length,kisisellestiren:cu.length,duzenleme_ekrani_acan:vs.filter(function(u){return u.ft&&u.ft.ed}).length,alanlar:{}};
 LYT.forEach(function(x){var t={};cu.forEach(function(u){var v=u.ly[x[0]];if(!v)return;String(v).split('').forEach(function(c){var n=LYN[x[0]][c]||c;t[n]=(t[n]||0)+1})});o.alanlar[x[1]]=t});
