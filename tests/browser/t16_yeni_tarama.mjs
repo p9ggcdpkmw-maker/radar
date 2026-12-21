@@ -7,6 +7,27 @@ const STATS = {day: '20261204', health: {}, hist: [], users: []};
 const mocks = [[/radar-notify[^?]*\/admin\/stats/, json(STATS)], [/radar-notify[^?]*\/admin\/devices/, json({devices: []})]];
 
 export default [{
+  name: 'tüm pencereler (statik, Ana Sayfa pencereleri, arama) aşağı çekince kapanır',
+  profiles: ['mobil'],
+  run: c => withPage(c, {mocks, path: ''}, async ({page}) => {
+    await page.waitForSelector('#v-home.on');
+    await page.waitForSelector('#mPray', {state: 'attached'});
+    const sonuc = await page.evaluate(async () => {
+      const cek = async el => { const ev = (type, y) => { const t = new Touch({identifier: 1, target: el, clientX: 100, clientY: y}); el.dispatchEvent(new TouchEvent(type, {bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [t], changedTouches: [t]})); };
+        ev('touchstart', 200); ev('touchmove', 300); ev('touchmove', 420); ev('touchend', 420); };
+      const acik = [];
+      for (const m of [...document.querySelectorAll('.modal'), document.querySelector('#palette')]) {
+        m.classList.add('on'); m.querySelectorAll('*').forEach(x => { x.scrollTop = 0; });
+        const box = m.querySelector('.moc,.pac'); box.scrollTop = 0; await cek(box);
+        if (m.classList.contains('on')) acik.push(m.id);
+        m.classList.remove('on');
+      }
+      return {n: document.querySelectorAll('.modal').length, acik};
+    });
+    expect(sonuc.n >= 12, 'pencere sayısı beklenenden az: ' + sonuc.n);
+    expect(!sonuc.acik.length, 'aşağı çekince kapanmayan: ' + sonuc.acik.join(', '));
+  }),
+}, {
   name: 'haber penceresi: aşağı çekince kapanır; kısa çekme ve içerik kaydırılmışken kapanmaz',
   profiles: ['mobil'],
   run: c => withPage(c, {mocks}, async ({page}) => {
