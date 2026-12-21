@@ -1,6 +1,6 @@
 /* RADAR — js/adminpage.js: yönetici paneli (admin.html), siteden bağımsız ayrı sayfa. Anahtar (ADMIN_KEY) yalnız bu cihazda (LS radar_admin), her istekte x-admin-key başlığıyla gider.
    Bölümler (alt sekmeler): Özet · Trafik · Ziyaretçiler · İçerik · Sistem. Kullanıcı verisi yalnız esc() ile basılır. Siteye yalnız util.js'i paylaşır. */
-import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=197';
+import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=198';
 (function(){var m='auto';try{m=JSON.parse(localStorage.getItem('radar_theme_mode')||'"auto"')}catch(e){}var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',m==='sepia'?'sepia':dark?'dark':'light')})();
 var KEY='radar_admin',TAB={home:'🏠 Ana Sayfa',feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var SECS=[['ozet','📊 Özet'],['trafik','📈 Trafik'],['ziyaret','👥 Ziyaretçiler'],['icerik','📰 İçerik'],['sistem','🛠 Sistem']];

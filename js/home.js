@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=197';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=197';
-import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=197';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=197';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=197';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=197';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=197';
+import {G,H} from './state.js?v=198';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=198';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=198';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=198';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=198';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=198';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=198';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -32,7 +32,7 @@ function live(){var src=liveSrc(),L=src?src.live.slice():[],o={football:0,basket
  L.sort(function(a,b){return (o[a.sport]||0)-(o[b.sport]||0)});
  var pick=[];L.forEach(function(x){if(!pick.some(function(y){return y.sport===x.sport})&&pick.length<2)pick.push(x)});L.forEach(function(x){if(pick.length<2&&pick.indexOf(x)<0)pick.push(x)});
  var h=pick.map(match).join('');
- if(!h)h='<button class="hm hme" data-hn="scores"><span class="hmh">'+ico('football')+'<em>Saha</em></span><span class="hmb"><b class="hms sm">'+(src?'Canlı maç yok':LV.err?'Skor verisi alınamadı':'Skorlar yükleniyor…')+'</b></span><span class="hmf">'+(src&&src.tot?'Bugün '+src.tot+' maç ›':'Sonuçlar ›')+'</span></button>';
+ if(lyOff('top','live'))h='';else if(!h)h='<button class="hm hme" data-hn="scores"><span class="hmh">'+ico('football')+'<em>Saha</em></span><span class="hmb"><b class="hms sm">'+(src?'Canlı maç yok':LV.err?'Skor verisi alınamadı':'Skorlar yükleniyor…')+'</b></span><span class="hmf">'+(src&&src.tot?'Bugün '+src.tot+' maç ›':'Sonuçlar ›')+'</span></button>';
  var a=$('#audio'),pl=a&&!a.paused,st=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:'Canlı Yayın',bars='';
  for(var i=0;i<26;i++)bars+='<s style="--i:'+i+';height:'+(18+Math.abs(Math.sin(i*1.7)*70))+'%"></s>';
  return h+(LY.noRadio?'':'<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>')}
@@ -63,7 +63,9 @@ function tools(){var M={evt:function(){return tool('cal','Etkinlikler','data-hmo
 function lyApply(){var v=$('#v-home');if(!v)return;var hr=v.querySelector('.hrow2');if(!hr)return;
  var sig=lyOrd('top').join()+'|'+lyOrd('bot').join(),m={cards:$('#hCards'),live:v.querySelector('.hlive'),news:$('#hNews')},b={market:v.querySelector('.hmk'),tools:v.querySelector('.htl')};
  if(HS.lysig!==sig){HS.lysig=sig;lyOrd('top').forEach(function(k){if(m[k])v.insertBefore(m[k],hr)});lyOrd('bot').forEach(function(k){if(b[k])hr.appendChild(b[k])})}
- Object.keys(m).forEach(function(k){if(m[k])m[k].hidden=lyOff('top',k)});Object.keys(b).forEach(function(k){if(b[k])b[k].hidden=lyOff('bot',k)});
+ Object.keys(m).forEach(function(k){if(m[k])m[k].hidden=lyOff('top',k)});
+ // Canlı Takip kapalı, radyo kartı açık: bölüm "RADYO" olarak kalır (Dalga sekmesi de kapalıysa gizlenir)
+ if(m.live){var ro=lyOff('top','live')&&!LY.noRadio&&!lyOff('tabs','radio');if(ro)m.live.hidden=false;var h2=m.live.querySelector('h2'),all=m.live.querySelector('.hall');if(h2)h2.textContent=ro?'RADYO':'CANLI TAKİP';if(all)all.hidden=ro}Object.keys(b).forEach(function(k){if(b[k])b[k].hidden=lyOff('bot',k)});
  hr.hidden=lyOff('bot','market')&&lyOff('bot','tools');
  var nc=lyVis('cards').length,hc=$('#hCards');if(hc){hc.style.gridTemplateColumns='repeat('+Math.max(1,nc)+',minmax(0,1fr))';if(!nc)hc.hidden=true}}
 H.homeLy=function(){HS.lysig='';if(HS.on)render()};
