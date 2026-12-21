@@ -1197,3 +1197,30 @@ body.pvn .hedit{border-color:var(--hl);background:var(--hpb);color:var(--hs)}
 .hwrap .hmk{flex:1 1 calc((100% - var(--g))*.54);margin-top:8px}
 .hwrap .htl{flex:1 1 calc((100% - var(--g))*.46);margin-top:8px}
 @media (min-width:901px),(min-width:600px) and (min-height:560px){.hwrap #hCards>.hxc,.hradio{margin-top:22px}.hradio>.hm{min-height:124px}.hradio.pair{margin-top:26px}.hradio.pair>.hm{height:124px;min-height:0}}
+/* düzgün satırlar: küçük kutu satırda 2'yse yarım, tekse yatay şerit; büyük kutular tam genişlik */
+.hwrap #hCards>.hxc.hn2,.hwrap .hradio.hn2{flex:1 1 calc((100% - var(--g))/2)}
+.hwrap #hCards>.hxc.hn1,.hwrap .hradio.hn1{flex:1 1 100%}
+.hwrap #hCards>.hxc.hn1{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i t v" "i s f";align-items:center;column-gap:12px;height:auto;min-height:66px;padding:10px 16px}
+.hxc.hn1 .hic{grid-area:i;width:30px;height:30px;margin:0}.hxc.hn1 .hct{grid-area:t}.hxc.hn1 .hcs{grid-area:s}.hxc.hn1 .hcs.w{display:none}
+.hxc.hn1 .hcv{grid-area:v;justify-self:end;font-size:26px;line-height:30px}.hxc.hn1 .hcf{grid-area:f;justify-self:end}
+.hwrap .hradio.hn1>.hm{flex-direction:row;align-items:center;gap:12px;height:66px;min-height:66px;padding:0 16px}
+.hradio.hn1 .hmb{order:-1;flex:0 0 auto;margin:0}.hradio.hn1 .hr .rf{margin:0 0 0 auto;flex:0 1 auto}.hradio.hn1 .hbars{display:none}
+@media (max-width:900px){.hwrap .hmk.hfull,.hwrap .htl.hfull{flex:1 1 100%}}
+/* az kutu (<=3): telefonda büyüt */
+@media (max-width:599px){
+#v-home.az .hwrap{--g:12px}
+#v-home.az #hCards>.hxc{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;height:auto;min-height:178px;padding:18px 16px;margin-top:14px}
+#v-home.az #hCards>.hxc .hic{width:40px;height:40px;margin-bottom:8px}
+#v-home.az #hCards>.hxc .hcv{font-size:42px;line-height:48px}
+#v-home.az #hCards>.hxc .hct{font-size:16px;line-height:20px}#v-home.az #hCards>.hxc .hcs{display:block;font-size:15px;line-height:19px}#v-home.az #hCards>.hxc .hcf{font-size:14px}
+#v-home.az .hradio{margin-top:14px}
+#v-home.az .hradio:not(.pair)>.hm{flex-direction:column;height:auto;min-height:178px;padding:14px}
+#v-home.az .hradio:not(.pair) .hpl{width:62px;height:62px}#v-home.az .hradio:not(.pair) .hpl .hi{width:28px;height:28px}
+#v-home.az .hradio:not(.pair) .hmb{order:0}#v-home.az .hradio:not(.pair) .rf{margin:0 0 24px;font-size:15px}#v-home.az .hradio:not(.pair) .hmh{align-self:flex-start;font-size:15px}
+#v-home.az .hradio:not(.pair) .hbars{display:flex;height:22px}
+#v-home.az .hbox{margin-top:14px;padding:16px 14px}
+#v-home.az .hbox .hsh h2{font-size:16px}
+#v-home.az .hmk .hmr{padding:9px 0;font-size:15px;grid-template-columns:minmax(0,1fr) auto 74px}#v-home.az .hmk .hmr em{font-size:14px}
+#v-home.az #hCards>.hxc .hcf{margin-top:4px}
+#v-home.az .htl .hxt{height:64px;font-size:14px}#v-home.az .htl .hxt[data-w]{height:52px}
+}
