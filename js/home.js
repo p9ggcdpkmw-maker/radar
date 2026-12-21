@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=198';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=198';
-import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=198';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=198';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=198';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=198';
-import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=198';
+import {G,H} from './state.js?v=200';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=200';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=200';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=200';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=200';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=200';
+import {agoMin,converterCalc,eqs,prayNext} from './tools.js?v=200';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -18,10 +18,10 @@ function setHTML(sel,h){var b=$(sel);if(b&&b._h!==h){b.innerHTML=h;b._h=h}}
 
 function cards(){var p=prayNext(),q=eqs(),w=G.WXN,left=p&&p.left!=null?(p.left>=60?Math.floor(p.left/60)+' sa '+(p.left%60)+' dk':p.left+' dk'):'yarın';
  var big=q&&q.filter(function(x){return x.mag>=4&&Date.now()-x.t<3*36e5})[0],e=big||(q&&q[0]);
- var M={pray:'<button class="hxc hcn" data-hmod="mPray">'+ico('mosque','hic')+'<span class="hct">Namaz Vakitleri</span><b class="hcv">'+(p?esc(p.h):'—')+'</b><span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span></button>',
- eq:'<button class="hxc hce'+(big?' warn':'')+'" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>',
- wx:'<button class="hxc hcw" data-hmod="mWx">'+ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span><b class="hcv">'+(w?w.t+'°C':'—')+'</b><span class="hcs">'+esc(w?w.d:w===false?'veri alınamadı':'yükleniyor')+'</span><span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span></button>'};
- return lyVis('cards').map(function(k){return M[k]}).join('')}
+ var M={pray:'<button class="hxc hcn" data-bx="pray" data-hmod="mPray">'+ico('mosque','hic')+'<span class="hct">Namaz Vakitleri</span><b class="hcv">'+(p?esc(p.h):'—')+'</b><span class="hcs">Sonraki: '+(p?esc(p.n):'—')+'</span><span class="hcf">'+ico('clock')+esc(left)+'</span></button>',
+ eq:'<button class="hxc hce'+(big?' warn':'')+'" data-bx="eq" data-eq><i class="hdot"></i>'+ico('pulse','hic')+'<span class="hct">Deprem Takibi</span><span class="hcs w">Son Deprem</span><b class="hcv">'+(e?e.mag.toFixed(1):'—')+'</b><span class="hcf">'+ico('pin')+(e?'<em>'+esc(e.prov||e.place)+'</em><u>'+esc(agoMin(e.t).replace(' önce',''))+'</u>':'<em>'+(q===false?'veri alınamadı':q&&!q.length?'son 24 saatte deprem yok':'yükleniyor')+'</em>')+'</span></button>',
+ wx:'<button class="hxc hcw" data-bx="wx" data-hmod="mWx">'+ico('cloud','hic hicw')+'<span class="hct">Hava Durumu</span><b class="hcv">'+(w?w.t+'°C':'—')+'</b><span class="hcs">'+esc(w?w.d:w===false?'veri alınamadı':'yükleniyor')+'</span><span class="hcf">'+ico('pin')+'<em>'+esc(G.CITY.n)+'</em></span></button>'};
+ return lyVis('boxes').map(function(k){return M[k]||''}).join('')}
 
 function crest(n){var t=String(n||'?').trim().split(/\s+/).map(function(w){return w[0]}).join('').slice(0,2).toLocaleUpperCase('tr');return '<i class="hcr">'+esc(t)+'</i>'}
 function match(x){var m=x.m,sp=x.sport;
@@ -32,10 +32,11 @@ function live(){var src=liveSrc(),L=src?src.live.slice():[],o={football:0,basket
  L.sort(function(a,b){return (o[a.sport]||0)-(o[b.sport]||0)});
  var pick=[];L.forEach(function(x){if(!pick.some(function(y){return y.sport===x.sport})&&pick.length<2)pick.push(x)});L.forEach(function(x){if(pick.length<2&&pick.indexOf(x)<0)pick.push(x)});
  var h=pick.map(match).join('');
- if(lyOff('top','live'))h='';else if(!h)h='<button class="hm hme" data-hn="scores"><span class="hmh">'+ico('football')+'<em>Saha</em></span><span class="hmb"><b class="hms sm">'+(src?'Canlı maç yok':LV.err?'Skor verisi alınamadı':'Skorlar yükleniyor…')+'</b></span><span class="hmf">'+(src&&src.tot?'Bugün '+src.tot+' maç ›':'Sonuçlar ›')+'</span></button>';
- var a=$('#audio'),pl=a&&!a.paused,st=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:'Canlı Yayın',bars='';
+ if(!h)h='<button class="hm hme" data-hn="scores"><span class="hmh">'+ico('football')+'<em>Saha</em></span><span class="hmb"><b class="hms sm">'+(src?'Canlı maç yok':LV.err?'Skor verisi alınamadı':'Skorlar yükleniyor…')+'</b></span><span class="hmf">'+(src&&src.tot?'Bugün '+src.tot+' maç ›':'Sonuçlar ›')+'</span></button>';
+ return h}
+function radio(){var a=$('#audio'),pl=a&&!a.paused,st=G.curSt>=0&&STATIONS[G.curSt]?STATIONS[G.curSt].n:'Canlı Yayın',bars='';
  for(var i=0;i<26;i++)bars+='<s style="--i:'+i+';height:'+(18+Math.abs(Math.sin(i*1.7)*70))+'%"></s>';
- return h+(LY.noRadio?'':'<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>')}
+ return '<button class="hm hr'+(pl?' on':'')+'" data-hr><span class="hmh">'+ico('live')+'<em>RADAR Radyo</em></span><span class="hmb"><span class="hpl">'+ico(pl?'pause':'play')+'</span></span><span class="hmf rf">'+esc(st)+'</span><span class="hbars" aria-hidden="true">'+bars+'</span></button>'}
 
 function tabs(){var al=homeNews(),to=LY.cats&&LY.cats.o?lyOrd('cats').filter(function(k){return TORD.indexOf(k)>=0}):TORD,t=to.filter(function(k){return al.some(function(n){return n.catId===k})});return t.length?t:['gundem']}
 function newsItems(){var all=homeNews(),a=all.filter(function(n){return n.catId===HS.tab});if(!a.length)a=all.slice();var pin=(G.OVR&&G.OVR.pin)||[],pn=function(n){return pin.indexOf(n.link)>=0?1:0};
@@ -59,19 +60,16 @@ function tool(i,t,a){return '<button class="hxt" '+a+'>'+ico(i)+'<span>'+t+'</sp
 function tools(){var M={evt:function(){return tool('cal','Etkinlikler','data-hmod="mEvt"')},calc:function(){return tool('calc','Çevirici','data-hmod="mCalc"')},burc:function(){return tool('star','Burçlar','data-hcat="burc"')},map:function(){return tool('compass','Keşfet','data-hmap')},kasa:function(){return tool('box','Kasa · kayıtlarım','data-hn="saved" data-w="1"')}};
  return lyVis('tl').map(function(k){return M[k]()}).join('')||'<p class="hnone">Kısayol seçilmedi</p>'}
 
-/* kişiselleştirme: bölümleri yeniden sırala/gizle (DOM sırası, imza değişmedikçe dokunmaz) */
-function lyApply(){var v=$('#v-home');if(!v)return;var hr=v.querySelector('.hrow2');if(!hr)return;
- var sig=lyOrd('top').join()+'|'+lyOrd('bot').join(),m={cards:$('#hCards'),live:v.querySelector('.hlive'),news:$('#hNews')},b={market:v.querySelector('.hmk'),tools:v.querySelector('.htl')};
- if(HS.lysig!==sig){HS.lysig=sig;lyOrd('top').forEach(function(k){if(m[k])v.insertBefore(m[k],hr)});lyOrd('bot').forEach(function(k){if(b[k])hr.appendChild(b[k])})}
- Object.keys(m).forEach(function(k){if(m[k])m[k].hidden=lyOff('top',k)});
- // Canlı Takip kapalı, radyo kartı açık: bölüm "RADYO" olarak kalır (Dalga sekmesi de kapalıysa gizlenir)
- if(m.live){var ro=lyOff('top','live')&&!LY.noRadio&&!lyOff('tabs','radio');if(ro)m.live.hidden=false;var h2=m.live.querySelector('h2'),all=m.live.querySelector('.hall');if(h2)h2.textContent=ro?'RADYO':'CANLI TAKİP';if(all)all.hidden=ro}Object.keys(b).forEach(function(k){if(b[k])b[k].hidden=lyOff('bot',k)});
- hr.hidden=lyOff('bot','market')&&lyOff('bot','tools');
- var nc=lyVis('cards').length,hc=$('#hCards');if(hc){hc.style.gridTemplateColumns='repeat('+Math.max(1,nc)+',minmax(0,1fr))';if(!nc)hc.hidden=true}}
-H.homeLy=function(){HS.lysig='';if(HS.on)render()};
-function render(){if(!HS.on||!$('#v-home'))return;lyApply();setHTML('.htg',tools());
+/* kişiselleştirme: her kutu (data-bx) tek listeden aç/kapat ve sıra (CSS order). Radyo, maçların hemen ardındaysa yanlarında durur (.pair). */
+function lyApply(){var v=$('#v-home');if(!v)return;var vis=lyVis('boxes');
+ lyOrd('boxes').forEach(function(k,i){var e=v.querySelector('[data-bx="'+k+'"]');if(!e)return;e.style.order=i;e.hidden=lyOff('boxes',k)});
+ var pair=vis.indexOf('live')>=0&&vis[vis.indexOf('live')+1]==='radio',l=v.querySelector('.hlive'),r=$('#hRadio'),all=l&&l.querySelector('.hall');
+ if(l)l.classList.toggle('pair',pair);if(r)r.classList.toggle('pair',pair);if(all&&all.firstChild)all.firstChild.nodeValue=pair&&innerWidth<=600?'Tümü ':'Tümünü Gör ';
+ var hr=v.querySelector('.hrow2');if(hr)hr.hidden=lyOff('boxes','market')&&lyOff('boxes','tools')}
+H.homeLy=function(){if(HS.on)render()};
+function render(){if(!HS.on||!$('#v-home'))return;setHTML('.htg',tools());
  var ts=$('#hnts'),sx=ts?ts.scrollLeft:0;
- setHTML('#hCards',cards());setHTML('#hLive',live());setHTML('#hMk',market());setHTML('#hNews',newsSec());ts=$('#hnts');if(ts&&sx)ts.scrollLeft=sx;
+ setHTML('#hCards',cards());setHTML('#hLive',live());setHTML('#hRadio',radio());setHTML('#hMk',market());setHTML('#hNews',newsSec());lyApply();ts=$('#hnts');if(ts&&sx)ts.scrollLeft=sx;
  var n=S.later.size,bd=$('#hbd');if(bd){bd.textContent=n;bd.hidden=!n}
  var hl=$('#hhello');if(hl)setHTML('#hhello',greet());setHTML('#hdate',esc(dateTxt()));
  var sl=$('#hsl');if(sl&&!sl._b){sl._b=1;drag(sl);sl.addEventListener('scroll',function(){var w=sl.clientWidth||1,i=Math.round(sl.scrollLeft/w),c=$('#hscn');
@@ -120,11 +118,12 @@ function build(){if($('#v-home'))return;modBuild();var s=document.createElement(
  s.innerHTML='<div class="hbg" aria-hidden="true"><img src="img/dunya.jpg" alt="" width="800" height="611" decoding="async"></div><header class="hh"><div class="hlogo"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">'+P.radar+'</svg><b>RADAR</b></div>'+
  '<div class="hbt"><button data-hp aria-label="Ara">'+ico('search')+'</button><button data-hn="saved" aria-label="Kasa ve bildirimler">'+ico('bell')+'<i class="hbd" id="hbd" hidden></i></button><button data-hn="menu" aria-label="Araçlar ve ayarlar">'+ico('gear')+'</button></div></header>'+
  '<div class="hdate" id="hdate">'+esc(dateTxt())+'</div><h1 class="hhello" id="hhello" role="button" tabindex="0"></h1><p class="hsub">Dünyanın nabzı, senin ekranında.</p>'+
- '<div class="hcs3" id="hCards"></div>'+
- '<section class="hsec hlive"><div class="hsh">'+ico('live')+'<h2>CANLI TAKİP</h2><button class="hall" data-hn="scores">Tümünü Gör '+ico('arrow')+'</button></div><div class="hlr" id="hLive"></div></section>'+
- '<section class="hsec hnews" id="hNews"></section>'+
- '<div class="hrow2"><section class="hbox hmk"><div class="hsh">'+ico('chart')+'<h2>PİYASALAR</h2><button class="hall" data-hn="market">Tüm Veriler '+ico('arrow')+'</button></div><div id="hMk"></div></section>'+
- '<section class="hbox htl"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div><button class="hedit" data-ly-open>🎛 Ana Sayfayı düzenle</button>';
+ '<div class="hwrap"><div class="hgrid"><div class="hcs3" id="hCards"></div>'+
+ '<section class="hsec hlive" data-bx="live"><div class="hsh">'+ico('live')+'<h2>CANLI TAKİP</h2><button class="hall" data-hn="scores">Tümünü Gör '+ico('arrow')+'</button></div><div class="hlr" id="hLive"></div></section>'+
+ '<div class="hradio" id="hRadio" data-bx="radio"></div>'+
+ '<section class="hsec hnews" id="hNews" data-bx="news"></section></div>'+
+ '<div class="hrow2"><section class="hbox hmk" data-bx="market"><div class="hsh">'+ico('chart')+'<h2>PİYASALAR</h2><button class="hall" data-hn="market">Tüm Veriler '+ico('arrow')+'</button></div><div id="hMk"></div></section>'+
+ '<section class="hbox htl" data-bx="tools"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div></div><button class="hedit" data-ly-open>🎛 Ana Sayfayı düzenle</button>';
  $('#v-feed').parentNode.insertBefore(s,$('#v-feed'));
  var sn=$('#sideNav');if(sn){var ni=document.createElement('button');ni.className='nav-i';ni.dataset.view='home';ni.title='Ana Sayfa';ni.innerHTML='<span>🏠</span>Ana Sayfa';sn.insertBefore(ni,sn.firstChild)}
  var tb=$('#tabbar');[['home','home','Ana Sayfa'],['feed','news','Gündem'],['scores','live','Canlı'],['menu','grid','Araçlar']].forEach(function(t,i){var b=document.createElement('button');b.className='tbn';b.dataset.view=t[0];b.innerHTML=ico(t[1])+t[2];tb.insertBefore(b,tb.children[i])});

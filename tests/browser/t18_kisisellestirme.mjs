@@ -19,38 +19,47 @@ const mv = (page, g, k, d) => page.locator(`#lyBody .lyr[data-g="${g}"][data-k="
 const close = page => page.evaluate(() => { document.querySelector('#mLayout .mx').click(); });
 
 export default [{
-  name: 'kişiselleştirme: Canlı Takip kapanınca radyo kartı kalır; radyo kartı da kapanınca bölüm gizlenir',
+  name: 'kişiselleştirme: her kutu tek tek kapanır ve serbestçe sıralanır (radyo, maçlardan bağımsız); gizli kutu boşluk bırakmaz; eski ayar taşınır',
   run: c => withPage(c, {path: '', mocks}, async ({page}) => {
-    await page.waitForSelector('#v-home.on #hLive .hr');
-    const durum = () => page.evaluate(() => ({gizli: document.querySelector('.hlive').hidden, radyo: !!document.querySelector('#hLive .hr'), mac: document.querySelectorAll('#hLive .hm:not(.hr)').length, baslik: document.querySelector('.hlive h2').textContent}));
-    await open(page); await tg(page, 'top', 'live'); await close(page); await sleep(200);
-    let r = await durum();
-    expect(!r.gizli && r.radyo && r.mac === 0 && r.baslik === 'RADYO', 'radyo kartı kalmalı: ' + JSON.stringify(r));
-    await open(page); await page.locator('[data-ly-flag="radio"]').click(); await close(page); await sleep(200);
-    r = await durum();
-    expect(r.gizli, 'radyo da kapalıyken bölüm gizlenmeli: ' + JSON.stringify(r));
+    await page.waitForSelector('#v-home.on #hRadio .hr');
+    // ekrandaki sıra (yukarıdan aşağı, soldan sağa) ve genişlik
+    const kutular = () => page.evaluate(() => [...document.querySelectorAll('#v-home [data-bx]')].filter(e => e.offsetParent).map(e => { const r = e.getBoundingClientRect(); return {k: e.dataset.bx, x: Math.round(r.left), y: Math.round(r.top + scrollY), w: Math.round(r.width), o: +e.style.order}; }).sort((a, b) => a.o - b.o));
+    expect((await kutular()).map(x => x.k).join() === 'pray,eq,wx,live,radio,news,market,tools', 'varsayılan sıra: ' + (await kutular()).map(x => x.k).join());
+    await open(page); await tg(page, 'boxes', 'live'); await close(page); await sleep(200);
+    let r = await kutular();
+    expect(!r.some(x => x.k === 'live') && r.some(x => x.k === 'radio'), 'maçlar kapanınca radyo kalmalı');
+    await open(page); await tg(page, 'boxes', 'live'); await tg(page, 'boxes', 'radio'); await close(page); await sleep(200);
+    r = await kutular();
+    expect(r.some(x => x.k === 'live') && !r.some(x => x.k === 'radio'), 'radyo tek başına kapanmalı');
+    // radyoyu en başa al, depremi kapat
+    await open(page); await tg(page, 'boxes', 'radio'); for (let i = 0; i < 4; i++) await mv(page, 'boxes', 'radio', '-1'); await tg(page, 'boxes', 'eq'); await close(page); await sleep(200);
+    r = await kutular();
+    expect(r.map(x => x.k).join() === 'radio,pray,wx,live,news,market,tools', 'serbest sıra uygulanmadı: ' + r.map(x => x.k).join());
+    // kartlar maçlardan sonra da durabilir
+    await open(page); await mv(page, 'boxes', 'pray', '1'); await mv(page, 'boxes', 'pray', '1'); await mv(page, 'boxes', 'pray', '1'); await close(page); await sleep(200);
+    r = await kutular();
+    const y = k => r.find(x => x.k === k).y;
+    expect(y('live') < y('pray') || y('news') < y('pray'), 'namaz kartı aşağı taşınmadı: ' + JSON.stringify(r));
+    expect(r.every(x => x.w > 90), 'ezilen kutu var: ' + JSON.stringify(r));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth), 'yatay taşma');
+    await page.reload(); await page.waitForSelector('#v-home.on #hRadio .hr');
+    expect((await kutular())[0].k === 'radio', 'sıra yenilemede korunmadı');
+    // eski biçimdeki ayar (top/cards/noRadio) kutu listesine taşınır
+    await page.evaluate(() => localStorage.setItem('radar_layout', JSON.stringify({top: {o: ['news', 'cards', 'live']}, cards: {off: ['eq']}, noRadio: 1})));
+    await page.reload(); await page.waitForSelector('#v-home.on #hCards .hxc');
+    r = await kutular();
+    expect(r.map(x => x.k).join() === 'news,pray,wx,live,market,tools', 'eski ayar taşınmadı: ' + r.map(x => x.k).join());
   }),
 }, {
-  name: 'kişiselleştirme: Ana Sayfa kartları, bölüm sırası/gizleme, piyasa satırları, araç kısayolları, slayt sayısı, radyo kartı',
+  name: 'kişiselleştirme: piyasa satırları, araç kısayolları, slayt sayısı',
   run: c => withPage(c, {path: '', mocks}, async ({page}) => {
     await page.waitForSelector('#v-home.on #hCards .hxc');
-    expect(await page.locator('#hCards .hxc').count() === 3 && await page.locator('#hMk .hmr').count() === 6 && await page.locator('.htg .hxt').count() === 5, 'varsayılan düzen bozuldu');
     await open(page);
-    await tg(page, 'cards', 'eq'); await tg(page, 'mk', 'btc'); await tg(page, 'mk', 'eth'); await tg(page, 'tl', 'kasa');
-    await page.locator('[data-ly-sl="3"]').click(); await page.locator('[data-ly-flag="radio"]').click();
-    await mv(page, 'top', 'news', '-1'); await mv(page, 'top', 'news', '-1');
-    await tg(page, 'bot', 'tools');
-    await close(page); await sleep(300);
-    const r = await page.evaluate(() => ({cards: document.querySelectorAll('#hCards .hxc').length, eq: !!document.querySelector('#hCards .hce'), mk: document.querySelectorAll('#hMk .hmr').length, tl: document.querySelectorAll('.htg .hxt').length,
-      sl: document.querySelectorAll('#hsl .hs').length, radio: !!document.querySelector('#hLive .hr'), order: [...document.querySelectorAll('#v-home > #hNews, #v-home > #hCards, #v-home > .hlive')].map(e => e.id || e.className.split(' ')[1]),
-      toolsHidden: document.querySelector('.htl').hidden, cols: document.querySelector('#hCards').style.gridTemplateColumns}));
-    expect(r.cards === 2 && !r.eq, 'deprem kartı kapanmadı: ' + JSON.stringify(r));
-    expect(r.mk === 4 && r.tl === 4, 'piyasa satırı/kısayol sayısı yanlış: ' + JSON.stringify(r));
-    expect(r.sl > 0 && r.sl <= 3, 'slayt sayısı 3 olmalı: ' + r.sl);
-    expect(!r.radio && r.order[0] === 'hNews' && r.toolsHidden && /repeat\(2/.test(r.cols), 'radyo/sıra/kutu/sütun yanlış: ' + JSON.stringify(r));
-    await page.reload(); await page.waitForSelector('#v-home.on #hCards .hxc');
-    expect(await page.locator('#hCards .hxc').count() === 2 && await page.locator('#hMk .hmr').count() === 4, 'ayar yenilemede korunmadı');
-    expect(await page.evaluate(() => !!JSON.parse(localStorage.getItem('radar_layout')).cards), 'LS radar_layout yazılmadı');
+    await tg(page, 'mk', 'btc'); await tg(page, 'mk', 'eth'); await tg(page, 'tl', 'kasa'); await page.locator('[data-ly-sl="3"]').click(); await close(page); await sleep(300);
+    const r = await page.evaluate(() => ({mk: document.querySelectorAll('#hMk .hmr').length, tl: document.querySelectorAll('.htg .hxt').length, sl: document.querySelectorAll('#hsl .hs').length}));
+    expect(r.mk === 4 && r.tl === 4 && r.sl > 0 && r.sl <= 3, 'satır/kısayol/slayt yanlış: ' + JSON.stringify(r));
+    await page.reload(); await page.waitForSelector('#v-home.on #hMk .hmr');
+    expect(await page.locator('#hMk .hmr').count() === 4, 'ayar yenilemede korunmadı');
   }),
 }, {
   name: 'kişiselleştirme: sekmeler kapanır (alt çubuk/kenar çubuğu/kısayollar gizli, adresle yine açılır); Canlı düğmesi; Ana Sayfa kapalıyken açılış',

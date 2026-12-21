@@ -1,15 +1,13 @@
 /* RADAR — js/layout.js: kişiselleştirme ("Görünümümü düzenle"). Ayar LS radar_layout (state.js: LY, yalnız varsayılandan farklılar).
    Sekmeleri, Ana Sayfa bölümlerini/kartlarını/satırlarını, Tarama kategori sırasını, Nabız ve Araçlar kartlarını aç-kapat/sırala; hazır profiller; dışa/içe aktarma.
    Kapatılan şey silinmez, yalnız gizlenir (adresle açılan sekme yine açılır). Yönetici ölçümü: js/stats.js layoutStat (kimliksiz özet). */
-import {$, $$, esc, toast} from './util.js?v=198';
-import {CATS, H, LY, LYD, MT, S, lyOff, lyOrd, lySet, lySave} from './state.js?v=198';
-import {openM, renderCats, renderFeed} from './feed.js?v=198';
+import {$, $$, esc, toast} from './util.js?v=200';
+import {CATS, H, LY, LYD, MT, S, lyMigrate, lyOff, lyOrd, lySet, lySave} from './state.js?v=200';
+import {openM, renderCats, renderFeed} from './feed.js?v=200';
 
 var NAME = {
   tabs: {home: 'Ana Sayfa', feed: 'Tarama (Gündem)', market: 'Nabız (piyasa)', radio: 'Dalga (radyo)', scores: 'Saha (skor)', saved: 'Kasa'},
-  top: {cards: 'Namaz · Deprem · Hava kartları', live: 'Canlı Takip', news: 'Gündem kaydırıcısı'},
-  bot: {market: 'Piyasalar kutusu', tools: 'Diğer Araçlar kutusu'},
-  cards: {pray: 'Namaz Vakitleri', eq: 'Deprem Takibi', wx: 'Hava Durumu'},
+  boxes: {pray: 'Namaz Vakitleri', eq: 'Deprem Takibi', wx: 'Hava Durumu', live: 'Canlı maçlar', radio: 'Radyo', news: 'Gündem kaydırıcısı', market: 'Piyasalar', tools: 'Diğer Araçlar'},
   mk: {bist: 'BIST 100', usd: 'Dolar', eur: 'Euro', gold: 'Altın', btc: 'Bitcoin', eth: 'Ethereum'},
   tl: {evt: 'Etkinlikler', calc: 'Çevirici', burc: 'Burçlar', map: 'Keşfet', kasa: 'Kasa kısayolu'},
   nbTabs: {stocks: 'Hisseler', crypto: 'Kripto', heat: 'Isı Haritası'},
@@ -20,10 +18,10 @@ function nm(g, k) { return g === 'cats' ? (CATS[k] ? (CATS[k].i || '') + ' ' + C
 
 /* hazır profiller: yalnız kapatılanlar/sıra; ek ayarlar (susturulan kelimeler) korunur */
 var PROF = {
-  haber: {label: '📰 Haber', tabs: {off: ['market', 'radio', 'scores']}, top: {o: ['news', 'cards', 'live'], off: ['live']}, bot: {off: ['market']}},
-  piyasa: {label: '📈 Piyasa', tabs: {off: ['radio', 'scores']}, top: {o: ['cards', 'news', 'live'], off: ['live']}, bot: {o: ['market', 'tools'], off: []}},
-  spor: {label: '⚽ Spor', tabs: {off: ['market']}, top: {o: ['live', 'cards', 'news'], off: []}, bot: {off: ['market']}},
-  sade: {label: '🌿 Sade', tabs: {off: ['market', 'radio', 'scores', 'saved']}, top: {off: ['cards', 'live']}, bot: {off: ['market', 'tools']}, noBrief: 1}
+  haber: {label: '📰 Haber', tabs: {off: ['market', 'radio', 'scores']}, boxes: {o: ['news', 'pray', 'eq', 'wx', 'live', 'radio', 'market', 'tools'], off: ['live', 'radio', 'market']}},
+  piyasa: {label: '📈 Piyasa', tabs: {off: ['radio', 'scores']}, boxes: {o: ['pray', 'eq', 'wx', 'market', 'news', 'tools', 'live', 'radio'], off: ['live', 'radio']}},
+  spor: {label: '⚽ Spor', tabs: {off: ['market']}, boxes: {o: ['live', 'radio', 'pray', 'eq', 'wx', 'news', 'market', 'tools'], off: ['market']}},
+  sade: {label: '🌿 Sade', tabs: {off: ['market', 'radio', 'scores', 'saved']}, boxes: {off: ['pray', 'eq', 'wx', 'live', 'radio', 'market', 'tools']}, noBrief: 1}
 };
 
 /* LY → gövde sınıfları ve yeniden çizim */
@@ -42,6 +40,7 @@ export function applyLayout() {
 function clean(o) {
   var r = {}, isA = Array.isArray;
   if (!o || typeof o !== 'object' || isA(o)) return r;
+  o = lyMigrate(o);
   Object.keys(LYD).forEach(function (g) {
     var c = o[g]; if (!c || typeof c !== 'object') return;
     var out = {}, d = LYD[g];
@@ -49,7 +48,6 @@ function clean(o) {
     if (isA(c.off)) { var off = c.off.filter(function (k, i, a) { return d.indexOf(k) >= 0 && a.indexOf(k) === i; }); if (off.length) out.off = off; }
     if (out.o || out.off) r[g] = out;
   });
-  if (o.noRadio) r.noRadio = 1;
   if (o.noBrief) r.noBrief = 1;
   var sl = +o.slides; if (sl === 3 || sl === 8) r.slides = sl;
   if (isA(o.mute)) { var m = o.mute.map(function (x) { return String(x).trim().slice(0, 30); }).filter(function (x, i, a) { return x && a.indexOf(x) === i; }).slice(0, 20); if (m.length) r.mute = m; }
@@ -82,8 +80,7 @@ function draw() {
   b.innerHTML =
     box('✨ Hazır profiller', '<p class="hint">Tek dokunuşla düzen kurar (susturulan kelimelerin korunur). Sonra ince ayar yapabilirsin.</p><div class="lyp">' + Object.keys(PROF).map(function (k) { return '<button class="btn gh' + (LY.p === k ? ' pri' : '') + '" data-ly-prof="' + k + '">' + PROF[k].label + '</button>'; }).join('') + '</div><button class="btn gh w" data-ly-reset style="margin-top:8px">↺ Hepsini varsayılana döndür</button>', true)
     + box('🧭 Sekmeler', '<p class="hint">Kapalı sekme menülerden kalkar. Araçlar her zaman açık kalır (ayarlara dönüş yolu).</p>' + listBox('tabs') + '<div class="row"><span>Araçlar &amp; Ayarlar</span><span class="lyc"><small>kilitli</small></span></div>')
-    + box('🏠 Ana Sayfa · bölümler', '<p class="hint">Üst bölümlerin sırası:</p>' + listBox('top', {move: 1}) + '<p class="hint">Alttaki iki kutunun sırası:</p>' + listBox('bot', {move: 1}))
-    + box('🏠 Ana Sayfa · bilgi kartları', listBox('cards', {move: 1}) + sw('radio', !LY.noRadio, 'Radyo kartı (Canlı Takip kapalıyken de görünür)'))
+    + box('🏠 Ana Sayfa · kutular', '<p class="hint">Her kutuyu ayrı ayrı aç/kapat, oklarla istediğin sıraya koy. Yan yana sığanlar aynı satıra gelir (PC’de Piyasalar ve Diğer Araçlar sağ sütunda kalır).</p>' + listBox('boxes', {move: 1}), true)
     + box('🏠 Ana Sayfa · Piyasalar satırları', listBox('mk', {move: 1}))
     + box('🏠 Ana Sayfa · Diğer Araçlar kısayolları', listBox('tl', {move: 1}))
     + box('🏠 Ana Sayfa · Gündem kaydırıcısı', '<div class="row"><span>Haber sayısı</span><div class="seg sm" id="lySl">' + [3, 5, 8].map(function (n) { return '<button data-ly-sl="' + n + '"' + (sl === n ? ' class="on"' : '') + '>' + n + '</button>'; }).join('') + '</div></div>')
@@ -116,7 +113,7 @@ function onClick(e) {
     commit(true); return;
   }
   if (el = t.closest('[data-ly-flag]')) {
-    var f = el.dataset.lyFlag; if (f === 'radio') { if (LY.noRadio) delete LY.noRadio; else LY.noRadio = 1; } else if (f === 'brief') { if (LY.noBrief) delete LY.noBrief; else LY.noBrief = 1; }
+    var f = el.dataset.lyFlag; if (f === 'brief') { if (LY.noBrief) delete LY.noBrief; else LY.noBrief = 1; }
     delete LY.p; commit(true); return;
   }
   if (el = t.closest('[data-ly-sl]')) { var n = +el.dataset.lySl; if (n === 5) delete LY.slides; else LY.slides = n; delete LY.p; commit(true); return; }

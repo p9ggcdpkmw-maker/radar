@@ -1,5 +1,5 @@
 /* RADAR — js/state.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {LAT,LON,LS,esc,toast} from './util.js?v=198';
+import {LAT,LON,LS,esc,toast} from './util.js?v=200';
 // Paylaşılan durum: G (yeniden atanan değişkenler), H (alt katmanların çağırdığı üst katman fonksiyonları)
 export const G={},H={};
 /* ================= KATEGORİLER ================= */
@@ -7,8 +7,16 @@ export var CATS={gundem:{l:'Gündem',i:'📰',c:'#64748B'},ekonomi:{l:'Ekonomi',
 export var ORDER=['all','gundem','ekonomi','teknoloji','bilim','dunya','yasam','oyun','burc'];
 /* Kişiselleştirme (LS radar_layout): yalnız varsayılandan farklı olanlar saklanır. Liste ayarı = {o:sıra, off:[kapalılar]}; eksik/bilinmeyen anahtar güvenle yok sayılır. */
 export var LY=LS.g('radar_layout',null);if(!LY||typeof LY!=='object'||Array.isArray(LY))LY={};
-export var LYD={tabs:['home','feed','market','radio','scores','saved'],top:['cards','live','news'],bot:['market','tools'],cards:['pray','eq','wx'],mk:['bist','usd','eur','gold','btc','eth'],tl:['evt','calc','burc','map','kasa'],
+export var LYD={tabs:['home','feed','market','radio','scores','saved'],boxes:['pray','eq','wx','live','radio','news','market','tools'],mk:['bist','usd','eur','gold','btc','eth'],tl:['evt','calc','burc','map','kasa'],
  cats:ORDER.filter(function(k){return k!=='all'}),nbTabs:['stocks','crypto','heat'],nbCards:['vl','alert','prim','conv','pf'],wg:['wx','pray','air','eq','tr']};
+/* eski ayar (bölüm grupları top/bot/cards + noRadio) → tek kutu listesi */
+export function lyMigrate(o){if(!o||o.boxes||!(o.top||o.bot||o.cards||o.noRadio))return o;
+var g=function(n,d){var c=o[n]||{},a=(c.o||[]).filter(function(k){return d.indexOf(k)>=0});d.forEach(function(k){if(a.indexOf(k)<0)a.push(k)});return {o:a,off:c.off||[]}},
+T=g('top',['cards','live','news']),B=g('bot',['market','tools']),C=g('cards',['pray','eq','wx']),ord=[],off=[];
+T.o.forEach(function(k){var ks=k==='cards'?C.o:k==='live'?['live','radio']:[k];ord=ord.concat(ks);if(T.off.indexOf(k)>=0)off=off.concat(k==='cards'?C.o:[k])});
+C.off.concat(B.off,o.noRadio?['radio']:[]).forEach(function(k){if(off.indexOf(k)<0)off.push(k)});
+o.boxes={o:ord.concat(B.o),off:off};delete o.top;delete o.bot;delete o.cards;delete o.noRadio;return o}
+LY=lyMigrate(LY);
 export function lySet(o){LY=o&&typeof o==='object'?o:{};LS.s('radar_layout',LY)}
 export function lySave(){LS.s('radar_layout',LY)}
 export function lyOff(g,k){var c=LY[g];return !!(c&&Array.isArray(c.off)&&c.off.indexOf(k)>=0)}
