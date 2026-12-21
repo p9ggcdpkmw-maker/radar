@@ -1,8 +1,8 @@
 /* RADAR — js/admin.js: sitedeki yönetici modu (haber gizle/sabitle araçları, 🛠 çubuğu). Panelin kendisi artık ayrı sayfa: admin.html (js/adminpage.js).
    Anahtar (ADMIN_KEY) yalnız bu cihazda tutulur (LS radar_admin), her istekte x-admin-key başlığıyla gider. Kullanıcı verisi yalnız esc() ile basılır. */
-import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=200';
-import {renderFeed} from './feed.js?v=200';
-import {G} from './state.js?v=200';
+import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=201';
+import {renderFeed} from './feed.js?v=201';
+import {G} from './state.js?v=201';
 var KEY='radar_admin';
 var BAR=null,INFO=LS.g('radar_admin_info',0)===1,HOOK=false,PID='';
 function call(path,body){return fetch(NOTIFY_URL+'/admin/'+path,{method:'POST',headers:{'x-admin-key':LS.raw(KEY)||'','content-type':'text/plain'},body:JSON.stringify(body||{})})

@@ -31,6 +31,11 @@ export default [{
     await open(page); await tg(page, 'boxes', 'live'); await tg(page, 'boxes', 'radio'); await close(page); await sleep(200);
     r = await kutular();
     expect(r.some(x => x.k === 'live') && !r.some(x => x.k === 'radio'), 'radyo tek başına kapanmalı');
+    // deprem kapalıyken radyo kartların satırına gelir: onlarla aynı hizada ve aynı yükseklikte
+    await open(page); await tg(page, 'boxes', 'radio'); await tg(page, 'boxes', 'eq'); await tg(page, 'boxes', 'live'); await close(page); await sleep(200);
+    const hz = await page.evaluate(() => ['.hcn', '#hRadio .hm'].map(s => { const b = document.querySelector('#v-home ' + s).getBoundingClientRect(); return {y: Math.round(b.top), h: Math.round(b.height)}; }));
+    expect(Math.abs(hz[0].y - hz[1].y) <= 1 && Math.abs(hz[0].h - hz[1].h) <= 1, 'radyo kartla hizalı değil: ' + JSON.stringify(hz));
+    await open(page); await tg(page, 'boxes', 'eq'); await tg(page, 'boxes', 'live'); await tg(page, 'boxes', 'radio'); await close(page); await sleep(200);
     // radyoyu en başa al, depremi kapat
     await open(page); await tg(page, 'boxes', 'radio'); for (let i = 0; i < 4; i++) await mv(page, 'boxes', 'radio', '-1'); await tg(page, 'boxes', 'eq'); await close(page); await sleep(200);
     r = await kutular();

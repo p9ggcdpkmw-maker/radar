@@ -1190,8 +1190,10 @@ body.pvn .hedit{border-color:var(--hl);background:var(--hpb);color:var(--hs)}
 .hwrap .hlive,.hwrap .hnews{flex:1 1 100%;min-width:0}
 .hwrap .hlive.pair{flex:2 1 calc((100% - var(--g))*.66)}
 .hwrap .hlive.pair .hm{min-width:0}
-.hradio{flex:1 1 calc((100% - 2*var(--g))/3);min-width:0;display:flex;flex-direction:column;justify-content:flex-end;margin-top:13px}
-.hradio>.hm{flex:0 0 auto}
+.hradio{flex:1 1 calc((100% - 2*var(--g))/3);min-width:0;display:flex;flex-direction:column;margin-top:11px}
+.hradio>.hm{flex:1 0 auto;height:auto;min-height:87px}
+.hradio.pair{justify-content:flex-end;margin-top:13px}.hradio.pair>.hm{flex:0 0 auto;height:87px;min-height:0}
+.hradio .hbars{justify-content:space-between}.hradio .hbars s{max-width:3px}
 .hwrap .hmk{flex:1 1 calc((100% - var(--g))*.54);margin-top:8px}
 .hwrap .htl{flex:1 1 calc((100% - var(--g))*.46);margin-top:8px}
-@media (min-width:901px),(min-width:600px) and (min-height:560px){.hwrap #hCards>.hxc{margin-top:22px}.hradio{margin-top:26px}}
+@media (min-width:901px),(min-width:600px) and (min-height:560px){.hwrap #hCards>.hxc,.hradio{margin-top:22px}.hradio>.hm{min-height:124px}.hradio.pair{margin-top:26px}.hradio.pair>.hm{height:124px;min-height:0}}
