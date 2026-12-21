@@ -1054,7 +1054,7 @@ body.pvn .player .plx .hi{width:17px;height:17px}
 @media (min-width:901px),(min-width:600px) and (min-height:560px){
 body.pvn #v-home.on{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;max-width:1220px;margin:0 auto;padding:20px 10px 34px}
 body.pvn #v-home>.hh{height:60px}
-body.pvn #v-home>.hrow2{grid-template-columns:1fr 1fr;margin-top:26px;gap:16px}
+body.pvn #v-home .hwrap{--g:16px}body.pvn #v-home .hwrap .hbox{margin-top:26px}
 .hbg{top:-30px;right:-40px;width:520px;height:397px}
 .hlogo b{font-size:32px}.hlogo .hi{width:44px;height:44px}
 .hbt button{width:42px;height:42px}.hbt .hi{width:22px;height:22px}
@@ -1089,12 +1089,15 @@ body.pvn .hmod .moc{max-width:640px;height:auto;max-height:88vh;border-radius:24
 @media (min-width:901px){
 body.pvn #v-home.on{grid-template-columns:minmax(0,1fr) 340px;column-gap:22px}
 body.pvn #v-home>.hh{grid-column:1/-1}
-body.pvn #v-home>.hdate,body.pvn #v-home>.hhello,body.pvn #v-home>.hsub,body.pvn #v-home>.hcs3,body.pvn #v-home>.hlive,body.pvn #v-home>.hnews{grid-column:1}
-body.pvn #v-home>.hrow2{grid-column:2;grid-row:2/span 6;grid-template-columns:1fr;align-self:start;margin-top:0}
+body.pvn #v-home>.hdate,body.pvn #v-home>.hhello,body.pvn #v-home>.hsub{grid-column:1}
+body.pvn #v-home>.hwrap{display:contents}
+body.pvn #v-home .hgrid{grid-column:1;display:flex;flex-wrap:wrap;align-content:flex-start;column-gap:var(--g);--g:16px}
+body.pvn #v-home .hrow2{grid-column:2;grid-row:2/span 6;display:flex;flex-direction:column;gap:16px;align-self:start;margin-top:0}
+body.pvn #v-home .hrow2>.hbox{flex:none;margin-top:0}
 }
 @media (min-width:901px) and (max-width:1240px){
 body.pvn #v-home.on{grid-template-columns:minmax(0,1fr)}
-body.pvn #v-home>.hrow2{grid-column:1;grid-row:auto;grid-template-columns:1fr 1fr;margin-top:26px}
+body.pvn #v-home .hrow2{grid-column:1;grid-row:auto;flex-direction:row;flex-wrap:wrap;margin-top:26px}body.pvn #v-home .hrow2>.hbox{flex:1 1 calc(50% - 8px)}
 }
 @media (min-width:901px){.hxc,.hm,.hbox{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}body.pvn.nomotion .hxc,body.pvn.nomotion .hm,body.pvn.nomotion .hbox{-webkit-backdrop-filter:none;backdrop-filter:none}}
 
@@ -1180,3 +1183,15 @@ body.pvn .hedit{border-color:var(--hl);background:var(--hpb);color:var(--hs)}
 #lyBody details.cp{margin-bottom:10px}
 #lyBody .ta{width:100%;box-sizing:border-box}
 #v-home>.hedit{grid-column:1/-1;justify-self:center}
+/* Ana Sayfa kutuları: tek akış, sıra = order; satıra sığanlar yan yana, boşluk kalmaz (flex-grow) */
+.hwrap{display:flex;flex-wrap:wrap;column-gap:var(--g);--g:8px}
+.hgrid,.hrow2,#hCards{display:contents}
+.hwrap #hCards>.hxc{flex:1 1 calc((100% - 2*var(--g))/3);min-width:0;margin-top:11px}
+.hwrap .hlive,.hwrap .hnews{flex:1 1 100%;min-width:0}
+.hwrap .hlive.pair{flex:2 1 calc((100% - var(--g))*.66)}
+.hwrap .hlive.pair .hm{min-width:0}
+.hradio{flex:1 1 calc((100% - 2*var(--g))/3);min-width:0;display:flex;flex-direction:column;justify-content:flex-end;margin-top:13px}
+.hradio>.hm{flex:0 0 auto}
+.hwrap .hmk{flex:1 1 calc((100% - var(--g))*.54);margin-top:8px}
+.hwrap .htl{flex:1 1 calc((100% - var(--g))*.46);margin-top:8px}
+@media (min-width:901px),(min-width:600px) and (min-height:560px){.hwrap #hCards>.hxc{margin-top:22px}.hradio{margin-top:26px}}

@@ -2,7 +2,7 @@
    Sayaçlar bu cihazda tutulur (LS radar_stat, günlük); presence sinyaliyle (10 dk) ve sekme kapanırken radar-notify'a gider.
    Kimlik: rastgele cihaz kimliği (radar_pres_id). Ad, e-posta, IP, konum, okunan içerik başlıkları toplanmaz; yalnız süre, sayılar, sekme ve kategori adları.
    Kapatma: Araçlar → Verilerim → "Anonim kullanım ölçümü" ya da tarayıcının "Do Not Track" ayarı. */
-import {LS} from './util.js?v=198';
+import {LS} from './util.js?v=200';
 var KEY='radar_stat',lastAct=Date.now(),view='feed';
 function trDay(){return new Date(Date.now()+3*36e5).toISOString().slice(0,10).replace(/-/g,'')}
 function trHour(){return new Date(Date.now()+3*36e5).getUTCHours()}
@@ -22,9 +22,9 @@ for(var i=0;i<M.length;i++)if(t.indexOf(M[i][0])>=0)return M[i][1];return 'ot'}
 function layoutStat(){var L=LS.g('radar_layout',null);if(!L||typeof L!=='object')return null;
 function off(g,M){var c=L[g],o=c&&Array.isArray(c.off)?c.off:[];return o.map(function(k){return M[k]||''}).join('')}
 function ord(g){return L[g]&&Array.isArray(L[g].o)&&L[g].o.length?1:0}
-var o={t:off('tabs',{home:'h',feed:'f',market:'m',radio:'r',scores:'s',saved:'k'}),hs:off('top',{cards:'c',live:'l',news:'n'}),hb:off('bot',{market:'m',tools:'t'}),hc:off('cards',{pray:'p',eq:'e',wx:'w'}),
+var o={t:off('tabs',{home:'h',feed:'f',market:'m',radio:'r',scores:'s',saved:'k'}),hs:off('boxes',{live:'l',radio:'r',news:'n'}),hb:off('boxes',{market:'m',tools:'t'}),hc:off('boxes',{pray:'p',eq:'e',wx:'w'}),
 mr:off('mk',{bist:'b',usd:'u',eur:'e',gold:'g',btc:'c',eth:'h'}),tl:off('tl',{evt:'e',calc:'c',burc:'b',map:'m',kasa:'k'}),nt:off('nbTabs',{stocks:'s',crypto:'c',heat:'h'}),nc:off('nbCards',{vl:'v',alert:'a',prim:'p',conv:'c',pf:'f'}),wg:off('wg',{wx:'w',pray:'p',air:'a',eq:'e',tr:'t'}),
-fg:(L.noRadio?'r':'')+(L.noBrief?'b':'')+(ord('cats')?'o':'')+(ord('top')?'t':'')+(ord('bot')?'u':'')+(ord('mk')?'v':'')+(ord('tl')?'x':'')+(ord('cards')?'k':'')};
+fg:(L.noBrief?'b':'')+(ord('cats')?'o':'')+(ord('boxes')?'t':'')+(ord('mk')?'v':'')+(ord('tl')?'x':'')};
 if(L.slides===3||L.slides===8)o.sl=L.slides;if(Array.isArray(L.mute)&&L.mute.length)o.mw=Math.min(20,L.mute.length);if(L.p)o.p=String(L.p).charAt(0);
 Object.keys(o).forEach(function(k){if(!o[k])delete o[k]});return Object.keys(o).length?o:null}
 export function statPayload(){if(!statOn())return null;var s=load();

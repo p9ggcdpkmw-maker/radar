@@ -49,7 +49,7 @@ export default [{
     await page.waitForSelector('#hMk .hmr em.up', {timeout: 8000});
     const r = await page.evaluate(() => {
       const q = s => [...document.querySelectorAll(s)], t = s => (document.querySelector(s) || {}).innerText || '';
-      return {cards: q('#hCards .hxc').length, cardTx: t('#hCards'), live: q('#hLive .hm[data-live]').length, radio: q('#hLive .hr').length, slides: q('#hsl .hs').length, mk: q('#hMk .hmr').length, mkTx: t('#hMk'),
+      return {cards: q('#hCards .hxc').length, cardTx: t('#hCards'), live: q('#hLive .hm[data-live]').length, radio: q('#hRadio .hr').length, slides: q('#hsl .hs').length, mk: q('#hMk .hmr').length, mkTx: t('#hMk'),
         tools: q('.hxt').length, tbn: q('#tabbar .tbn').length, orig: q('#tabbar .tb').filter(b => b.offsetParent).length, on: (document.querySelector('#tabbar .tbn.on') || {}).dataset?.view,
         sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, sh: document.documentElement.scrollHeight, vh: innerHeight, topHidden: getComputedStyle(document.querySelector('.top')).display, player: document.querySelector('#player').classList.contains('on')};
     });
