@@ -29,16 +29,18 @@ def generate_daily_briefings(all_news):
     # 30 Kasım: model bozuk JSON döndürdü (maddeler tek metne sıkıştı, 4 bölüm boş) ve iyi analizin üzerine yazıldı.
     # Artık: cevap doğrulanır, bozuksa bir kez daha istenir; yine bozuksa {} döner ve eski analiz korunur.
     keys = ["genel", "teknoloji", "ekonomi", "gundem"]
+    reason = ""
     for attempt in range(2):
         try:
             data = json.loads(clean_json_response(ask_ai(prompt)))
         except Exception as e:
-            note_error("output.generate_daily_briefings", f"JSON bozuk ({type(e).__name__})")
+            reason = f"JSON bozuk ({type(e).__name__})"
+            print(f"  ! Günün analizi {reason} (deneme {attempt + 1})", file=sys.stderr)
             continue
         out = {k: str(data.get(k) or "").strip() for k in keys}
         if sum(1 for k in keys if len(out[k]) >= 60) < 3:   # en az 3 bölüm gerçekten dolu olmalı
             print(f"  ! Günün analizi eksik/bozuk geldi (deneme {attempt + 1})", file=sys.stderr)
-            note_error("output.generate_daily_briefings", "analiz eksik/bozuk", log=False)
+            reason = "analiz eksik/bozuk"
             continue
         for k in keys:
             if len(out[k]) < 60:
@@ -47,6 +49,7 @@ def generate_daily_briefings(all_news):
         if not out["maddeler"]:
             out.pop("maddeler")
         return out
+    note_error("output.generate_daily_briefings", reason, log=False)  # yalnız iki deneme de başarısızsa uyar
     return {}
 
 
