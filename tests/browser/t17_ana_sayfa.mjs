@@ -19,6 +19,17 @@ const on = (page, id) => page.waitForSelector(`#v-${id}.on`, {timeout: 5000});
 const tap = (page, v) => page.locator(`#tabbar .tbn[data-view="${v}"]`).click();
 
 export default [{
+  name: 'radyo çubuğuna dokunmak tüm radyo listesini açar (düğmeler açmaz)',
+  run: c => withPage(c, {mocks, path: ''}, async ({page}) => {
+    await on(page, 'home');
+    await page.locator('#hRadio .hr').click();
+    await page.waitForSelector('#player.on', {timeout: 5000});
+    await page.locator('#plToggle').click();
+    expect(await page.evaluate(() => document.querySelector('.view.on').id) === 'v-home', 'duraklat düğmesi sayfa değiştirmemeli');
+    await page.locator('#player .pli').click();
+    await on(page, 'radio');
+  }),
+}, {
   name: 'ana sayfa: normal ziyaretçide de açılış sayfası; ?v=feed ve ?cat= bağlantıları Tarama\'yı açar',
   run: async c => {
     await withPage(c, {path: ''}, async ({page}) => {
