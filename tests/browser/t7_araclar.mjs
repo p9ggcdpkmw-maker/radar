@@ -66,13 +66,13 @@ export default [{
   run: c => withPage(c, {}, async ({page}) => {
     await view(page, 'menu');
     await sleep(700);
-    const n = await page.locator('#v-menu details.fold').count();
-    expect(n >= 1, 'details.fold yok');
-    for (let i = 0; i < n; i++) {
-      const d = page.locator('#v-menu details.fold').nth(i);
-      await page.locator(`#mnTabs [data-mn="${await d.getAttribute('data-mg')}"]`).click(); await sleep(300);
-      const k = await d.getAttribute('data-fold');
+    // anahtarlar baştan alınır: bölüm değişince kartlar yeniden dizilir, sıra numarası başka karta kayar
+    const folds = await page.evaluate(() => [...document.querySelectorAll('#v-menu details.fold')].map(d => [d.dataset.fold, d.dataset.mg]));
+    expect(folds.length >= 1, 'details.fold yok');
+    for (const [k, mg] of folds) {
       const sel = `#v-menu details.fold[data-fold="${k}"]`;
+      await page.locator(`#mnTabs [data-mn="${mg}"]`).click(); await sleep(300);
+      const d = page.locator(sel);
       const c0 = await colOf(page, sel);
       await d.locator('summary').first().click();
       await sleep(400);
