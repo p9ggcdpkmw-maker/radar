@@ -196,26 +196,17 @@ def _parse_summaries(raw):
         if arr: return arr
     except Exception:
         pass
-    out, depth, start, in_str, esc_ = [], 0, None, False, False
-    for i, ch in enumerate(raw):
-        if in_str:
-            if esc_: esc_ = False
-            elif ch == "\\": esc_ = True
-            elif ch == '"': in_str = False
-            continue
-        if ch == '"': in_str = True
-        elif ch == "{":
-            depth += 1
-            if depth == 2: start = i
-        elif ch == "}":
-            if depth == 2 and start is not None:
-                try:
-                    o = json.loads(raw[start:i + 1])
-                    if isinstance(o, dict) and o.get("id"): out.append(o)
-                except Exception:
-                    pass
-                start = None
-            depth = max(0, depth - 1)
+    out, i, dec = [], raw.find("{"), json.JSONDecoder()
+    while i >= 0:   # biçim ne olursa olsun (üst düzey liste, tek nesne, başka anahtar adı, kesik cevap) özet nesnelerini topla
+        son = i + 1
+        try:
+            o, bitis = dec.raw_decode(raw, i)
+            if o.get("id") and o.get("summary"):
+                out.append(o)
+                son = bitis
+        except ValueError:
+            pass
+        i = raw.find("{", son)
     return out or None
 
 
@@ -258,7 +249,7 @@ def summarize_batch(items, ask=None):
         raw = ask(prompt)
         arr = _parse_summaries(raw) if raw else None
     try:
-        if arr is None: raise ValueError("özet çıkarılamadı")
+        if arr is None: raise ValueError(f"özet çıkarılamadı ({LAST_AI_MODEL}): {raw[:200]!r}")  # biçim logda görünsün
         result = {}
         for item in arr:
             iid = item.get("id")
