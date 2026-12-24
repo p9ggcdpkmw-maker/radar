@@ -25,6 +25,11 @@ export default [{
     expect(s.sec >= 5 && (s.tab.feed || 0) >= 5, 'Tarama süresi sayılmadı: ' + JSON.stringify(s.tab));
     expect((s.tab.market || 0) >= 5, 'Nabız süresi sayılmadı: ' + JSON.stringify(s.tab));
     expect(s.d && /^\d{8}$/.test(s.d) && s.ses >= 1, 'gün/oturum yok');
+    // haber açma ve sekme değiştirme "tema değiştirdi" sayılmaz; gerçek özellik kendi adıyla sayılır
+    expect(!(s.ft || {}).th, 'her dokunuş tema değişikliği sayılıyor: ' + JSON.stringify(s.ft));
+    await page.evaluate(() => { document.querySelector('#themeSeg [data-theme="dark"]').click(); document.querySelector('#plToggle').click(); });
+    const f2 = (await stat(page)).ft || {};
+    expect(f2.th === 1 && f2.rp === 1, 'özellik sayacı yanlış: ' + JSON.stringify(f2));
     // sekme kapanırken son sinyal (sendBeacon): hidden + visibilitychange
     await page.evaluate(() => { Object.defineProperty(document, 'hidden', {value: true, configurable: true}); document.dispatchEvent(new Event('visibilitychange')); });
     await sleep(600);

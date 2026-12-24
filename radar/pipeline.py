@@ -10,7 +10,7 @@ from xml.sax.saxutils import escape as _xml_escape
 from radar import ai
 from radar.ai import AI_STATS, extractive_summary, summarize_batch
 from radar.clustering import cluster_items
-from radar.config import AI_BATCH, AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, GEMINI_KEY, GROQ_KEY, SITE_URL, TG_SESSIZ
+from radar.config import AI_BATCH, AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, GEMINI_EK_ISTEK, GEMINI_KEY, GEMINI_PARTI, GROQ_KEY, SITE_URL, TG_SESSIZ
 from radar.fetchers import fetch_category, fetch_crypto, fetch_horoscope, fetch_horoscope_periods, fetch_market, fetch_stocks, fetch_text_and_image, fetch_weather
 from radar.notify import bd_send, ntfy, tg_send
 from radar.output import generate_daily_briefings, write_feeds, write_share_pages
@@ -114,6 +114,8 @@ def main():
                 ai_q.append(it)
             else:
                 rest.append(it)
+        ek = rest[:GEMINI_EK_ISTEK * GEMINI_PARTI] if GEMINI_KEY else []
+        rest = rest[len(ek):]
         now_iso = datetime.now(timezone.utc).isoformat(timespec="seconds")
         for it in rest:
             raw = it.get("text") or BeautifulSoup(it.get("rss_desc", ""), "html.parser").get_text(" ")
@@ -124,12 +126,15 @@ def main():
                        "ai": {"model": "extractive", "temperature": AI_TEMPERATURE, "prompt_version": AI_PROMPT_VER,
                               "generated_at": now_iso, "method": "extractive (AI kotası korunuyor)", "source_urls": [it["link"]]}})
         if rest:
-            print(f"  ! AI kota koruması: {len(ai_q)} haber AI ile, {len(rest)} haber AI'sız özetlenecek (kategori başı {MAX_AI_PER_CAT}).")
+            print(f"  ! AI kota koruması: {len(ai_q) + len(ek)} haber AI ile (Gemini'ye {len(ek)}), {len(rest)} haber AI'sız özetlenecek (kategori başı {MAX_AI_PER_CAT}).")
         need_summary = ai_q
         print(f"Özetleniyor ve Puanlanıyor ({len(need_summary)} haber)...")
-        for i in range(0, len(need_summary), AI_BATCH):
-            chunk = need_summary[i:i+AI_BATCH]
-            summaries = summarize_batch(chunk)
+        partiler = [(need_summary[i:i+AI_BATCH], None) for i in range(0, len(need_summary), AI_BATCH)]
+        partiler += [(ek[i:i+GEMINI_PARTI], ai.ask_gemini) for i in range(0, len(ek), GEMINI_PARTI)]
+        ek_kapali = False
+        for chunk, ask in partiler:
+            summaries = {} if (ask and ek_kapali) else summarize_batch(chunk, ask) if ask else summarize_batch(chunk)
+            if ask and not summaries: ek_kapali = True  # Gemini yanıt vermiyor: bu turda kalan ek partileri deneme
             batch_generated_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
             
             for it in chunk:
@@ -138,7 +143,7 @@ def main():
                 if not summ or "oluşturulamadı" in summ:
                     fb = extractive_summary(it.get("text") or it.get("rss_desc", ""))
                     if fb:
-                        it["summary"], it["score"], it["tone"] = fb, 5, "nötr"
+                        it["summary"], it["score"], it["tone"] = fb, 4 if ask else 5, "nötr"
                         it["why_important"], it["bias_score"] = "", None
                         it["ai"] = {
                             "model": "extractive",

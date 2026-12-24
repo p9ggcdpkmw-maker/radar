@@ -58,10 +58,11 @@ CATEGORIES = [
     {"id": "teknoloji", "label": "Teknoloji", "feeds": ["https://www.donanimhaber.com/rss/tum/", "https://shiftdelete.net/feed", "https://www.webtekno.com/rss.xml", "https://webrazzi.com/feed/"]},
     # Bilim: yalnız bilim kaynakları (genel son dakika beslemesi KOYMA: aynı bağlantı ilk işlenen kategoride kalır). Günde az yazı → 3 günlük pencere.
     {"id": "bilim", "label": "Bilim", "max_age": 3, "feeds": ["https://evrimagaci.org/rss.xml", "https://www.trthaber.com/bilim_teknoloji_articles.rss", "https://bilimgenc.tubitak.gov.tr/rss.xml"]},
-    {"id": "ekonomi", "label": "Ekonomi", "feeds": ["https://www.bloomberght.com/rss", "https://www.ekonomim.com/rss"]},
-    {"id": "dunya", "label": "Dünya", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.trthaber.com/sondakika.rss", "https://feeds.bbci.co.uk/turkce/rss.xml"]},
+    {"id": "ekonomi", "label": "Ekonomi", "feeds": ["https://www.bloomberght.com/rss", "https://www.ekonomim.com/rss", "https://www.trthaber.com/ekonomi_articles.rss", "https://www.ntv.com.tr/ekonomi.rss"]},
+    # Dünya/Gündem: yalnız konu beslemeleri (son dakika beslemesi KOYMA: yurt içi haberler Dünya'ya düşüyordu).
+    {"id": "dunya", "label": "Dünya", "feeds": ["https://www.trthaber.com/dunya_articles.rss", "https://www.ntv.com.tr/dunya.rss"]},
     {"id": "yasam", "label": "Yaşam", "feeds": ["https://www.ntv.com.tr/yasam.rss", "https://www.ntv.com.tr/saglik.rss", "https://www.trthaber.com/saglik_articles.rss", "https://www.hamileyim.net/feed", "https://www.elle.com.tr/rss", "https://www.haberturk.com/rss/kategori/saglik.xml"]},
-    {"id": "gundem", "label": "Gündem", "feeds": ["https://www.ntv.com.tr/son-dakika.rss", "https://www.trthaber.com/sondakika.rss", "https://www.aa.com.tr/tr/rss/default?cat=guncel", "https://www.hurriyet.com.tr/rss/anasayfa", "https://www.mhahaber.com/rss"]},
+    {"id": "gundem", "label": "Gündem", "feeds": ["https://www.trthaber.com/gundem_articles.rss", "https://www.ntv.com.tr/turkiye.rss", "https://feeds.bbci.co.uk/turkce/rss.xml", "https://www.aa.com.tr/tr/rss/default?cat=guncel", "https://www.hurriyet.com.tr/rss/anasayfa", "https://www.mhahaber.com/rss"]},
 ]
 
 
@@ -106,5 +107,8 @@ MILLIYET_PERIOD = {"haftalik": "https://www.milliyet.com.tr/pembenar/astroloji/{
 AI_PACE = float(os.environ.get("AI_PACE_SECONDS", "15"))
 # Groq ücretsiz katman: gpt-oss-120b günde 100 istek (kayan 24 sa). Parti büyüdükçe çağrı sayısı düşer; çağrı başına ~1k token, TPM sorun değil.
 AI_BATCH = int(os.environ.get("AI_BATCH", "6"))
+# Groq'un kategori sınırına takılan haberler Gemini'ye gider (tur başına en fazla bu kadar istek; hata/kota olursa AI'sız özet).
+GEMINI_EK_ISTEK = int(os.environ.get("GEMINI_EK_ISTEK", "4"))
+GEMINI_PARTI = int(os.environ.get("GEMINI_PARTI", "8"))
 AI_TEXT_LIMIT = int(os.environ.get("AI_TEXT_LIMIT", "700"))
 EVENT_CLUSTER = os.environ.get("EVENT_CLUSTER", "0").strip() == "1"

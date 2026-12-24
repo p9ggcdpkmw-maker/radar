@@ -1,5 +1,5 @@
 // Tarayıcı regresyon testleri: node tests/browser/run.mjs [ad-filtresi]
-// Ortam: PROFILES=mobil,pc (varsayılan ikisi). Hata varsa çıkış 1.
+// Ortam: PROFILES=mobil,pc (varsayılan ikisi); SHARD=1/4 testlerin dörtte biri (parçalar aynı anda koşabilir). Hata varsa çıkış 1.
 import fs from 'fs';
 import path from 'path';
 import {fileURLToPath, pathToFileURL} from 'url';
@@ -9,6 +9,8 @@ const dir = path.dirname(fileURLToPath(import.meta.url));
 const filter = process.argv[2] || '';
 const profiles = (process.env.PROFILES || 'mobil,pc').split(',');
 const files = fs.readdirSync(dir).filter(f => /^t\d+_.*\.mjs$/.test(f)).sort();
+const [shard, shards] = (process.env.SHARD || '1/1').split('/').map(Number);
+let no = 0;
 const srv = await serve();
 const browser = await pw.chromium.launch();
 const t0 = Date.now();
@@ -21,6 +23,7 @@ for (const f of files) {
       if (!profiles.includes(profile)) continue;
       const name = `${f.replace(/\.mjs$/, '')} › ${t.name} [${profile}]`;
       if (filter && !name.includes(filter)) continue;
+      if (no++ % shards !== shard - 1) continue;
       const s = Date.now();
       try {
         await t.run({browser, profile, base: srv.url});
