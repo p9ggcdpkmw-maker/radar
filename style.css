@@ -1240,6 +1240,8 @@ body.pvn .hedit{border-color:var(--hl);background:var(--hpb);color:var(--hs)}
 #v-home .hmk.zs.hfull .hmr{display:flex;flex-direction:column;align-items:flex-start}
 #v-home .htl.zs .hsh{display:none}#v-home .htl.zs .htg{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;margin:0}
 #v-home .htl.zs .hxt,#v-home .htl.zs .hxt[data-w]{grid-column:auto;height:40px}#v-home .htl.zs .hxt span{display:none}#v-home .htl.zs .hxt .hi{width:18px;height:18px}
+/* Piyasalar'ın yanındayken: simgeler satırlara yayılıp kutuyu doldurur */
+@media (max-width:900px){#v-home .htl.zs:not(.hfull){display:flex;flex-direction:column}#v-home .htl.zs:not(.hfull) .htg{flex:1;display:flex;flex-wrap:wrap;gap:6px}#v-home .htl.zs:not(.hfull) .hxt,#v-home .htl.zs:not(.hfull) .hxt[data-w]{flex:1 1 28%;height:auto;min-height:36px}#v-home .htl.zs:not(.hfull) .hxt .hi{width:20px;height:20px}}
 /* büyük = ayrıntı */
 .hpr,.hql,.hwd,.hwh{display:block;width:100%;text-align:left}
 .hpr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}

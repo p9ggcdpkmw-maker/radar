@@ -28,6 +28,9 @@ export default [{
     expect(b.vakit === 6 && b.deprem >= 1 && b.hava === 1 && b.ist === 4 && b.baslik >= 1 && !b.tasma, 'büyük: ayrıntı eksik: ' + JSON.stringify(b));
     await set({pray: 's', eq: 's', wx: 's', radio: 's', market: 's'});
     const s = await say();
+    await set({tools: 's'});
+    const bos = await page.evaluate(() => { if (innerWidth > 900) return 0; const k = document.querySelector('#v-home .htl').getBoundingClientRect(); return k.bottom - Math.max(...[...document.querySelectorAll('#v-home .htl .hxt')].map(e => e.getBoundingClientRect().bottom)); });
+    expect(bos <= 16, 'küçük araçlar kutusunun altı boş: ' + bos);
     expect(!s.vakit && !s.deprem && !s.hava && !s.ist && !s.etiket && s.mk === 3 && !s.tasma, 'küçük: özet değil: ' + JSON.stringify(s));
   }),
 }, {
