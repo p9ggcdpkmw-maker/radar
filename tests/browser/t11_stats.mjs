@@ -53,6 +53,7 @@ export default [{
     // kapatma anahtarı
     await withPage(c, {mocks: MOCKS, init: TEST_BEAT}, async ({page, calls}) => {
       await view(page, 'menu');
+      await page.locator('#mnTabs [data-mn="ay"]').click();
       await page.locator('details[data-fold="veri"] > summary').click();
       expect(await page.locator('#swMe').count() === 0, 'herkese açık "bu cihaz benim" anahtarı geri gelmiş');
       await page.locator('#swStat').click();
