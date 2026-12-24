@@ -1,22 +1,22 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v208';
+const V = 'radar-v210';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './logo.png',
-  './app.js?v=208',
-  './style.css?v=208',
-  './js/layout.js?v=208',
-  './js/stats.js?v=208',
-  './js/feed.js?v=208',
-  './js/home.js?v=208',
-  './js/market.js?v=208',
-  './js/radio.js?v=208',
-  './js/scores.js?v=208',
-  './js/settings.js?v=208',
-  './js/state.js?v=208',
-  './js/tools.js?v=208',
-  './js/util.js?v=208'
+  './app.js?v=210',
+  './style.css?v=210',
+  './js/layout.js?v=210',
+  './js/stats.js?v=210',
+  './js/feed.js?v=210',
+  './js/home.js?v=210',
+  './js/market.js?v=210',
+  './js/radio.js?v=210',
+  './js/scores.js?v=210',
+  './js/settings.js?v=210',
+  './js/state.js?v=210',
+  './js/tools.js?v=210',
+  './js/util.js?v=210'
 ];
 const INDEX = './index.html';
 
@@ -65,7 +65,8 @@ self.addEventListener('fetch', e => {
       try {
         const pre = await e.preloadResponse;
         const res = pre || await fetch(r);
-        if (res && res.ok) {
+        const kok = new URL('./', self.location).pathname;
+        if (res && res.ok && (u.pathname === kok || u.pathname === kok + 'index.html')) {
           const c = await caches.open(V);
           await c.put(INDEX, res.clone());
         }

@@ -1,6 +1,6 @@
 /* RADAR — js/adminpage.js: yönetici paneli (admin.html), siteden bağımsız ayrı sayfa. Anahtar (ADMIN_KEY) yalnız bu cihazda (LS radar_admin), her istekte x-admin-key başlığıyla gider.
    Bölümler (alt sekmeler): Özet · Trafik · Ziyaretçiler · İçerik · Sistem. Kullanıcı verisi yalnız esc() ile basılır. Siteye yalnız util.js'i paylaşır. */
-import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=208';
+import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=210';
 (function(){var m='auto';try{m=JSON.parse(localStorage.getItem('radar_theme_mode')||'"auto"')}catch(e){}var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',m==='sepia'?'sepia':dark?'dark':'light')})();
 var KEY='radar_admin',TAB={home:'🏠 Ana Sayfa',feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var SECS=[['ozet','📊 Özet'],['trafik','📈 Trafik'],['ziyaret','👥 Ziyaretçiler'],['icerik','📰 İçerik'],['sistem','🛠 Sistem']];
@@ -8,7 +8,7 @@ var DATA=null,OVR=null,PID=LS.g('radar_pres_id',''),SEC=SECS.some(function(x){re
 
 var TC={h:'🏠 Ana Sayfa',f:'📰 Tarama',m:'📈 Nabız',r:'📻 Dalga',s:'⚽ Saha',k:'🔖 Kasa',u:'🧰 Araçlar'},
 RF={dr:'Doğrudan / uygulama',gg:'Google',se:'Diğer arama',tg:'Telegram',tw:'X / Twitter',fb:'Facebook',ig:'Instagram',wa:'WhatsApp',yt:'YouTube',rd:'Reddit',li:'LinkedIn',ot:'Diğer site'},
-FT={th:'Tema değiştirdi',se:'Arama açtı',ls:'Haberi dinledi',sh:'Paylaştı',sv:'Kaydetti',rp:'Radyo çaldı',mp:'Site haritası',cv:'Çevirici',nm:'Namaz',hv:'Hava',et:'Etkinlik',ks:'Kasa',rm:'Okuma modu',ts:'Kaynak takip/gizle',ed:'Görünüm düzenleme ekranı'};
+FT={th:'Tema değiştirdi',se:'Arama açtı',ls:'Haberi dinledi',sh:'Paylaştı',sv:'Kaydetti',rp:'Radyo çaldı',mp:'Site haritası',cv:'Çevirici',nm:'Namaz',hv:'Hava',et:'Etkinlik',ks:'Kasa',rm:'Okuma modu',ts:'Kaynak takip/gizle',ed:'Görünüm düzenleme ekranı',kc:'Kaçırdıkların',hf:'Haftanın özeti'};
 function dk(s){return Math.round((s||0)/60)}
 function call(path,body){return fetch(NOTIFY_URL+'/admin/'+path,{method:'POST',headers:{'x-admin-key':LS.raw(KEY)||'','content-type':'text/plain'},body:JSON.stringify(body||{})})
 .then(function(r){return r.json().catch(function(){return{}}).then(function(j){if(!r.ok)throw{status:r.status,msg:j.error||'hata'};return j})})}

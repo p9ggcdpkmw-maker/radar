@@ -1263,3 +1263,8 @@ body.pvn .hedit{border-color:var(--hl);background:var(--hpb);color:var(--hs)}
 .hmv{margin-top:8px;border-top:1px solid var(--ln2);padding-top:6px}.hmv i{display:block;font:700 11px var(--sans);font-style:normal;color:var(--hd);margin-top:4px}
 #lyBody .lyz{min-width:66px;height:34px;border-radius:99px;border:1px solid var(--ln2);background:var(--sf);color:var(--ink2);font:700 11px var(--sans);cursor:pointer}
 #lyBody .lyz.on{border-color:var(--hl);color:var(--ink);font-weight:800}
+/* Ana Sayfa: Kaçırdıkların + Haftanın özeti */
+.hgec{display:flex;gap:8px;margin-top:12px}.hgec:empty{display:none}body.pvn #v-home>.hgec{grid-column:1}
+.hgb{flex:1 1 0;min-width:0;display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 14px;border-radius:14px;border:1px solid var(--hl);background:linear-gradient(160deg,var(--hc1),var(--hc2));color:var(--hw);text-align:left;cursor:pointer}
+.hgb .hi{width:20px;height:20px;flex:0 0 auto;color:var(--ha)}.hgb span{min-width:0}.hgb b,.hgb small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hgb b{font:700 14px/18px var(--sans)}.hgb small{font:500 12px/16px var(--sans);color:var(--ht)}
+.hgb.on{border-color:var(--ha)}

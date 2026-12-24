@@ -241,7 +241,7 @@ def summarize_batch(items, ask=None):
         "Aşağıdaki haberleri Türkçe, 2 cümlelik tarafsız bir dille özetle. "
         "Her haber için 5 alan doldur:\n"
         "1. 'summary': tarafsız özet\n"
-        "2. 'score': 1-10 önem puanı\n"
+        "2. 'score': 1-10 önem puanı (9-10: ülkeyi ya da dünyayı etkileyen; 7-8: çok kişiyi ilgilendiren; 4-6: sıradan; 1-3: tek kişilik adli olay, magazin, yerel etkinlik, tanıtım)\n"
         "3. 'tone': 'pozitif' / 'nötr' / 'negatif'\n"
         "4. 'why_important': neden okumalıyız (1 kısa cümle)\n"
         "5. 'bias_score': 0-10 dil abartısı (0 tarafsız, 10 tık tuzağı)\n"

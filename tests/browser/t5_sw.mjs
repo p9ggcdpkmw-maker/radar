@@ -34,6 +34,9 @@ export default [{
         return out;
       });
       expect(!eksik.length, 'kabukta eksik: ' + eksik.join(', '));
+      // paylaşım sayfasına gitmek çevrimdışı açılış sayfasının üstüne yazmamalı
+      fs.mkdirSync(path.join(dir, 's')); fs.writeFileSync(path.join(dir, 's', 'x.html'), '<!doctype html><title>paylasim</title>');
+      await page.goto(srv.url + 's/x.html'); await page.goto(srv.url);
       await srv.close(); closed = true;
       await page.reload();
       await page.waitForSelector('#v-home.on', {timeout: 10000});

@@ -1,5 +1,5 @@
 // 17) Yeni Ana Sayfa (mobil + PC): herkese açık (util.js LIVE); açılış sayfası; ?v=/cat=/q= bağlantıları eski gibi çalışır.
-import {withPage, expect, json} from './lib.mjs';
+import {withPage, expect, json, NEWS} from './lib.mjs';
 
 const KEY = 'test-yonetici-anahtari-1';
 const hm = m => { const d = new Date(Date.now() + m * 60000); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
@@ -19,6 +19,31 @@ const on = (page, id) => page.waitForSelector(`#v-${id}.on`, {timeout: 5000});
 const tap = (page, v) => page.locator(`#tabbar .tbn[data-view="${v}"]`).click();
 
 export default [{
+  name: 'ana sayfa: Kaçırdıkların yalnız uzun aradan sonra çıkar, açılınca kalkar; Haftanın özeti listesi haber açar',
+  run: async c => {
+    const taze = {...NEWS, items: NEWS.items.map((n, i) => ({...n, score: i < 6 ? 8 : 3, catId: i < 6 ? 'dunya' : n.catId, pubDate: new Date(Date.now() - 36e5).toISOString()}))};
+    const hafta = {range: '18–24 Aralık', items: NEWS.items.slice(10, 16)};
+    const mk = [[/\/news\.json/, json(taze)], [/\/s\/hafta\.json/, json(hafta)], ...mocks];
+    await withPage(c, {path: '', mocks: mk, ls: {radar_seen_t: Date.now() - 10 * 36e5}}, async ({page}) => {
+      await page.waitForSelector('[data-hgec="w"]');
+      expect(/6 önemli haber/.test(await page.locator('[data-hgec="m"]').innerText()), 'kaçırılan sayısı yanlış');
+      await page.locator('[data-hgec="m"]').click();
+      await page.waitForSelector('#mList.on [data-li]');
+      expect(await page.locator('#mListBody [data-li]').count() === 6, 'liste 6 haber olmalı');
+      await page.keyboard.press('Escape');
+      await page.waitForSelector('[data-hgec="m"]', {state: 'detached', timeout: 3000});
+      await page.locator('[data-hgec="w"]').click();
+      await page.waitForSelector('#mList.on [data-li]');
+      expect(/18–24 Aralık/.test(await page.locator('#mListTitle').innerText()), 'başlıkta tarih aralığı yok');
+      await page.locator('#mListBody [data-li]').first().click();
+      await page.waitForSelector('#mNews.on');
+    });
+    await withPage(c, {path: '', mocks: mk, ls: {radar_seen_t: Date.now() - 36e5}}, async ({page}) => {
+      await page.waitForSelector('[data-hgec="w"]');
+      expect(await page.locator('[data-hgec="m"]').count() === 0, 'kısa arada Kaçırdıkların çıkmamalı');
+    });
+  },
+}, {
   name: 'radyo çubuğuna dokunmak tüm radyo listesini açar (düğmeler açmaz)',
   run: c => withPage(c, {mocks, path: ''}, async ({page}) => {
     await on(page, 'home');

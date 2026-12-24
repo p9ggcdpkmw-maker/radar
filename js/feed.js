@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=208';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=208';
-import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=208';
-import {statAdd} from './stats.js?v=208';
+import {G,H} from './state.js?v=210';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=210';
+import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=210';
+import {statAdd} from './stats.js?v=210';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -38,8 +38,8 @@ if(!miss.length)return Promise.resolve(done());
 toast('Haber arşivde aranıyor…');
 return loadArch(12).then(function(a){(a||[]).slice().reverse().forEach(function(x){((x.data&&x.data.items)||[]).forEach(function(n){
 miss.forEach(function(id){if(!res[id]&&(n.nid===id||n.link===id))res[id]=n})})});return done()})}
-function openList(items,asked){var L=$('#mListBody');DL_LIST=items;
-$('#mListTitle').textContent='📲 Telegram\'dan gelen '+items.length+' haber';
+export function openList(items,asked,title){var L=$('#mListBody');DL_LIST=items;
+$('#mListTitle').textContent=title||'📲 Telegram\'dan gelen '+items.length+' haber';
 L.innerHTML=items.map(function(n,i){return '<button class="lrow" data-li="'+i+'"><small>'+esc(n.source||'')+'</small><b>'+esc(n.title||'')+'</b></button>'}).join('')+
 (items.length<asked?'<p class="hint">'+(asked-items.length)+' haber artık akışta ve arşivde yok.</p>':'');
 openM('#mList')}
@@ -91,6 +91,10 @@ var pin=(!S.saved&&G.OVR&&G.OVR.pin)||[],pn=function(n){return pin.indexOf(n.lin
 return a.slice().sort(function(x,y){return (pn(y)-pn(x))||(S.read.has(x.link)-S.read.has(y.link))||rk(y)-rk(x)||new Date(y.pubDate)-new Date(x.pubDate)})}
 /* Aynı haberler saatlerce tepede kalmasın: yeni oturumda (30 dk boşluk) tepedeki 15 okunmamış haberin "görüldü" sayısı artar, sıralamada puanı 1'er düşer (en çok 3). */
 var NEW_SINCE=LS.g('radar_new_since',0);
+/* Son girişten (en az 4 saat önce) beri gelen, okunmamış önemli haberler; en çok 7 */
+export function missed(){if(!NEW_SINCE||Date.now()-NEW_SINCE<144e5||LS.g('radar_miss_x',0)===NEW_SINCE)return [];
+return homeNews().filter(function(n){return n.catId!=='oyun'&&(n.score||0)>=6&&!S.read.has(n.link)&&new Date(n.pubDate).getTime()>NEW_SINCE}).sort(function(a,b){return (b.score||0)-(a.score||0)||new Date(b.pubDate)-new Date(a.pubDate)}).slice(0,7)}
+export function missedDone(){LS.s('radar_miss_x',NEW_SINCE)}
 export function seenTouch(){var t=LS.g('radar_seen_t',0);if(Date.now()-t<18e5)return;NEW_SINCE=t;LS.s('radar_new_since',t);LS.s('radar_seen_t',Date.now());
 var seen=LS.g('radar_seen',{}),live={};G.NEWS.forEach(function(n){live[n.link]=1});Object.keys(seen).forEach(function(k){if(!live[k])delete seen[k]});
 filtered().filter(function(n){return!S.read.has(n.link)}).slice(0,15).forEach(function(n){seen[n.link]=(seen[n.link]||0)+1});LS.s('radar_seen',seen)}

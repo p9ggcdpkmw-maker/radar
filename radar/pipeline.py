@@ -13,7 +13,7 @@ from radar.clustering import cluster_items
 from radar.config import AI_BATCH, AI_PROMPT_VER, AI_TEMPERATURE, BRIEFING_TTL_H, CATEGORIES, GEMINI_EK_ISTEK, GEMINI_KEY, GEMINI_PARTI, GROQ_KEY, SITE_URL, TG_SESSIZ
 from radar.fetchers import fetch_category, fetch_crypto, fetch_horoscope, fetch_horoscope_periods, fetch_market, fetch_stocks, fetch_text_and_image, fetch_weather
 from radar.notify import bd_send, ntfy, tg_send
-from radar.output import generate_daily_briefings, write_feeds, write_share_pages
+from radar.output import generate_daily_briefings, write_feeds, write_share_pages, write_week
 from radar.utils import error_summary, is_bait, note_error, source_report, write_atomic
 
 
@@ -316,6 +316,7 @@ def main():
     write_feeds(all_items)
     try:
         write_share_pages(all_items)
+        write_week(all_items)
     except Exception as e:
         print(f"  ! Paylaşım sayfaları yazılamadı: {e}", file=sys.stderr)
         note_error("output.write_share_pages", type(e).__name__, log=False)
