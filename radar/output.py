@@ -4,10 +4,10 @@ import os
 import re
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from radar.ai import ask_ai, clean_json_response
-from radar.config import CATEGORIES, RSS_LIMIT, SITE_URL
+from radar.config import AY_ADI, CATEGORIES, RSS_LIMIT, SITE_URL
 from radar.utils import note_error, write_atomic, xe
 
 
@@ -106,10 +106,30 @@ def build_rss(items, title, description, self_path, limit=RSS_LIMIT):
     return "\n".join(parts)
 
 
-def write_share_pages(all_items, keep_days=7):
-    """WhatsApp/Telegram önizlemesi için haber başına küçük statik sayfa: s/<nid>.html.
-    Önizleme botları JavaScript çalıştırmaz; bu sayfa başlık + özet + görseli meta etiketle verir,
-    insanı ise hemen RADAR'daki habere yönlendirir. 7 günden eski sayfalar silinir (paylaşılmış linkler bir hafta yaşar)."""
+def _tr_tarih(iso):
+    try:
+        t = datetime.fromisoformat(iso) + timedelta(hours=3)
+        return f"{t.day} {AY_ADI[t.month - 1]} {t.year}, {t:%H:%M}"
+    except Exception:
+        return ""
+
+
+def _ai_ozetli(it):
+    return bool(it.get("summary")) and (it.get("ai") or {}).get("model") != "extractive" and "ulaşılamadı" not in it["summary"]
+
+
+def _sayfa(title, head, body):
+    return (f'<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+            f'<title>{title}</title>{head}<link rel="icon" href="../favicon-32.png"><link rel="stylesheet" href="../paylas.css"></head>'
+            f'<body><header><a href="../"><img src="../icon-192.png" alt="" width="36" height="36"><b>RADAR</b></a><a href="./">Son haberler</a></header>'
+            f'<main>{body}</main><footer><a href="../">RADAR\'ı aç</a><span>Reklamsız haber özetleri, piyasa, canlı skor ve radyo.</span></footer>'
+            f'<script type="module" src="../js/paylas.js"></script></body></html>')
+
+
+def write_share_pages(all_items, keep_days=12):
+    """Haber başına okunabilir statik sayfa (s/<nid>.html): WhatsApp/X önizlemesi + arama motoru + paylaşımdan gelen okur için
+    özet, kaynak ve benzer haberler. Ayrıca s/index.html (son haberler) ve s/sitemap.xml.
+    AI özeti olmayan (metni kaynaktan alınan) sayfalar noindex'tir. Süre, sitenin arşivde haber aradığı 12 günle aynı."""
     from html import escape
     os.makedirs("s", exist_ok=True)
     try:
@@ -119,26 +139,33 @@ def write_share_pages(all_items, keep_days=7):
         seen = {}
     now = time.time()
     base = SITE_URL.rstrip("/") + "/"
-    for it in all_items:
-        nid = it.get("nid")
-        if not nid or not re.fullmatch(r"[0-9a-f]{6,40}", str(nid)):
-            continue
-        title = escape(it.get("title") or "RADAR", quote=True)
-        desc = escape(re.sub(r"\s+", " ", it.get("summary") or "")[:200], quote=True)
+    items = [i for i in all_items if re.fullmatch(r"[0-9a-f]{6,40}", str(i.get("nid") or ""))]
+
+    def e(x): return escape(re.sub(r"\s+", " ", str(x or "")).strip(), quote=True)
+
+    def satir(i): return f'<li><a href="{i["nid"]}.html">{e(i.get("title"))}</a><small>{e(i.get("source"))}</small></li>'
+
+    for it in items:
+        nid, title, summ = it["nid"], e(it.get("title") or "RADAR"), e(it.get("summary"))
+        desc = e(re.sub(r"\s+", " ", it.get("summary") or "")[:200])
         img = it.get("image") or ""
-        img = escape(img if img.startswith("https://") else base + "logo.png", quote=True)
-        target = f"{base}?v=feed&news={nid}"
-        page = (f'<!doctype html><html lang="tr"><head><meta charset="utf-8">'
-                f'<meta name="viewport" content="width=device-width,initial-scale=1"><title>{title} · RADAR</title>'
-                f'<meta property="og:site_name" content="RADAR"><meta property="og:type" content="article">'
+        img = e(img if img.startswith("https://") else base + "logo.png")
+        link = it.get("link") or ""
+        benzer = [i for i in items if i is not it and i.get("catId") == it.get("catId") and _ai_ozetli(i)][:4]
+        head = (f'<meta property="og:site_name" content="RADAR"><meta property="og:type" content="article">'
                 f'<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">'
                 f'<meta property="og:image" content="{img}"><meta property="og:url" content="{base}s/{nid}.html">'
                 f'<meta name="twitter:card" content="summary_large_image"><meta name="description" content="{desc}">'
-                f'<meta http-equiv="refresh" content="0;url={escape(target, quote=True)}">'
-                f'<script>location.replace({json.dumps(target)})</script></head>'
-                f'<body style="font-family:system-ui;background:#0b1020;color:#eef1ff;padding:24px">'
-                f'<p><a style="color:#818cf8" href="{escape(target, quote=True)}">RADAR\'da aç: {title}</a></p></body></html>')
-        write_atomic(f"s/{nid}.html", page)
+                f'<link rel="canonical" href="{base}s/{nid}.html">' + ('' if _ai_ozetli(it) else '<meta name="robots" content="noindex">'))
+        body = (f'<article data-cat="{e(it.get("catId"))}"><p class="k">{e(it.get("cat"))} · {e(it.get("source"))} · {_tr_tarih(it.get("pubDate") or "")}</p><h1>{title}</h1>'
+                + (f'<img class="g" src="{img}" alt="" referrerpolicy="no-referrer">' if it.get("image") else '')
+                + f'<p class="o">{summ}</p>'
+                + (f'<p class="n"><b>Neden önemli?</b> {e(it["why_important"])}</p>' if it.get("why_important") else '')
+                + f'<p class="d"><a class="b" href="../?v=feed&amp;news={nid}">RADAR\'da aç</a>'
+                + (f'<a class="b i" href="{e(link)}" target="_blank" rel="noopener">Haberin tamamı: {e(it.get("source"))}</a>' if link.startswith("http") else '')
+                + '</p>' + ('<p class="a">Özet yapay zekâ ile hazırlandı; ayrıntı için kaynağa bak.</p>' if _ai_ozetli(it) else '') + '</article>'
+                + (f'<section><h2>Benzer haberler</h2><ul>{"".join(satir(i) for i in benzer)}</ul></section>' if benzer else ''))
+        write_atomic(f"s/{nid}.html", _sayfa(f"{title} · RADAR", head, body))
         seen[nid] = now
     for nid, t in list(seen.items()):
         if now - t > keep_days * 86400:
@@ -148,6 +175,16 @@ def write_share_pages(all_items, keep_days=7):
             except FileNotFoundError:
                 pass
     write_atomic("s/index.json", json.dumps(seen))
+
+    ai = [i for i in items if _ai_ozetli(i)]
+    bolum = "".join(f'<section><h2>{e(c["label"])}</h2><ul>{"".join(satir(i) for i in g)}</ul></section>'
+                    for c in reversed(CATEGORIES) if (g := [i for i in ai if i.get("catId") == c["id"]][:12]))
+    write_atomic("s/index.html", _sayfa("Son haberler · RADAR",
+                 f'<meta name="description" content="Bugünün haber özetleri: gündem, dünya, ekonomi, teknoloji, bilim, yaşam ve oyun."><link rel="canonical" href="{base}s/">',
+                 f'<h1>Son haberler</h1>{bolum}'))
+    urls = [base, base + "s/"] + [f'{base}s/{i["nid"]}.html' for i in ai]
+    write_atomic("s/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+                 + "\n".join(f"<url><loc>{xe(u)}</loc></url>" for u in urls) + "\n</urlset>\n")
 
 
 def write_feeds(all_items):

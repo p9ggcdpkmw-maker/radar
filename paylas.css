@@ -1,0 +1,12 @@
+/* RADAR — paylaşılan haber sayfaları (s/*.html, 404.html) */
+:root{--z:#faf5ea;--k:#fffdf8;--c:#e4dac3;--y:#2a2418;--s:#6b6250;--v:#0f766e;--vy:#fff}
+@media (prefers-color-scheme:dark){:root{--z:#0b1020;--k:#131a2e;--c:#263152;--y:#eef2ff;--s:#a5b0d0;--v:#2dd4bf;--vy:#06251f}}
+*{box-sizing:border-box}body{margin:0;background:var(--z);color:var(--y);font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header,main,footer{max-width:720px;margin:0 auto;padding:14px 16px}
+header{display:flex;justify-content:space-between;align-items:center}header a{display:flex;align-items:center;gap:10px;min-height:44px;color:var(--y);text-decoration:none;font-weight:600}header b{font-size:20px;letter-spacing:.02em}header img{border-radius:10px}
+h1{font-size:27px;line-height:1.25;margin:6px 0 14px;text-wrap:balance}h2{font-size:18px;margin:28px 0 6px}
+.k,.a,small,footer{color:var(--s);font-size:14px}.k{margin:0}.g{width:100%;max-height:380px;object-fit:cover;border-radius:16px;display:block}
+.o{font-size:19px}.n{background:var(--k);border:1px solid var(--c);border-radius:14px;padding:12px 14px}
+.d{display:flex;flex-wrap:wrap;gap:10px}.b{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:99px;background:var(--v);color:var(--vy);font-weight:700;text-decoration:none}.b.i{background:none;color:var(--y);border:1px solid var(--c)}
+ul{list-style:none;margin:0;padding:0}li{border-top:1px solid var(--c);padding:11px 0}li a{display:block;color:var(--y);font-weight:600;text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid var(--v);outline-offset:3px}
+footer{border-top:1px solid var(--c);margin-top:28px;display:flex;flex-wrap:wrap;gap:6px 14px}footer a{color:var(--v);font-weight:700}
