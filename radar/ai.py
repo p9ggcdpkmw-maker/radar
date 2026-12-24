@@ -180,7 +180,11 @@ def ask_ai(prompt, is_json=True):
 def _parse_summaries(raw):
     """AI cevabından özet listesini çıkarır. JSON bozuksa (kesik/eksik virgül) tam olan nesneleri tek tek kurtarır; hiçbiri yoksa None."""
     try:
-        return json.loads(clean_json_response(raw)).get("summaries", [])
+        arr = json.loads(clean_json_response(raw)).get("summaries", [])
+        if isinstance(arr, dict):  # model bazen {"id": {...}} sözlüğü döndürüyor
+            arr = [dict(v, id=k) for k, v in arr.items() if isinstance(v, dict)]
+        arr = [x for x in arr if isinstance(x, dict)]  # düz metin öğeleri tüm paketi düşürmesin
+        if arr: return arr
     except Exception:
         pass
     out, depth, start, in_str, esc_ = [], 0, None, False, False
