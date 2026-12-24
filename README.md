@@ -39,6 +39,8 @@ Kurulumdan sonra bakım gerektirmez; bir şey bozulursa site kendi kendini ihbar
 - Her habere: **özet**, **önem puanı (1-10)**, **duygu tonu**, **"Neden önemli?"**, **sansasyonel dil skoru (0-10)**
 - Başlık kümelemesi: aynı olayı veren kaynaklar tek kartta (`+N kaynak`) + opsiyonel **AI olay kümeleme** (`EVENT_CLUSTER=1`)
 - **🧵 Olay örgüsü**: haberi ilk kim verdi, diğerleri kaç dakika sonra geçti
+- **Kaçırdıkların** (son girişten beri gelen önemli haberler) ve **Haftanın özeti** (arşivden 10 olay; paylaşılabilir sayfa `s/hafta.html`)
+- **Paylaşım sayfaları**: her haberin özet + kaynak + benzer haberler sayfası (`s/<nid>.html`, 12 gün), düz liste `s/`, arama motorları için `s/sitemap.xml`
 - Günün Analizi (4 sekme) + **sesli okuma** + AI şeffaflık etiketi (model/sıcaklık/prompt/zaman)
 - **📖 Okuma modu**: haberin tam metnini proxy üzerinden çekip reklamsız/temiz okuma + **🤖 AI ile sadeleştir** (7 gün önbellek)
 - **🗺️ Site Haritası**: Araçlar & Ayarlar sayfasında tüm özelliklerin kısa anlatımı

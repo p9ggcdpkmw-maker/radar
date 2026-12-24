@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=210';
-import {$,$$,LS,P,arw,cls,esc,ico,jget,nf,pct} from './util.js?v=210';
-import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=210';
-import {closeM,homeNews,missed,missedDone,openList,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=210';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=210';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=210';
-import {agoMin,converterCalc,eqs,prayAll,prayNext} from './tools.js?v=210';
+import {G,H} from './state.js?v=212';
+import {$,$$,LS,P,arw,cls,esc,ico,jget,nf,pct} from './util.js?v=212';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=212';
+import {closeM,homeNews,missed,missedDone,openList,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=212';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=212';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=212';
+import {agoMin,converterCalc,eqs,prayAll,prayNext} from './tools.js?v=212';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};
@@ -159,14 +159,14 @@ function modBuild(){var h='';Object.keys(MOD).concat('mCalc').forEach(function(i
  var m=$('#mCalc');new MutationObserver(function(){if(!m.classList.contains('on')&&m._ph&&m._ph.parentNode){var w=$('#wgConv');if(w)m._ph.parentNode.insertBefore(w,m._ph.nextSibling)}}).observe(m,{attributes:true,attributeFilter:['class']})}
 function build(){if($('#v-home'))return;modBuild();var s=document.createElement('section');s.className='view';s.id='v-home';
  s.innerHTML='<div class="hbg" aria-hidden="true"><img src="img/dunya.jpg" alt="" width="800" height="611" decoding="async"></div><header class="hh"><div class="hlogo"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">'+P.radar+'</svg><b>RADAR</b></div>'+
- '<div class="hbt"><button data-hp aria-label="Ara">'+ico('search')+'</button><button data-hn="saved" aria-label="Kasa ve bildirimler">'+ico('bell')+'<i class="hbd" id="hbd" hidden></i></button><button data-hn="menu" aria-label="Araçlar ve ayarlar">'+ico('gear')+'</button></div></header>'+
+ '<div class="hbt"><button data-hp aria-label="Ara">'+ico('search')+'</button><button data-hn="saved" aria-label="Kasa ve bildirimler">'+ico('bell')+'<i class="hbd" id="hbd" hidden></i></button><button data-hn="menu" data-mn="ay" aria-label="Ayarlar">'+ico('gear')+'</button></div></header>'+
  '<div class="hdate" id="hdate">'+esc(dateTxt())+'</div><h1 class="hhello" id="hhello" role="button" tabindex="0"></h1><p class="hsub">Dünyanın nabzı, senin ekranında.</p><div class="hgec" id="hGec"></div>'+
  '<div class="hwrap"><div class="hgrid"><div class="hcs3" id="hCards"></div>'+
  '<section class="hsec hlive" data-bx="live"><div class="hsh">'+ico('live')+'<h2>CANLI TAKİP</h2><button class="hall" data-hn="scores">Tümünü Gör '+ico('arrow')+'</button></div><div class="hlr" id="hLive"></div></section>'+
  '<div class="hradio" id="hRadio" data-bx="radio"></div>'+
  '<section class="hsec hnews" id="hNews" data-bx="news"></section></div>'+
  '<div class="hrow2"><section class="hbox hmk" data-bx="market"><div class="hsh">'+ico('chart')+'<h2>PİYASALAR</h2><button class="hall" data-hn="market">Tüm Veriler '+ico('arrow')+'</button></div><div id="hMk"></div></section>'+
- '<section class="hbox htl" data-bx="tools"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div></div><button class="hedit" data-ly-open>🎛 Ana Sayfayı düzenle</button>';
+ '<section class="hbox htl" data-bx="tools"><div class="hsh">'+ico('grid')+'<h2 data-hn="menu" data-mn="ara">DİĞER ARAÇLAR</h2></div><div class="htg">'+tools()+'</div></section></div></div><button class="hedit" data-ly-open>🎛 Ana Sayfayı düzenle</button>';
  $('#v-feed').parentNode.insertBefore(s,$('#v-feed'));
  var sn=$('#sideNav');if(sn){var ni=document.createElement('button');ni.className='nav-i';ni.dataset.view='home';ni.title='Ana Sayfa';ni.innerHTML='<span>🏠</span>Ana Sayfa';sn.insertBefore(ni,sn.firstChild)}
  var tb=$('#tabbar');[['home','home','Ana Sayfa'],['feed','news','Gündem'],['scores','live','Canlı'],['menu','grid','Araçlar']].forEach(function(t,i){var b=document.createElement('button');b.className='tbn';b.dataset.view=t[0];b.innerHTML=ico(t[1])+t[2];tb.insertBefore(b,tb.children[i])});

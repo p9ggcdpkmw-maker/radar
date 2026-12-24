@@ -10,6 +10,20 @@ const overflow = page => page.evaluate(() => document.documentElement.scrollWidt
 const colOf = (page, sel) => page.evaluate(s => { const e = document.querySelector(s), col = e && e.closest('.mcol'); return col ? [...col.parentElement.children].indexOf(col) : -1; }, sel);
 
 export default [{
+  name: 'Araçlar iki bölüm: günlük araçlar / ayarlar; seçilen bölüm dışındaki kartlar gizli',
+  run: c => withPage(c, {}, async ({page}) => {
+    await view(page, 'menu');
+    const gor = () => page.evaluate(() => [...document.querySelectorAll('#v-menu [data-mg]')].filter(e => e.offsetParent).map(e => e.dataset.mg));
+    let g = await gor();
+    expect(g.length >= 5 && g.every(x => x === 'ara'), 'varsayılan günlük araçlar olmalı: ' + g);
+    await page.locator('#mnTabs [data-mn="ay"]').click(); await sleep(300);
+    g = await gor();
+    expect(g.length >= 6 && g.every(x => x === 'ay'), 'ayarlar: ' + g);
+    await view(page, 'market'); await view(page, 'menu');
+    g = await gor();
+    expect(g.every(x => x === 'ara'), 'menüden gelince günlük araçlar açılmalı: ' + g);
+  }),
+}, {
   name: 'masonry sütunları ve taşma',
   run: c => withPage(c, {}, async ({page}) => {
     await view(page, 'menu');
@@ -56,6 +70,7 @@ export default [{
     expect(n >= 1, 'details.fold yok');
     for (let i = 0; i < n; i++) {
       const d = page.locator('#v-menu details.fold').nth(i);
+      await page.locator(`#mnTabs [data-mn="${await d.getAttribute('data-mg')}"]`).click(); await sleep(300);
       const k = await d.getAttribute('data-fold');
       const sel = `#v-menu details.fold[data-fold="${k}"]`;
       const c0 = await colOf(page, sel);

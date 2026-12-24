@@ -16,7 +16,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="RADAR">
-<link rel="stylesheet" href="style.css?v=210">
+<link rel="stylesheet" href="style.css?v=212">
 </head>
 <body>
 <div class="grain"></div><div class="aur"><i></i><i></i><i></i></div>
@@ -128,8 +128,8 @@
 <div class="scdays"><label class="scday cal" id="scCal" title="Başka bir tarih seç"><i>📅</i><small id="scCalD"></small><input type="date" id="scDate" class="scdatein" aria-label="Tarih seç"></label><span id="scDaysL" style="display:contents"></span></div>
 <span hidden><button id="scPrev"></button><button id="scNext"></button><button id="scToday"></button></span>
 <div class="seg wide scsport" id="scSport"><button data-s="football" class="on">⚽ Futbol</button><button data-s="basketball">🏀 Basket</button><button data-s="volleyball">🏐 Voleybol</button></div>
-<div class="scchips" id="scStatusSeg"><button data-t="in" class="sclive">● Canlı</button><button data-t="all" class="on">Tümü</button><button data-t="pre">Başlamadı</button><button data-t="post">Bitti</button></div>
-<div class="scchips"><button id="scFavOnly">★ Takımlarım</button><select class="sel" id="scLeague" aria-label="Lig"><option value="all">Lig: Tümü</option></select></div>
+<div class="scfil"><div class="scchips" id="scStatusSeg"><button data-t="in" class="sclive">● Canlı</button><button data-t="all" class="on">Tümü</button><button data-t="pre">Başlamadı</button><button data-t="post">Bitti</button></div>
+<div class="scchips"><button id="scFavOnly">★ Takımlarım</button><select class="sel" id="scLeague" aria-label="Lig"><option value="all">Lig: Tümü</option></select></div></div>
 <p class="hint" id="scVbNote" hidden style="margin:0 0 8px">🏐 Voleybol kapsamı dardır: TheSportsDB uluslararası fikstürü. Canlı dakika ve diziliş verisi yok; skorlar çoğunlukla maç sonunda güncellenir.</p>
 <div id="scTeam"></div>
 <div id="scHero"></div>
@@ -183,20 +183,21 @@
 </section>
 <section class="view" id="v-menu">
 <h2 class="vt" style="margin-bottom:14px">Araçlar &amp; Ayarlar</h2>
-<button class="btn gh w" id="lyOpen2" data-ly-open style="margin-bottom:12px">🎛 Görünümümü düzenle · sekmeler, Ana Sayfa, kartlar</button>
-<div class="cp sitemap"><div class="cph">🗺️ Site Haritası</div><p class="hint">RADAR'daki her bölüm ve özellik tek sayfada. Yeni gelenlere bu linki gönder. Düz liste isteyenler: <a href="s/">Son haberler sayfası</a>.</p><button class="btn gh w" id="guideBtn">Haritayı aç</button></div>
+<div class="seg wide" id="mnTabs"><button data-mn="ara" class="on">Günlük araçlar</button><button data-mn="ay">Ayarlar</button></div>
+<button class="btn gh w" id="lyOpen2" data-mg="ay" data-ly-open style="margin-bottom:12px">🎛 Görünümümü düzenle · sekmeler, Ana Sayfa, kartlar</button>
+<div class="cp sitemap" data-mg="ay"><div class="cph">🗺️ Site Haritası</div><p class="hint">RADAR'daki her bölüm ve özellik tek sayfada. Yeni gelenlere bu linki gönder. Düz liste isteyenler: <a href="s/">Son haberler sayfası</a>.</p><button class="btn gh w" id="guideBtn">Haritayı aç</button></div>
 <div class="wgs">
-<div class="wg" id="wgWeather" data-lyk="wx"><div class="wgh">☀️ Hava · <span id="wxName">Çorlu</span> <button class="btn gh" id="wxRetry" style="margin-left:auto;font-size:11px;padding:2px 8px" hidden>↻ Tekrar dene</button></div><div class="wgb skb"></div><div class="wxcity"><div class="row col"><span>Hava şehri <b id="cityNow">Çorlu</b></span><div class="cvr"><input id="cityIn" placeholder="Şehir adı yaz…"><button class="btn gh" id="cityGo">Bul</button></div></div>
+<div class="wg" id="wgWeather" data-mg="ara" data-lyk="wx"><div class="wgh">☀️ Hava · <span id="wxName">Çorlu</span> <button class="btn gh" id="wxRetry" style="margin-left:auto;font-size:11px;padding:2px 8px" hidden>↻ Tekrar dene</button></div><div class="wgb skb"></div><div class="wxcity"><div class="row col"><span>Hava şehri <b id="cityNow">Çorlu</b></span><div class="cvr"><input id="cityIn" placeholder="Şehir adı yaz…"><button class="btn gh" id="cityGo">Bul</button></div></div>
 </div></div>
-<div class="wg wgstack" data-lyk="pray"><div id="wgPray"><div class="wgh">🕌 Namaz Vakitleri</div><div class="wgb skb"></div></div><div id="wgSun" class="wgsub"><div class="wgh">🌅 Gün Işığı</div><div class="wgb skb"></div></div></div>
-<div class="wg" id="wgAir" data-lyk="air"><div class="wgh">🌫️ Hava Kalitesi</div><div class="wgb skb"></div></div>
-<details class="wg fold" id="wgEq" data-fold="eq" data-lyk="eq"><summary class="wgh">🌍 Son Depremler</summary><div class="wgb skb" id="wgEqB"></div></details>
-<div class="cp" data-lyk="tr"><div class="cph">🌐 Çeviri</div>
+<div class="wg wgstack" data-mg="ara" data-lyk="pray"><div id="wgPray"><div class="wgh">🕌 Namaz Vakitleri</div><div class="wgb skb"></div></div><div id="wgSun" class="wgsub"><div class="wgh">🌅 Gün Işığı</div><div class="wgb skb"></div></div></div>
+<div class="wg" id="wgAir" data-mg="ara" data-lyk="air"><div class="wgh">🌫️ Hava Kalitesi</div><div class="wgb skb"></div></div>
+<details class="wg fold" id="wgEq" data-mg="ara" data-fold="eq" data-lyk="eq"><summary class="wgh">🌍 Son Depremler</summary><div class="wgb skb" id="wgEqB"></div></details>
+<div class="cp" data-lyk="tr" data-mg="ara"><div class="cph">🌐 Çeviri</div>
 <div class="trr"><select class="sel" id="trFrom" aria-label="Kaynak dil"></select><button class="ib" id="trSwap" title="Dilleri değiştir">⇄</button><select class="sel" id="trTo" aria-label="Hedef dil"></select></div>
 <textarea class="ta" id="trIn" placeholder="Metni yapıştır ya da 🎙️ Konuş’a bas (en fazla 500 karakter)…"></textarea>
 <div class="cvr" style="margin:8px 0 0"><button class="btn gh" id="trMic" hidden aria-label="Konuşarak yaz">🎙️ Konuş</button><button class="btn pri" id="trGo" style="flex:1">Çevir</button></div><div class="tro" id="trOut">MyMemory · yedek Lingva</div>
 </div>
-<div class="cp"><div class="cph">🎨 Görünüm</div>
+<div class="cp" data-mg="ay"><div class="cph">🎨 Görünüm</div>
 <div class="row"><span>Tema</span><div class="seg sm" id="themeSeg"><button data-theme="auto"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> Sistem</button><button data-theme="light"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg> Açık</button><button data-theme="sepia"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2z"/><path d="M4 19V5"/></svg> Sepia</button><button data-theme="dark"><svg class="hi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg> Koyu</button></div></div>
 <div class="row"><span>Yoğunluk</span><div class="seg sm" id="densSeg"><button data-d="comf">Rahat</button><button data-d="comp">Sıkı</button></div></div>
 <div class="row col"><span>Yazı boyutu <b id="fsVal2">100%</b></span><input type="range" id="fontRange2" min="85" max="130" step="5" aria-label="Yazı boyutu"></div>
@@ -210,17 +211,17 @@
 <div class="row"><span>😌 Sakin mod <small style="color:var(--ink3)">olumsuz haberleri gizle</small></span><button class="sw" id="swCalm" aria-label="Sakin mod"></button></div>
 
 </div>
-<details class="cp fold" data-fold="ilgi"><summary class="cph">🎯 İlgi alanları <em id="prefsState"></em></summary><p class="hint">Tarama sekmesinde <b>Tümü</b> görünümünde yalnız seçtiğin kategorilerin haberleri çıkar. Hepsi seçiliyse süzme yok. Tek tek kategori sekmeleri her zaman tam açılır.</p><div class="prefs" id="prefs"></div></details>
-<details class="cp fold" data-fold="src"><summary class="cph">🧭 Kaynaklarımız</summary><div id="srcList"></div></details>
-<details class="cp fold" data-fold="veri"><summary class="cph">🗄️ Verilerim</summary>
+<details class="cp fold" data-fold="ilgi" data-mg="ay"><summary class="cph">🎯 İlgi alanları <em id="prefsState"></em></summary><p class="hint">Tarama sekmesinde <b>Tümü</b> görünümünde yalnız seçtiğin kategorilerin haberleri çıkar. Hepsi seçiliyse süzme yok. Tek tek kategori sekmeleri her zaman tam açılır.</p><div class="prefs" id="prefs"></div></details>
+<details class="cp fold" data-fold="src" data-mg="ay"><summary class="cph">🧭 Kaynaklarımız</summary><div id="srcList"></div></details>
+<details class="cp fold" data-fold="veri" data-mg="ay"><summary class="cph">🗄️ Verilerim</summary>
 <div class="row"><span>📊 Anonim kullanım ölçümü <small style="color:var(--ink3)">süre, sayılar, geldiğin site türü ve ülke · kimliksiz</small></span><button class="sw" id="swStat" aria-label="Anonim kullanım ölçümü"></button></div>
 <button class="btn gh w" id="copyLink">🔗 Filtreli bağlantıyı kopyala</button>
 <button class="btn gh w" id="expSaved2">⬇ Kaydedilenleri indir (JSON)</button>
 <button class="btn gh w" id="expCsv">⬇ Piyasa verisini CSV indir (Excel)</button>
 <button class="btn dg w" id="wipe">🗑 Geçmişi sıfırla</button>
 </details>
-<button class="btn gh w" id="admOpen" hidden style="margin-bottom:10px">📊 Yönetici paneli</button>
-<details class="cp fold" data-fold="abt"><summary class="cph">ℹ️ Hakkında</summary><div class="about" id="about"></div><div class="cph mt">📈 Kullanım <em>bu cihazda</em></div><div id="usageBox"></div></details>
+<button class="btn gh w" id="admOpen" data-mg="ay" hidden style="margin-bottom:10px">📊 Yönetici paneli</button>
+<details class="cp fold" data-fold="abt" data-mg="ay"><summary class="cph">ℹ️ Hakkında</summary><div class="about" id="about"></div><div class="cph mt">📈 Kullanım <em>bu cihazda</em></div><div id="usageBox"></div></details>
 </div>
 </section>
 </main>
@@ -340,6 +341,6 @@
 <button id="toTop" aria-label="Yukarı çık" title="Yukarı çık">↑</button>
 <div id="swBar" hidden>🔄 Yeni içerik hazır <button class="btn pri" id="swReload" style="padding:6px 12px;font-size:11.5px">Yenile</button></div>
 <div class="pop" id="pop"></div><div class="toasts" id="toasts" aria-live="polite"></div>
-<script type="module" src="app.js?v=210"></script>
+<script type="module" src="app.js?v=212"></script>
 </body>
 </html>
