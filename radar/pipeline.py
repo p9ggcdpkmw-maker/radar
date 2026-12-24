@@ -174,6 +174,7 @@ def main():
 
     for it in all_items:
         it.pop("text", None); it.pop("rss_desc", None)
+        if str(it.get("image") or "").startswith("http://"): it["image"] = "https://" + it["image"][7:]  # http görseli tarayıcı engelliyor
 
     all_items.sort(key=lambda x: (x.get("score", 0), -(x.get("bias_score") or 0), x.get("pubDate", "")), reverse=True)
 

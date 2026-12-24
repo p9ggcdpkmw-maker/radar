@@ -1,6 +1,6 @@
 /* RADAR — js/paylas.js: paylaşılan haber sayfalarının (s/*.html) anonim ölçümü. Sayaçlar siteyle aynı (stats.js); kapatma ayarı ve DNT geçerli. */
-import {LS,NOTIFY_URL} from './util.js?v=212';
-import {statAdd,statOn,statPayload,statView} from './stats.js?v=212';
+import {LS,NOTIFY_URL} from './util.js?v=214';
+import {statAdd,statOn,statPayload,statView} from './stats.js?v=214';
 var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!window.__RADAR_TEST_BEAT,a=document.querySelector('article');
 if(statOn()){
  statView('feed');if(a){statAdd('op');if(a.dataset.cat)statAdd('cat',a.dataset.cat)}

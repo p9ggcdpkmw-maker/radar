@@ -1,22 +1,23 @@
 /* RADAR Service Worker v6 — tek dosya index.html */
-const V = 'radar-v212';
+const V = 'radar-v214';
 const SHELL = [
   './', './index.html', './manifest.json',
   './icon-192.png', './icon-512.png', './icon-maskable-512.png',
   './apple-touch-icon.png', './favicon-32.png', './logo.png',
-  './app.js?v=212',
-  './style.css?v=212',
-  './js/layout.js?v=212',
-  './js/stats.js?v=212',
-  './js/feed.js?v=212',
-  './js/home.js?v=212',
-  './js/market.js?v=212',
-  './js/radio.js?v=212',
-  './js/scores.js?v=212',
-  './js/settings.js?v=212',
-  './js/state.js?v=212',
-  './js/tools.js?v=212',
-  './js/util.js?v=212'
+  './app.js?v=214',
+  './style.css?v=214',
+  './js/push.js?v=214',
+  './js/layout.js?v=214',
+  './js/stats.js?v=214',
+  './js/feed.js?v=214',
+  './js/home.js?v=214',
+  './js/market.js?v=214',
+  './js/radio.js?v=214',
+  './js/scores.js?v=214',
+  './js/settings.js?v=214',
+  './js/state.js?v=214',
+  './js/tools.js?v=214',
+  './js/util.js?v=214'
 ];
 const INDEX = './index.html';
 
@@ -37,6 +38,28 @@ self.addEventListener('activate', e => {
       try { await self.registration.navigationPreload.enable(); } catch (_) {}
     }
     await self.clients.claim();
+  })());
+});
+
+/* Telefon bildirimi: içerik radar-notify'dan şifreli gelir {t:başlık, b:metin, u:adres, g:grup} */
+self.addEventListener('push', e => {
+  let d = {};
+  try { d = e.data.json() || {}; } catch (_) {}
+  e.waitUntil(self.registration.showNotification(String(d.t || 'RADAR'), {
+    body: String(d.b || ''), tag: String(d.g || 'radar'), renotify: true, icon: './icon-192.png', badge: './favicon-32.png', data: { u: String(d.u || './') }
+  }));
+});
+/* Açık pencere varsa sayfa yenilenmeden açılır (radyo kesilmesin); yoksa yeni pencere. Yalnız kendi adresimiz. */
+self.addEventListener('notificationclick', e => {
+  e.notification.close();
+  const kok = new URL('./', self.location);
+  let u = new URL((e.notification.data && e.notification.data.u) || './', kok);
+  if (!u.href.startsWith(kok.href)) u = kok;
+  e.waitUntil((async () => {
+    const w = (await self.clients.matchAll({ type: 'window' })).find(c => { const p = new URL(c.url).pathname; return p === kok.pathname || p === kok.pathname + 'index.html'; });
+    if (!w) return self.clients.openWindow(u.href);
+    w.postMessage({ radar: 'ac', q: u.search });
+    return w.focus();
   })());
 });
 

@@ -33,7 +33,7 @@ export default [{
     // Ctrl+K arama
     await page.keyboard.press('Control+k');
     await page.waitForSelector('#palette.on', {timeout: 3000});
-    const word = NEWS.items[0].title.split(/\s+/).find(w => w.length >= 6).replace(/[^\wçğıöşüÇĞİÖŞÜ]/g, '');
+    const word = NEWS.items[0].title.split(/\s+/).map(w => w.split(/['’]/)[0].replace(/[^\wçğıöşüÇĞİÖŞÜ]/g, '')).find(w => w.length >= 5);
     await page.fill('#paIn', word);
     await sleep(300);
     const res = await page.locator('#paList > *').count();

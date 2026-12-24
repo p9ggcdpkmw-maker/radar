@@ -11,7 +11,7 @@ const ovrBody = {hide: [L0], pin: [], src: []};
 const mocks = [
   [/radar-notify[^?]*\/admin\/stats/, (r, u, q) => r.fulfill({status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify({day: '20261204', users: [], hist: [], health: {}})})],
   [/radar-notify[^?]*\/admin\/mark/, json({ok: true})],
-  [/radar-notify[^?]*\/admin\/ovr/, (r, u, q) => { calls.push({u, key: q.headers()['x-admin-key'], body: q.postData()}); return r.fulfill({status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(ovrBody)}); }],
+  [/radar-notify[^?]*\/admin\/ovr/, (r, u, q) => { calls.push({u, key: q.headers()['x-admin-key'], body: q.postData()}); ovrBody.hide = [JSON.parse(q.postData()).v || L0]; return r.fulfill({status: 200, contentType: 'application/json', headers: cors, body: JSON.stringify(ovrBody)}); }],
   [/radar-notify[^?]*\/ovr(\?|$)/, json({hide: [], pin: [], src: []})],
   [/radar-notify[^?]*\/presence/, json({ok: true})],
 ];
@@ -29,7 +29,7 @@ export default [{
       await sleep(400);
       expect(calls.length === 1 && calls[0].key === KEY && /"op":"hide"/.test(calls[0].body) && calls[0].body.includes(JSON.stringify(link).slice(1, 40)), 'gizle isteği yanlış: ' + JSON.stringify(calls));
       expect(await page.locator('#mNews.on').count() === 0, 'araç düğmesi haber modalını açtı');
-      // sunucu yanıtı (hide: [L0]) uygulanır: L0 kartı soluk ve "Geri getir"
+      // sunucu yanıtı uygulanır: gizlenen kart soluk ve "Geri getir"
       const dim = page.locator('#newsGrid .nc.admh');
       expect(await dim.count() >= 1, 'gizli kart soluk işaretlenmedi');
       expect(/Geri getir/.test(await dim.first().locator('.admt').innerText()), '"Geri getir" düğmesi yok');

@@ -1,8 +1,8 @@
 /* RADAR — js/feed.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=212';
-import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=212';
-import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=212';
-import {statAdd} from './stats.js?v=212';
+import {G,H} from './state.js?v=214';
+import {$,$$,LS,NOTIFY_URL,TG_BOT_USER,ago,errTR,esc,hhmm,ico,jget,jpost,safeUrl,toast} from './util.js?v=214';
+import {CATS,FV,LY,MT,ORDER,S,SC,lyOrd} from './state.js?v=214';
+import {statAdd} from './stats.js?v=214';
 export function openM(id){$(id).classList.add('on');document.body.classList.add('lock')}
 export function openMap(){LS.s('radar_mapseen',1);var mh=$('#mapHint');if(mh)mh.hidden=true;openM('#mGuide')}
 export function closeM(){var coin=$('#mCoin').classList.contains('on');clearTimeout(window._rdT);if(window._rdDirty){window._rdDirty=false;setTimeout(renderFeed,0)}
@@ -30,6 +30,8 @@ if(dt&&/^\d{8}$/.test(dt))SC.date=dt;
 H.setView('scores');H.scLoad(true).then(function(){H.scOpen(mid)})}
 else if(sym){H.setView('market');setTimeout(function(){if(MT.bin.some(function(x){return x.sym===sym}))H.openCoin(sym);else H.openStock(sym)},2500)}
 try{var u=new URL(location.href);u.searchParams.delete('news');u.searchParams.delete('match');u.searchParams.delete('sym');history.replaceState(null,'',u.toString())}catch(e){}}
+// Bildirime dokununca (sw.js): açık sayfada taze veriyle aynı derin bağlantı
+export function openLink(q){DL_Q=new URLSearchParams(q);DL_DONE=false;closeM();S.arch='';return loadData()}
 // Kimlikleri (nid/link) önce akışta, bulunamayanları son 12 günün arşivinde arar; sırayı korur.
 function dlResolve(ids){var res={},miss=[];
 ids.forEach(function(id){var it=findNews(id);if(it)res[id]=it;else miss.push(id)});
@@ -47,7 +49,7 @@ export var DL_LIST=[];
 function ovrLoad(){if(G.ovrP)return;G.ovrP=1;jget(NOTIFY_URL+'/ovr',8000).then(function(o){if(o&&o.hide){G.OVR=o;renderFeed()}}).catch(function(){})}
 export function loadData(path){var p=path||S.arch||'news.json';
 return jget(p+'?t='+Date.now(),12000).then(function(d){
-G.NEWS=Array.isArray(d.items)?d.items:[];G.HORO=d.horoscope||null;G.HORP=d.horoscope_periods||{};G.SRCS=Array.isArray(d.sources)?d.sources:[];H.renderSources();G.META=d.meta||null;G.BRIEF=d.briefings||{};
+G.NEWS=Array.isArray(d.items)?d.items:[];G.NEWS.forEach(function(n){if(/^http:\/\//.test(n.image||''))n.image='https'+n.image.slice(4)});G.HORO=d.horoscope||null;G.HORP=d.horoscope_periods||{};G.SRCS=Array.isArray(d.sources)?d.sources:[];H.renderSources();G.META=d.meta||null;G.BRIEF=d.briefings||{};
 G.MK=d.market||null;G.CR=Array.isArray(d.crypto)?d.crypto:[];G.ST=Array.isArray(d.stocks)?d.stocks:[];
 H.rebuildHist();G.booting=false;S.limit=24;
 seenTouch();renderCats();renderFeed();renderBrief();ovrLoad();H.renderRail();H.renderMarket();renderSaved();renderLater();renderEvents();renderUsage();H.renderAbout();

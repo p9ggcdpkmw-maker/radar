@@ -84,7 +84,81 @@ const k="mb:"+tr.toISOString().slice(0,10);if(await env.RADAR_KV.get(k))return;a
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/morning-briefing.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
 console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.log("sabah bülteni hata: "+e.message)}}
+// ===== Web Push (telefon bildirimi, Telegram'sız): önemli haber + deprem =====
+// Abonelik: psub:<sha256(endpoint) ilk 32> → bilgi KV metadata'sında ({e:endpoint,p:p256dh,a:auth,n:haber,q:deprem}); tek KV.list ile hepsi okunur,
+// liste yalnız gönderilecek bir şey varken çekilir. VAPID anahtarı ilk cron turunda burada üretilir (push:vapid), dışarı yalnız açık yarısı çıkar.
+// Ücretsiz katman: bir turda en çok 50 dış istek → abone sınırı MAX_PUSH (varsayılan 25).
+const te=new TextEncoder();
+const b64u=b=>btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+const unb64u=s=>Uint8Array.from(atob(String(s).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+function cat(...a){const o=new Uint8Array(a.reduce((n,x)=>n+x.length,0));let i=0;a.forEach(x=>{o.set(x,i);i+=x.length});return o}
+let VAPID=null;const VJWT=new Map();
+async function vapid(env,make){if(VAPID)return VAPID;const KV=env.RADAR_KV;let v=null;try{v=JSON.parse(await KV.get("push:vapid")||"null")}catch(e){return null}
+if(!v&&make){const k=await crypto.subtle.generateKey({name:"ECDSA",namedCurve:"P-256"},true,["sign","verify"]);
+v={pub:b64u(await crypto.subtle.exportKey("raw",k.publicKey)),jwk:await crypto.subtle.exportKey("jwk",k.privateKey)};await KV.put("push:vapid",JSON.stringify(v))}
+if(v)VAPID=v;return v}
+async function vapidAuth(v,origin){const now=Math.floor(Date.now()/1000),c=VJWT.get(origin);if(c&&c.pub===v.pub&&c.exp-now>3600)return c.h;
+const exp=now+12*3600,body=b64u(te.encode('{"typ":"JWT","alg":"ES256"}'))+"."+b64u(te.encode(JSON.stringify({aud:origin,exp,sub:SITE})));
+const key=await crypto.subtle.importKey("jwk",v.jwk,{name:"ECDSA",namedCurve:"P-256"},false,["sign"]);
+const h="vapid t="+body+"."+b64u(await crypto.subtle.sign({name:"ECDSA",hash:"SHA-256"},key,te.encode(body)))+", k="+v.pub;VJWT.set(origin,{pub:v.pub,exp,h});return h}
+async function hkdf(salt,ikm,info,n){const k=await crypto.subtle.importKey("raw",ikm,"HKDF",false,["deriveBits"]);
+return new Uint8Array(await crypto.subtle.deriveBits({name:"HKDF",hash:"SHA-256",salt,info},k,n*8))}
+// RFC 8291 (aes128gcm): içerik yalnız abonenin cihazında açılır, itme servisi (Apple/Google) göremez.
+async function pushEnc(s,text){const ua=unb64u(s.p),salt=crypto.getRandomValues(new Uint8Array(16));
+const kp=await crypto.subtle.generateKey({name:"ECDH",namedCurve:"P-256"},true,["deriveBits"]),as=new Uint8Array(await crypto.subtle.exportKey("raw",kp.publicKey));
+const pk=await crypto.subtle.importKey("raw",ua,{name:"ECDH",namedCurve:"P-256"},false,[]);
+const ss=new Uint8Array(await crypto.subtle.deriveBits({name:"ECDH",public:pk},kp.privateKey,256));
+const ikm=await hkdf(unb64u(s.a),ss,cat(te.encode("WebPush: info\0"),ua,as),32);
+const key=await crypto.subtle.importKey("raw",await hkdf(salt,ikm,te.encode("Content-Encoding: aes128gcm\0"),16),"AES-GCM",false,["encrypt"]);
+const iv=await hkdf(salt,ikm,te.encode("Content-Encoding: nonce\0"),12);
+return cat(salt,new Uint8Array([0,0,16,0,65]),as,new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv},key,cat(te.encode(text),new Uint8Array([2])))))}
+// Dönen: HTTP kodu (0 = ağ hatası). 404/410 = abonelik ölmüş, çağıran siler.
+async function pushSend(env,s,msg,urgent){const v=await vapid(env);if(!v)return 0;
+try{const r=await fetch(s.e,{method:"POST",headers:{authorization:await vapidAuth(v,new URL(s.e).origin),"content-encoding":"aes128gcm","content-type":"application/octet-stream",ttl:urgent?"3600":"14400",urgency:urgent?"high":"normal"},body:await pushEnc(s,JSON.stringify(msg))});
+return r.status}catch(e){console.log("push hata: "+e.message);return 0}}
+async function pushSubs(KV){const l=await KV.list({prefix:"psub:"});return(l.keys||[]).filter(k=>k.metadata&&k.metadata.e).map(k=>({...k.metadata,key:k.name}))}
+async function pushAll(env,kind,msg,urgent){const KV=env.RADAR_KV,subs=(await pushSubs(KV)).filter(s=>s[kind]).slice(0,+env.MAX_PUSH||25);
+const st=await Promise.all(subs.map(s=>pushSend(env,s,msg,urgent)));let ok=0;
+for(let i=0;i<subs.length;i++){if(st[i]>=200&&st[i]<300)ok++;else if(st[i]===404||st[i]===410)await KV.delete(subs[i].key)}
+if(subs.length)console.log("push "+kind+": "+ok+"/"+subs.length+" gönderildi"+(ok<subs.length?" (kodlar "+st.join(",")+")":""));return ok}
+async function pushState(KV){try{return JSON.parse(await KV.get("push:st")||"{}")||{}}catch(e){return{}}}
+// Deprem: 4.0+ (gece 23-08 yalnız 5.0+). Artçı yağmuruna karşı: bir saat içinde yalnız öncekinden büyük olan bildirilir.
+async function pushQuake(env,list){const h=new Date(Date.now()+3*36e5).getUTCHours(),min=h>=23||h<8?5:4,q=list.filter(x=>x.mag>=min).sort((a,b)=>b.mag-a.mag)[0];if(!q)return false;
+const KV=env.RADAR_KV,st=await pushState(KV);if(st.eq&&Date.now()-st.eq.t<36e5&&q.mag<=st.eq.m)return false;
+st.eq={t:Date.now(),m:q.mag};await KV.put("push:st",JSON.stringify(st));
+await pushAll(env,"q",{t:"🌍 Deprem "+q.mag.toFixed(1),b:q.place+" · "+new Date(q.t+3*36e5).toISOString().slice(11,16)+" · derinlik "+Math.round(q.depth)+" km (AFAD)",u:"./?deprem=1",g:"deprem"},true);return true}
+// Önemli haber: AI puanı 9+, son 6 saat; 09-22 TR arası, en az 3 saat arayla, günde en çok 3. Yöneticinin gizlediği haber/kaynak gitmez.
+async function pushNews(env,news){const tr=new Date(Date.now()+3*36e5),h=tr.getUTCHours();if(h<9||h>=22)return false;
+const now=Date.now();let c=((news&&news.items)||[]).filter(i=>i&&i.nid&&i.title&&i.score>=9&&i.catId!=="oyun"&&i.ai&&i.ai.model!=="extractive"&&now-Date.parse(i.pubDate)<6*36e5);if(!c.length)return false;
+const KV=env.RADAR_KV,st=await pushState(KV),day=trDay(),N=st.n&&st.n.d===day?st.n:{d:day,c:0,t:(st.n&&st.n.t)||0,ids:(st.n&&st.n.ids)||[]};
+if(N.c>=3||now-N.t<3*36e5)return false;
+const o=await ovrGet(KV);c=c.filter(i=>N.ids.indexOf(i.nid)<0&&o.hide.indexOf(i.link)<0&&o.src.indexOf(i.source)<0)
+.sort((a,b)=>b.score-a.score||((b.other_sources||[]).length-(a.other_sources||[]).length)||Date.parse(b.pubDate)-Date.parse(a.pubDate));
+const i=c[0];if(!i)return false;
+N.c++;N.t=now;N.ids=N.ids.concat(i.nid).slice(-20);st.n=N;await KV.put("push:st",JSON.stringify(st));
+await pushAll(env,"n",{t:"📰 "+cutSent(i.title,110),b:cutSent(i.summary,160)+(i.source?" ("+i.source+")":""),u:"./?v=feed&news="+i.nid,g:"haber"},false);return true}
+// Yalnız bilinen itme servisleri (aksi halde Worker keyfi adrese istek atan bir araca dönüşür).
+const PUSH_HOST=/^(fcm\.googleapis\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*notify\.windows\.com|([a-z0-9-]+\.)*push\.services\.mozilla\.com)$/;
+function cleanSub(d){const s=d&&d.sub,k=s&&s.keys;if(!k||typeof s.endpoint!=="string"||s.endpoint.length>600)return null;
+let u;try{u=new URL(s.endpoint)}catch(e){return null}if(u.protocol!=="https:"||u.port||u.username||!PUSH_HOST.test(u.hostname))return null;
+if(!/^[\w-]{87}=?$/.test(k.p256dh||"")||!/^[\w-]{22}(==)?$/.test(k.auth||""))return null;
+return{e:s.endpoint,p:k.p256dh.replace(/=/g,""),a:k.auth.replace(/=/g,""),n:d.n?1:0,q:d.q?1:0}}
+async function pushRoute(req,env,url){const KV=env.RADAR_KV;
+if(url.pathname==="/push/key"&&req.method==="GET"){const v=await vapid(env);return v?json({key:v.pub}):json({error:"hazirlaniyor"},503)}
+if(url.pathname!=="/push/sub"||req.method!=="POST")return json({error:"endpoint yok"},404);
+const d=await readJson(req,2000),s=cleanSub(d);if(!s)return json({error:"abonelik gecersiz"},400);
+if(!pairOk(req,PUSH_LIM))return json({error:"cok fazla deneme"},429);
+const key="psub:"+(await sha(s.e)).slice(0,32);
+if(!s.n&&!s.q){await KV.delete(key);return json({ok:true,off:true})}
+const old=(await KV.getWithMetadata(key)).metadata;
+if(!old&&(await pushSubs(KV)).length>=(+env.MAX_PUSH||25))return json({error:"kontenjan dolu"},409);
+if(JSON.stringify(s).length>1000)return json({error:"abonelik gecersiz"},400);
+if(!old||JSON.stringify(old)!==JSON.stringify(s))await KV.put(key,"1",{metadata:s});
+if(d.test){const c=await pushSend(env,s,{t:"🔔 RADAR bildirimleri açık",b:"Bu bir deneme. "+(s.n&&s.q?"Önemli haber ve deprem":s.n?"Önemli haber":"Deprem")+" olunca buradan haber vereceğim.",u:"./",g:"deneme"},true);
+if(c===404||c===410)await KV.delete(key);return json({ok:c>=200&&c<300,push:c})}
+return json({ok:true})}
 async function scan(env){
+try{await vapid(env,true)}catch(e){console.log("vapid hata: "+e.message)}
 const KV=env.RADAR_KV;
 const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
 const firstN=!rawN,firstS=!rawS;
@@ -118,6 +192,8 @@ proc(scF,"football");proc(scB,"basketball");proc(scV,"volleyball");
 const eqAll=(await quakes()).filter(q=>q.mag>=4&&Date.now()-q.t<30*60e3);let eqNew=[];
 if(eqAll.length){let seenE=[];const rawE=await KV.get("seen:eq");try{seenE=JSON.parse(rawE||"[]")}catch(e){}
 eqNew=eqAll.filter(q=>seenE.indexOf(q.id)<0);if(eqNew.length)await KV.put("seen:eq",JSON.stringify(seenE.concat(eqNew.map(q=>q.id)).slice(-50)));}
+// Aynı turda ikisi birden gitmez (dış istek sınırı): deprem öncelikli, haber sonraki tura kalır.
+try{if(!(eqNew.length&&await pushQuake(env,eqNew)))await pushNews(env,news)}catch(e){console.log("push tur hata: "+e.message)}
 const hour=new Date(Date.now()+3*3600*1000).getUTCHours();
 let Q=null; // piyasa verisi: yalnız bekleyen alarm varsa, turda bir kez çekilir
 for(const chat of chats){
@@ -325,10 +401,10 @@ if(typeof val!=="string"||!val||val.length>(M[0]==="src"?80:400)||(M[0]!=="src"&
 const k=M[0];o[k]=o[k].filter(x=>x!==val);if(M[1])o[k].push(val);o[k]=o[k].slice(-OVR_CAP[k]);return true}
 let ANN={t:0,v:{}};
 async function annGet(KV){if(Date.now()-ANN.t<60000)return ANN.v;let v={};try{const r=JSON.parse(await KV.get("adm:ann")||"null");if(r&&r.text&&(!r.exp||r.exp>Date.now()))v={text:String(r.text),id:r.id}}catch(e){}ANN={t:Date.now(),v};return v}
-// /pair her çağrıda KV'ye yazar: IP başına saatte 10, isolate başına günde 200 (kota tüketme saldırısına karşı).
-const PAIR_IP=new Map();let PAIR_DAY={d:"",n:0};
-function pairOk(req){const ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now(),d=new Date(now).toISOString().slice(0,10);
-if(PAIR_DAY.d!==d)PAIR_DAY={d,n:0};let r=PAIR_IP.get(ip);if(!r||now-r.t>3600e3){r={t:now,n:0};PAIR_IP.set(ip,r)}
+// /pair ve /push/sub her çağrıda KV'ye yazabilir: IP başına saatte 10, isolate başına günde 200 (kota tüketme saldırısına karşı).
+const PAIR_LIM={ip:new Map(),day:{d:"",n:0}},PUSH_LIM={ip:new Map(),day:{d:"",n:0}};
+function pairOk(req,L=PAIR_LIM){const PAIR_IP=L.ip,PAIR_DAY=L.day,ip=req.headers.get("cf-connecting-ip")||"?",now=Date.now(),d=new Date(now).toISOString().slice(0,10);
+if(PAIR_DAY.d!==d){PAIR_DAY.d=d;PAIR_DAY.n=0}let r=PAIR_IP.get(ip);if(!r||now-r.t>3600e3){r={t:now,n:0};PAIR_IP.set(ip,r)}
 if(PAIR_IP.size>1000){for(const[k,v]of PAIR_IP){if(now-v.t>3600e3)PAIR_IP.delete(k)}}
 if(r.n>=10||PAIR_DAY.n>=200)return false;r.n++;PAIR_DAY.n++;return true}
 let WD={t:0,v:null};
@@ -394,6 +470,7 @@ const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions
 WD={t:Date.now(),v:{token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last")}};return json(WD.v)}
 // Tarama ağır ve bildirim gönderir: dışarıdan çağrı yalnız SCAN_KEY secret'ı tanımlı ve başlık eşleşirse (yoksa uç yok sayılır).
 if(url.pathname==="/scan"){if(!env.SCAN_KEY||req.headers.get("x-scan-key")!==env.SCAN_KEY)return json({error:"yok"},404);await scan(env);return json({ok:true,scanned:true})}
+if(url.pathname.startsWith("/push/"))return pushRoute(req,env,url);
 if(url.pathname==="/pair"&&req.method==="POST"){
 const d=await readJson(req);
 if(!d||!CODE_RE.test(String(d.code||"")))return json({error:"code gerekli"},400);

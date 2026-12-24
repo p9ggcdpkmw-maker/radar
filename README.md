@@ -39,6 +39,7 @@ Kurulumdan sonra bakım gerektirmez; bir şey bozulursa site kendi kendini ihbar
 - Her habere: **özet**, **önem puanı (1-10)**, **duygu tonu**, **"Neden önemli?"**, **sansasyonel dil skoru (0-10)**
 - Başlık kümelemesi: aynı olayı veren kaynaklar tek kartta (`+N kaynak`) + opsiyonel **AI olay kümeleme** (`EVENT_CLUSTER=1`)
 - **🧵 Olay örgüsü**: haberi ilk kim verdi, diğerleri kaç dakika sonra geçti
+- **🔔 Telefon bildirimi** (deneme, yalnız yönetici cihazında): önemli haber (günde en çok 3, 09-22) ve 4.0+ deprem (gece 5.0+); Telegram gerekmez, içerik uçtan uca şifreli. iPhone'da ana ekrana eklenmiş RADAR gerekir
 - **Kaçırdıkların** (son girişten beri gelen önemli haberler) ve **Haftanın özeti** (arşivden 10 olay; paylaşılabilir sayfa `s/hafta.html`)
 - **Paylaşım sayfaları**: her haberin özet + kaynak + benzer haberler sayfası (`s/<nid>.html`, 12 gün), düz liste `s/`, arama motorları için `s/sitemap.xml`
 - Günün Analizi (4 sekme) + **sesli okuma** + AI şeffaflık etiketi (model/sıcaklık/prompt/zaman)
