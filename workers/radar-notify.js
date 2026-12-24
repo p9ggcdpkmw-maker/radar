@@ -197,7 +197,7 @@ if(TG_RATE.size>2000){for(const[k,v]of TG_RATE){if(!v.some(x=>now-x<60000))TG_RA
 // ===== Anonim günlük kullanım ölçümü =====
 // İstemci (rastgele kimlik, kişisel veri yok) bu cihazda toplanan günlük sayaçları presence sinyaliyle gönderir. Anahtar u:<TR günü>:<kimlik>,
 // değer "1", veri KV metadata'sında (≤1 KB): tek KV.list ile hepsi okunur. Yazma sıklığı eski presence ile aynı (kimlik başına ≤8 dk'da bir).
-const U_FT=["th","se","ls","sh","sv","rp","mp","cv","nm","hv","et","ks","rm","ts","ed"];
+const U_FT=["th","se","ls","sh","sv","rp","mp","cv","nm","hv","et","ks","rm","ts","ed","kc","hf"];
 const U_TABS=["feed","market","radio","scores","saved","menu","home"],U_CATS=["gundem","ekonomi","teknoloji","bilim","dunya","yasam","oyun","burc"];
 function uDay(ms){return new Date((ms||Date.now())+3*36e5).toISOString().slice(0,10).replace(/-/g,"")}
 function unum(v,max){v=Math.floor(+v);return isFinite(v)&&v>0?Math.min(v,max):0}

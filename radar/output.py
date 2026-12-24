@@ -8,7 +8,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from radar.ai import ask_ai, clean_json_response
 from radar.config import AY_ADI, CATEGORIES, RSS_LIMIT, SITE_URL
-from radar.utils import note_error, write_atomic, xe
+from radar.utils import note_error, tr_lower, write_atomic, xe
 
 
 def generate_daily_briefings(all_news):
@@ -181,10 +181,60 @@ def write_share_pages(all_items, keep_days=12):
                     for c in reversed(CATEGORIES) if (g := [i for i in ai if i.get("catId") == c["id"]][:12]))
     write_atomic("s/index.html", _sayfa("Son haberler · RADAR",
                  f'<meta name="description" content="Bugünün haber özetleri: gündem, dünya, ekonomi, teknoloji, bilim, yaşam ve oyun."><link rel="canonical" href="{base}s/">',
-                 f'<h1>Son haberler</h1>{bolum}'))
-    urls = [base, base + "s/"] + [f'{base}s/{i["nid"]}.html' for i in ai]
+                 f'<h1>Son haberler</h1><p class="d"><a class="b i" href="hafta.html">Haftanın özeti</a></p>{bolum}'))
+    urls = [base, base + "s/", base + "s/hafta.html"] + [f'{base}s/{i["nid"]}.html' for i in ai]
     write_atomic("s/sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
                  + "\n".join(f"<url><loc>{xe(u)}</loc></url>" for u in urls) + "\n</urlset>\n")
+
+
+HAFTA_ALAN = ("title", "link", "nid", "source", "cat", "catId", "summary", "score", "tone", "why_important", "bias_score", "image", "pubDate", "owner", "ai", "other_sources", "event_count")
+
+
+def write_week(all_items):
+    """Haftanın özeti: son 7 günün arşivinden en önemli 10 AI özetli haber (kategori başına en çok 2, benzer başlık bir kez).
+    s/hafta.json (site) + s/hafta.html (paylaşılabilir sayfa). Yeterli haber yoksa eskisi korunur. AI çağrısı yok."""
+    from html import escape
+    simdi = datetime.now(timezone.utc)
+    esik = simdi - timedelta(days=7)
+    havuz = {i["link"]: i for i in all_items if i.get("link")}
+    for g in range(8):
+        yol = f"archive/{(simdi - timedelta(days=g)):%Y-%m-%d}.json"
+        try:
+            with open(yol, encoding="utf-8") as f:
+                for i in json.load(f).get("items", []):
+                    if i.get("link"): havuz.setdefault(i["link"], i)
+        except (OSError, ValueError):
+            continue   # o günün arşivi yok
+
+    def uygun(i):
+        try:
+            return i.get("catId") != "oyun" and i.get("nid") and _ai_ozetli(i) and datetime.fromisoformat(i["pubDate"]) >= esik
+        except (KeyError, TypeError, ValueError):
+            return False
+    secilen, sayac, kelimeler = [], {}, []
+    for i in sorted(filter(uygun, havuz.values()), reverse=True,
+                    key=lambda i: (i.get("score") or 0, len(i.get("other_sources") or []), -(i.get("bias_score") or 0), i["pubDate"])):
+        k = {w[:5] for w in re.findall(r"\w{4,}", tr_lower(i["title"]))}
+        if sayac.get(i.get("catId"), 0) >= 2 or any(len(k & o) >= 2 for o in kelimeler):
+            continue
+        sayac[i.get("catId")] = sayac.get(i.get("catId"), 0) + 1
+        kelimeler.append(k)
+        secilen.append(i)
+        if len(secilen) == 10: break
+    if len(secilen) < 5: return
+    tr = simdi + timedelta(hours=3)
+    bas = tr - timedelta(days=6)
+    aralik = f"{bas.day}{'' if bas.month == tr.month else ' ' + AY_ADI[bas.month - 1]}–{tr.day} {AY_ADI[tr.month - 1]}"
+    os.makedirs("s", exist_ok=True)
+    write_atomic("s/hafta.json", json.dumps({"range": aralik, "items": [{k: i[k] for k in HAFTA_ALAN if k in i} for i in secilen]}, ensure_ascii=False))
+    base = SITE_URL.rstrip("/") + "/"
+
+    def e(x): return escape(str(x or ""), quote=True)
+    satirlar = "".join(f'<li><a href="{e(i["nid"])}.html">{e(i["title"])}</a><p>{e(i["summary"])}</p><small>{e(i.get("cat"))} · {e(i.get("source"))}</small></li>' for i in secilen)
+    write_atomic("s/hafta.html", _sayfa(f"Haftanın özeti: {aralik} · RADAR",
+                 f'<meta name="description" content="{aralik} haftasının öne çıkan {len(secilen)} haberi, kısa özetlerle."><meta property="og:title" content="Haftanın özeti: {aralik}">'
+                 f'<meta property="og:image" content="{base}logo.png"><link rel="canonical" href="{base}s/hafta.html">',
+                 f'<h1>Haftanın özeti</h1><p class="k">{aralik}</p><ul>{satirlar}</ul>'))
 
 
 def write_feeds(all_items):
