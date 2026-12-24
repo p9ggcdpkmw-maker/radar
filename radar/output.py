@@ -13,15 +13,19 @@ from radar.utils import note_error, write_atomic, xe
 
 def generate_daily_briefings(all_news):
     if not all_news: return {}
-    ranked = sorted(
-        [n for n in all_news if n.get("summary")],
-        key=lambda x: (x.get("score", 0), -(x.get("bias_score") or 0)),
-        reverse=True
-    )[:10]
+    ranked, sayac = [], {}   # kategori başına en iyi 3: yalnız genel ilk 10 alınınca ekonomi bölümü ekonomi haberi görmeden yazılıyordu
+    for n in sorted((n for n in all_news if n.get("summary") and n.get("catId") != "oyun"),
+                    key=lambda x: (x.get("score", 0), -(x.get("bias_score") or 0)), reverse=True):
+        c = n.get("catId")
+        if sayac.get(c, 0) < 3:
+            sayac[c] = sayac.get(c, 0) + 1
+            ranked.append(n)
     haber_metni = "\n".join([f"- {h['cat']} | {h['title']}: {h.get('summary', '')}" for h in ranked])
     prompt = (
         "Sen RADAR adında bir haber asistanısın. Aşağıdaki haberleri okuyup 4 farklı alanda analiz yaz. "
         "Spekülasyon yapma, sadece verilen metinlere dayan. "
+        '"ekonomi" bölümünü yalnız Ekonomi, "teknoloji" bölümünü yalnız Teknoloji ve Bilim, "gundem" bölümünü yalnız Gündem ve Dünya haberlerinden yaz; '
+        '"genel" bölümü hepsini özetler. Her bölüm en az 2 cümle olsun. '
         '"maddeler" alanına günün en önemli 5 gelişmesini, her biri en fazla 15 kelimelik tek cümle olarak yaz. '
         'Çıktıyı KESİNLİKLE şu JSON formatında ver: {"maddeler": ["...", "...", "...", "...", "..."], "genel": "...", "teknoloji": "...", "ekonomi": "...", "gundem": "..."}\n'
         "Haberler:\n" + haber_metni

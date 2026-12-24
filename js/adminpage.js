@@ -1,6 +1,6 @@
 /* RADAR — js/adminpage.js: yönetici paneli (admin.html), siteden bağımsız ayrı sayfa. Anahtar (ADMIN_KEY) yalnız bu cihazda (LS radar_admin), her istekte x-admin-key başlığıyla gider.
    Bölümler (alt sekmeler): Özet · Trafik · Ziyaretçiler · İçerik · Sistem. Kullanıcı verisi yalnız esc() ile basılır. Siteye yalnız util.js'i paylaşır. */
-import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=207';
+import {$, $$, esc, LS, NOTIFY_URL, toast} from './util.js?v=208';
 (function(){var m='auto';try{m=JSON.parse(localStorage.getItem('radar_theme_mode')||'"auto"')}catch(e){}var dark=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.setAttribute('data-theme',m==='sepia'?'sepia':dark?'dark':'light')})();
 var KEY='radar_admin',TAB={home:'🏠 Ana Sayfa',feed:'📰 Tarama',market:'📈 Nabız',radio:'📻 Dalga',scores:'⚽ Saha',saved:'🔖 Kasa',menu:'🧰 Araçlar'};
 var SECS=[['ozet','📊 Özet'],['trafik','📈 Trafik'],['ziyaret','👥 Ziyaretçiler'],['icerik','📰 İçerik'],['sistem','🛠 Sistem']];
@@ -21,8 +21,8 @@ function dstr(d){return d.slice(6)+'.'+d.slice(4,6)}
 function flowTxt(fl){return String(fl||'').split('').map(function(c){return (TC[c]||c).replace(/^\S+ /,'')}).join(' → ')}
 function insights(vs,days,tdy){var L=[],tot=days.reduce(function(a,x){return a+x.v},0),w=days.slice(-7),p=days.slice(0,7),sw=w.reduce(function(a,x){return a+x.v},0),sp=p.reduce(function(a,x){return a+x.v},0);
 if(!tot)return ['Son 14 günde kayıtlı ziyaretçi yok. Ölçüm yeni başladıysa veriler gün gün birikir.'];
-L.push('Son 14 günde toplam '+tot+' ziyaretçi, günde ortalama '+(Math.round(tot/14*10)/10)+'. Son 7 gün '+sw+', önceki 7 gün '+sp+(sw>sp?' (artıyor)':sw<sp?' (azalıyor)':' (aynı)')+'.');
-var rt=days.reduce(function(a,x){return a+x.ret},0);L.push('Dönenlerin payı %'+Math.round(rt/tot*100)+' (toplamda '+rt+' dönen ziyaret). '+(rt/tot<0.3?'Çoğu ilk kez geliyor: kullanıcıyı geri getiren bir alışkanlık (bildirim, bülten, Telegram) yok ya da henüz etkisiz.':'Kitle tekrar tekrar geliyor, bu iyi bir işaret.'));
+var bs=days.findIndex(function(x){return x.v}),ng=days.length-bs;L.push((bs?'Ölçülen '+ng+' günde':'Son 14 günde')+' toplam '+tot+' günlük ziyaret, günde ortalama '+(Math.round(tot/ng*10)/10)+'. '+(bs?'Artış/azalış karşılaştırması 14 gün veri birikince çıkar.':'Son 7 gün '+sw+', önceki 7 gün '+sp+(sw>sp?' (artıyor)':sw<sp?' (azalıyor)':' (aynı)')+'.'));
+var rt=days.reduce(function(a,x){return a+x.ret},0);L.push('Dönenlerin payı %'+Math.round(rt/tot*100)+' (toplamda '+rt+' dönen ziyaret; aynı kişi her gün yeniden sayılır, senin girişlerin de işaretlemediysen içindedir). '+(rt/tot<0.3?'Çoğu ilk kez geliyor: kullanıcıyı geri getiren bir alışkanlık (bildirim, bülten, Telegram) yok ya da henüz etkisiz.':'Geri gelen bir çekirdek kitle var.'));
 var rf={};days.forEach(function(x){Object.keys(x.rf||{}).forEach(function(k){rf[k]=(rf[k]||0)+x.rf[k]})});var rk=sorted(rf,1)[0];
 if(rk){var rs=Object.keys(rf).reduce(function(a,k){return a+rf[k]},0);L.push('En çok gelen kaynak: '+RF[rk]+' (%'+Math.round(rf[rk]/rs*100)+'). '+(rk==='dr'?'Doğrudan gelenlerin çokluğu paylaşım/arama trafiğinin az olduğunu gösterir; bulunabilirlik (Google, sosyal paylaşım) iyileştirilmeli.':''))}
 var n=vs.length;if(n){var avg=vs.reduce(function(a,u){return a+(u.sec||0)},0)/n;L.push('Bugün ortalama kalış '+(Math.round(avg/6)/10)+' dk, bugün '+vs.reduce(function(a,u){return a+(u.op||0)},0)+' haber açıldı'+(n?' (kişi başı '+(Math.round(vs.reduce(function(a,u){return a+(u.op||0)},0)/n*10)/10)+').':'.'));

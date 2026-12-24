@@ -50,8 +50,8 @@ def rss(prefix, titles):
 FEEDS = {
     "https://www.webtekno.com/rss.xml": rss("webtekno", ["Yeni telefon modeli tanıtıldı", "Yapay zeka yasası Meclis'te",
                                                          "Ünlü oyuncu kimdir, kaç yaşında?"]),
-    "https://www.ntv.com.tr/son-dakika.rss": rss("ntv", ["Merkez Bankası faizi sabit tuttu", "Ege'de 4.8 büyüklüğünde deprem"]),
-    "https://www.trthaber.com/sondakika.rss": rss("trthaber", ["Merkez Bankası faizi sabit tuttu!", "Kabine toplantısı sona erdi"]),
+    "https://www.ntv.com.tr/dunya.rss": rss("ntv", ["Merkez Bankası faizi sabit tuttu", "Ege'de 4.8 büyüklüğünde deprem"]),
+    "https://www.trthaber.com/dunya_articles.rss": rss("trthaber", ["Merkez Bankası faizi sabit tuttu!", "Kabine toplantısı sona erdi"]),
     "https://www.bloomberght.com/rss": rss("bloomberght", ["Borsa güne yükselişle başladı"]),
     "https://evrimagaci.org/rss.xml": rss("evrimagaci", ["Teleskop yeni bir gezegen görüntüledi"]),
 }

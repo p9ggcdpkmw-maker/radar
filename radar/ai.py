@@ -90,6 +90,32 @@ def _bekleme_suresi(resp, varsayilan):
     return max(1.0, min(w, 90.0))
 
 
+def ask_gemini(prompt, is_json=True, tries=1):
+    """Yalnız Gemini. Yanıt yoksa boş metin (çağıran yedeğe geçer)."""
+    global LAST_AI_MODEL
+    if not GEMINI_KEY: return ""
+    for attempt in range(tries):
+        try:
+            body = {"model": AI_MODEL_GEMINI, "max_tokens": 1600 if tries > 1 else 3200, "temperature": AI_TEMPERATURE,
+                    "messages": [{"role": "user", "content": prompt}]}
+            if is_json: body["response_format"] = {"type": "json_object"}
+            resp = requests.post("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
+                                 headers={"Authorization": f"Bearer {GEMINI_KEY}"}, json=body, timeout=60)
+            if resp.status_code == 429:
+                w = _bekleme_suresi(resp, 15)
+                print(f"  ! Gemini 429 (deneme {attempt + 1}/{tries}).", file=sys.stderr)
+                if attempt + 1 < tries: time.sleep(w)
+                continue
+            resp.raise_for_status()
+            LAST_AI_MODEL = AI_MODEL_GEMINI
+            AI_STATS["gemini"] += 1
+            return resp.json()["choices"][0]["message"]["content"] or ""
+        except Exception as e:
+            print(f"  ! Gemini hatası: {e}", file=sys.stderr)
+            if attempt + 1 < tries: time.sleep(3)
+    return ""
+
+
 def ask_ai(prompt, is_json=True):
     """Groq önce; 429'da bekleyip tekrar dener, günlük kotada o tur için kapanır."""
     global LAST_AI_MODEL, GROQ_KAPALI, CF_KAPALI
@@ -130,25 +156,8 @@ def ask_ai(prompt, is_json=True):
                 print(f"  ! Groq hatası: {e}", file=sys.stderr)
                 time.sleep(2)
 
-    if GEMINI_KEY:
-        for attempt in range(2):
-            try:
-                body = {"model": AI_MODEL_GEMINI, "max_tokens": 1600, "temperature": AI_TEMPERATURE,
-                        "messages": [{"role": "user", "content": prompt}]}
-                if is_json: body["response_format"] = {"type": "json_object"}
-                resp = requests.post("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-                                     headers={"Authorization": f"Bearer {GEMINI_KEY}"}, json=body, timeout=60)
-                if resp.status_code == 429:
-                    w = _bekleme_suresi(resp, 15)
-                    print(f"  ! Gemini 429 — {w:.0f} sn bekleniyor.", file=sys.stderr)
-                    time.sleep(w); continue
-                resp.raise_for_status()
-                LAST_AI_MODEL = AI_MODEL_GEMINI
-                AI_STATS["gemini"] += 1
-                return resp.json()["choices"][0]["message"]["content"]
-            except Exception as e:
-                print(f"  ! Gemini hatası: {e}", file=sys.stderr)
-                time.sleep(3)
+    out = ask_gemini(prompt, is_json, tries=2)
+    if out: return out
     if CF_KEY and CF_ACCT and not CF_KAPALI:
         for attempt in range(2):
             try:
@@ -210,9 +219,10 @@ def _parse_summaries(raw):
     return out or None
 
 
-def summarize_batch(items):
+def summarize_batch(items, ask=None):
     """Metni olmayan haberi AI'a göndermez; içeriği kısaltarak token tasarrufu yapar."""
     if not items: return {}
+    ask = ask or ask_ai
     lines, bos = [], []
     for it in items:
         content = it.get("text") or BeautifulSoup(it.get("rss_desc", ""), "html.parser").get_text()
@@ -240,12 +250,12 @@ def summarize_batch(items):
         '{"summaries":[{"id":"haber_id","summary":"özet","score":8,"tone":"nötr","why_important":"cümle","bias_score":3}]}\n\n'
         + "\n".join(lines)
     )
-    raw = ask_ai(prompt)
+    raw = ask(prompt)
     if not raw:
         return {}
     arr = _parse_summaries(raw)
     if arr is None:  # bozuk cevap: bir kez daha sor (sağlayıcı değişebilir)
-        raw = ask_ai(prompt)
+        raw = ask(prompt)
         arr = _parse_summaries(raw) if raw else None
     try:
         if arr is None: raise ValueError("özet çıkarılamadı")

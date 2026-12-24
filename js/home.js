@@ -1,13 +1,13 @@
 /* RADAR — js/home.js: Ana Sayfa (mobil: kart panosu + 4 sekmeli alt çubuk; PC: iki sütun + kenar çubuğunda "Ana Sayfa").
    settings.js applyTheme → H.homeInit(pv('ana')) ile kurulur. Yeni ağ çağrısı yok: namaz, deprem, hava, canlı skor, piyasa, haber ve radyo
    mevcut modüllerden okunur; haberler akışla aynı gizleme kurallarını kullanır (feed.js homeNews). */
-import {G,H} from './state.js?v=207';
-import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=207';
-import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=207';
-import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=207';
-import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=207';
-import {liveLoad,liveSrc,scClock} from './scores.js?v=207';
-import {agoMin,converterCalc,eqs,prayAll,prayNext} from './tools.js?v=207';
+import {G,H} from './state.js?v=208';
+import {$,$$,LS,P,arw,cls,esc,ico,nf,pct} from './util.js?v=208';
+import {CATS,LV,LY,MT,S,STATIONS,lyOff,lyOrd,lyVis} from './state.js?v=208';
+import {closeM,homeNews,openM,openMap,openNews,openPal,renderCats,renderFeed,findNews} from './feed.js?v=208';
+import {findFx,gramBase,wkAll,wkLoad} from './market.js?v=208';
+import {liveLoad,liveSrc,scClock} from './scores.js?v=208';
+import {agoMin,converterCalc,eqs,prayAll,prayNext} from './tools.js?v=208';
 
 var TORD=['gundem','dunya','teknoloji','bilim','ekonomi','yasam','oyun'],SPN={football:'Futbol',basketball:'Basketbol',volleyball:'Voleybol'};
 var HS={tab:'gundem',on:false,bound:false,timer:0};

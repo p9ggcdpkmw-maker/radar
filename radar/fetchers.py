@@ -233,7 +233,19 @@ def fetch_category(cat, cache):
         if it["link"] in seen: continue
         seen.add(it["link"]); deduped.append(it)
     deduped.sort(key=lambda i: i["pubDate"], reverse=True)
-    return free + deduped[:20]
+    return free + balance_sources(deduped, 20)
+
+
+def balance_sources(items, limit):
+    """En yeni `limit` haber; tek kaynak listeyi doldurmasın: kaynak başına üst sınır, yer kalırsa sınır dışındakiler eklenir."""
+    n = len({i["source"] for i in items})
+    if len(items) <= limit or n < 2: return items[:limit]
+    cap = max(4, -(-limit // n) + 1)
+    sayac, ana, fazla = {}, [], []
+    for i in items:
+        sayac[i["source"]] = sayac.get(i["source"], 0) + 1
+        (ana if sayac[i["source"]] <= cap else fazla).append(i)
+    return sorted((ana + fazla)[:limit], key=lambda i: i["pubDate"], reverse=True)
 
 
 import time as _time
