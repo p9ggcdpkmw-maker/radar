@@ -1,15 +1,15 @@
 {
-  "updated": "2026-12-24T01:30:38.812798+00:00",
+  "updated": "2026-12-24T01:31:41.147899+00:00",
   "meta": {
-    "generated_at": "2026-12-24T01:30:35+00:00",
+    "generated_at": "2026-12-24T01:31:38+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
-    "item_count": 128,
-    "bd_sent_date": "2026-11-25",
+    "item_count": 125,
+    "bd_sent_date": "",
     "hl_slot": "2026-12-23-aksam",
     "groq_warned": "2026-12-19",
-    "groq_calls": 5,
+    "groq_calls": 1,
     "gemini_calls": 0,
     "cf_calls": 0
   },
@@ -425,9 +425,6 @@
       "owner": "Kamu",
       "summary": "Almanya'da grip ve COVID-19 vakaları yükseliyor; 51. haftada 100 000 kişide 900 COVID-19 vakası kaydedildi ve Omicron alt varyantları hâkim.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "Artan vaka sayıları sağlık sistemi üzerindeki baskıyı artırabilir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -437,7 +434,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/almanyada-grip-ve-covid-19-vakalari-artti-967690.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Artan vaka sayıları sağlık sistemi üzerindeki baskıyı artırabilir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_68",
@@ -535,9 +535,6 @@
       "owner": "Uluslararası",
       "summary": "Bilim dünyası, 2026'ya kadar tanımadığı bir yeni kedi türü Leopardus tilcayo'yu keşfetti; bu tür, benzersiz sesleriyle dikkat çeken bir penguen ve Taylor Swift'e benzeyen bir böcek gibi ilginç özellikler taşıyor.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Yeni bir türün keşfi biyolojik çeşitliliği ve koruma çabalarını etkiler.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -547,7 +544,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/c617700pwlldo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yeni bir türün keşfi biyolojik çeşitliliği ve koruma çabalarını etkiler.",
+      "bias_score": 3
     },
     {
       "id": "dunya_54",
@@ -627,13 +627,35 @@
         },
         {
           "source": "Epic Games Store",
+          "link": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway",
+          "pubDate": "2026-12-09T20:59:19+00:00",
+          "title": "PInlody Midnight Gold — Epic Games Store'da ücretsiz",
+          "owner": "Özel"
+        },
+        {
+          "source": "Epic Games Store",
           "link": "https://www.gamerpower.com/open/bunnyhop-epic-games-giveaway",
           "pubDate": "2026-12-14T17:50:51+00:00",
           "title": "Bunnyhop — Epic Games Store'da ücretsiz",
           "owner": "Özel"
+        },
+        {
+          "source": "Epic Games Store",
+          "link": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
+          "pubDate": "2026-12-15T18:42:05+00:00",
+          "title": "Courier of the Dead — Epic Games Store'da ücretsiz",
+          "owner": "Özel"
+        },
+        {
+          "source": "Epic Games Store",
+          "link": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
+          "pubDate": "2026-12-17T12:48:11+00:00",
+          "title": "The Dark Meadow (Mobile) — Epic Games Store'da ücretsiz",
+          "owner": "Özel"
         }
       ],
-      "event_count": 3,
+      "event_count": 6,
+      "event_title": "Epic Games Store ücretsiz oyunlar",
       "owner": "Özel",
       "ai": {
         "model": "openai/gpt-oss-120b",
@@ -643,84 +665,6 @@
         "method": "summary+score+tone+why+bias",
         "source_urls": [
           "https://www.gamerpower.com/open/fortune-seller-epic-games-giveaway"
-        ]
-      }
-    },
-    {
-      "id": "oyun_1",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "The Dark Meadow (Mobile) — Epic Games Store'da ücretsiz",
-      "source": "Epic Games Store",
-      "link": "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway",
-      "nid": "545ca4b773",
-      "pubDate": "2026-12-17T12:48:11+00:00",
-      "image": "https://www.gamerpower.com/offers/1b/6b24205b9fe59.jpg",
-      "summary": "24 Aralık'a kadar ücretsiz · normal fiyatı $5.99.",
-      "score": 7,
-      "tone": "pozitif",
-      "why_important": "",
-      "owner": "Özel",
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-23T22:19:04+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.gamerpower.com/open/the-dark-meadow-mobile-giveaway"
-        ]
-      }
-    },
-    {
-      "id": "oyun_2",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "Courier of the Dead — Epic Games Store'da ücretsiz",
-      "source": "Epic Games Store",
-      "link": "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway",
-      "nid": "6ca0dbfaee",
-      "pubDate": "2026-12-15T18:42:05+00:00",
-      "image": "https://www.gamerpower.com/offers/1b/6b21cfbee416f.jpg",
-      "summary": "3 Ocak'a kadar ücretsiz · normal fiyatı $6.99.",
-      "score": 7,
-      "tone": "pozitif",
-      "why_important": "",
-      "owner": "Özel",
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-23T22:19:04+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.gamerpower.com/open/courier-of-the-dead-epic-games-giveaway"
-        ]
-      }
-    },
-    {
-      "id": "oyun_4",
-      "cat": "Oyun",
-      "catId": "oyun",
-      "title": "PInlody Midnight Gold — Epic Games Store'da ücretsiz",
-      "source": "Epic Games Store",
-      "link": "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway",
-      "nid": "1ef40c83d0",
-      "pubDate": "2026-12-09T20:59:19+00:00",
-      "image": "https://www.gamerpower.com/offers/1b/6b1a077733ee3.jpg",
-      "summary": "9 Ocak'a kadar ücretsiz · normal fiyatı $4.99.",
-      "score": 7,
-      "tone": "pozitif",
-      "why_important": "",
-      "owner": "Özel",
-      "ai": {
-        "model": "openai/gpt-oss-120b",
-        "temperature": 0.2,
-        "prompt_version": "v1.3",
-        "generated_at": "2026-12-23T22:19:04+00:00",
-        "method": "summary+score+tone+why+bias",
-        "source_urls": [
-          "https://www.gamerpower.com/open/pinlody-midnight-gold-epic-games-giveaway"
         ]
       }
     },
@@ -763,9 +707,6 @@
       "owner": "Özel",
       "summary": "ABD ve Çin, Busan Mutabakatı'nı 6 ay uzatarak 10 Temmuz 2027'ye kadar yürürlükte tutacaklarını duyurdu.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Mutabakatın uzatılması, iki büyük ekonominin ticari ilişkilerindeki belirsizliği azaltır.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -775,7 +716,10 @@
         "source_urls": [
           "https://www.bloomberght.com/abd-ile-cin-busan-mutabakati-ni-6-ay-uzatti-3798687"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Mutabakatın uzatılması, iki büyük ekonominin ticari ilişkilerindeki belirsizliği azaltır.",
+      "bias_score": 1
     },
     {
       "id": "yasam_3",
@@ -827,9 +771,6 @@
       "owner": "Kamu",
       "summary": "ABD ve Çin, Busan mutabakatını 6 ay uzatarak 10 Temmuz 2027'ye kadar devam ettiklerini duyurdu; iki ülke ilişkilerinin güçlü bir dönemde olduğu vurgulandı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "İki büyük ekonomi arasındaki ticari anlaşma bölgesel ticareti etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -839,7 +780,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/abd-ve-cin-busan-mutabakatini-uzatma-konusunda-anlasti-967692.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "İki büyük ekonomi arasındaki ticari anlaşma bölgesel ticareti etkiler.",
+      "bias_score": 2
     },
     {
       "id": "oyun_1",
@@ -1140,9 +1084,6 @@
       "owner": "Kamu",
       "summary": "Paraguay, El Niño kaynaklı sel felaketini 120 gün sürecek bir \"iklim felaketi\" olarak ilan etti; 26 kişi hayatını kaybetti, 41 900 aile etkilendi.",
       "score": 7,
-      "tone": "negatif",
-      "why_important": "Bölgedeki aşırı hava olayları insan yaşamını ve altyapıyı tehdit ediyor.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1152,7 +1093,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/paraguayda-120-gun-iklim-felaketi-ilan-edildi-967689.html"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Bölgedeki aşırı hava olayları insan yaşamını ve altyapıyı tehdit ediyor.",
+      "bias_score": 3
     },
     {
       "id": "oyun_71",
@@ -1279,9 +1223,6 @@
       "owner": "Özel",
       "summary": "Moody's, Türkiye'nin 2027 yılı kredi notu değerlendirme takvimini yayımladı.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Kredi takvimi, yatırımcı ve piyasa beklentilerini etkiler.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1291,7 +1232,10 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/moodys-turkiyenin-2027-kredi-notu-takvimini-acikladi-haberi-939478"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kredi takvimi, yatırımcı ve piyasa beklentilerini etkiler.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_54",
@@ -1630,9 +1574,6 @@
       "owner": "Kamu",
       "summary": "Suudi Arabistan, doğu bölgesinde olası bir tehlikeye karşı cep telefonlarına uyarı mesajları göndererek erken uyarı sistemini devreye aldı ve tehlikenin geçtiğini bildirdi.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Erken uyarı sistemleri halk güvenliğini artırır.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1642,7 +1583,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/suudi-arabistanda-saldiri-tehdidine-karsi-erken-uyari-sistemi-devreye-girdi-967691.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Erken uyarı sistemleri halk güvenliğini artırır.",
+      "bias_score": 3
     },
     {
       "id": "oyun_33",
@@ -1657,11 +1601,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Palworld ve Pocketpair iletişim sorumlusu John Buckley, survival oyunlarının üçüncü nesilde olduğunu ve büyük ölçekli ko‑op oyunların artacağını belirtti.",
-      "title_en": "Survival games are in their \"third generation,\" Palworld lead says, predicting \"soft-MMO\" co-op wave",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Yeni nesil oyun trendleri sektörel yatırımları yönlendirebilir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1671,7 +1611,11 @@
         "source_urls": [
           "https://www.gamesradar.com/games/survival/survival-games-are-in-their-third-generation-palworld-lead-says-and-games-like-light-no-fire-could-head-a-soft-mmo-co-op-wave/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yeni nesil oyun trendleri sektörel yatırımları yönlendirebilir.",
+      "bias_score": 3,
+      "title_en": "Survival games are in their \"third generation,\" Palworld lead says, predicting \"soft-MMO\" co-op wave"
     },
     {
       "id": "oyun_2",
@@ -1769,11 +1713,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Lego: The Incredibles oyunu, %95 indirimli bir kampanya sırasında Steam ve diğer platformlardan kaldırıldı; mevcut sahipler oyunu indirmeye devam edebiliyor.",
-      "title_en": "Lego Incredibles game delisted from Steam in the middle of a 95% off sale",
       "score": 6,
-      "tone": "negatif",
-      "why_important": "Lisans süresi dolduğunda oyunların erişilebilirliği azalabilir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1783,7 +1723,11 @@
         "source_urls": [
           "https://www.pcgamer.com/software/platforms/lego-incredibles-game-delisted-from-steam-in-the-middle-of-a-95-percent-off-sale/"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Lisans süresi dolduğunda oyunların erişilebilirliği azalabilir.",
+      "bias_score": 4,
+      "title_en": "Lego Incredibles game delisted from Steam in the middle of a 95% off sale"
     },
     {
       "id": "teknoloji_8",
@@ -1825,9 +1769,6 @@
       "owner": "Uluslararası",
       "summary": "Futbolda lakaplar neden kayboluyor, Brezilyalı oyuncular neden kendi isimlerini tercih ediyor?",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1837,7 +1778,8 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/cj2006krvp2yo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "gundem_54",
@@ -1852,9 +1794,6 @@
       "owner": "Kamu",
       "summary": "Milli judocu Emir'in \"olimpiyat şampiyonluğu\" hedefi Milli judocu Emir Selim Arı, 2028 Los Angeles Olimpiyatları'nda altın madalya kazanarak 28 yıl sonra bir ilki gerçekleştirmek istiyor.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -1864,7 +1803,8 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/spor/milli-judocu-emirin-olimpiyat-sampiyonlugu-hedefi/4169256"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_2",
@@ -2016,9 +1956,6 @@
       "owner": "Özel",
       "summary": "Koç Holding ve Arçelik, beş üst düzey yöneticinin görevden ayrılacağını ve yönetim yapısında değişiklikler yapılacağını duyurdu.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Şirketlerdeki yönetim değişiklikleri stratejik yönelimleri etkileyebilir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2028,7 +1965,10 @@
         "source_urls": [
           "https://www.ekonomim.com/sirketler/koc-holding-ve-arcelikte-ust-duzey-gorev-degisikligi-5-isim-ayriliyor-haberi-939480"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Şirketlerdeki yönetim değişiklikleri stratejik yönelimleri etkileyebilir.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_55",
@@ -2105,7 +2045,7 @@
         }
       ],
       "event_count": 2,
-      "event_title": "Silksong expansion announcement",
+      "event_title": "Silksong genişleme duyuruları",
       "owner": "Özel",
       "summary": "Team Cherry, Hollow Knight: Silksong için ücretsiz ikinci bir genişleme paketi olan Steelslayer'ı gelecek yıl duyurdu.",
       "score": 5,
@@ -2245,9 +2185,6 @@
       "owner": "Kamu",
       "summary": "Bahreyn İçişleri Bakanlığı, vatandaşları en yakın güvenli bölgeye gitmeye ve resmi kanallardan bilgi almaya çağırdı; kısa süre sonra tehlikenin geçtiği duyuruldu.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Kamu güvenliği için resmi talimatların takibi önemlidir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2257,7 +2194,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/bahreyn-icisleri-bakanligindan-vatandaslara-en-yakin-guvenli-yere-gidin-cagrisi/4169278"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kamu güvenliği için resmi talimatların takibi önemlidir.",
+      "bias_score": 2
     },
     {
       "id": "ekonomi_53",
@@ -2272,9 +2212,6 @@
       "owner": "Özel",
       "summary": "Taksicilerin vergi hesaplama yönteminde değişiklik getiren yeni bir düzenleme 1 Ocak'ta yürürlüğe girecek.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Vergi değişikliği taksi sektörünün maliyet ve fiyat yapısını etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2284,7 +2221,10 @@
         "source_urls": [
           "https://www.ekonomim.com/ekonomi/taksicilere-yeni-vergi-duzenlemesi-1-ocakta-baslayacak-haberi-939477"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Vergi değişikliği taksi sektörünün maliyet ve fiyat yapısını etkiler.",
+      "bias_score": 2
     },
     {
       "id": "gundem_111",
@@ -2334,7 +2274,7 @@
         }
       ],
       "event_count": 2,
-      "event_title": "KOTOR2 remake discussion",
+      "event_title": "Saber CEO KOTOR2 açıklamaları",
       "owner": "Özel",
       "summary": "Saber Interactive CEO'su Matt Karch, BioWare'in Star Wars: Knights of the Old Republic 2: The Sith Lords oyununun bir remake'inin olası olduğunu belirtti, ancak ilk KOTOR remake'i için resmi bir tarih açıklanmadı.",
       "score": 5,
@@ -2571,9 +2511,6 @@
       "owner": "Kamu",
       "summary": "Kısaca \"tarım yasası\" olarak bilinen \"2026 Tarım, Gıda ve Ulusal Güvenlik Yasası\", Trump'ın imzasıyla yürürlüğe girdi. Yasa tasarısı, 11 Aralık'ta Temsilciler Meclisinde 43'e karşı 376 oyla, 18 Aralık'ta ise Senatoda 9'a karşı 88 oyla kabul edilmişti.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2583,7 +2520,8 @@
         "source_urls": [
           "https://www.trthaber.com/haber/dunya/abd-baskani-trump-5-yillik-tarim-yasasini-imzaladi-967688.html"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "ekonomi_1",
@@ -3589,11 +3527,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Saber Interactive, Jurassic Park: Survival oyununu modern bir dinozor hayatta kalma deneyimi olarak tanımlıyor ve projenin ilerleyişinden memnun olduklarını belirtiyor.",
-      "title_en": "Jurassic Park: Survival \"has to blow people away,\" says Saber boss, but \"it's taken a long time\"",
       "score": 4,
-      "tone": "pozitif",
-      "why_important": "Yeni bir oyun, oyun sektörü ve hayranları için ilgi çekicidir.",
-      "bias_score": 5,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3603,7 +3537,11 @@
         "source_urls": [
           "https://www.gamesradar.com/games/survival-horror/jurassic-park-survival-has-to-blow-people-away-says-saber-boss-and-although-its-taken-a-long-time-the-devs-now-feel-really-really-good-about-where-were-going/"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Yeni bir oyun, oyun sektörü ve hayranları için ilgi çekicidir.",
+      "bias_score": 5,
+      "title_en": "Jurassic Park: Survival \"has to blow people away,\" says Saber boss, but \"it's taken a long time\""
     },
     {
       "id": "oyun_0",
@@ -4382,8 +4320,8 @@
       "change_pct": -0.02
     },
     "ons_altin": {
-      "alis": 3608.570068,
-      "satis": 3608.570068,
+      "alis": 3609.540039,
+      "satis": 3609.540039,
       "change_pct": 0.0
     },
     "gram_gumus": {
@@ -4402,18 +4340,18 @@
       "change_pct": -0.02
     },
     "market_open": false,
-    "updated_at": "04:30"
+    "updated_at": "04:31"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 2429899,
-      "change_pct": -0.2803944059414098
+      "price": 2428022,
+      "change_pct": -0.37547509118115546
     },
     {
       "label": "Ethereum",
-      "price": 78825,
-      "change_pct": 0.5270829144336844
+      "price": 78791,
+      "change_pct": 0.4872548731090183
     }
   ],
   "stocks": [
