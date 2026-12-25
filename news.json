@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-25T01:17:46.477361+00:00",
+  "updated": "2026-12-25T01:21:40.235596+00:00",
   "meta": {
-    "generated_at": "2026-12-25T01:17:42+00:00",
+    "generated_at": "2026-12-25T01:21:37+00:00",
     "model": "openai/gpt-oss-120b",
     "temperature": 0.2,
     "prompt_version": "v1.3",
@@ -9,8 +9,8 @@
     "bd_sent_date": "",
     "hl_slot": "2026-12-24-aksam",
     "groq_warned": "2026-12-19",
-    "groq_calls": 5,
-    "gemini_calls": 1,
+    "groq_calls": 1,
+    "gemini_calls": 0,
     "cf_calls": 0
   },
   "briefings": {
@@ -317,9 +317,6 @@
       "owner": "Özel",
       "summary": "Milli Muharip Uçak KAAN'ın seri üretime temel oluşturacak P1 prototipi, Ankara'daki TUSAŞ tesislerinde ilk uçuşunu başarıyla gerçekleştirdi. Test uçuşu sırasında iniş takımları açık şekilde düşük irtifada uçan prototive iki F-16 savaş uçağı eşlik etti.",
       "score": 9,
-      "tone": "nötr",
-      "why_important": "Savunma sanayisindeki teknolojik gelişmeler ve havacılık projelerinin aşamaları açısından ülkeyi ilgilendirir.",
-      "bias_score": 3,
       "ai": {
         "model": "gemini-3.5-flash-lite",
         "temperature": 0.2,
@@ -329,7 +326,10 @@
         "source_urls": [
           "https://www.ntv.com.tr/turkiye/kaanin-p1-prototipi-ilk-ucusunu-gerceklestirdi-1757105"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Savunma sanayisindeki teknolojik gelişmeler ve havacılık projelerinin aşamaları açısından ülkeyi ilgilendirir.",
+      "bias_score": 3
     },
     {
       "id": "dunya_9",
@@ -398,9 +398,6 @@
       "owner": "Özel",
       "summary": "ABD Başkanı Trump, Küba'nın silah ve ordu sahibi olmasını istemediğini belirterek, ülkeye yönelik baskıyı artırma sinyali verdi.",
       "score": 9,
-      "tone": "negatif",
-      "why_important": "ABD‑Küba ilişkileri bölgesel güvenliği etkileyebilir.",
-      "bias_score": 5,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -410,7 +407,10 @@
         "source_urls": [
           "https://www.ntv.com.tr/dunya/trumptan-kuba-aciklamasi-silaha-ve-orduya-sahip-olmalarini-istemiyoruz-1757129"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "ABD‑Küba ilişkileri bölgesel güvenliği etkileyebilir.",
+      "bias_score": 5
     },
     {
       "id": "ekonomi_5",
@@ -587,9 +587,6 @@
       "owner": "Uluslararası",
       "summary": "BBC editörü, tarihsel örnekler üzerinden dünyanın görünüşte sağlam olan güçlerinin beklenmedik şekilde kırılgan olabileceğini vurguluyor.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Gelecekteki jeopolitik riskleri anlamamıza yardımcı olur.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -599,7 +596,10 @@
         "source_urls": [
           "https://www.bbc.com/turkce/articles/cqkggr4w08jxo?at_medium=RSS&at_campaign=rss"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Gelecekteki jeopolitik riskleri anlamamıza yardımcı olur.",
+      "bias_score": 2
     },
     {
       "id": "gundem_82",
@@ -614,9 +614,6 @@
       "owner": "Özel",
       "summary": "Resmi Gazete'de yayımlanan yeni düzenlemeyle otomotiv ticaretindeki ikinci el satış kısıtlamasında yer alan 6 aylık süre 4 aya indirildi ve 6 bin kilometre şartı tamamen kaldırıldı. Yapılan bu değişiklikle birlikte uygulamanın geçerlilik süresi de 1 Temmuz 2027 tarihine uzatıldı.",
       "score": 8,
-      "tone": "nötr",
-      "why_important": "Otomobil piyasasını ve ikinci el araç ticareti yapan geniş bir kesimi doğrudan etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "gemini-3.5-flash-lite",
         "temperature": 0.2,
@@ -626,7 +623,10 @@
         "source_urls": [
           "https://www.hurriyet.com.tr/gundem/6-ay-6-bin-km-kurali-degisti-ikinci-elde-yeni-duzenleme-resmi-gazetede-43426154"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Otomobil piyasasını ve ikinci el araç ticareti yapan geniş bir kesimi doğrudan etkiler.",
+      "bias_score": 2
     },
     {
       "id": "teknoloji_46",
@@ -1031,9 +1031,6 @@
       "owner": "Özel",
       "summary": "Trump, bir etkinlikte Küba'yı 'başarısız devlet' olarak nitelendirip silah ve ordu sahibi olmamasını istediğini yineledi.",
       "score": 8,
-      "tone": "negatif",
-      "why_important": "ABD'nin Küba politikası uluslararası ilişkilerde yankı bulur.",
-      "bias_score": 5,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1043,7 +1040,10 @@
         "source_urls": [
           "https://www.hurriyet.com.tr/dunya/trump-ilerleyen-zamanda-kubaya-ne-olacagini-gorecegiz-43426190"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "ABD'nin Küba politikası uluslararası ilişkilerde yankı bulur.",
+      "bias_score": 5
     },
     {
       "id": "oyun_0",
@@ -1216,9 +1216,6 @@
       "owner": "Özel",
       "summary": "Cumhurbaşkanı Erdoğan'ın imzasıyla yayımlanan genelge, elektrik ve doğal gaz iletim sistemi yatırımlarının aksamadan yürütülmesi için kamu kurumlarının TEİAŞ ve BOTAŞ ile iş birliği yapmasını ve destek sağlamasını talep ediyor.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Enerji altyapısının kesintisiz devamı ülke ekonomisini etkiler.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1228,7 +1225,10 @@
         "source_urls": [
           "https://www.ekonomim.com/sektorler/enerji/elektrik-ve-dogal-gaz-genelgesi-resmi-gazetede-haberi-939703"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Enerji altyapısının kesintisiz devamı ülke ekonomisini etkiler.",
+      "bias_score": 1
     },
     {
       "id": "oyun_31",
@@ -1299,9 +1299,6 @@
       "owner": "Özel",
       "summary": "Cumhurbaşkanlığı, elektrik ve doğalgaz iletim yatırımlarının gecikmeden yürütülmesi için kamu kurumlarından gerekli hassasiyeti göstermelerini ve TEİAŞ ile BOTAŞ'a destek vermelerini isteyen bir genelge yayımladı.",
       "score": 7,
-      "tone": "nötr",
-      "why_important": "Enerji altyapısının kesintisiz devamı ülke ekonomisini etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1311,7 +1308,10 @@
         "source_urls": [
           "https://www.bloomberght.com/enerji-iletim-yatirimlarinin-aksamamasi-icin-genelge-yayimlandi-3798799"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Enerji altyapısının kesintisiz devamı ülke ekonomisini etkiler.",
+      "bias_score": 2
     },
     {
       "id": "dunya_5",
@@ -1546,9 +1546,6 @@
       "owner": "Kamu",
       "summary": "Batı Şeria'da bir grup İsrailli, Filistinli bir ailenin aracını kundaklayarak ve ırkçı sloganlar yazarak şiddet eylemi gerçekleştirdi.",
       "score": 7,
-      "tone": "negatif",
-      "why_important": "Bölgedeki etnik gerilimler ve güvenlik durumu uluslararası dikkat gerektirir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1558,7 +1555,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/bati-seriada-filistin-topraklarini-gasbeden-israilliler-filistinli-bir-ailenin-aracini-kundakladi/4170519"
         ]
-      }
+      },
+      "tone": "negatif",
+      "why_important": "Bölgedeki etnik gerilimler ve güvenlik durumu uluslararası dikkat gerektirir.",
+      "bias_score": 4
     },
     {
       "id": "bilim_7",
@@ -1735,9 +1735,6 @@
       "owner": "Kamu",
       "summary": "Modern pentatlon branşında 2026 yılı, tarihi Avrupa şampiyonlukları ve alt kategorilerde kazanılan madalyalarla başarılı bir şekilde geride kaldı. Federasyon yetkilileri, elde edilen bu ilklerin ardından 2027 yılı için yeni hedefler belirlediklerini açıkladı.",
       "score": 6,
-      "tone": "pozitif",
-      "why_important": "Ülkenin spor alanındaki uluslararası başarıları ve gelecek dönem hedefleri hakkında bilgi verir.",
-      "bias_score": 2,
       "ai": {
         "model": "gemini-3.5-flash-lite",
         "temperature": 0.2,
@@ -1747,7 +1744,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/spor/modern-pentatlonda-bol-madalyali-2026/4170511"
         ]
-      }
+      },
+      "tone": "pozitif",
+      "why_important": "Ülkenin spor alanındaki uluslararası başarıları ve gelecek dönem hedefleri hakkında bilgi verir.",
+      "bias_score": 2
     },
     {
       "id": "ekonomi_54",
@@ -1789,9 +1789,6 @@
       "owner": "Özel",
       "summary": "Gelen bir sızıntıya göre, GTA 6'da planlanan birçok araç ve müzik oyundan çıkarılmış, ancak gelecekte güncellemelerle eklenebilir.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Oyuncuların beklentileri ve oyunun içeriği hakkında spekülasyonları etkiler.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -1801,7 +1798,10 @@
         "source_urls": [
           "https://www.merlininkazani.com/rockstar-cok-sayida-gta-6-araci-ve-muzigi-icin-kesintiye-gitmis-haber-265334"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyuncuların beklentileri ve oyunun içeriği hakkında spekülasyonları etkiler.",
+      "bias_score": 2
     },
     {
       "id": "gundem_23",
@@ -2088,9 +2088,6 @@
       "owner": "Kamu",
       "summary": "Beytüllahim'de Noel kutlamaları, İsrail'in saldırılarının gölgesinde barış mesajlarıyla gerçekleşiyor.",
       "score": 6,
-      "tone": "nötr",
-      "why_important": "Bölgedeki çatışma ortamında dini kutlamaların nasıl etkilendiğini gösterir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2100,7 +2097,10 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/dunya/beytullahimde-noel-israil-saldirilarinin-golgesinde-baris-mesajlariyla-kutlaniyor/4170512"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Bölgedeki çatışma ortamında dini kutlamaların nasıl etkilendiğini gösterir.",
+      "bias_score": 3
     },
     {
       "id": "teknoloji_1",
@@ -2196,9 +2196,6 @@
       "owner": "Kamu",
       "summary": "Cumhurbaşkanı Recep Tayyip Erdoğan imzasıyla yayımlanan atama kararlarına göre, Hakan Burak Uz, Turgay Ünsal ve Turan Yılmaz İller İdaresi Genel Müdür Yardımcılığına atandı.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "",
-      "bias_score": null,
       "ai": {
         "model": "extractive",
         "temperature": 0.2,
@@ -2208,7 +2205,8 @@
         "source_urls": [
           "https://www.aa.com.tr/tr/gundem/atama-ve-gorevden-alma-kararlari-resmi-gazetede/4170518"
         ]
-      }
+      },
+      "tone": "nötr"
     },
     {
       "id": "oyun_61",
@@ -2461,9 +2459,6 @@
       "owner": "Özel",
       "summary": "Endonezya'da Pelita Air'e ait yolcu uçağının kabininde lityum bataryalı bir cihazdan kaynaklanan yangın çıktı ve uçak acil iniş yaptı; yolcuların bilet ücretleri iade edildi.",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Uçak güvenliği ve yolcu hakları açısından önemlidir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2473,7 +2468,10 @@
         "source_urls": [
           "https://www.ekonomim.com/dunya/havada-alevler-yukseldi-yolcu-ucagi-acil-inis-yapti-yolculara-bilet-ucretleri-iade-edildi-haberi-939704"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Uçak güvenliği ve yolcu hakları açısından önemlidir.",
+      "bias_score": 2
     },
     {
       "id": "oyun_2",
@@ -2735,11 +2733,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Final Fantasy 7 Revelation ekibi, oyuncu geri bildirimleri doğrultusunda AI yardımcı MAI'nin etkisini azaltarak dengeyi sağladı.",
-      "title_en": "Final Fantasy 7 Revelation lets you tone down MAI after players told the devs she was too much",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Geliştiricilerin oyuncu geri bildirimlerine nasıl yanıt verdiğini gösterir.",
-      "bias_score": 3,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2749,7 +2743,11 @@
         "source_urls": [
           "https://www.gamesradar.com/games/final-fantasy/final-fantasy-7-revelation-lets-you-tone-down-chadleys-ai-helper-after-players-told-the-devs-she-was-too-much-some-prefer-minimal-guidance/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Geliştiricilerin oyuncu geri bildirimlerine nasıl yanıt verdiğini gösterir.",
+      "bias_score": 3,
+      "title_en": "Final Fantasy 7 Revelation lets you tone down MAI after players told the devs she was too much"
     },
     {
       "id": "oyun_30",
@@ -2831,11 +2829,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Playground Games, Fable 4'ün yeniden tasarlanmış bir sürüm olacağını ve oyunun yıkıcı davranışları eğlenceli bulduğunu belirtti.",
-      "title_en": "Fable 4 devs support 'players who just want to break shit' because it's 'inherently funny': 'It's like taking away the swimming pool steps from your Sims'",
       "score": 5,
-      "tone": "nötr",
-      "why_important": "Oyunun oynanış tarzı ve topluluk tepkileri hakkında bilgi verir.",
-      "bias_score": 4,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -2845,7 +2839,11 @@
         "source_urls": [
           "https://www.pcgamer.com/games/rpg/fable-4-devs-support-players-who-just-want-to-break-shit-because-its-inherently-funny-its-like-taking-away-the-swimming-pool-steps-from-your-sims/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyunun oynanış tarzı ve topluluk tepkileri hakkında bilgi verir.",
+      "bias_score": 4,
+      "title_en": "Fable 4 devs support 'players who just want to break shit' because it's 'inherently funny': 'It's like taking away the swimming pool steps from your Sims'"
     },
     {
       "id": "ekonomi_2",
@@ -3386,9 +3384,6 @@
       "owner": "Kamu",
       "summary": "Cumhurbaşkanı Erdoğan imzasıyla çeşitli memurlara yeni atama kararları verildi; il yönetimi ve bakanlık birimlerinde görev değişiklikleri yapıldı.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "Kamu yönetimindeki personel değişiklikleri hizmet kalitesini etkileyebilir.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3398,7 +3393,10 @@
         "source_urls": [
           "https://www.trthaber.com/haber/gundem/mulki-idare-amirleri-atamasi-yapildi-967816.html"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Kamu yönetimindeki personel değişiklikleri hizmet kalitesini etkileyebilir.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_0",
@@ -3413,9 +3411,6 @@
       "owner": "Özel",
       "summary": "Resmi Gazete'de 25 Aralık 2026 tarihli çeşitli yönetmelik, tebliğ ve atama kararları yayımlandı; bunlar arasında işkolları, enerji performansı, gümrüksüz satış mağazaları ve motorlu kara taşıtları ticareti gibi konularda değişiklikler yer alıyor.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "Yeni düzenlemeler ilgili sektörlerde faaliyet gösterenleri doğrudan etkiler.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3425,7 +3420,10 @@
         "source_urls": [
           "https://www.bloomberght.com/resmi-gazete-de-bugun-25122026-3798800"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Yeni düzenlemeler ilgili sektörlerde faaliyet gösterenleri doğrudan etkiler.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_53",
@@ -3440,9 +3438,6 @@
       "owner": "Özel",
       "summary": "Yedi üniversite, Resmi Gazete'de yayımlanan ilanlarla toplam 141 personel alımını duyurdu; 125 akademik personel ve KPSS puanıyla 16 sözleşmeli personel istihdam edilecek.",
       "score": 4,
-      "tone": "nötr",
-      "why_important": "Üniversite personel alımları akademik kadroların ve hizmet kalitesinin şekillenmesinde rol oynar.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3452,7 +3447,10 @@
         "source_urls": [
           "https://www.ekonomim.com/egitim/7-universite-141-personel-alacak-kpss-ve-ales-sartlari-belli-oldu-haberi-939702"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Üniversite personel alımları akademik kadroların ve hizmet kalitesinin şekillenmesinde rol oynar.",
+      "bias_score": 1
     },
     {
       "id": "ekonomi_55",
@@ -3766,9 +3764,6 @@
       "owner": "Özel",
       "summary": "İçişleri, Kültür ve Turizm Bakanlıkları ile Devlet Hava Meydanları İşletmesi toplam 134 personel alımı yapacak; başvurular lise, ön lisans ve lisans mezunlarına açık.",
       "score": 3,
-      "tone": "nötr",
-      "why_important": "İstihdam fırsatları iş arayanlar için önem taşır.",
-      "bias_score": 1,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3778,7 +3773,10 @@
         "source_urls": [
           "https://www.ekonomim.com/gundem/kamuya-134-personel-alinacak-lise-on-lisans-ve-lisans-mezunlari-basvurabilecek-s1-haberi-939701"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "İstihdam fırsatları iş arayanlar için önem taşır.",
+      "bias_score": 1
     },
     {
       "id": "oyun_60",
@@ -3849,11 +3847,7 @@
       "lang": "en",
       "owner": "Özel",
       "summary": "Path of Exile 2'nin Karui fraksiyonu, oyunun lansmanından iki hafta sonra kaybeden taraf olarak 'kitle yıkım silahı' nı kullanma planı duyurdu; bu, oyunun Atlas üzerindeki üç büyük fraksiyon arasındaki rekabetine yeni bir unsur ekliyor.",
-      "title_en": "On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass corruption' on its foes",
       "score": 2,
-      "tone": "nötr",
-      "why_important": "Oyunculara yaklaşan içerik güncellemeleri hakkında bilgi verir.",
-      "bias_score": 2,
       "ai": {
         "model": "openai/gpt-oss-120b",
         "temperature": 0.2,
@@ -3863,7 +3857,11 @@
         "source_urls": [
           "https://www.pcgamer.com/games/rpg/on-saturday-path-of-exile-2s-karui-faction-is-set-to-unleash-a-weapon-of-mass-corruption-on-its-foes/"
         ]
-      }
+      },
+      "tone": "nötr",
+      "why_important": "Oyunculara yaklaşan içerik güncellemeleri hakkında bilgi verir.",
+      "bias_score": 2,
+      "title_en": "On Saturday, Path of Exile 2's Karui faction is set to unleash a 'weapon of mass corruption' on its foes"
     }
   ],
   "sources": [
@@ -4651,18 +4649,18 @@
       "change_pct": 0.04
     },
     "market_open": false,
-    "updated_at": "04:17"
+    "updated_at": "04:21"
   },
   "crypto": [
     {
       "label": "Bitcoin",
-      "price": 2554024,
-      "change_pct": 4.893653642550393
+      "price": 2550745,
+      "change_pct": 4.820250815295944
     },
     {
       "label": "Ethereum",
-      "price": 80799,
-      "change_pct": 2.3021325346839427
+      "price": 80763,
+      "change_pct": 2.359960558030257
     }
   ],
   "stocks": [
