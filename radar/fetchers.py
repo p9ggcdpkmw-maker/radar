@@ -390,6 +390,7 @@ def fetch_stocks(old_stocks=None):
 
 def fetch_weather():
     # Open-Meteo ortak Actions IP'lerinde ara sıra 429/5xx verir: bir kez bekleyip yeniden dener, durum kodunu loga yazar.
+    # Bu alanı site ve bülten okumuyor (ikisi de havayı kendi çeker): hata Telegram uyarısı üretmez, yalnız logda kalır.
     for deneme in range(2):
         try:
             r = requests.get("https://api.open-meteo.com/v1/forecast?latitude=41.1601&longitude=27.8055&current=temperature_2m,weather_code", timeout=10)
@@ -402,5 +403,4 @@ def fetch_weather():
             if deneme == 0:
                 time.sleep(4)
                 continue
-            note_error("fetchers.fetch_weather", type(e).__name__)
     return None
