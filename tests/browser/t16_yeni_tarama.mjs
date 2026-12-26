@@ -71,6 +71,7 @@ export default [{
     await page.waitForSelector('#newsGrid .nc');
     await page.locator('#newsGrid .nc').first().click();
     await page.waitForSelector('#mNews.on', {timeout: 5000});
+    await page.locator('#nLink').scrollIntoViewIfNeeded();   // uzun haberde (çok kaynaklı) pencere içinde kaydırarak ulaşılır
     const r = await page.evaluate(() => ({sw: document.documentElement.scrollWidth, w: document.documentElement.clientWidth, link: document.querySelector('#nLink').getBoundingClientRect().bottom, h: innerHeight}));
     expect(r.sw <= r.w + 1, 'yatay taşma: ' + JSON.stringify(r));
     expect(r.link <= r.h + 1, 'Kaynakta oku düğmesi ekran dışında: ' + JSON.stringify(r));

@@ -147,7 +147,7 @@ export default [{
   name: 'kişiselleştirme: Tarama (kategori sırası, kelime susturma, Günün Analizi), Nabız sekme/kart, Araçlar kartı',
   run: c => withPage(c, {mocks}, async ({page}) => {
     await page.waitForSelector('#newsGrid .nc');
-    const word = await page.evaluate(() => { const t = document.querySelector('#newsGrid .nc .nch').textContent.split(/\s+/).find(w => w.length > 6); return t.replace(/[^\wğüşıöçĞÜŞİÖÇ]/g, ''); });
+    const word = await page.evaluate(() => { const t = document.querySelector('#newsGrid .nc .nch').textContent.split(/[^\wğüşıöçĞÜŞİÖÇ]+/).find(w => w.length > 5); return t; });
     const has = () => page.evaluate(w => [...document.querySelectorAll('#newsGrid .nc')].filter(e => ((e.querySelector('.nch') || {}).textContent + ' ' + ((e.querySelector('.ncs') || {}).textContent || '')).toLocaleLowerCase('tr').includes(w.toLocaleLowerCase('tr'))).length, word);
     const before = await has();
     expect(before > 0, 'test kelimesi kartlarda yok: ' + word);

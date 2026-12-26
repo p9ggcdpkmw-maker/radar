@@ -1,5 +1,5 @@
 /* RADAR — js/state.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {LAT,LON,LS,esc,toast} from './util.js?v=214';
+import {LAT,LON,LS,esc,toast} from './util.js?v=217';
 // Paylaşılan durum: G (yeniden atanan değişkenler), H (alt katmanların çağırdığı üst katman fonksiyonları)
 export const G={},H={};
 /* ================= KATEGORİLER ================= */
@@ -40,7 +40,7 @@ var legacy=LS.raw('radar_theme');
 /* ================= UYGULAMA DURUMU (S) ================= */
 export var S={view:LS.g('radar_view','feed'),cat:'all',tone:'all',q:'',saved:false,arch:'',
 theme:LS.g('radar_theme_mode',legacy==='dark'?'dark':legacy==='light'?'light':'auto'),
-dens:LS.g('radar_dens','comf'),fs:Number(LS.g('radar_fs',100)),
+renk:LS.g('radar_renk',''),dens:LS.g('radar_dens','comf'),fs:Number(LS.g('radar_fs',100)),
 noimg:LS.raw('radar_hide_images')==='true',nomotion:LS.g('radar_nomotion',false),
 h12:LS.raw('radar_age_12h')==='true',biasOff:LS.raw('radar_bias_filter')==='true',calm:LS.raw('radar_calm')==='true',hideSrc:LS.g('radar_hidesrc',[]),
 prefs:LS.g('radar_prefs',null),alert:LS.g('radar_alert_on',false),th:Number(LS.g('radar_alert_th',3)),

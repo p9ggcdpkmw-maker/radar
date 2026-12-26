@@ -1,6 +1,8 @@
 /* RADAR — js/paylas.js: paylaşılan haber sayfalarının (s/*.html) anonim ölçümü. Sayaçlar siteyle aynı (stats.js); kapatma ayarı ve DNT geçerli. */
-import {LS,NOTIFY_URL} from './util.js?v=214';
-import {statAdd,statOn,statPayload,statView} from './stats.js?v=214';
+import {LS,NOTIFY_URL} from './util.js?v=217';
+import {statAdd,statOn,statPayload,statView} from './stats.js?v=217';
+var de=document.documentElement,tm=LS.g('radar_theme_mode','auto'),rk=LS.g('radar_renk','');
+if(rk==='mercan'||rk==='bej'){de.dataset.renk=rk;if(tm==='dark'||(tm==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches))de.dataset.koyu=''}
 var LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!window.__RADAR_TEST_BEAT,a=document.querySelector('article');
 if(statOn()){
  statView('feed');if(a){statAdd('op');if(a.dataset.cat)statAdd('cat',a.dataset.cat)}

@@ -79,7 +79,7 @@ Araçlar & Ayarlar → Günlük Araçlar: hava (7 gün + saatlik), hava kalitesi
 ### 📻 Radyo & Araçlar
 - 7 istasyon (ölüler **Dalga Kanal Testi** workflow'uyla ayıklanır), **kalıcı çalar çubuğu**, favoriler, uyku zamanlayıcı, HLS proxy, **son çalınan 5 kanal** şeridi, kanal sağlığı paneli
 - Çeviri aracı (MyMemory → Lingva yedeği)
-- Tema: koyu / açık / **sepia** / sistem · yoğunluk (rahat-sıkı) · yazı boyutu · görsel/hareket azaltma
+- Tema: koyu / açık / **sepia** / sistem · **renk: Turkuaz / Mercan / Bej** (her birinin açığı ve koyusu; paylaşım sayfalarında da geçerli) · yoğunluk (rahat-sıkı) · yazı boyutu · görsel/hareket azaltma
 - PWA: ana ekrana kurulum + **offline** (service worker: ağ öncelikli, çevrimdışı fallback, yeni sürüm bandı)
 
 > **CSP:** `index.html` meta Content-Security-Policy taşır (betik yalnız kendi kaynağımız + hls.js için jsdelivr; satır içi betik/işleyici yok; `object-src 'none'`). Yeni bir dış API alan adı eklerken `connect-src` zaten `https:` kapsar; yeni **betik** kaynağı gerekirse politikayı ve `tests/browser/t10_csp.mjs`'i birlikte güncelle. Görsel hata davranışı satır içi `onerror` yerine `data-ef="rm|hide"` + `app.js`'teki delege dinleyiciyle yapılır.

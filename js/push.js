@@ -1,6 +1,6 @@
 /* RADAR — js/push.js: telefon bildirimi (Web Push, Telegram'sız). Kasa → Bildirim kanalları'ndaki kart; app.js'ten yüklenir.
    Deneme aşaması: kart yalnız yönetici cihazında (radar_admin) ya da zaten abone olan cihazda görünür. Gönderen: workers/radar-notify.js (/push/*); gösteren: sw.js. */
-import {$, LS, NOTIFY_URL, jget, jpost, toast} from './util.js?v=214';
+import {$, LS, NOTIFY_URL, jget, jpost, toast} from './util.js?v=217';
 
 var KEY = 'radar_push', st = LS.g(KEY, null) || {n: 0, q: 0}, vkey = null, busy = false;   // st.e: sunucuya bildirilen abonelik adresi
 var ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

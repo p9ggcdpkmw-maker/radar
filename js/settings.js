@@ -1,21 +1,25 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=214';
-import {$,$$,LS,esc,ico,jget,pv,redrawSparks,toast} from './util.js?v=214';
-import {CATS,MT,ORDER,S} from './state.js?v=214';
-import {renderFeed} from './feed.js?v=214';
-import {wkAll} from './market.js?v=214';
+import {G,H} from './state.js?v=217';
+import {$,$$,LS,esc,ico,jget,pv,redrawSparks,toast} from './util.js?v=217';
+import {CATS,MT,ORDER,S} from './state.js?v=217';
+import {renderFeed} from './feed.js?v=217';
+import {wkAll} from './market.js?v=217';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
+/* Renk: '' = turkuaz (varsayılan), diğerleri style.css'te html[data-renk]. Sepia yalnız turkuazda var; başka renkte açık sayılır. */
+var RENK=['mercan','bej'];
+export function setRenk(r){S.renk=RENK.indexOf(r)>=0?r:'';LS.s('radar_renk',S.renk);applyTheme()}
 export function applyTheme(){var dark=S.theme==='dark'||(S.theme==='auto'&&!!(mq&&mq.matches));
-var mode=S.theme==='sepia'?'sepia':(dark?'dark':'light');
-document.documentElement.setAttribute('data-theme',mode);
-var mt=$('meta[name=theme-color]');if(mt)mt.content=mode==='dark'?'#0B1020':mode==='sepia'?'#F3EAD3':'#FAF7F2';
+var de=document.documentElement,mode=S.theme==='sepia'&&!S.renk?'sepia':(dark?'dark':'light');
+de.setAttribute('data-theme',mode);if(RENK.indexOf(S.renk)>=0)de.setAttribute('data-renk',S.renk);else de.removeAttribute('data-renk');
+var mt=$('meta[name=theme-color]');if(mt)mt.content=getComputedStyle(de).getPropertyValue('--bg').trim();
 document.body.classList.toggle('noimg',S.noimg);document.body.classList.toggle('compact',S.dens==='comp');
 document.body.classList.toggle('nomotion',S.nomotion);document.body.classList.toggle('ui2',pv('tarama'));document.body.classList.toggle('pvh',pv('haber'));document.body.classList.toggle('pvt',pv('tema'));document.body.classList.toggle('pva',pv('akis'));document.body.classList.toggle('pvs',pv('sekme'));pvFold();document.body.classList.toggle('pvn',pv('ana'));if(H.homeInit)H.homeInit(pv('ana'));
 document.documentElement.style.setProperty('--fs',String(S.fs/100));
 var g=ico(mode==='dark'?'sun':mode==='sepia'?'moon':'book');$('#btnTheme').innerHTML=g;$('#btnThemeM').innerHTML=g;
 $('#audio').muted=S.muted;syncCtl();redrawSparks()}
 function syncCtl(){
-$$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.theme===S.theme)});
+$$('#themeSeg button,#themeSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.theme===(S.renk&&S.theme==='sepia'?'light':S.theme))});
+$$('.rk').forEach(function(b){var on=b.dataset.rk===S.renk;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
 $$('#densSeg button,#densSegSide button').forEach(function(b){b.classList.toggle('on',b.dataset.d===S.dens)});
 ['fontRange','fontRange2'].forEach(function(id){var e=$('#'+id);if(e)e.value=S.fs});
 $('#fsVal').textContent=S.fs+'%';$('#fsVal2').textContent=S.fs+'%';
