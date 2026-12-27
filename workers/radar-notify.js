@@ -84,6 +84,16 @@ const k="mb:"+tr.toISOString().slice(0,10);if(await env.RADAR_KV.get(k))return;a
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/morning-briefing.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
 console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.log("sabah bülteni hata: "+e.message)}}
+// Kısa ve Tuhaf yayını: 18:00 ve 21:40 (TR) turunda daily.yml'ı "zamanli" kipinde başlat; ne yayınlanacağına oradaki kapı karar verir.
+// GitHub 204 vermezse 30 dk boyunca her turda yeniden dener (GitHub'ın kendi zamanlayıcısı yedek).
+const KVT="https://api.github.com/repos/p9ggcdpkmw-maker/kisavetuhaf/actions/workflows/daily.yml";
+const ghH=env=>({"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"});
+async function yayinKick(env){if(!env.GH_TOKEN)return;const tr=new Date(Date.now()+3*3600e3),m=tr.getUTCHours()*60+tr.getUTCMinutes();
+const s=[1080,1300].find(x=>m>=x&&m<x+30);if(!s)return;
+const k="kvt:"+tr.toISOString().slice(0,10)+":"+s;if(await env.RADAR_KV.get(k))return;
+const r=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.stringify({ref:"main",inputs:{mode:"zamanli"}})});
+if(r.status===204)await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
+console.log("yayın başlatma → HTTP "+r.status)}
 // ===== Web Push (telefon bildirimi, Telegram'sız): önemli haber + deprem =====
 // Abonelik: psub:<sha256(endpoint) ilk 32> → bilgi KV metadata'sında ({e:endpoint,p:p256dh,a:auth,n:haber,q:deprem}); tek KV.list ile hepsi okunur,
 // liste yalnız gönderilecek bir şey varken çekilir. VAPID anahtarı ilk cron turunda burada üretilir (push:vapid), dışarı yalnız açık yarısı çıkar.
@@ -164,6 +174,7 @@ const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
 const firstN=!rawN,firstS=!rawS;
 const news=await gj(SITE+"news.json?t="+Date.now());
 await watchdog(env,news);
+try{await yayinKick(env)}catch(e){console.log("yayın hata: "+e.message)}
 await briefingKick(env);
 try{await dailyReport(env)}catch(e){console.log("günlük rapor hata: "+e.message)}
 const chats=await chatList(KV);
@@ -467,7 +478,8 @@ if(url.pathname==="/wd"){if(!env.GH_TOKEN)return json({token:false});
 if(WD.v&&Date.now()-WD.t<60000)return json(WD.v);   // herkese açık uç: GitHub API en çok dakikada bir
 WD={t:Date.now(),v:{token:true,github:0,ok:false,last:null}};
 const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify"}}).catch(()=>null);
-WD={t:Date.now(),v:{token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last")}};return json(WD.v)}
+const y=await fetch(KVT,{headers:ghH(env)}).catch(()=>null);
+WD={t:Date.now(),v:{token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last"),yayin:y?y.status:0}};return json(WD.v)}
 // Tarama ağır ve bildirim gönderir: dışarıdan çağrı yalnız SCAN_KEY secret'ı tanımlı ve başlık eşleşirse (yoksa uç yok sayılır).
 if(url.pathname==="/scan"){if(!env.SCAN_KEY||req.headers.get("x-scan-key")!==env.SCAN_KEY)return json({error:"yok"},404);await scan(env);return json({ok:true,scanned:true})}
 if(url.pathname.startsWith("/push/"))return pushRoute(req,env,url);
