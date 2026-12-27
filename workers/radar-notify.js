@@ -93,6 +93,7 @@ const s=[1080,1300].find(x=>m>=x&&m<x+30);if(!s)return;
 const k="kvt:"+tr.toISOString().slice(0,10)+":"+s;if(await env.RADAR_KV.get(k))return;
 const r=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.stringify({ref:"main",inputs:{mode:"zamanli"}})});
 if(r.status===204)await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
+await env.RADAR_KV.put("kvt:last",tr.toISOString().slice(0,16)+" HTTP "+r.status);
 console.log("yayın başlatma → HTTP "+r.status)}
 // ===== Web Push (telefon bildirimi, Telegram'sız): önemli haber + deprem =====
 // Abonelik: psub:<sha256(endpoint) ilk 32> → bilgi KV metadata'sında ({e:endpoint,p:p256dh,a:auth,n:haber,q:deprem}); tek KV.list ile hepsi okunur,
@@ -477,9 +478,9 @@ if(url.pathname==="/deprem")return json({as_of:Date.now(),items:await quakes()})
 if(url.pathname==="/wd"){if(!env.GH_TOKEN)return json({token:false});
 if(WD.v&&Date.now()-WD.t<60000)return json(WD.v);   // herkese açık uç: GitHub API en çok dakikada bir
 WD={t:Date.now(),v:{token:true,github:0,ok:false,last:null}};
-const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify"}}).catch(()=>null);
-const y=await fetch(KVT,{headers:ghH(env)}).catch(()=>null);
-WD={t:Date.now(),v:{token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get("wd:last"),yayin:y?y.status:0}};return json(WD.v)}
+const yy=url.searchParams.has("yayin");   // ?yayin: aynı kontrol Kısa ve Tuhaf deposu için
+const r=await fetch(yy?KVT:"https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/update-news.yml",{headers:ghH(env)}).catch(()=>null);
+WD={t:Date.now(),v:{token:true,github:r?r.status:0,ok:!!(r&&r.ok),last:await env.RADAR_KV.get(yy?"kvt:last":"wd:last"),yayin:yy}};return json(WD.v)}
 // Tarama ağır ve bildirim gönderir: dışarıdan çağrı yalnız SCAN_KEY secret'ı tanımlı ve başlık eşleşirse (yoksa uç yok sayılır).
 if(url.pathname==="/scan"){if(!env.SCAN_KEY||req.headers.get("x-scan-key")!==env.SCAN_KEY)return json({error:"yok"},404);await scan(env);return json({ok:true,scanned:true})}
 if(url.pathname.startsWith("/push/"))return pushRoute(req,env,url);
