@@ -27,5 +27,8 @@ status = 204; assert.equal(await tur('2026-12-28T18:30:00Z'), 1);  // yeniden de
 assert.equal(await tur('2026-12-28T18:35:00Z'), 0);
 assert.equal(await tur('2026-12-28T18:55:00Z'), 0);
 assert.equal(await tur('2026-12-29T14:45:00Z'), 1);            // ertesi gün
+assert.equal(await tur('2026-12-29T20:59:00Z'), 0);
+assert.equal(await tur('2026-12-29T21:00:00Z'), 1);            // 00:00 TR (İngilizce 00:15)
+assert.equal(await tur('2026-12-29T21:10:00Z'), 0);
 console.log('OK   yayın zamanlayıcısı');
 process.exit(0);

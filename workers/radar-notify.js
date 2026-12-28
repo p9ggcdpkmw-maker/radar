@@ -84,12 +84,12 @@ const k="mb:"+tr.toISOString().slice(0,10);if(await env.RADAR_KV.get(k))return;a
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/morning-briefing.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
 console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.log("sabah bülteni hata: "+e.message)}}
-// Kısa ve Tuhaf yayını: 17:45 ve 21:25 (TR) turunda daily.yml'ı "zamanli" kipinde başlat (yayın 18:00/21:40'ta; çalışma hazırlanıp saati bekler, en çok 15 dk erken kabul eder); ne yayınlanacağına oradaki kapı karar verir.
+// Kısa ve Tuhaf yayını: 17:45, 21:25 ve 00:00 (TR) turunda daily.yml'ı "zamanli" kipinde başlat (yayın 18:00/21:40/00:15'te; çalışma hazırlanıp saati bekler, en çok 15 dk erken kabul eder); ne yayınlanacağına oradaki kapı karar verir.
 // GitHub 204 vermezse 30 dk boyunca her turda yeniden dener (GitHub'ın kendi zamanlayıcısı yedek).
 const KVT="https://api.github.com/repos/p9ggcdpkmw-maker/kisavetuhaf/actions/workflows/daily.yml";
 const ghH=env=>({"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"});
 async function yayinKick(env){if(!env.GH_TOKEN)return;const tr=new Date(Date.now()+3*3600e3),m=tr.getUTCHours()*60+tr.getUTCMinutes();
-const s=[1065,1285].find(x=>m>=x&&m<x+30);if(!s)return;
+const s=[1065,1285,0].find(x=>m>=x&&m<x+30);if(s===undefined)return;
 const k="kvt:"+tr.toISOString().slice(0,10)+":"+s;if(await env.RADAR_KV.get(k))return;
 const r=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.stringify({ref:"main",inputs:{mode:"zamanli"}})});
 if(r.status===204)await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
