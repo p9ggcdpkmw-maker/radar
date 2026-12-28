@@ -17,15 +17,15 @@ globalThis.fetch = async (u, o) => {
 };
 const now = Date.now;
 const tur = async utc => { n = 0; Date.now = () => Date.parse(utc); let p; await W.scheduled(null, {RADAR_KV: KV, GH_TOKEN: 'x'}, {waitUntil: x => { p = x }}); await p; Date.now = now; return n; };
-assert.equal(await tur('2026-12-28T14:59:00Z'), 0);
-assert.equal(await tur('2026-12-28T15:00:00Z'), 1);            // 18:00 TR
+assert.equal(await tur('2026-12-28T14:44:00Z'), 0);
+assert.equal(await tur('2026-12-28T14:45:00Z'), 1);            // 17:45 TR
 assert.deepEqual(body, {ref: 'main', inputs: {mode: 'zamanli'}});
-assert.equal(await tur('2026-12-28T15:05:00Z'), 0);            // aynı saat ikinci kez başlatılmaz
+assert.equal(await tur('2026-12-28T14:50:00Z'), 0);            // aynı saat ikinci kez başlatılmaz
+assert.equal(await tur('2026-12-28T18:20:00Z'), 0);
+status = 403; assert.equal(await tur('2026-12-28T18:25:00Z'), 1);  // 21:25 TR, GitHub reddetti
+status = 204; assert.equal(await tur('2026-12-28T18:30:00Z'), 1);  // yeniden denenir
 assert.equal(await tur('2026-12-28T18:35:00Z'), 0);
-status = 403; assert.equal(await tur('2026-12-28T18:40:00Z'), 1);  // 21:40 TR, GitHub reddetti
-status = 204; assert.equal(await tur('2026-12-28T18:45:00Z'), 1);  // yeniden denenir
-assert.equal(await tur('2026-12-28T18:50:00Z'), 0);
-assert.equal(await tur('2026-12-28T19:10:00Z'), 0);
-assert.equal(await tur('2026-12-29T15:00:00Z'), 1);            // ertesi gün
+assert.equal(await tur('2026-12-28T18:55:00Z'), 0);
+assert.equal(await tur('2026-12-29T14:45:00Z'), 1);            // ertesi gün
 console.log('OK   yayın zamanlayıcısı');
 process.exit(0);
