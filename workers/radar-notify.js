@@ -89,7 +89,7 @@ console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.
 const KVT="https://api.github.com/repos/p9ggcdpkmw-maker/kisavetuhaf/actions/workflows/daily.yml";
 const ghH=env=>({"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"});
 async function yayinKick(env){if(!env.GH_TOKEN)return;const tr=new Date(Date.now()+3*3600e3),m=tr.getUTCHours()*60+tr.getUTCMinutes();
-const s=[1065,1285,0].find(x=>m>=x&&m<x+30);if(s===undefined)return;
+const s=[1065,1185,1285,0].find(x=>m>=x&&m<x+30);if(s===undefined)return;
 const k="kvt:"+tr.toISOString().slice(0,10)+":"+s;if(await env.RADAR_KV.get(k))return;
 const r=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.stringify({ref:"main",inputs:{mode:"zamanli"}})});
 if(r.status===204)await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
