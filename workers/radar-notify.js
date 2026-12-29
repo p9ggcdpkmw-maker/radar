@@ -84,7 +84,7 @@ const k="mb:"+tr.toISOString().slice(0,10);if(await env.RADAR_KV.get(k))return;a
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/morning-briefing.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
 console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.log("sabah bülteni hata: "+e.message)}}
-// Kısa ve Tuhaf yayını: 17:45, 21:25 ve 00:00 (TR) turunda daily.yml'ı "zamanli" kipinde başlat (yayın 18:00/21:40/00:15'te; çalışma hazırlanıp saati bekler, en çok 15 dk erken kabul eder); ne yayınlanacağına oradaki kapı karar verir.
+// Kısa ve Tuhaf yayını: 17:45, 19:45, 21:25 ve 00:00 (TR) turunda daily.yml'ı "zamanli" kipinde başlat (yayın 18:00/20:00/21:40/00:15'te; çalışma hazırlanıp saati bekler, en çok 15 dk erken kabul eder); ne yayınlanacağına oradaki kapı karar verir.
 // GitHub 204 vermezse 30 dk boyunca her turda yeniden dener (GitHub'ın kendi zamanlayıcısı yedek).
 const KVT="https://api.github.com/repos/p9ggcdpkmw-maker/kisavetuhaf/actions/workflows/daily.yml";
 const ghH=env=>({"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"});
@@ -95,6 +95,24 @@ const r=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.
 if(r.status===204)await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
 await env.RADAR_KV.put("kvt:last",tr.toISOString().slice(0,16)+" HTTP "+r.status);
 console.log("yayın başlatma → HTTP "+r.status)}
+// Yayın denetimi: yayın saatinden 20 dk sonra o saatin çalışması başarılı mı? Değilse yeniden başlatır ve sahibine (OWNER_CHAT) yazar; 45 dk sonra sonucu bildirir.
+// Eksik platform ya da kaydedilemeyen yayın çalışmayı hatalı bitirir; çalışma adının sonu kipidir (daily.yml run-name), rapor gibi işler sayılmaz.
+const YAYIN=[[1065,1080],[1185,1200],[1285,1300],[0,15]];   // [başlatma, yayın] TR dakikası
+const saatTR=x=>String(x/60|0).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
+async function yayinDenetle(env){if(!env.GH_TOKEN||!env.OWNER_CHAT||!env.TG_TOKEN)return;const now=Date.now(),tr=new Date(now+3*3600e3),m=tr.getUTCHours()*60+tr.getUTCMinutes();
+const y=YAYIN.find(([,h])=>m>=h+20&&m<h+75);if(!y)return;const [s,h]=y,son=m>=h+45,KV=env.RADAR_KV;
+const k="kvd:"+tr.toISOString().slice(0,10)+":"+s,d=await KV.get(k);if(d==="ok"||d==="bitti"||(d==="hata"&&!son))return;
+const yaz=t=>fetch("https://api.telegram.org/bot"+env.TG_TOKEN+"/sendMessage",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({chat_id:String(env.OWNER_CHAT),text:t,disable_web_page_preview:true})});
+const bas=new Date(now-(m-s)*60e3-60e3).toISOString().slice(0,19)+"Z";
+const r=await fetch(KVT+"/runs?per_page=20&created="+encodeURIComponent(">="+bas),{headers:ghH(env)}).catch(()=>null);
+const runs=r&&r.ok?((await r.json()).workflow_runs||[]).filter(x=>/: (zamanli|publish-file)$/.test(x.display_title||"")):[];
+const sonuc=runs[0]?(runs[0].status!=="completed"?"suruyor":runs[0].conclusion==="success"?"ok":"hata"):"yok";
+if(sonuc==="ok"){await KV.put(k,"ok",{expirationTtl:172800});if(d==="hata")await yaz("✅ Kısa ve Tuhaf: "+saatTR(h)+" yayını yeniden denemede tamamlandı.");return}
+if(sonuc==="suruyor"&&m<h+(son?70:40))return;   // bitmesini bekle
+await KV.put(k,son?"bitti":"hata",{expirationTtl:172800});
+if(son){await yaz("⚠️ Kısa ve Tuhaf: "+saatTR(h)+" yayını hâlâ tamamlanmadı. Claude'a \"yayın çıkmadı\" yaz, baksın.");return}
+let b=null;if(sonuc!=="suruyor")b=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.stringify({ref:"main",inputs:{mode:"zamanli"}})}).catch(()=>null);
+await yaz("⚠️ Kısa ve Tuhaf: "+saatTR(h)+" yayını tamamlanmadı. "+(sonuc==="suruyor"?"Çalışma hâlâ sürüyor":b&&b.status===204?"Yeniden başlattım":"Yeniden başlatamadım")+", sonucu birazdan yazacağım.")}
 // ===== Web Push (telefon bildirimi, Telegram'sız): önemli haber + deprem =====
 // Abonelik: psub:<sha256(endpoint) ilk 32> → bilgi KV metadata'sında ({e:endpoint,p:p256dh,a:auth,n:haber,q:deprem}); tek KV.list ile hepsi okunur,
 // liste yalnız gönderilecek bir şey varken çekilir. VAPID anahtarı ilk cron turunda burada üretilir (push:vapid), dışarı yalnız açık yarısı çıkar.
@@ -169,13 +187,14 @@ if(d.test){const c=await pushSend(env,s,{t:"🔔 RADAR bildirimleri açık",b:"B
 if(c===404||c===410)await KV.delete(key);return json({ok:c>=200&&c<300,push:c})}
 return json({ok:true})}
 async function scan(env){
+try{await yayinKick(env)}catch(e){console.log("yayın hata: "+e.message)}   // önce yayın: aşağıdaki bir hata saatini kaçırtmasın
+try{await yayinDenetle(env)}catch(e){console.log("yayın denetimi hata: "+e.message)}
 try{await vapid(env,true)}catch(e){console.log("vapid hata: "+e.message)}
 const KV=env.RADAR_KV;
 const rawN=await KV.get("seen:news"),rawS=await KV.get("seen:sc");
 const firstN=!rawN,firstS=!rawS;
 const news=await gj(SITE+"news.json?t="+Date.now());
 await watchdog(env,news);
-try{await yayinKick(env)}catch(e){console.log("yayın hata: "+e.message)}
 await briefingKick(env);
 try{await dailyReport(env)}catch(e){console.log("günlük rapor hata: "+e.message)}
 const chats=await chatList(KV);
