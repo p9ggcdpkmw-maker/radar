@@ -1,9 +1,9 @@
 /* RADAR — js/settings.js (tools/split_app.mjs ile app.js'ten taşındı) */
-import {G,H} from './state.js?v=217';
-import {$,$$,LS,esc,ico,jget,pv,redrawSparks,toast} from './util.js?v=217';
-import {CATS,MT,ORDER,S} from './state.js?v=217';
-import {renderFeed} from './feed.js?v=217';
-import {wkAll} from './market.js?v=217';
+import {G,H} from './state.js?v=218';
+import {$,$$,LS,esc,ico,jget,pv,redrawSparks,toast} from './util.js?v=218';
+import {CATS,MT,ORDER,S} from './state.js?v=218';
+import {renderFeed} from './feed.js?v=218';
+import {wkAll} from './market.js?v=218';
 export var mq=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):null;
 /* Renk: '' = turkuaz (varsayılan), diğerleri style.css'te html[data-renk]. Sepia yalnız turkuazda var; başka renkte açık sayılır. */
 var RENK=['mercan','bej'];
