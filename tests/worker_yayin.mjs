@@ -17,6 +17,8 @@ globalThis.fetch = async (u, o) => {
 };
 const now = Date.now;
 const tur = async utc => { n = 0; Date.now = () => Date.parse(utc); let p; await W.scheduled(null, {RADAR_KV: KV, GH_TOKEN: 'x'}, {waitUntil: x => { p = x }}); await p; Date.now = now; return n; };
+assert.equal(await tur('2026-12-28T08:44:00Z'), 0);
+assert.equal(await tur('2026-12-28T08:45:00Z'), 1);            // 11:45 TR (12:00 dizi bölümü)
 assert.equal(await tur('2026-12-28T14:44:00Z'), 0);
 assert.equal(await tur('2026-12-28T14:45:00Z'), 1);            // 17:45 TR
 assert.deepEqual(body, {ref: 'main', inputs: {mode: 'zamanli'}});

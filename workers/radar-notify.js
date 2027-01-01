@@ -84,12 +84,12 @@ const k="mb:"+tr.toISOString().slice(0,10);if(await env.RADAR_KV.get(k))return;a
 try{const r=await fetch("https://api.github.com/repos/p9ggcdpkmw-maker/radar/actions/workflows/morning-briefing.yml/dispatches",{method:"POST",
 headers:{"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"},body:JSON.stringify({ref:"main"})});
 console.log("sabah bülteni başlatıldı → HTTP "+r.status)}catch(e){console.log("sabah bülteni hata: "+e.message)}}
-// Kısa ve Tuhaf yayını: 17:45, 19:45, 21:25 ve 00:00 (TR) turunda daily.yml'ı "zamanli" kipinde başlat (yayın 18:00/20:00/21:40/00:15'te; çalışma hazırlanıp saati bekler, en çok 15 dk erken kabul eder); ne yayınlanacağına oradaki kapı karar verir.
+// Kısa ve Tuhaf yayını: 11:45, 17:45, 19:45, 21:25 ve 00:00 (TR) turunda daily.yml'ı "zamanli" kipinde başlat (yayın 12:00/18:00/20:00/21:40/00:15'te; çalışma hazırlanıp saati bekler, en çok 15 dk erken kabul eder); ne yayınlanacağına oradaki kapı karar verir.
 // GitHub 204 vermezse 30 dk boyunca her turda yeniden dener (GitHub'ın kendi zamanlayıcısı yedek).
 const KVT="https://api.github.com/repos/p9ggcdpkmw-maker/kisavetuhaf/actions/workflows/daily.yml";
 const ghH=env=>({"authorization":"Bearer "+env.GH_TOKEN,"accept":"application/vnd.github+json","user-agent":"radar-notify","content-type":"application/json"});
 async function yayinKick(env){if(!env.GH_TOKEN)return;const tr=new Date(Date.now()+3*3600e3),m=tr.getUTCHours()*60+tr.getUTCMinutes();
-const s=[1065,1185,1285,0].find(x=>m>=x&&m<x+30);if(s===undefined)return;
+const s=[705,1065,1185,1285,0].find(x=>m>=x&&m<x+30);if(s===undefined)return;
 const k="kvt:"+tr.toISOString().slice(0,10)+":"+s;if(await env.RADAR_KV.get(k))return;
 const r=await fetch(KVT+"/dispatches",{method:"POST",headers:ghH(env),body:JSON.stringify({ref:"main",inputs:{mode:"zamanli"}})});
 if(r.status===204)await env.RADAR_KV.put(k,"1",{expirationTtl:172800});
@@ -97,7 +97,7 @@ await env.RADAR_KV.put("kvt:last",tr.toISOString().slice(0,16)+" HTTP "+r.status
 console.log("yayın başlatma → HTTP "+r.status)}
 // Yayın denetimi: yayın saatinden 20 dk sonra o saatin çalışması başarılı mı? Değilse yeniden başlatır ve sahibine (OWNER_CHAT) yazar; 45 dk sonra sonucu bildirir.
 // Eksik platform ya da kaydedilemeyen yayın çalışmayı hatalı bitirir; çalışma adının sonu kipidir (daily.yml run-name), rapor gibi işler sayılmaz.
-const YAYIN=[[1065,1080],[1185,1200],[1285,1300],[0,15]];   // [başlatma, yayın] TR dakikası
+const YAYIN=[[705,720],[1065,1080],[1185,1200],[1285,1300],[0,15]];   // [başlatma, yayın] TR dakikası
 const saatTR=x=>String(x/60|0).padStart(2,"0")+":"+String(x%60).padStart(2,"0");
 async function yayinDenetle(env){if(!env.GH_TOKEN||!env.OWNER_CHAT||!env.TG_TOKEN)return;const now=Date.now(),tr=new Date(now+3*3600e3),m=tr.getUTCHours()*60+tr.getUTCMinutes();
 const y=YAYIN.find(([,h])=>m>=h+20&&m<h+75);if(!y)return;const [s,h]=y,son=m>=h+45,KV=env.RADAR_KV;
